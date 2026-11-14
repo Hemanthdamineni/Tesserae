@@ -74,7 +74,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       encryption; verify licence), set/remove permissions, repair damaged PDFs (qpdf), edit metadata, watermark
       (text/image, opacity, angle, tiled), page numbers (position, format, start number, skip first page).
       Landing pages: protect-pdf, unlock-pdf, repair-pdf, watermark-pdf, add-page-numbers.
-- [ ] **pdf-editor**: Edit and annotate: add text boxes, white-out + retype for small fixes to existing text, add/replace
+- [x] **pdf-editor**: Edit and annotate: add text boxes, white-out + retype for small fixes to existing text, add/replace
       images, highlight/underline/strike, sticky notes, freehand, shapes, fill AcroForm fields, make a PDF fillable
       (add text/checkbox/date fields), and **sign** (draw / type with handwriting font / upload image; remembered in
       IndexedDB only if the user opts in), date stamp, flatten on export.
