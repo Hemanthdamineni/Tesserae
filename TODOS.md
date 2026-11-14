@@ -93,7 +93,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       with manual crop box, white-background option (uses background-remover when available), binary-search JPEG
       quality to land inside the KB range; passport-photo print sheet (4×6 in / A4 grid).
       Acceptance: output always lands within the preset's KB range or explains why it can't.
-- [ ] **qr-barcode-studio**: Generate QR (URL, text, Wi-Fi, vCard, UPI payment link, email, SMS) with colours, logo,
+- [x] **qr-barcode-studio**: Generate QR (URL, text, Wi-Fi, vCard, UPI payment link, email, SMS) with colours, logo,
       error-correction level, SVG/PNG export; batch QR from CSV; scan QR/barcodes from camera or image (BarcodeDetector
       with a zxing-wasm fallback); generate common barcodes (EAN-13, Code128, UPC). Likely partly exists — extend and promote.
       Landing pages: qr-code-generator, qr-code-scanner, barcode-generator, upi-qr-code.
