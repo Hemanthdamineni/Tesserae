@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select the PDF you wish to print multiple pages per sheet.',
+  'Choose between 2-up (2 pages per sheet) or 4-up (4 pages per sheet).',
+  'Click Process to impose the pages onto standardized A4 sheets.',
+  'Download your compact document to save paper when printing.',
+];
+
+const faqs = [
+  {
+    q: 'What is N-up printing?',
+    a: 'N-up arranges multiple document pages scaled down onto a single physical sheet of paper to reduce printing costs and paper usage.',
+  },
+  {
+    q: 'What orientation does 2-up use?',
+    a: '2-up arranges two portrait pages side by side on an A4 Landscape sheet.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="N-Up PDF Pages — 2-Up & 4-Up Multiple Pages Per Sheet"
+  heading="Combine multiple PDF pages per sheet (N-Up)"
+  description="Fit 2 or 4 pages onto a single sheet of paper. Create handout grids and multi-page layouts locally."
+  mode="nup"
+  path="/n-up-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-booklet', 'pdf-organize', 'pdf-merge']}
+/>

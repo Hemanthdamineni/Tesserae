@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select the PDF document from your device.',
+  'Specify the page numbers to delete or click the remove icon on page cards.',
+  'Confirm the retained page layout in the preview.',
+  'Download your trimmed document.',
+];
+
+const faqs = [
+  {
+    q: 'Can I remove multiple pages simultaneously?',
+    a: 'Yes. Specify page ranges or select multiple thumbnails to remove them in one action.',
+  },
+  {
+    q: 'Does removing pages reduce the overall PDF file size?',
+    a: 'Yes. Unreferenced content streams from deleted pages are omitted from the output file.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Remove PDF Pages Online — Delete Pages Free"
+  heading="Remove and delete unwanted PDF pages"
+  description="Strip blank pages, remove unnecessary appendices, and trim unneeded sheets from any PDF without server uploads."
+  mode="organize"
+  path="/remove-pdf-pages"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-pages', 'pdf-organize', 'pdf-split']}
+/>
