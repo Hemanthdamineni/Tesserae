@@ -55,6 +55,15 @@ export const capabilities = {
   get webCodecs() {
     return has(() => 'VideoEncoder' in window && 'VideoDecoder' in window);
   },
+  get webgpu() {
+    return has(() => 'gpu' in navigator && !!(navigator as unknown as { gpu?: unknown }).gpu);
+  },
+  get sharedArrayBuffer() {
+    return has(() => typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated === true);
+  },
+  get crossOriginIsolated() {
+    return has(() => window.crossOriginIsolated === true);
+  },
   /** Best guess at device memory in GB (Chromium only); undefined elsewhere. */
   get deviceMemoryGB(): number | undefined {
     return has(() => 'deviceMemory' in navigator)

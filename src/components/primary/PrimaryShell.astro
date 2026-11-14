@@ -1,0 +1,248 @@
+---
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  accept?: string;
+  defaultMode?: string;
+}
+
+const {
+  title = 'Workspace',
+  description = 'Drag & drop files to process entirely on your device.',
+  accept = '*/*',
+  defaultMode = '',
+} = Astro.props;
+---
+
+<div class="primary-shell mx-auto max-w-4xl" data-primary-shell data-default-mode={defaultMode}>
+  <!-- Capability / OOM Alert Banner -->
+  <div id="ps-alert" hidden class="mb-4 rounded-lg border border-[rgb(var(--danger))] bg-[rgb(var(--bg-inset))] p-4 text-sm text-[rgb(var(--danger))]">
+    <div class="flex items-center gap-2 font-medium">
+      <Icon name="alert-circle" size={16} />
+      <span id="ps-alert-text">Device ran out of memory.</span>
+    </div>
+  </div>
+
+  <!-- Workspace Header & Settings Slot -->
+  <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="text-xl font-bold tracking-tight text-[rgb(var(--text))]">{title}</h2>
+      <p class="mt-1 text-sm text-[rgb(var(--text-muted))]">{description}</p>
+    </div>
+    <div id="ps-mode-badge" hidden class="chip text-xs">
+      Mode: <span id="ps-mode-label" class="font-mono font-semibold"></span>
+    </div>
+  </div>
+
+  <div class="settings-slot mb-6">
+    <slot name="settings" />
+  </div>
+
+  <!-- Drop Zone -->
+  <div
+    id="ps-dropzone"
+    class="relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[rgb(var(--border))] bg-[rgb(var(--bg-inset))] p-8 text-center transition-colors hover:border-[rgb(var(--accent))] hover:bg-[rgb(var(--bg))]"
+  >
+    <input
+      id="ps-file-input"
+      type="file"
+      multiple
+      accept={accept}
+      class="absolute inset-0 cursor-pointer opacity-0"
+      aria-label="Upload files"
+    />
+    <div class="pointer-events-none flex flex-col items-center">
+      <div class="rounded-full bg-[rgb(var(--bg))] p-3 shadow-sm border border-[rgb(var(--border))] text-[rgb(var(--accent))]">
+        <Icon name="upload" size={24} />
+      </div>
+      <p class="mt-3 text-sm font-semibold text-[rgb(var(--text))]">
+        Drop files here or <span class="text-[rgb(var(--accent))] underline">browse</span>
+      </p>
+      <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">
+        Process files locally with batch queue, cancel & retry, and ZIP export.
+      </p>
+    </div>
+  </div>
+
+  <!-- Batch Controls & Summary -->
+  <div id="ps-controls" hidden class="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[rgb(var(--border))] pb-4">
+    <div class="flex items-center gap-2 text-sm text-[rgb(var(--text-muted))]">
+      <span id="ps-queue-count" class="font-semibold text-[rgb(var(--text))]">0 files</span>
+      <span>·</span>
+      <span id="ps-queue-status">Idle</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="ps-clear-btn" type="button" class="btn btn-ghost text-xs">Clear all</button>
+      <button id="ps-zip-btn" type="button" class="btn btn-primary text-xs flex items-center gap-1.5" disabled>
+        <Icon name="download" size={14} /> Download all (.zip)
+      </button>
+    </div>
+  </div>
+
+  <!-- File Queue List -->
+  <ul id="ps-queue-list" class="mt-4 divide-y divide-[rgb(var(--border))] overflow-hidden rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--bg))]">
+    <!-- Rendered dynamically -->
+  </ul>
+</div>
+
+<script>
+  import { PrimaryQueueManager, type PrimaryFileItem } from './primary-shell.client';
+
+  const root = document.querySelector<HTMLElement>('[data-primary-shell]');
+  if (root) {
+    const dropzone = root.querySelector<HTMLElement>('#ps-dropzone');
+    const input = root.querySelector<HTMLInputElement>('#ps-file-input');
+    const queueList = root.querySelector<HTMLUListElement>('#ps-queue-list');
+    const controls = root.querySelector<HTMLElement>('#ps-controls');
+    const countEl = root.querySelector<HTMLElement>('#ps-queue-count');
+    const statusEl = root.querySelector<HTMLElement>('#ps-queue-status');
+    const zipBtn = root.querySelector<HTMLButtonElement>('#ps-zip-btn');
+    const clearBtn = root.querySelector<HTMLButtonElement>('#ps-clear-btn');
+    const alertBox = root.querySelector<HTMLElement>('#ps-alert');
+    const alertText = root.querySelector<HTMLElement>('#ps-alert-text');
+    const modeBadge = root.querySelector<HTMLElement>('#ps-mode-badge');
+    const modeLabel = root.querySelector<HTMLElement>('#ps-mode-label');
+
+    // Read ?mode= from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeMode = urlParams.get('mode') || root.dataset.defaultMode || '';
+    if (activeMode && modeBadge && modeLabel) {
+      modeLabel.textContent = activeMode;
+      modeBadge.hidden = false;
+    }
+
+    const manager = new PrimaryQueueManager({
+      mode: activeMode,
+      onChange: (items) => render(items),
+      onOOM: (msg) => {
+        if (alertBox && alertText) {
+          alertText.textContent = msg;
+          alertBox.hidden = false;
+        }
+      },
+    });
+
+    // Expose manager instance on element for programmatic and test access
+    (root as unknown as { __queueManager: PrimaryQueueManager }).__queueManager = manager;
+
+    function render(items: PrimaryFileItem[]) {
+      if (!controls || !queueList || !countEl || !statusEl || !zipBtn) return;
+      controls.hidden = items.length === 0;
+      queueList.hidden = items.length === 0;
+
+      const doneCount = items.filter((i) => i.status === 'done').length;
+      countEl.textContent = `${items.length} file${items.length === 1 ? '' : 's'}`;
+      statusEl.textContent = `${doneCount}/${items.length} finished`;
+      zipBtn.disabled = doneCount === 0;
+
+      queueList.innerHTML = items
+        .map(
+          (item) => `
+        <li class="flex items-center justify-between gap-3 p-3 text-sm">
+          <div class="flex items-center gap-3 min-w-0">
+            ${
+              item.thumbnailUrl
+                ? `<img src="${item.thumbnailUrl}" class="h-10 w-10 shrink-0 rounded object-cover border" alt="" />`
+                : `<div class="h-10 w-10 shrink-0 rounded bg-[rgb(var(--bg-inset))] border flex items-center justify-center font-mono text-[10px] uppercase text-[rgb(var(--text-muted))]">
+                     ${item.file.name.split('.').pop()?.slice(0, 4) || 'FILE'}
+                   </div>`
+            }
+            <div class="min-w-0 flex-1">
+              <p class="truncate font-medium text-[rgb(var(--text))]">${item.file.name}</p>
+              <div class="mt-1 flex items-center gap-2 text-xs text-[rgb(var(--text-muted))]">
+                <span>${(item.file.size / 1024).toFixed(1)} KB</span>
+                <span>·</span>
+                <span class="${
+                  item.status === 'error'
+                    ? 'text-[rgb(var(--danger))]'
+                    : item.status === 'done'
+                    ? 'text-[rgb(var(--success))]'
+                    : ''
+                }">${item.message || item.status}</span>
+              </div>
+              ${
+                item.status === 'processing'
+                  ? `<div class="mt-1.5 h-1.5 w-36 overflow-hidden rounded-full bg-[rgb(var(--bg-inset))]">
+                       <div class="h-full bg-[rgb(var(--accent))] transition-all duration-150" style="width: ${Math.round(
+                         item.progress * 100,
+                       )}%"></div>
+                     </div>`
+                  : ''
+              }
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${
+              item.status === 'processing'
+                ? `<button type="button" class="btn btn-ghost text-xs" data-action="cancel" data-id="${item.id}">Cancel</button>`
+                : ''
+            }
+            ${
+              item.status === 'error' || item.status === 'cancelled'
+                ? `<button type="button" class="btn btn-ghost text-xs" data-action="retry" data-id="${item.id}">Retry</button>`
+                : ''
+            }
+            ${
+              item.status === 'done' && item.outputBlob && item.outputName
+                ? `<a href="${URL.createObjectURL(
+                    item.outputBlob,
+                  )}" download="${item.outputName}" class="btn btn-ghost text-xs text-[rgb(var(--accent))]">Download</a>`
+                : ''
+            }
+            <button type="button" class="btn btn-ghost text-xs opacity-60 hover:opacity-100" data-action="remove" data-id="${item.id}" aria-label="Remove file">✕</button>
+          </div>
+        </li>
+      `,
+        )
+        .join('');
+    }
+
+    input?.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      if (target.files?.length) {
+        manager.addFiles(target.files);
+        target.value = '';
+      }
+    });
+
+    dropzone?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[rgb(var(--accent))]');
+    });
+
+    dropzone?.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-[rgb(var(--accent))]');
+    });
+
+    dropzone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[rgb(var(--accent))]');
+      if (e.dataTransfer?.files?.length) {
+        manager.addFiles(e.dataTransfer.files);
+      }
+    });
+
+    // Paste listener for dropped files
+    window.addEventListener('paste', (e) => {
+      if (e.clipboardData?.files?.length) {
+        manager.addFiles(e.clipboardData.files);
+      }
+    });
+
+    queueList?.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement).closest('button');
+      if (!target) return;
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+      if (!action || !id) return;
+      if (action === 'cancel') manager.cancelItem(id);
+      if (action === 'retry') manager.retryItem(id);
+      if (action === 'remove') manager.removeItem(id);
+    });
+
+    clearBtn?.addEventListener('click', () => manager.clearAll());
+    zipBtn?.addEventListener('click', () => manager.downloadAllZip());
+  }
+</script>
