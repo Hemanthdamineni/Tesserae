@@ -70,7 +70,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       — common for Indian form uploads) by downsampling/re-encoding embedded images; optional greyscale; show
       before/after size. Also: PDF to greyscale, invert colours, rasterise, flatten.
       Landing pages: compress-pdf, compress-pdf-to-100kb, compress-pdf-to-200kb, pdf-to-grayscale, flatten-pdf.
-- [ ] **pdf-protect-repair**: Add/remove password (AES-256; qpdf compiled to WASM — Apache-2.0 — or a pdf-lib fork with
+- [x] **pdf-protect-repair**: Add/remove password (AES-256; qpdf compiled to WASM — Apache-2.0 — or a pdf-lib fork with
       encryption; verify licence), set/remove permissions, repair damaged PDFs (qpdf), edit metadata, watermark
       (text/image, opacity, angle, tiled), page numbers (position, format, start number, skip first page).
       Landing pages: protect-pdf, unlock-pdf, repair-pdf, watermark-pdf, add-page-numbers.
