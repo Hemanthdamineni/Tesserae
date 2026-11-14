@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select your passport or visa standard (India, US, Schengen, etc.).',
+  'Upload a front-facing portrait photo.',
+  'Verify the face alignment and clean white background.',
+  'Download the digital photo or generate a 4x6" print sheet with multiple cut-ready copies.',
+];
+
+const faqs = [
+  {
+    q: 'Can I print multiple passport photos on 4x6 inch photo paper?',
+    a: 'Yes. Select the 4x6 inch print sheet layout to generate a grid with cut guidelines ready to print at any local studio or pharmacy.',
+  },
+  {
+    q: 'Does it meet official passport photo standards?',
+    a: 'Yes. It adheres to standard biometric portrait ratios (70-80% face coverage) and required plain backgrounds.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Passport Photo Maker Online — Free Printable 2x2 & 35x45mm Photos"
+  heading="Create official passport and visa photos"
+  description="Generate biometric passport photos with white background and printable 4x6 inch sheets completely on-device."
+  mode="passport-photo-maker"
+  path="/passport-photo-maker"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['exam-photo-resizer', 'image-compress', 'image-resize']}
+/>

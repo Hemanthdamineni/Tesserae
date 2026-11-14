@@ -1,0 +1,148 @@
+{
+  "presets": [
+    {
+      "id": "ssc-photo",
+      "name": "SSC Photo (Staff Selection Commission)",
+      "width": 200,
+      "height": 230,
+      "minKb": 20,
+      "maxKb": 50,
+      "dpi": 200,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "exam"
+    },
+    {
+      "id": "ssc-signature",
+      "name": "SSC Signature",
+      "width": 140,
+      "height": 60,
+      "minKb": 10,
+      "maxKb": 20,
+      "dpi": 200,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "signature"
+    },
+    {
+      "id": "upsc-photo",
+      "name": "UPSC Civil Services Photo",
+      "width": 350,
+      "height": 350,
+      "minKb": 20,
+      "maxKb": 300,
+      "dpi": 200,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "exam"
+    },
+    {
+      "id": "upsc-signature",
+      "name": "UPSC Signature",
+      "width": 350,
+      "height": 350,
+      "minKb": 20,
+      "maxKb": 300,
+      "dpi": 200,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "signature"
+    },
+    {
+      "id": "ibps-photo",
+      "name": "IBPS Bank PO / Clerk Photo",
+      "width": 200,
+      "height": 230,
+      "minKb": 20,
+      "maxKb": 50,
+      "dpi": 200,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "exam"
+    },
+    {
+      "id": "ibps-signature",
+      "name": "IBPS Signature",
+      "width": 140,
+      "height": 60,
+      "minKb": 10,
+      "maxKb": 20,
+      "dpi": 200,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "signature"
+    },
+    {
+      "id": "rrb-photo",
+      "name": "RRB Railway Recruitment Photo",
+      "width": 240,
+      "height": 320,
+      "minKb": 30,
+      "maxKb": 70,
+      "dpi": 200,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "exam"
+    },
+    {
+      "id": "neet-passport",
+      "name": "NEET / JEE Passport Photo",
+      "width": 350,
+      "height": 450,
+      "minKb": 10,
+      "maxKb": 200,
+      "dpi": 300,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "exam"
+    },
+    {
+      "id": "neet-postcard",
+      "name": "NEET / JEE Postcard Photo (4x6 inch)",
+      "width": 1200,
+      "height": 1800,
+      "minKb": 50,
+      "maxKb": 300,
+      "dpi": 300,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "exam"
+    },
+    {
+      "id": "passport-india",
+      "name": "Indian Passport & OCI (2x2 inch / 51x51mm)",
+      "width": 600,
+      "height": 600,
+      "minKb": 20,
+      "maxKb": 200,
+      "dpi": 300,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "passport"
+    },
+    {
+      "id": "passport-us",
+      "name": "US Visa & Passport (2x2 inch)",
+      "width": 600,
+      "height": 600,
+      "minKb": 20,
+      "maxKb": 240,
+      "dpi": 300,
+      "format": "jpeg",
+      "background": "#ffffff",
+      "category": "passport"
+    },
+    {
+      "id": "passport-schengen",
+      "name": "Schengen Visa (35x45 mm)",
+      "width": 413,
+      "height": 531,
+      "minKb": 30,
+      "maxKb": 200,
+      "dpi": 300,
+      "format": "jpeg",
+      "background": "#f0f0f0",
+      "category": "passport"
+    }
+  ]
+}
