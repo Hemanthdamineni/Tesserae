@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your JPEG, PNG, or WebP pictures into the Image Studio workspace.',
+  'Choose your preferred quality percentage or select a target file size.',
+  'Click Process to compress your photos on-device.',
+  'Download your optimized images individually or together in a ZIP file.',
+];
+
+const faqs = [
+  {
+    q: 'How does image compression work here?',
+    a: 'Images are re-encoded directly in your browser using modern WebAssembly and canvas encoders. No files are ever sent to a server.',
+  },
+  {
+    q: 'Can I compress multiple images at once?',
+    a: 'Yes. You can drag and drop dozens of images simultaneously and batch compress them in parallel.',
+  },
+  {
+    q: 'Will my image lose quality?',
+    a: 'Our smart compression balances visual sharpness with file size reduction so differences are virtually unnoticeable to the human eye.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Compress Image Online — Reduce Photo File Size Free"
+  heading="Compress images locally in your browser"
+  description="Shrink JPG, PNG, and WebP file sizes without quality loss or privacy concerns. 100% on-device processing."
+  mode="compress"
+  path="/compress-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-compress', 'image-resize', 'image-convert', 'heic-to-jpg']}
+/>

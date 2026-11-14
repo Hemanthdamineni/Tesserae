@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select your Apple iPhone HEIC or HEIF photos.',
+  'Image Studio automatically decodes HEIC photos with WebAssembly.',
+  'Adjust JPEG quality if desired.',
+  'Download standard universally compatible JPG files.',
+];
+
+const faqs = [
+  {
+    q: 'Why convert HEIC to JPG?',
+    a: 'HEIC is the default format on iPhones, but many websites, government portals, and Windows systems require standard JPG files.',
+  },
+  {
+    q: 'Is conversion secure?',
+    a: 'Yes. All decoding occurs directly inside your browser. No photos are sent across the internet.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="HEIC to JPG Converter Online — Fast & Free"
+  heading="Convert Apple HEIC photos to JPG"
+  description="Easily convert iPhone HEIC/HEIF photos to high quality JPGs entirely in your browser without cloud uploads."
+  mode="heic-to-jpg"
+  path="/heic-to-jpg"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['heic-to-jpg', 'image-convert', 'image-compress']}
+/>

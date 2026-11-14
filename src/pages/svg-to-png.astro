@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select and upload your SVG vector graphics.',
+  'Choose output pixel dimensions or scaling factor.',
+  'Render and convert locally with transparency preserved.',
+  'Download sharp PNG raster graphics.',
+];
+
+const faqs = [
+  {
+    q: 'Will the rendered PNG stay sharp at large sizes?',
+    a: 'Yes, SVGs scale infinitely so you can specify high pixel dimensions before rasterizing without losing clarity.',
+  },
+  {
+    q: 'Is SVG transparency preserved?',
+    a: 'Yes, PNG fully supports alpha channel transparency.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="SVG to PNG Converter Online — High Resolution Free"
+  heading="Convert SVG vector files to PNG"
+  description="Turn scalable vector graphics into crisp, transparent PNG images at any resolution right in your browser."
+  mode="svg-to-png"
+  path="/svg-to-png"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['svg-to-png', 'image-convert', 'image-resize']}
+/>

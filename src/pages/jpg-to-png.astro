@@ -1,0 +1,28 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Upload your JPEG photos or graphics.',
+  'Select PNG as the target format.',
+  'Click Process to re-encode without loss.',
+  'Download your high quality PNG pictures.',
+];
+
+const faqs = [
+  {
+    q: 'Does converting JPG to PNG improve photo quality?',
+    a: 'It prevents any further compression artifacts, making it ideal for editing, archiving, or preparing graphics.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="JPG to PNG Converter Online — Free & Lossless"
+  heading="Convert JPG images to PNG"
+  description="Convert compressed JPG files into lossless PNG images with full color fidelity completely on-device."
+  mode="jpg-to-png"
+  path="/jpg-to-png"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-convert', 'image-compress', 'image-resize']}
+/>

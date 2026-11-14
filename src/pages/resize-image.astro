@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select and upload the images you wish to resize.',
+  'Choose whether to scale by percentage or enter maximum pixel dimensions.',
+  'Confirm the aspect-ratio preservation settings.',
+  'Download your resized images in high fidelity.',
+];
+
+const faqs = [
+  {
+    q: 'Does resizing change the aspect ratio?',
+    a: 'By default, aspect ratios are strictly preserved so your pictures will not be stretched or distorted.',
+  },
+  {
+    q: 'Can I enlarge an image?',
+    a: 'Yes, you can scale images up, though scaling down produces the cleanest visual fidelity.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Resize Image Online — Change Dimensions Free"
+  heading="Resize images with exact pixel control"
+  description="Quickly adjust width, height, and scale percentage for photos and graphics without server uploads."
+  mode="resize"
+  path="/resize-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-resize', 'image-compress', 'image-convert']}
+/>
