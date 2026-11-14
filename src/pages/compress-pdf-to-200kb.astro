@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select and upload your PDF document.',
+  'Choose the Under 200 KB target size preset.',
+  'Click Compress to optimize embedded images and prune redundant objects.',
+  'Save your compressed PDF file instantly.',
+];
+
+const faqs = [
+  {
+    q: 'Will my scanned certificate remain readable under 200 KB?',
+    a: 'Yes. The downsampling engine balances image resolution and compression ratio to preserve legible signatures and text.',
+  },
+  {
+    q: 'Are files sent to any external server?',
+    a: 'No. Compression executes entirely inside your browser using Web Workers and WebAssembly.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Compress PDF to 200 KB Online Free — Reduce PDF Size"
+  heading="Compress PDF to under 200 KB"
+  description="Shrink PDF documents to under 200 KB for admission forms, passport applications, and job portals. Fast, secure, and client-side."
+  mode="compress-pdf"
+  path="/compress-pdf-to-200kb"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-image-convert', 'pdf-redact']}
+/>

@@ -8,6 +8,7 @@ import {
   collectReachableRefs,
   compressionOutcome,
   fitWithin,
+  parseTargetSizeBytes,
   planImage,
   pruneUnreachableObjects,
   readEmbeddedImage,
@@ -279,5 +280,34 @@ describe('pdf-compress core: stream helpers sanity', () => {
     });
     const stream = PDFRawStream.of(dict, new Uint8Array(10));
     expect(readEmbeddedImage(stream)?.width).toBe(320);
+  });
+});
+
+describe('pdf-compress core: target size and color transforms', () => {
+  it('parses target size bytes correctly', () => {
+    expect(parseTargetSizeBytes('none')).toBe(0);
+    expect(parseTargetSizeBytes('100kb')).toBe(100 * 1024);
+    expect(parseTargetSizeBytes('200kb')).toBe(200 * 1024);
+    expect(parseTargetSizeBytes('500kb')).toBe(500 * 1024);
+    expect(parseTargetSizeBytes('1mb')).toBe(1024 * 1024);
+    expect(parseTargetSizeBytes('custom', 150000)).toBe(150000);
+    expect(parseTargetSizeBytes('custom', -50)).toBe(0);
+  });
+
+  it('plans image re-encode when grayscale or invertColors is requested even if small', () => {
+    const balanced = resolvePreset('balanced');
+    const smallImage = image({ width: 500, height: 500, encodedBytes: 2000 });
+    // Normally small image is skipped
+    expect(planImage(smallImage, balanced).process).toBe(false);
+    // When grayscale is requested, it should be processed
+    expect(planImage(smallImage, balanced, { grayscale: true })).toMatchObject({
+      process: true,
+      reason: 'color transform',
+    });
+    // When invertColors is requested, it should be processed
+    expect(planImage(smallImage, balanced, { invertColors: true })).toMatchObject({
+      process: true,
+      reason: 'color transform',
+    });
   });
 });

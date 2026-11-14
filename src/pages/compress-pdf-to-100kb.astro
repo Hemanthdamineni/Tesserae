@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload your PDF file (up to 100 MB).',
+  'The workspace automatically targets an output file size under 100 KB.',
+  'Click Process to iteratively compress images and rebuild the document structure.',
+  'Download your lightweight PDF ready for online portal upload.',
+];
+
+const faqs = [
+  {
+    q: 'Why do portals require PDFs under 100 KB?',
+    a: 'Many government, exam, and recruitment portals (such as UPSC, SSC, state service commissions) enforce strict file upload quotas.',
+  },
+  {
+    q: 'What happens if a multi-page PDF cannot fit under 100 KB?',
+    a: 'The engine applies aggressive image downsampling and greyscale conversion to reach the lowest possible byte size.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Compress PDF to 100 KB Online Free — Reduce PDF Size"
+  heading="Compress PDF to under 100 KB"
+  description="Reduce PDF file size to 100 KB or less for government, job application, and university portal submissions. 100% on-device and private."
+  mode="compress-pdf"
+  path="/compress-pdf-to-100kb"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-image-convert', 'pdf-redact']}
+/>
