@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload your PDF document containing form fields or digital annotations.',
+  'Select the Flatten forms and annotations option.',
+  'Click Process to bake form responses directly into the page content stream.',
+  'Download your flattened PDF with locked, non-editable form values.',
+];
+
+const faqs = [
+  {
+    q: 'Why should I flatten a PDF?',
+    a: 'Flattening prevents accidental modification of completed form fields, locks signatures, and ensures identical appearance across all PDF viewers and printers.',
+  },
+  {
+    q: 'Can flattened form fields be edited again?',
+    a: 'No. Form controls and annotations are permanently integrated into the page content.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Flatten PDF Online Free — Lock Form Fields and Annotations"
+  heading="Flatten PDF forms and annotations"
+  description="Burn AcroForm fields, highlights, and annotations permanently into PDF pages. Lock form responses and secure your documents on-device."
+  mode="compress-pdf"
+  path="/flatten-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-image-convert', 'pdf-redact']}
+/>

@@ -219,3 +219,51 @@ describe('pdf-compress run: graceful no-gain handling', () => {
     expect(rows.some(([key]) => key === 'Compressed size')).toBe(true);
   });
 });
+
+describe('pdf-compress run: target size, grayscale, and flatten', () => {
+  it('handles targetSize option and reports target metrics in table', async () => {
+    const file = await imagePdf();
+    const result = await tool.run({
+      files: [file],
+      options: { targetSize: '100kb' },
+    });
+    expect(result.outputs).toHaveLength(1);
+    const rows = reportRows(result);
+    expect(rows.some(([key]) => key === 'Target size')).toBe(true);
+    expect(rows.some(([key]) => key === 'Target met')).toBe(true);
+  });
+
+  it('handles grayscale transformation and returns transformed document', async () => {
+    const file = await imagePdf();
+    const result = await tool.run({
+      files: [file],
+      options: { grayscale: true },
+    });
+    expect(result.outputs).toHaveLength(1);
+    const rows = reportRows(result);
+    expect(rows.some(([key, val]) => key === 'Colour mode' && val === 'Greyscale')).toBe(true);
+  });
+
+  it('flattens AcroForm form fields and annotations', async () => {
+    const doc = await PDFDocument.create();
+    const page = doc.addPage([200, 200]);
+    const form = doc.getForm();
+    const textField = form.createTextField('username');
+    textField.setText('Ada Lovelace');
+    textField.addToPage(page, { x: 20, y: 50, width: 100, height: 20 });
+    const bytes = await doc.save();
+    const formFile = new File([bytes.buffer as ArrayBuffer], 'form.pdf', { type: 'application/pdf' });
+
+    const result = await tool.run({
+      files: [formFile],
+      options: { flatten: true },
+    });
+
+    expect(result.outputs).toHaveLength(1);
+    const outBlob = result.outputs[0]!.blob;
+    const reloaded = await loadPdfBlob(outBlob);
+    expect(reloaded.getForm().getFields()).toHaveLength(0); // Fields are flattened into page stream
+    const rows = reportRows(result);
+    expect(rows.some(([key, val]) => key === 'Form flattened' && val === 'Yes')).toBe(true);
+  });
+});

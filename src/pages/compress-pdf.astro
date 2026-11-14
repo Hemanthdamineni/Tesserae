@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF document into the compression workspace.',
+  'Choose a compression preset or specify a custom target file size.',
+  'Optionally enable greyscale conversion or metadata stripping.',
+  'Click Compress and download your optimized PDF instantly.',
+];
+
+const faqs = [
+  {
+    q: 'Does compressing my PDF reduce text quality?',
+    a: 'No. Text, fonts, and vector paths are preserved sharply. Only embedded raster pictures are downsampled.',
+  },
+  {
+    q: 'Can I set a specific target file size?',
+    a: 'Yes. You can select target size limits such as Under 100 KB, Under 200 KB, or enter a custom limit.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Compress PDF Online — Reduce PDF File Size Free"
+  heading="Compress and reduce PDF file size"
+  description="Shrink your PDF documents on-device without uploading to third-party servers. Fast, private, and customizable quality presets."
+  mode="compress-pdf"
+  path="/compress-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-image-convert', 'pdf-redact']}
+/>

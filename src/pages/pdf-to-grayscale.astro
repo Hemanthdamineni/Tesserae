@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your colour PDF into the conversion area.',
+  'Enable greyscale mode to strip colour channels from all pictures and graphics.',
+  'Click Process to convert and re-encode the document.',
+  'Download your clean black and white greyscale PDF.',
+];
+
+const faqs = [
+  {
+    q: 'Does greyscale conversion reduce printing costs?',
+    a: 'Yes. Converting documents to greyscale avoids accidental color ink consumption and reduces file size.',
+  },
+  {
+    q: 'Is vector text converted to greyscale?',
+    a: 'Embedded raster photos and diagrams are converted to greyscale, and object streams are rebuilt cleanly.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="PDF to Grayscale Converter — Convert PDF to Black & White Online"
+  heading="Convert PDF to greyscale and black & white"
+  description="Convert colour PDFs into high-contrast greyscale documents. Reduce printing costs and file size with 100% on-device processing."
+  mode="compress-pdf"
+  path="/pdf-to-grayscale"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-image-convert', 'pdf-redact']}
+/>

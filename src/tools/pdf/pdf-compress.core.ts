@@ -63,6 +63,29 @@ export const PRESETS: Record<'light' | 'balanced' | 'strong', CompressionPreset>
   strong: { id: 'strong', reencode: true, maxEdge: 1100, quality: 55, minBytes: 16 * 1024 },
 };
 
+export type TargetSizeOption = 'none' | '100kb' | '200kb' | '500kb' | '1mb' | 'custom';
+
+export function parseTargetSizeBytes(targetSize: unknown, customBytes?: unknown): number {
+  const t = String(targetSize ?? '');
+  if (t === '100kb') return 100 * 1024;
+  if (t === '200kb') return 200 * 1024;
+  if (t === '500kb') return 500 * 1024;
+  if (t === '1mb') return 1024 * 1024;
+  if (t === 'custom') {
+    const n = Number(customBytes);
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  }
+  return 0;
+}
+
+export const TARGET_TIERS: CompressionPreset[] = [
+  { id: 'target-balanced', reencode: true, maxEdge: 1600, quality: 75, minBytes: 16 * 1024 },
+  { id: 'target-strong', reencode: true, maxEdge: 1200, quality: 55, minBytes: 8 * 1024 },
+  { id: 'target-aggressive', reencode: true, maxEdge: 900, quality: 40, minBytes: 4 * 1024 },
+  { id: 'target-compact', reencode: true, maxEdge: 650, quality: 30, minBytes: 2 * 1024 },
+  { id: 'target-minimal', reencode: true, maxEdge: 450, quality: 20, minBytes: 1024 },
+];
+
 export function clampNumber(value: unknown, min: number, max: number, fallback: number): number {
   const n = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(n)) return fallback;
@@ -220,19 +243,29 @@ export interface ImageDecision {
   height: number;
 }
 
+export interface PlanImageOptions {
+  grayscale?: boolean;
+  invertColors?: boolean;
+}
+
 /**
  * Decide whether a single embedded image should be re-encoded, and at what size.
  * Conservative by design: anything we cannot decode faithfully is left untouched
  * so the output is never visibly wrong.
  */
-export function planImage(image: EmbeddedImage, preset: CompressionPreset): ImageDecision {
+export function planImage(
+  image: EmbeddedImage,
+  preset: CompressionPreset,
+  options?: PlanImageOptions,
+): ImageDecision {
   const skip = (reason: string): ImageDecision => ({
     process: false,
     reason,
     width: image.width,
     height: image.height,
   });
-  if (!preset.reencode) return skip('the selected preset keeps images untouched');
+  const needsColorTransform = Boolean(options?.grayscale || options?.invertColors);
+  if (!preset.reencode && !needsColorTransform) return skip('the selected preset keeps images untouched');
   if (image.imageMask) return skip('image mask (used for clipping, not a picture)');
   if (image.hasSoftMask || image.hasMask)
     return skip('image has transparency, which JPEG cannot keep');
@@ -253,8 +286,14 @@ export function planImage(image: EmbeddedImage, preset: CompressionPreset): Imag
   }
   const target = fitWithin(image.width, image.height, preset.maxEdge);
   const resized = target.width !== image.width || target.height !== image.height;
-  if (!resized && image.encodedBytes < preset.minBytes) return skip('already small enough');
-  return { process: true, reason: resized ? 'downsample' : 're-encode', ...target };
+  if (!resized && !needsColorTransform && image.encodedBytes < preset.minBytes) {
+    return skip('already small enough');
+  }
+  return {
+    process: true,
+    reason: resized ? 'downsample' : needsColorTransform ? 'color transform' : 're-encode',
+    ...target,
+  };
 }
 
 export interface CompressionOutcome {

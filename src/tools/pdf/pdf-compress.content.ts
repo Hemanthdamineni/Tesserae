@@ -11,16 +11,20 @@ export const content = {
       body: 'Most of a PDF\u2019s weight is its embedded raster pictures, so compression re-encodes those images and rebuilds the file. The report shows original and compressed sizes, the bytes and percent saved, how many images were re-encoded and left alone, and how many unused objects were removed. Text and vector artwork are rebuilt intact.',
     },
     {
-      heading: 'The quality presets',
-      body: 'Light only rebuilds the file and leaves every picture untouched. Balanced downsamples pictures whose longest side is over 1600 pixels to JPEG at 75 percent quality. Strong pushes harder, downsampling anything over 1100 pixels to 55 percent. Custom sets the longest image side (200 to 6000 pixels) and the JPEG quality yourself, trading visible quality for smaller bytes.',
+      heading: 'Target size compression (100 KB, 200 KB, 500 KB, 1 MB)',
+      body: 'Many government, employment, and university upload portals (such as UPSC, SSC, IBPS, and state portals) enforce strict file size ceilings, commonly under 100 KB or 200 KB. The target size engine iteratively steps through downsampling and compression tiers to achieve your desired byte limit while keeping the document readable.',
     },
     {
-      heading: 'How each image is decided on',
-      body: 'Every picture is inspected first: only raster formats the tool can actually re-encode are attempted, and a re-encoded stream is kept only when it is genuinely smaller than the original \u2014 an already-tight JPEG, or one that recompresses larger, is left as-is and counted in the skipped column with a reason.',
+      heading: 'Greyscale, dark mode & rasterisation',
+      body: 'Converting embedded pictures to greyscale strips colour data for significant size savings. Invert colours provides a high-contrast dark reading mode for document review. Full-page rasterisation renders every page to an image, permanently stripping selectable text, interactive forms, and hidden annotations.',
+    },
+    {
+      heading: 'Flattening forms and annotations',
+      body: 'Flattening merges AcroForm form fields and markup annotations directly into the static page streams. This prevents form tampering and guarantees identical rendering across every PDF viewer.',
     },
     {
       heading: 'When you get your original back',
-      body: 'If compression would not help, you receive the original bytes unchanged with a warning that the PDF is already optimised, and if a structural cleanup changes the document the tool falls back to a straight rebuild. The metadata and output-name options strip document metadata and set the download name. Since pdf-lib cannot re-compress text or vector artwork, nor transcode JPEG 2000, CCITT fax or transparency masks, those parts stay as they are. Everything runs in a Web Worker, so the file never leaves your browser.',
+      body: 'If standard compression would not help and no functional transformation (such as greyscale, invert colours, or flattening) was requested, you receive the original bytes unchanged with a note that the PDF is already optimised. Everything runs in a Web Worker, so your files never leave your device.',
     },
   ],
   faq: [
@@ -29,12 +33,16 @@ export const content = {
       a: 'No. The whole process runs in a Web Worker on your device; the file never leaves your browser.',
     },
     {
-      q: 'What if the result is bigger?',
-      a: 'You get the original file back untouched and a note saying compression would not have helped.',
+      q: 'How do I compress a PDF under 100 KB or 200 KB?',
+      a: 'Select the Target file size option and choose "Under 100 KB" or "Under 200 KB". The tool will automatically calibrate resolution and JPEG quality to fit under the ceiling.',
     },
     {
-      q: 'Why did the size barely change?',
-      a: 'pdf-lib can rebuild streams and re-encode raster pictures, but it cannot re-compress text or vector artwork, and it cannot transcode JPEG 2000, CCITT fax or transparency masks.',
+      q: 'What is the difference between flattening and rasterising?',
+      a: 'Flattening burns form inputs and annotations into the page while preserving sharp vector text. Rasterising converts the whole document into bitmap images, stripping all text layers.',
+    },
+    {
+      q: 'What if the result is bigger?',
+      a: 'When standard compression does not reduce file size, you get the original file back untouched and a note explaining why.',
     },
   ],
 } as const;
