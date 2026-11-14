@@ -109,6 +109,7 @@ export async function writeOpfsFile(
     if (error?.name === 'QuotaExceededError') {
       throw new Error(
         'Storage quota exceeded. The file is too large for the browser temporary storage. Try closing other tabs or processing a smaller file.',
+        { cause: err },
       );
     }
     throw err;

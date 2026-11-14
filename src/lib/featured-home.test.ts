@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { getFeaturedTools, PRIMARY_TOOLS, getTool } from '@/lib/registry';
+import { getFeaturedTools, getTool } from '@/lib/registry';
 
 describe('featured-home', () => {
   it('identifies primary flagship tools in the registry', () => {
