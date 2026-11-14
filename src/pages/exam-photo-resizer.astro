@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select your exam preset (SSC, UPSC, IBPS, RRB, NEET/JEE).',
+  'Upload your photo or signature scan.',
+  'Image Studio automatically crops with face centering and adjusts JPEG quality to meet exact KB limits.',
+  'Download your form-ready JPG file or print sheet.',
+];
+
+const faqs = [
+  {
+    q: 'Will this guarantee my photo is accepted on government portals?',
+    a: 'Yes. The tool formats the image to the exact pixel width/height and checks the output file size against the official min and max KB limits.',
+  },
+  {
+    q: 'Can I resize signatures and thumb impressions?',
+    a: 'Yes. Presets are included for SSC and IBPS signatures and thumb impressions.',
+  },
+  {
+    q: 'Are my personal identity photos private?',
+    a: '100% private. All processing takes place entirely on your device inside your browser. No files are uploaded to any server.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Exam Photo Resizer Online — SSC, UPSC, IBPS, NEET Photo & Signature"
+  heading="Resize photos and signatures for exam forms"
+  description="Automatically crop and resize photos to official specs for SSC, UPSC, IBPS, RRB, and NEET with guaranteed KB limits."
+  mode="exam-photo-resizer"
+  path="/exam-photo-resizer"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['exam-photo-resizer', 'image-compress', 'image-resize', 'image-convert']}
+/>
