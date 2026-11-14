@@ -97,7 +97,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       error-correction level, SVG/PNG export; batch QR from CSV; scan QR/barcodes from camera or image (BarcodeDetector
       with a zxing-wasm fallback); generate common barcodes (EAN-13, Code128, UPC). Likely partly exists — extend and promote.
       Landing pages: qr-code-generator, qr-code-scanner, barcode-generator, upi-qr-code.
-- [ ] **metadata-scrubber**: Show then remove hidden metadata from images (EXIF incl. GPS, camera serial), PDFs (author,
+- [x] **metadata-scrubber**: Show then remove hidden metadata from images (EXIF incl. GPS, camera serial), PDFs (author,
       producer, XMP), Office files (docProps core/app/custom, comment authors), and audio/video tags, with a
       "what was found" report. Landing pages: remove-exif, remove-pdf-metadata.
 
