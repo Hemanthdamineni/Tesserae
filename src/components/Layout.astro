@@ -145,9 +145,22 @@ const { narrow = false, ...head } = Astro.props;
         window.addEventListener('load', () => {
           // The SW lives at the deploy base (e.g. /Tesserae) or the site root.
           const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-          navigator.serviceWorker.register(`${base}/sw.js`).catch(() => {
-            /* offline support is a progressive enhancement */
-          });
+          navigator.serviceWorker
+            .register(`${base}/sw.js`)
+            .then((reg) => {
+              // Reload once if service worker is active but page isn't cross-origin isolated yet
+              if (
+                reg.active &&
+                !window.crossOriginIsolated &&
+                !sessionStorage.getItem('tess-coi-reloaded')
+              ) {
+                sessionStorage.setItem('tess-coi-reloaded', '1');
+                window.location.reload();
+              }
+            })
+            .catch(() => {
+              /* offline support is a progressive enhancement */
+            });
         });
       }
     </script>

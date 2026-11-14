@@ -103,6 +103,20 @@ self.addEventListener('message', (event) => {
   if (event.data === 'skip-waiting') self.skipWaiting();
 });
 
+// Helper to inject Cross-Origin Isolation headers on same-origin responses.
+function withCoiHeaders(response) {
+  if (!response || response.status === 0 || response.type === 'opaque') return response;
+  const headers = new Headers(response.headers);
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -115,11 +129,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(request).then(
         (hit) =>
-          hit ||
+          hit ? withCoiHeaders(hit) :
           fetch(request).then((res) => {
             const copy = res.clone();
             caches.open(RUNTIME).then((c) => c.put(request, copy));
-            return res;
+            return withCoiHeaders(res);
           }),
       ),
     );
@@ -137,12 +151,12 @@ self.addEventListener('fetch', (event) => {
             const copy = res.clone();
             caches.open(RUNTIME).then((c) => c.put(request, copy));
           }
-          return res;
+          return withCoiHeaders(res);
         })
         .catch(() =>
           caches
             .match(request)
-            .then((hit) => hit || caches.match(route('/offline')) || Response.error()),
+            .then((hit) => withCoiHeaders(hit || caches.match(route('/offline')) || Response.error())),
         ),
     );
     return;
@@ -157,10 +171,10 @@ self.addEventListener('fetch', (event) => {
             const copy = res.clone();
             caches.open(RUNTIME).then((c) => c.put(request, copy));
           }
-          return res;
+          return withCoiHeaders(res);
         })
-        .catch(() => hit);
-      return hit || network;
+        .catch(() => (hit ? withCoiHeaders(hit) : hit));
+      return hit ? withCoiHeaders(hit) : network;
     }),
   );
 });
