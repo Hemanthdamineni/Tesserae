@@ -63,7 +63,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       crop pages, change page size, add/edit bookmarks, extract embedded images, pages-per-sheet (n-up), booklet,
       halve pages. Writing via pdf-lib. Acceptance: merge 3 PDFs (one with 300+ pages) and export in < 30 s on a mid laptop.
       Landing pages: merge-pdf, split-pdf, organize-pdf, rotate-pdf, remove-pdf-pages, extract-pdf-pages, crop-pdf, n-up-pdf, pdf-booklet.
-- [ ] **pdf-image-convert**: Images → PDF (JPG/PNG/WebP/HEIC/TIFF/SVG; page size, margins, orientation, one image per
+- [x] **pdf-image-convert**: Images → PDF (JPG/PNG/WebP/HEIC/TIFF/SVG; page size, margins, orientation, one image per
       page or fit-many) and PDF → images (JPG/PNG/WebP at chosen DPI, all pages or selection, zipped).
       Landing pages: jpg-to-pdf, image-to-pdf, png-to-pdf, heic-to-pdf, pdf-to-jpg, pdf-to-png.
 - [ ] **pdf-compress**: Compress with quality presets **and a target size** ("under 100 KB / 200 KB / 500 KB / 1 MB"
