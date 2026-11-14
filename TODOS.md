@@ -88,7 +88,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       size, percentage, quality **or target file size** (e.g. 20 KB / 50 KB / 100 KB), rename pattern, strip metadata.
       Per-file before/after size. Landing pages: compress-image, resize-image, heic-to-jpg, png-to-jpg, webp-to-jpg,
       jpg-to-png, svg-to-png, image-to-webp, resize-image-to-20kb, resize-image-to-50kb.
-- [ ] **exam-photo-resizer**: Photo and signature to exact form specs (px or cm, min–max KB, JPG, DPI). Presets in a
+- [x] **exam-photo-resizer**: Photo and signature to exact form specs (px or cm, min–max KB, JPG, DPI). Presets in a
       JSON file (SSC, UPSC, IBPS, RRB, state PSCs, NEET/JEE, passport/visa sizes) plus custom. Face-centred auto-crop
       with manual crop box, white-background option (uses background-remover when available), binary-search JPEG
       quality to land inside the KB range; passport-photo print sheet (4×6 in / A4 grid).
