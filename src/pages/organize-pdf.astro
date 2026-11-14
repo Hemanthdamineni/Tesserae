@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF into the workspace to view page thumbnails.',
+  'Drag thumbnails into your desired order, or rotate upside-down pages.',
+  'Click the delete icon on pages you want to remove.',
+  'Insert blank pages where needed and save your new document.',
+];
+
+const faqs = [
+  {
+    q: 'Can I reorder pages by dragging thumbnails?',
+    a: 'Yes. The interactive grid lets you drag pages to rearrange them visually.',
+  },
+  {
+    q: 'Are removed pages permanently deleted?',
+    a: 'Yes. Only the pages in your final plan are compiled into the exported PDF.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Organize PDF Pages — Reorder, Rotate & Delete"
+  heading="Organize, reorder and arrange PDF pages"
+  description="Drag and drop PDF page thumbnails to rearrange pages, turn sideways pages, delete unwanted sheets, or insert blank dividers."
+  mode="organize"
+  path="/organize-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-merge', 'pdf-split', 'pdf-rotate', 'pdf-delete-pages']}
+/>

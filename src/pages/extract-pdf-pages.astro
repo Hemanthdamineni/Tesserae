@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your source PDF into the workbench.',
+  'Enter the page numbers or ranges to extract (e.g. 2, 5, 10-15).',
+  'Click Process to extract the selected sheets.',
+  'Download your new dedicated PDF containing only those pages.',
+];
+
+const faqs = [
+  {
+    q: 'Can I extract non-consecutive pages?',
+    a: 'Yes. Separate page numbers with commas (e.g. 1, 4, 9, 12).',
+  },
+  {
+    q: 'Are bookmarks or internal links preserved during extraction?',
+    a: 'The extracted pages maintain their exact internal text, vector shapes, and graphics.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Extract PDF Pages Online — Free Page Extractor"
+  heading="Extract selected pages from any PDF"
+  description="Pull out key chapters, specific invoices, or individual pages from a large PDF document into a standalone file."
+  mode="split"
+  path="/extract-pdf-pages"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-split', 'pdf-organize', 'pdf-merge']}
+/>

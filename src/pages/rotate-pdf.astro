@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload the PDF containing sideways or upside-down pages.',
+  'Rotate individual pages or click rotate-all for uniform orientation.',
+  'Verify the thumbnail previews reflect the correct orientation.',
+  'Save and download the corrected PDF document.',
+];
+
+const faqs = [
+  {
+    q: 'Can I rotate all pages at once or just specific ones?',
+    a: 'Both. You can rotate individual page thumbnails by 90° increments or apply a rotation to all pages simultaneously.',
+  },
+  {
+    q: 'Does rotating degrade image or text sharpness?',
+    a: 'No. Rotation adjusts the page metadata coordinate transformation without recompressing page content.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Rotate PDF Pages Online — Permanently Turn PDFs"
+  heading="Rotate PDF pages 90°, 180° or 270°"
+  description="Fix upside-down and sideways scanned PDF pages. Rotate specific pages or the entire document permanently."
+  mode="rotate"
+  path="/rotate-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-organize', 'pdf-merge', 'pdf-crop']}
+/>

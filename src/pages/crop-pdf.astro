@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload the PDF requiring margin adjustments or page trimming.',
+  'Enter margin trim dimensions in points (or select uniform margin).',
+  'Click Process to apply the new crop box across pages.',
+  'Download your cropped document ready for printing or digital reading.',
+];
+
+const faqs = [
+  {
+    q: 'Does cropping reduce file size or just change the visible view?',
+    a: 'Cropping sets the visible CropBox and MediaBox coordinates so viewers and printers only display the cropped area.',
+  },
+  {
+    q: 'Can I undo cropping?',
+    a: 'Yes, original source files on your device remain completely untouched. You always download a new file.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Crop PDF Pages Online — Trim PDF Margins Free"
+  heading="Crop PDF page margins and trim borders"
+  description="Trim wide white margins, remove scanner edges, and reframe PDF pages accurately on-device."
+  mode="crop"
+  path="/crop-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-organize', 'pdf-rotate']}
+/>

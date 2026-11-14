@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload your PDF document into the drop zone.',
+  'Enter the page range (e.g. 1-5, 8, 12) or select split interval.',
+  'Click Process to extract or split the chosen pages.',
+  'Save your split document or download a zip of generated parts.',
+];
+
+const faqs = [
+  {
+    q: 'Can I split by custom ranges like odd or even pages?',
+    a: 'Yes. Type "odd" or "even" into the range field to extract alternating pages.',
+  },
+  {
+    q: 'Can I split every page into separate individual PDFs?',
+    a: 'Yes. Use the "Split Every N Pages" mode with interval set to 1.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Split PDF Pages Online — Free & On-Device"
+  heading="Split and extract PDF pages"
+  description="Extract specific page ranges, split every N pages, or separate individual chapters from any PDF file locally."
+  mode="split"
+  path="/split-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-merge', 'pdf-organize', 'pdf-extract-pages']}
+/>

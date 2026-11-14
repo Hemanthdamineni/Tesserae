@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select or drag and drop two or more PDF documents into the upload area.',
+  'Arrange or verify the sequence in which documents should be merged.',
+  'Click Process to join all pages into a unified PDF file.',
+  'Download your merged PDF instantly with zero server uploads.',
+];
+
+const faqs = [
+  {
+    q: 'Is there a limit on the number of PDFs I can merge?',
+    a: 'No hard limit. You can merge dozens of documents directly on your device.',
+  },
+  {
+    q: 'Does merging preserve original page quality and links?',
+    a: 'Yes. Page vectors, images, and embedded fonts are copied losslessly using pdf-lib.',
+  },
+  {
+    q: 'Can I reorder pages before merging?',
+    a: 'Yes. Switch mode to Organize in the workspace to view and drag thumbnails.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Merge PDF Files Online — 100% Private & Free"
+  heading="Merge PDF files into a single document"
+  description="Combine multiple PDF documents into one cleanly formatted file. Fast, completely on-device, and private."
+  mode="merge"
+  path="/merge-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-split', 'pdf-organize', 'pdf-compress', 'pdf-extract-pages']}
+/>
