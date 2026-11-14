@@ -1,0 +1,66 @@
+---
+import Layout from '@/components/Layout.astro';
+import PrimaryShell from '@/components/primary/PrimaryShell.astro';
+---
+
+<Layout
+  title="Primary Shell Demo"
+  description="Demo workspace testing batch processing of 50 files in a queue with progress, cancel, retry, and zip download."
+  path="/primary-demo"
+  noindex={true}
+>
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[rgb(var(--border))] pb-6">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[rgb(var(--text))]">Primary Shell Batch Demo</h1>
+      <p class="mt-1 text-sm text-[rgb(var(--text-muted))]">
+        Tests batch queue robustness, progress monitoring, and archive bundling for 50 items.
+      </p>
+    </div>
+    <button id="demo-generate-50" type="button" class="btn btn-primary text-sm">
+      Generate & Queue 50 Files
+    </button>
+  </div>
+
+  <PrimaryShell
+    title="Batch Processing Workspace"
+    description="Drag and drop documents, or use the 50-file test runner above."
+    defaultMode="batch-convert"
+  />
+
+  <script>
+    import type { PrimaryQueueManager } from '@/components/primary/primary-shell.client';
+
+    const btn = document.getElementById('demo-generate-50');
+    const shellEl = document.querySelector('[data-primary-shell]');
+
+    btn?.addEventListener('click', () => {
+      const manager = (shellEl as unknown as { __queueManager?: PrimaryQueueManager })?.__queueManager;
+      if (!manager) return;
+
+      const dummyFiles: File[] = [];
+      for (let i = 1; i <= 50; i++) {
+        const content = `Demo document #${i}\nGenerated at: ${new Date().toISOString()}\nContent verification payload for PrimaryShell acceptance testing.`;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const file = new File([blob], `document-${String(i).padStart(2, '0')}.txt`, { type: 'text/plain' });
+        dummyFiles.push(file);
+      }
+
+      // Configure fast dummy processor for the test files
+      manager.setProcessor(async (file, signal, onProgress) => {
+        onProgress(0.2, 'Validating file');
+        await new Promise((r) => setTimeout(r, 20));
+        signal.throwIfAborted();
+        onProgress(0.6, 'Processing format');
+        await new Promise((r) => setTimeout(r, 20));
+        signal.throwIfAborted();
+        onProgress(1.0, 'Complete');
+        return {
+          filename: `processed-${file.name}`,
+          blob: file,
+        };
+      });
+
+      manager.addFiles(dummyFiles);
+    });
+  </script>
+</Layout>
