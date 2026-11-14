@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select and upload your locked PDF document.',
+  'Enter the document password.',
+  'Click Unlock to strip password restrictions and encryption.',
+  'Download your decrypted, restriction-free PDF.',
+];
+
+const faqs = [
+  {
+    q: 'Do I need the password to unlock my PDF?',
+    a: 'Yes. Authorized decryption requires providing the valid document password.',
+  },
+  {
+    q: 'Are printing and copying restrictions removed?',
+    a: 'Yes. All permission locks and encryption envelopes are permanently removed.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Unlock PDF Online — Remove PDF Password Security Free"
+  heading="Unlock PDF and remove password security"
+  description="Remove password protection and printing restrictions from your PDF files. Fast, private, and 100% on-device."
+  mode="pdf-unlock"
+  path="/unlock-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-protect', 'pdf-repair', 'pdf-studio', 'pdf-compress']}
+/>

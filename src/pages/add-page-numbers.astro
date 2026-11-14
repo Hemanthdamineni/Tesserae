@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF into the page numbering workspace.',
+  'Choose your preferred number format (e.g. Page 1 of N, or 1/N).',
+  'Select location (header, footer, left, center, right) and start number.',
+  'Optionally check Skip First Page for cover sheets, then click Apply and download.',
+];
+
+const faqs = [
+  {
+    q: 'Can I exclude the cover page from being numbered?',
+    a: 'Yes. Check "Skip First Page" to leave the title or cover page unnumbered and start numbering from page 2.',
+  },
+  {
+    q: 'Can I format page numbers as Roman numerals?',
+    a: 'Yes. Standard Arabic numbers (1, 2, 3...) and fractional formats (Page X of Y) are supported.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Add Page Numbers to PDF Online Free — Number PDF Pages"
+  heading="Add page numbers to PDF documents"
+  description="Insert page numbers into headers or footers of your PDF. Customize numbering style, start page, font size, and margins on-device."
+  mode="pdf-page-numbers"
+  path="/add-page-numbers"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-watermark', 'pdf-compress', 'pdf-protect']}
+/>

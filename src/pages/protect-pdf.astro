@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF into the protect workspace.',
+  'Enter a secure user password to encrypt the document.',
+  'Optionally customize permissions for printing, copying, and modification.',
+  'Click Protect and download your AES-256 encrypted PDF.',
+];
+
+const faqs = [
+  {
+    q: 'What encryption standard is used?',
+    a: 'Military-grade AES-256 (Revision 6) encryption via standard qpdf WebAssembly.',
+  },
+  {
+    q: 'Does anyone else have access to my password?',
+    a: 'No. Encryption executes entirely in your browser memory. Your password and files are never transmitted anywhere.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Protect PDF Online — Encrypt PDF with Password Free"
+  heading="Protect PDF with AES-256 password encryption"
+  description="Encrypt PDF documents with strong AES-256 passwords and restrict printing or copying. Completely on-device and private."
+  mode="pdf-protect"
+  path="/protect-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-unlock', 'pdf-repair', 'pdf-studio', 'pdf-compress']}
+/>

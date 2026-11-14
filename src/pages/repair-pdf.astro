@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your corrupted or unreadable PDF into the workspace.',
+  'Enter the document password if the file is encrypted.',
+  'Click Repair to rebuild cross-reference tables and recover broken streams.',
+  'Download your restored, valid PDF file immediately.',
+];
+
+const faqs = [
+  {
+    q: 'How does PDF repair work?',
+    a: 'The engine scans for fragmented object streams, rebuilds broken xref indexes, and synthesizes a compliant PDF trailer.',
+  },
+  {
+    q: 'Is my data safe during repair?',
+    a: 'Yes. Repair executes in a sandboxed Web Worker on your computer without internet transmission.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Repair PDF Online Free — Fix Corrupted & Damaged PDF Files"
+  heading="Repair corrupted and damaged PDF files"
+  description="Recover damaged PDF documents, broken cross-reference tables, and unreadable files using qpdf WebAssembly on-device."
+  mode="pdf-repair"
+  path="/repair-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-protect', 'pdf-unlock', 'pdf-studio', 'pdf-compress']}
+/>
