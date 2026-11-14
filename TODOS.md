@@ -79,7 +79,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       (add text/checkbox/date fields), and **sign** (draw / type with handwriting font / upload image; remembered in
       IndexedDB only if the user opts in), date stamp, flatten on export.
       Landing pages: edit-pdf, annotate-pdf, fill-pdf, sign-pdf, create-pdf-form.
-- [ ] **pdf-redact**: TRUE redaction: draw boxes or search text/regex (emails, phone numbers, Aadhaar/PAN-like
+- [x] **pdf-redact**: TRUE redaction: draw boxes or search text/regex (emails, phone numbers, Aadhaar/PAN-like
       patterns), then permanently remove the content underneath (rasterise affected pages; do NOT just draw black
       rectangles). Also strips metadata, annotations, attachments and JS. Acceptance: redacted text cannot be found by
       text extraction or copy-paste.
