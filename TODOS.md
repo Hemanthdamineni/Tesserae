@@ -83,7 +83,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       patterns), then permanently remove the content underneath (rasterise affected pages; do NOT just draw black
       rectangles). Also strips metadata, annotations, attachments and JS. Acceptance: redacted text cannot be found by
       text extraction or copy-paste.
-- [ ] **image-studio-batch**: Batch convert/compress/resize. Input JPG/PNG/WebP/AVIF/GIF/BMP/TIFF/SVG/HEIC
+- [x] **image-studio-batch**: Batch convert/compress/resize. Input JPG/PNG/WebP/AVIF/GIF/BMP/TIFF/SVG/HEIC
       (libheif-wasm). Output via jSquash codecs (MozJPEG, WebP, AVIF, OxiPNG). Options: max width/height or exact
       size, percentage, quality **or target file size** (e.g. 20 KB / 50 KB / 100 KB), rename pattern, strip metadata.
       Per-file before/after size. Landing pages: compress-image, resize-image, heic-to-jpg, png-to-jpg, webp-to-jpg,
