@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'qr-scanner',
   name: 'QR & Barcode Scanner',
   category: 'generators',
+  primary: true,
   summary:
     'Scan QR codes and barcodes from your camera or an image — decoded on-device with actions.',
   description:

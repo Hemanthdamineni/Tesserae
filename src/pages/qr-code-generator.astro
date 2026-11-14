@@ -1,0 +1,15 @@
+---
+import Layout from '@/components/Layout.astro';
+import ToolPage from '@/components/ToolPage.astro';
+import { getTool } from '@/lib/registry';
+
+const tool = getTool('qr-code');
+if (!tool) throw new Error('Tool qr-code not found');
+
+const title = 'QR Code Generator Online — Free, Custom & Vector SVG';
+const description = 'Generate high-resolution vector QR codes for URLs, text, Wi-Fi, vCard, email, and SMS with customizable colors and logos.';
+---
+
+<Layout title={title} description={description} path="/qr-code-generator">
+  <ToolPage meta={tool.meta} />
+</Layout>

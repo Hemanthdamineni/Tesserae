@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'barcode',
   name: 'Barcode Generator',
   category: 'generators',
+  primary: true,
   summary:
     'Create Code 128, Code 39, EAN-13/8, UPC-A, ITF-14 and DataMatrix barcodes as crisp, scannable SVG.',
   description:

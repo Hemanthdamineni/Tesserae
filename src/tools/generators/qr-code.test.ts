@@ -33,6 +33,39 @@ describe('qr-code', () => {
     expect(buildPayload('geo', '52.3,4.9')).toBe('geo:52.3,4.9');
   });
 
+  it('upi payment link payload', () => {
+    const upi = buildPayload('upi', '', {
+      upiPa: 'merchant@upi',
+      upiPn: 'My Store',
+      upiAm: '250',
+      upiTn: 'Dinner',
+    });
+    expect(upi).toBe('upi://pay?pa=merchant%40upi&pn=My%20Store&am=250&cu=INR&tn=Dinner');
+  });
+
+  it('vcard payload', () => {
+    const vcard = buildPayload('vcard', '', {
+      vcardName: 'Jane Doe',
+      vcardPhone: '+123456789',
+      vcardEmail: 'jane@example.com',
+      vcardOrg: 'Acme Corp',
+    });
+    expect(vcard).toContain('BEGIN:VCARD');
+    expect(vcard).toContain('FN:Jane Doe');
+    expect(vcard).toContain('TEL;TYPE=CELL:+123456789');
+    expect(vcard).toContain('EMAIL:jane@example.com');
+    expect(vcard).toContain('END:VCARD');
+  });
+
+  it('embeds center logo when logoUrl is provided', () => {
+    const out = run('https://example.com', {
+      logoUrl: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+      ecc: 'H',
+    });
+    const svg = decode(out);
+    expect(svg).toContain('<image href="data:image/svg+xml');
+  });
+
   it('empty input still produces a QR (generator)', () => {
     const out = run('');
     expect(out.startsWith('data:image/svg+xml;base64,')).toBe(true);
