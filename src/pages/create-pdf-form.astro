@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop any static PDF into the form builder workspace.',
+  'Click Add Text Field, Checkbox, or Date Picker.',
+  'Position and resize form controls over your document layout.',
+  'Download your new interactive, fillable PDF form.',
+];
+
+const faqs = [
+  {
+    q: 'Can anyone fill out the created form in free PDF viewers?',
+    a: 'Yes. The created form fields are standard AcroForm elements compatible with Adobe Reader, Apple Preview, and web browsers.',
+  },
+  {
+    q: 'Can I set default values or placeholder text?',
+    a: 'Yes. You can assign default field values and custom field identifiers.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Create Fillable PDF Forms Online Free — Make PDF Form"
+  heading="Create fillable PDF forms with text fields & checkboxes"
+  description="Convert static PDFs into interactive, fillable forms by adding text boxes, checkboxes, and date pickers on-device."
+  mode="pdf-editor"
+  path="/create-pdf-form"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-fill-form', 'pdf-editor', 'pdf-sign', 'pdf-studio']}
+/>

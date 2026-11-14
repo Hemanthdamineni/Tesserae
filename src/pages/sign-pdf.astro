@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload the contract, agreement, or document you need to sign.',
+  'Create your signature by drawing with a stylus/mouse, typing with cursive fonts, or uploading an image.',
+  'Drag and resize your signature stamp on the desired page.',
+  'Click Sign PDF and download your signed document.',
+];
+
+const faqs = [
+  {
+    q: 'Is my signature saved on a remote server?',
+    a: 'No. Signatures are processed entirely on-device in your browser and are never uploaded to the cloud.',
+  },
+  {
+    q: 'Can I reuse my saved signature?',
+    a: 'You can choose to save your signature locally in your browser’s private IndexedDB storage for quick reuse.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Sign PDF Online Free — Electronic Signature for PDF Documents"
+  heading="Sign PDF documents with digital signatures"
+  description="Draw, type, or upload your signature and stamp it onto PDF contracts and forms. Free, secure, and on-device."
+  mode="pdf-sign"
+  path="/sign-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-fill-form', 'pdf-editor', 'pdf-studio', 'pdf-protect']}
+/>
