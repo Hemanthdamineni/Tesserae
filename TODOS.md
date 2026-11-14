@@ -42,18 +42,18 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
 
 ## Round 1 — Foundation (run alone; everything else depends on it)
 
-- [ ] **primary-shell**: Shared workspace component: drop zone, file list with thumbnails, queue with
+- [x] **primary-shell**: Shared workspace component: drop zone, file list with thumbnails, queue with
       progress/cancel/retry, settings panel slot, output list, zip-all download (reuse existing zip util if present),
       OPFS temp-storage helper, out-of-memory handler, capability-detection helper (WebGPU / WebCodecs / SAB), and a
       `mode` URL parameter so landing pages can open the workspace preset to one job.
       Acceptance: a demo page processes 50 files in a queue and zips the results.
-- [ ] **cross-origin-isolation**: Make SharedArrayBuffer available (needed for multithreaded ffmpeg.wasm and WASM
+- [x] **cross-origin-isolation**: Make SharedArrayBuffer available (needed for multithreaded ffmpeg.wasm and WASM
       threads). Add COOP `same-origin` + COEP `require-corp` (or `credentialless`) in the static host config; fall back
       to coi-serviceworker if headers can't be set. Acceptance: `crossOriginIsolated === true` on tool pages, and all
       526 existing tools still pass the smoke suite (watch for cross-origin embeds this breaks).
-- [ ] **featured-home**: Homepage "Featured tools" section above the full catalogue (8–12 large cards from a
+- [x] **featured-home**: Homepage "Featured tools" section above the full catalogue (8–12 large cards from a
       `primary: true` flag in tool metadata). Full list and search stay unchanged below. Add `/featured` route.
-- [ ] **tool-request-link**: "Can't find the tool you need?" on the search no-results state and every tool page,
+- [x] **tool-request-link**: "Can't find the tool you need?" on the search no-results state and every tool page,
       opening a prefilled GitHub issue / mailto with the search text (no in-site tracking).
 
 ## Round 2 — PDF & image core (highest demand)
