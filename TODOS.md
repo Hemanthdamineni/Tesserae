@@ -66,7 +66,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
 - [x] **pdf-image-convert**: Images → PDF (JPG/PNG/WebP/HEIC/TIFF/SVG; page size, margins, orientation, one image per
       page or fit-many) and PDF → images (JPG/PNG/WebP at chosen DPI, all pages or selection, zipped).
       Landing pages: jpg-to-pdf, image-to-pdf, png-to-pdf, heic-to-pdf, pdf-to-jpg, pdf-to-png.
-- [ ] **pdf-compress**: Compress with quality presets **and a target size** ("under 100 KB / 200 KB / 500 KB / 1 MB"
+- [x] **pdf-compress**: Compress with quality presets **and a target size** ("under 100 KB / 200 KB / 500 KB / 1 MB"
       — common for Indian form uploads) by downsampling/re-encoding embedded images; optional greyscale; show
       before/after size. Also: PDF to greyscale, invert colours, rasterise, flatten.
       Landing pages: compress-pdf, compress-pdf-to-100kb, compress-pdf-to-200kb, pdf-to-grayscale, flatten-pdf.
