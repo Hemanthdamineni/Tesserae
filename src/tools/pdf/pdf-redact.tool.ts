@@ -1,5 +1,6 @@
 import type { FileRunInput, FileRunResult, FileToolModule } from '@/lib/types';
 import { ToolError } from '@/lib/types';
+import { PDFDict, PDFName, PDFRef } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import {
   PDFDocument,
@@ -13,6 +14,59 @@ import {
 import { meta } from './pdf-redact.meta';
 
 configurePdfWorker(pdfjsLib);
+
+export const PATTERNS = {
+  email: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,
+  phone: /(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g,
+  aadhaar: /\b\d{4}\s?\d{4}\s?\d{4}\b/g,
+  pan: /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g,
+};
+
+export function resolveSearchRegex(patternType: unknown, custom?: unknown): RegExp | null {
+  const p = String(patternType ?? 'none');
+  if (p === 'email') return PATTERNS.email;
+  if (p === 'phone') return PATTERNS.phone;
+  if (p === 'aadhaar') return PATTERNS.aadhaar;
+  if (p === 'pan') return PATTERNS.pan;
+  if (p === 'custom' && typeof custom === 'string' && custom.trim()) {
+    try {
+      return new RegExp(custom.trim(), 'gi');
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+export function sanitizePdfSecurity(
+  doc: PDFDocument,
+  options: { stripMetadata?: boolean; stripAttachments?: boolean },
+): void {
+  const context = doc.context;
+  if (options.stripMetadata !== false) {
+    const infoRef = context.trailerInfo.Info;
+    if (infoRef instanceof PDFRef) {
+      context.delete(infoRef);
+    }
+  }
+
+  const rootRef = context.trailerInfo.Root;
+  if (rootRef) {
+    const root = context.lookup(rootRef);
+    if (root instanceof PDFDict) {
+      root.delete(PDFName.of('JavaScript'));
+      root.delete(PDFName.of('OpenAction'));
+      root.delete(PDFName.of('AA'));
+      if (options.stripAttachments !== false) {
+        root.delete(PDFName.of('Names'));
+        root.delete(PDFName.of('PieceInfo'));
+      }
+      if (options.stripMetadata !== false) {
+        root.delete(PDFName.of('Metadata'));
+      }
+    }
+  }
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Pure plan maths — geometry and validation, testable without a canvas       */
@@ -228,13 +282,83 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
 
   const source = await loadPdfBytes(bytes);
   const total = source.getPageCount();
-  const plan = parseRedactPlan(o.plan, total);
+
+  let pdf: Awaited<ReturnType<typeof pdfjsLib.getDocument>['promise']>;
+  try {
+    pdf = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : '';
+    if (/password/i.test(message))
+      throw new ToolError('This PDF is password-protected — unlock it first.');
+    throw new ToolError('This file is not a valid, readable PDF.');
+  }
+
+  const manualPlan = parseRedactPlan(o.plan, total);
+  const planByPage = new Map<number, RedactRegion[]>();
+  for (const entry of manualPlan) {
+    planByPage.set(entry.page, [...entry.regions]);
+  }
+
+  const searchRegex = resolveSearchRegex(o.pattern, o.customRegex);
+  let patternMatchCount = 0;
+
+  if (searchRegex) {
+    input.onProgress?.(0.05, `Searching for ${String(o.pattern)} patterns`);
+    for (let p = 1; p <= total; p++) {
+      abort(input);
+      const pdfPage = await pdf.getPage(p);
+      const viewport = pdfPage.getViewport({ scale: 1 });
+      const textContent = await pdfPage.getTextContent();
+      const pageRegions = planByPage.get(p) ?? [];
+
+      for (const item of textContent.items) {
+        if (!('str' in item) || !item.str) continue;
+        const str = item.str;
+        searchRegex.lastIndex = 0;
+        if (searchRegex.test(str)) {
+          patternMatchCount++;
+          const tx = item.transform[4] ?? 0;
+          const ty = item.transform[5] ?? 0;
+          const w = item.width || 50;
+          const h = item.height || Math.abs(item.transform[3] ?? 12) || 12;
+
+          // Convert PDF coordinates (origin bottom-left) to display percent
+          const displayY = viewport.height - ty - h;
+          const displayX = tx;
+
+          const pctX = clamp((displayX / viewport.width) * 100, 0, 100);
+          const pctY = clamp((displayY / viewport.height) * 100, 0, 100);
+          const pctW = clamp((w / viewport.width) * 100, 1, 100);
+          const pctH = clamp((h / viewport.height) * 100, 1, 100);
+
+          pageRegions.push(
+            clampRegion({
+              x: pctX,
+              y: pctY,
+              w: Math.min(100 - pctX, pctW),
+              h: Math.min(100 - pctY, pctH),
+            }),
+          );
+        }
+      }
+      if (pageRegions.length) {
+        planByPage.set(p, pageRegions);
+      }
+      pdfPage.cleanup();
+    }
+  }
+
+  const plan: RedactEntry[] = [...planByPage.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([page, regions]) => ({ page, regions }));
+
   if (!plan.length) {
     throw new ToolError(
       'Nothing to redact.',
-      'Draw at least one rectangle over the content you want to destroy.',
+      'Draw at least one rectangle or select a search pattern that matches text in this document.',
     );
   }
+
   const scale = clamp(
     Number.isFinite(Number(o.scale)) ? Number(o.scale) : 2,
     MIN_REDACT_SCALE,
@@ -249,17 +373,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     );
   }
 
-  let pdf: Awaited<ReturnType<typeof pdfjsLib.getDocument>['promise']>;
-  try {
-    pdf = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
-  } catch (error) {
-    const message = error instanceof Error ? error.message : '';
-    if (/password/i.test(message))
-      throw new ToolError('This PDF is password-protected — unlock it first.');
-    throw new ToolError('This file is not a valid, readable PDF.');
-  }
-
-  input.onProgress?.(0.05, 'Preparing pages');
+  input.onProgress?.(0.1, 'Preparing pages');
   const out = await PDFDocument.create();
 
   // Copy the pages that keep their text layer in one pass.
@@ -277,7 +391,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
       if (!planEntry) {
         out.addPage(keepByPage.get(page)!);
         done += 1;
-        input.onProgress?.(done / total, `Kept page ${page}`);
+        input.onProgress?.(0.1 + (0.8 * done) / total, `Kept page ${page}`);
         continue;
       }
 
@@ -315,21 +429,53 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
         height: pageSize.height,
       });
       done += 1;
-      input.onProgress?.(done / total, `Redacted page ${page}`);
+      input.onProgress?.(0.1 + (0.8 * done) / total, `Redacted page ${page}`);
     }
   } finally {
     await pdf.destroy();
   }
 
+  // Strip metadata, attachments, and embedded scripts for permanent privacy
+  sanitizePdfSecurity(out, {
+    stripMetadata: o.stripMetadata !== false,
+    stripAttachments: o.stripAttachments !== false,
+  });
+
   abort(input);
   const saved = await out.save();
-  const result = output(String(o.outputName || 'redacted.pdf'), saved);
+  const filename = String(o.outputName || 'redacted.pdf');
+  const result = output(filename, saved);
+
+  const rows: string[][] = [
+    ['Original size', `${file.size} B`],
+    ['Redacted size', `${saved.length} B`],
+    ['Total pages', String(total)],
+    ['Pages redacted', String(plan.length)],
+    ['Pages keeping text', String(total - plan.length)],
+  ];
+  if (patternMatchCount > 0) {
+    rows.push(['Pattern matches redacted', String(patternMatchCount)]);
+  }
+  if (o.stripMetadata !== false) {
+    rows.push(['Metadata & author stripped', 'Yes']);
+  }
+  if (o.stripAttachments !== false) {
+    rows.push(['Attachments & scripts stripped', 'Yes']);
+  }
+
+  result.report = {
+    output: JSON.stringify({ headers: ['Metric', 'Value'], rows }),
+    render: 'table' as const,
+  };
+
   result.stats = {
     pages: total,
     redactedPages: plan.length,
     textPagesKept: total - plan.length,
     bytes: saved.length,
+    patternMatches: patternMatchCount,
   };
+
   const pages = plan.map((entry) => entry.page);
   result.warnings = [
     `Pages ${describePages(pages)} were flattened to images and their text layer is gone — the text on those pages can no longer be selected, copied or searched.`,
