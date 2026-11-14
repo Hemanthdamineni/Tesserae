@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF into the editor workspace.',
+  'Add text boxes, white out existing text to type replacements, or insert images.',
+  'Draw annotations, highlight key lines, and customize colors.',
+  'Click Save and download your edited PDF instantly.',
+];
+
+const faqs = [
+  {
+    q: 'Can I replace or fix typos in an existing PDF?',
+    a: 'Yes. Use the White-out tool to mask old text with clean background, then type the corrected wording directly over it.',
+  },
+  {
+    q: 'Does editing a PDF flatten the quality?',
+    a: 'No. Vector text and original graphics remain sharp at full native print resolution.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Edit PDF Online Free — PDF Editor & Annotator"
+  heading="Edit PDF files online with text, images, and white-out"
+  description="Add text, photos, shapes, and white-out corrections to your PDF documents on-device. Fast, private, and 100% free."
+  mode="pdf-editor"
+  path="/edit-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-sign', 'pdf-fill-form', 'pdf-redact']}
+/>

@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your interactive PDF form into the workspace.',
+  'Fill in text fields, check boxes, select radio buttons, and choose dropdown options.',
+  'Verify all entries on the live page preview.',
+  'Click Flatten and Download to export your completed non-editable form.',
+];
+
+const faqs = [
+  {
+    q: 'Does this support official government and bank AcroForms?',
+    a: 'Yes. Standard AcroForm interactive fields are detected and filled accurately.',
+  },
+  {
+    q: 'Are filled fields locked after download?',
+    a: 'Yes. The flattening process burns your responses directly into the page stream to prevent alteration.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Fill PDF Forms Online Free — Complete PDF AcroForms"
+  heading="Fill PDF forms and download flattened copies"
+  description="Fill interactive PDF form fields, text inputs, checkboxes, and dropdowns. Flatten responses for secure submission on-device."
+  mode="pdf-fill-form"
+  path="/fill-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-sign', 'pdf-editor', 'pdf-studio', 'pdf-protect']}
+/>

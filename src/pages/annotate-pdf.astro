@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload your PDF document.',
+  'Highlight important passages with transparent highlighter pens.',
+  'Add strikethrough, underlines, sticky notes, and freehand callouts.',
+  'Export your annotated PDF with preserved or flattened annotations.',
+];
+
+const faqs = [
+  {
+    q: 'Can I choose different highlight colors?',
+    a: 'Yes. Pick yellow, green, cyan, pink, or custom hex highlighter colors.',
+  },
+  {
+    q: 'Will my annotations show up in Adobe Acrobat and Preview?',
+    a: 'Yes. Annotations conform strictly to the standard PDF specification.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Annotate PDF Online Free — Highlight, Underline, and Mark PDF"
+  heading="Annotate and mark up PDF documents"
+  description="Highlight text, draw underlines, strike out outdated sections, and add notes to PDF documents directly in your browser."
+  mode="pdf-editor"
+  path="/annotate-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-editor', 'pdf-sign', 'pdf-redact']}
+/>
