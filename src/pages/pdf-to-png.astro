@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select the PDF file you need to convert.',
+  'Choose PNG for pixel-perfect, lossless vector and text clarity.',
+  'Click Process to render pages via WebAssembly.',
+  'Download your PNG image archive.',
+];
+
+const faqs = [
+  {
+    q: 'Why choose PNG over JPG for PDF rendering?',
+    a: 'PNG is lossless, which means text, diagrams, and vector lines stay razor sharp without compression artifacts.',
+  },
+  {
+    q: 'Are multi-page documents zipped automatically?',
+    a: 'Yes. Multiple rendered pages are bundled into a convenient zip archive.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="PDF to PNG Converter — Lossless PDF Page Rendering"
+  heading="Convert PDF pages to lossless PNG images"
+  description="Turn PDF pages into crystal-clear PNG images with exact typography and vector sharpness preserved."
+  mode="pdf-to-images"
+  path="/pdf-to-png"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-to-jpg', 'pdf-studio', 'images-to-pdf']}
+/>

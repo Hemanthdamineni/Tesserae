@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF file into the workbench.',
+  'Select target DPI (72 for screen, 150 for standard, 300 for high quality).',
+  'Click Process to render PDF pages into JPG images.',
+  'Download your JPG files or zip archive.',
+];
+
+const faqs = [
+  {
+    q: 'Can I convert only specific pages to JPG?',
+    a: 'Yes. Type the desired pages in the Pages field (e.g. 1, 3-5).',
+  },
+  {
+    q: 'What resolution does 300 DPI produce?',
+    a: '300 DPI produces crisp, print-ready image files with ultra-sharp text and graphic details.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="PDF to JPG Converter — Extract PDF Pages as Images"
+  heading="Convert PDF pages to JPG images"
+  description="Render every page of your PDF into crisp JPEG images at 72, 150, or 300 DPI directly in your browser."
+  mode="pdf-to-images"
+  path="/pdf-to-jpg"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-to-png', 'pdf-studio', 'images-to-pdf']}
+/>

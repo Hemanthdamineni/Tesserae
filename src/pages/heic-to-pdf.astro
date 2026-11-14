@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload Apple HEIC or HEIF photos from your iPhone, iPad, or Mac.',
+  'Arrange images in your desired reading order.',
+  'Click Process to decode HEIC into standardized PDF sheets.',
+  'Download your universal PDF readable on any device.',
+];
+
+const faqs = [
+  {
+    q: 'Can Windows or Android open HEIC files after converting to PDF?',
+    a: 'Yes! Converting to PDF makes Apple HEIC photos viewable on all platforms and PDF readers.',
+  },
+  {
+    q: 'Are Live Photos supported?',
+    a: 'The high-resolution still photograph from the HEIC container is converted to the PDF page.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="HEIC to PDF Converter — Convert iPhone Photos to PDF"
+  heading="Convert Apple HEIC photos to PDF documents"
+  description="Turn iPhone and iPad HEIC photos into universal PDF documents without uploading to third-party conversion servers."
+  mode="images-to-pdf"
+  path="/heic-to-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['jpg-to-pdf', 'image-to-pdf', 'pdf-studio']}
+/>

@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select any images (PNG, JPG, WebP, HEIC, TIFF, or SVG) from your device.',
+  'Select page layout: one image per sheet or fit-many grid.',
+  'Click Process to generate your PDF document.',
+  'Download your compiled PDF with zero waiting.',
+];
+
+const faqs = [
+  {
+    q: 'What image formats can I convert to PDF?',
+    a: 'JPG, PNG, WebP, HEIC, TIFF, GIF, BMP, and SVG are all supported.',
+  },
+  {
+    q: 'Is there a limit on how many pictures can be combined?',
+    a: 'No file count limit. You can compile dozens of images into a single document.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Image to PDF Converter — Convert Any Picture to PDF"
+  heading="Convert pictures and images to PDF"
+  description="Combine any mix of JPG, PNG, WebP, HEIC, and SVG images into a unified PDF file entirely in your browser."
+  mode="images-to-pdf"
+  path="/image-to-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['jpg-to-pdf', 'png-to-pdf', 'heic-to-pdf', 'pdf-studio']}
+/>
