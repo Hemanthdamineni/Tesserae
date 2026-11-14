@@ -58,7 +58,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
 
 ## Round 2 — PDF & image core (highest demand)
 
-- [ ] **pdf-studio**: One PDF workspace. Page grid with thumbnails (pdf.js render), drag-reorder, rotate, delete,
+- [x] **pdf-studio**: One PDF workspace. Page grid with thumbnails (pdf.js render), drag-reorder, rotate, delete,
       insert blank page, extract/split (by range, every N pages, by selection, by bookmarks), merge many PDFs,
       crop pages, change page size, add/edit bookmarks, extract embedded images, pages-per-sheet (n-up), booklet,
       halve pages. Writing via pdf-lib. Acceptance: merge 3 PDFs (one with 300+ pages) and export in < 30 s on a mid laptop.
