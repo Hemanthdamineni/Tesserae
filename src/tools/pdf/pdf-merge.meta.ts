@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'pdf-merge',
   name: 'Merge PDFs',
   category: 'pdf',
+  primary: true,
   summary: 'Combine several PDF files into one document, page by page.',
   description:
     'Join multiple PDFs into a single file locally in your browser. Pages are appended in the order the files are selected.',

@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'json-format',
   name: 'JSON Formatter & Validator',
   category: 'data',
+  primary: true,
   summary: 'Pretty-print, minify, recursively sort keys or validate JSON, with line/column errors.',
   description:
     'Parse and reformat JSON entirely in your browser. Pretty-print with 2/4/tab indentation, minify to a single line, recursively sort object keys, or just validate. Syntax errors report the line and column.',

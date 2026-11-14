@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'pdf-split',
   name: 'Split PDF',
   category: 'pdf',
+  primary: true,
   summary: 'Split a PDF into one file per page, per range, or into fixed-size chunks.',
   description:
     'Break a PDF apart in your browser: every page as its own file, custom page ranges, or fixed-size chunks. Multiple results are bundled into a ZIP.',

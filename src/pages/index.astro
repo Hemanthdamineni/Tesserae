@@ -4,24 +4,13 @@ import ToolCard from '@/components/ToolCard.astro';
 import CategoryCard from '@/components/CategoryCard.astro';
 import Icon from '@/components/Icon.astro';
 import { site } from '@/lib/site';
-import { VISIBLE_TOOLS, categoriesWithCounts, TOOL_COUNT, CATEGORY_COUNT } from '@/lib/registry';
+import { VISIBLE_TOOLS, categoriesWithCounts, TOOL_COUNT, CATEGORY_COUNT, getFeaturedTools } from '@/lib/registry';
 import { websiteJsonLd, organizationJsonLd } from '@/lib/seo';
 
 const categories = categoriesWithCounts();
 // Link paths must honour the deploy base (e.g. /Tesserae on GitHub Pages).
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const featured = VISIBLE_TOOLS.filter((t) =>
-  [
-    'base64',
-    'json-format',
-    'hash',
-    'uuid',
-    'url-encode',
-    'jwt-decode',
-    'qr-code',
-    'image-resize',
-  ].includes(t.meta.id),
-).slice(0, 8);
+const featured = getFeaturedTools(8);
 const pillars = [
   {
     icon: 'shield-check',
@@ -108,21 +97,24 @@ const pillars = [
 
   {
     featured.length > 0 && (
-      <section class="mt-14">
+      <section class="mt-14" aria-labelledby="featured-tools-heading">
         <div class="flex items-end justify-between gap-4">
-          <h2 class="section-title text-lg font-semibold tracking-[-0.02em] text-[rgb(var(--text))]">
-            Popular tools
-          </h2>
+          <div>
+            <h2 id="featured-tools-heading" class="section-title text-lg font-semibold tracking-[-0.02em] text-[rgb(var(--text))]">
+              Featured tools
+            </h2>
+            <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">Flagship private tools that run 100% on this device.</p>
+          </div>
           <a
             class="shrink-0 text-sm text-[rgb(var(--text-muted))] underline-offset-4 hover:text-[rgb(var(--accent))] hover:underline"
-            href={`${base}/tools`}
+            href={`${base}/featured`}
           >
-            All {TOOL_COUNT} tools
+            All featured tools
           </a>
         </div>
         <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((t) => (
-            <ToolCard meta={t.meta} />
+            <ToolCard meta={t.meta} showCategory />
           ))}
         </div>
       </section>

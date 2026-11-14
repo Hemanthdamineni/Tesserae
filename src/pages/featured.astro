@@ -1,0 +1,36 @@
+---
+import Layout from '@/components/Layout.astro';
+import ToolCard from '@/components/ToolCard.astro';
+import Icon from '@/components/Icon.astro';
+import { getFeaturedTools } from '@/lib/registry';
+import { itemListJsonLd, toolPageId } from '@/lib/seo';
+
+const featured = getFeaturedTools(24);
+const listed = featured.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPageId(t.meta.id) }));
+---
+
+<Layout
+  title="Featured Tools"
+  description={`Browse flagship on-device utilities in Tesserae. Fast, completely private, and running 100% in your browser.`}
+  path="/featured"
+  jsonLd={[itemListJsonLd(listed, 'Featured tools', '/featured')]}
+>
+  <header class="max-w-prose">
+    <div class="flex items-center gap-2">
+      <span class="chip">
+        <Icon name="star" size={14} />
+        Flagship Utilities
+      </span>
+    </div>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight text-[rgb(var(--text))] sm:text-3xl">Featured tools</h1>
+    <p class="mt-2 text-[rgb(var(--text-muted))]">
+      Primary on-device tools built for performance, privacy, and offline capability. No files or data ever leave your device.
+    </p>
+  </header>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {featured.map((t) => (
+      <ToolCard meta={t.meta} showCategory />
+    ))}
+  </div>
+</Layout>

@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-resize',
   name: 'Resize Image',
   category: 'image',
+  primary: true,
   summary: 'Resize images by percentage or to exact dimensions, entirely in your browser.',
   description:
     'Scale PNG, JPEG or WebP images while preserving aspect ratio or forcing exact dimensions. Processing stays on your device.',
