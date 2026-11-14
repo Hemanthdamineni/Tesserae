@@ -113,6 +113,39 @@ export function redirectTarget(meta: ToolMeta): RegisteredTool | undefined {
 
 export const VISIBLE_TOOLS = ALL_TOOLS.filter((t) => !t.meta.hidden);
 
+export const PRIMARY_TOOLS: RegisteredTool[] = VISIBLE_TOOLS.filter((t) => !!t.meta.primary);
+
+export function getFeaturedTools(limit = 12): RegisteredTool[] {
+  const tagged = PRIMARY_TOOLS;
+  if (tagged.length >= 8) return tagged.slice(0, limit);
+  const fallbacks = [
+    'pdf-merge',
+    'pdf-split',
+    'image-resize',
+    'qr-code',
+    'base64',
+    'json-format',
+    'hash',
+    'uuid',
+    'video-to-gif',
+    'jwt-decode',
+    'url-encode',
+    'audio-convert',
+  ]
+    .map((id) => getTool(id))
+    .filter((t): t is RegisteredTool => !!t && !t.meta.hidden);
+
+  const seen = new Set(tagged.map((t) => t.meta.id));
+  const merged = [...tagged];
+  for (const t of fallbacks) {
+    if (!seen.has(t.meta.id)) {
+      seen.add(t.meta.id);
+      merged.push(t);
+    }
+  }
+  return merged.slice(0, limit);
+}
+
 export function getTool(id: string): RegisteredTool | undefined {
   return ALL_TOOLS.find((t) => t.meta.id === id);
 }

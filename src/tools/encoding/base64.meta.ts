@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'base64',
   name: 'Base64 Encode / Decode',
   category: 'encoding',
+  primary: true,
   summary: 'Convert text or a file to and from Base64, with URL-safe and MIME line-wrap options.',
   description:
     'Encode text or a whole file as Base64, or decode Base64 back to text or a file. Supports the URL-safe alphabet and 76-character MIME line wrapping. Runs entirely in your browser — nothing is uploaded.',

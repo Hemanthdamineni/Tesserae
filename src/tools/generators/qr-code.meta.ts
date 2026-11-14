@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'qr-code',
   name: 'QR Code Generator',
   category: 'generators',
+  primary: true,
   summary: 'Generate QR codes for text, URLs, Wi-Fi, email, SMS and locations as crisp SVG.',
   description:
     'Turn text into a QR code you can download as SVG — for links, Wi-Fi join codes, mailto, SMS, phone numbers or geo locations. Colour, size, margin and error-correction level are yours to tune.',

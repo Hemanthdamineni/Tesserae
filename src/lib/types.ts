@@ -154,6 +154,8 @@ export interface ToolMeta {
   /** Third-party code bundled for this tool (shown on the page + in NOTICE). */
   credits?: ToolCredit[];
   status?: 'stable' | 'beta';
+  /** Flagship primary tool featured prominently on the homepage and /featured. */
+  primary?: boolean;
   /** Force execution in a Web Worker (default: text→main thread, file→worker). */
   worker?: boolean;
   /** Hidden from listings but still routable. */
