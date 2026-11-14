@@ -428,7 +428,7 @@ export async function bookletPdfPages(doc: PDFDocument): Promise<PDFDocument> {
     return idx0 < total ? embedded[idx0] : null;
   };
 
-  const drawHalf = (sheet: PDFPage, page: PDFEmbeddedPage | null, isRight: boolean) => {
+  const drawHalf = (sheet: PDFPage, page: PDFEmbeddedPage | null | undefined, isRight: boolean) => {
     if (!page) return;
     const offsetX = isRight ? halfW : 0;
     const scale = Math.min((halfW - 20) / page.width, (sheetH - 20) / page.height);

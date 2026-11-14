@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop one or more JPG/JPEG files into the workspace.',
+  'Choose your target page size (A4, Letter, or Fit) and margin size.',
+  'Click Process to bundle your photos into a single PDF document.',
+  'Download your high-resolution PDF instantly.',
+];
+
+const faqs = [
+  {
+    q: 'Can I reorder JPGs before converting to PDF?',
+    a: 'Yes. Rearrange file cards in the upload queue to set the exact page sequence.',
+  },
+  {
+    q: 'Does converting JPG to PDF reduce image resolution?',
+    a: 'No. Original JPEG bytes are embedded losslessly directly into the PDF structure.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="JPG to PDF Converter — Free Online Image to PDF"
+  heading="Convert JPG and JPEG images to PDF"
+  description="Turn photos, scans, and JPG images into a single professional PDF document. Completely free, fast, and on-device."
+  mode="images-to-pdf"
+  path="/jpg-to-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-to-pdf', 'png-to-pdf', 'heic-to-pdf', 'pdf-studio']}
+/>

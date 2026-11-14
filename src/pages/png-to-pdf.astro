@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PNG images into the workspace.',
+  'Choose orientation and margin preferences.',
+  'Click Process to pack transparent or opaque PNGs into PDF.',
+  'Download your crisp PDF file.',
+];
+
+const faqs = [
+  {
+    q: 'Does PNG transparency stay preserved in the PDF?',
+    a: 'Yes. PNG alpha channel transparency is embedded natively into the PDF document.',
+  },
+  {
+    q: 'Can I set custom page sizes?',
+    a: 'Yes. Choose from A4, Letter, A3, or Fit to Image dimensions.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="PNG to PDF Converter — Lossless Image Conversion"
+  heading="Convert PNG images to PDF documents"
+  description="Convert screenshots, illustrations, and transparent PNG graphics into a clean PDF document locally."
+  mode="images-to-pdf"
+  path="/png-to-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['jpg-to-pdf', 'image-to-pdf', 'heic-to-pdf', 'pdf-studio']}
+/>
