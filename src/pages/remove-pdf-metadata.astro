@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF documents into the metadata scrubber.',
+  'Inspect the audit list of author, producer, title, and creation date tags.',
+  'Click Scrub to permanently delete all document metadata and XMP streams.',
+  'Download your sanitized PDF files ready for distribution.',
+];
+
+const faqs = [
+  {
+    q: 'Does this remove the Author and Creator tags?',
+    a: 'Yes. Author, Creator, Producer, Title, Subject, and Keywords are completely erased.',
+  },
+  {
+    q: 'Are XMP metadata streams also removed?',
+    a: 'Yes. The XML metadata catalog stream and trailer Info dictionary are permanently removed.',
+  },
+  {
+    q: 'Does removing metadata modify the pages or text?',
+    a: 'No. Page layouts, vector artwork, text contents, and fonts remain 100% unchanged.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Remove PDF Metadata Online — Delete Author, Title & XMP Free"
+  heading="Remove author and hidden metadata from PDFs"
+  description="Permanently delete author names, corporate titles, software producers, and XML metadata streams from PDF files on-device."
+  mode="remove-pdf-metadata"
+  path="/remove-pdf-metadata"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['metadata-scrubber', 'pdf-studio', 'pdf-protect', 'pdf-redact']}
+/>
