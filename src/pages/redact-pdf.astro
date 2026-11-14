@@ -1,0 +1,32 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF into the redaction workspace.',
+  'Draw black redaction boxes manually, or choose an auto-search pattern (Emails, Phones, Aadhaar, PAN).',
+  'Affected pages are rendered and flattened to high-resolution raster images, destroying the text layer.',
+  'Download your permanently redacted PDF with metadata and hidden attachments purged.',
+];
+
+const faqs = [
+  {
+    q: 'Can redacted text be selected or recovered with copy-paste?',
+    a: 'No. True redaction rasterises the affected pages and burns opaque black pixels directly into the image. There is no underlying text layer to copy or recover.',
+  },
+  {
+    q: 'Does it strip hidden metadata and document properties?',
+    a: 'Yes. Title, author, creator, GPS, XMP streams, file attachments, and JavaScript actions are permanently removed.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Redact PDF Online Free — Permanently Black Out & Remove Sensitive Data"
+  heading="Permanently redact sensitive text and data from PDF"
+  description="True PDF redaction: permanently burn out text, Aadhaar, PAN, phone numbers, and emails by rasterising affected pages. 100% on-device and private."
+  mode="pdf-redact"
+  path="/redact-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-editor', 'pdf-protect', 'pdf-compress']}
+/>

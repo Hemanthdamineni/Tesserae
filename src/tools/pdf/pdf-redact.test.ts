@@ -7,8 +7,11 @@ import {
   pagePixelSize,
   parseRedactPlan,
   regionToPixels,
+  resolveSearchRegex,
+  sanitizePdfSecurity,
   type RedactEntry,
 } from './pdf-redact.tool';
+import { PDFDocument } from 'pdf-lib';
 import { ToolError } from '@/lib/types';
 
 /* -------------------------------------------------------------------------- */
@@ -153,5 +156,39 @@ describe('constants and descriptions', () => {
     expect(describePages([1])).toBe('1');
     expect(describePages([1, 3])).toBe('1 and 3');
     expect(describePages([1, 3, 5])).toBe('1, 3 and 5');
+  });
+});
+
+describe('pattern search and sanitization', () => {
+  it('resolves regex for built-in patterns and custom expressions', () => {
+    const emailRegex = resolveSearchRegex('email');
+    expect(emailRegex).not.toBeNull();
+    expect(emailRegex!.test('contact@example.com')).toBe(true);
+
+    const aadhaarRegex = resolveSearchRegex('aadhaar');
+    expect(aadhaarRegex).not.toBeNull();
+    expect(aadhaarRegex!.test('1234 5678 9012')).toBe(true);
+
+    const panRegex = resolveSearchRegex('pan');
+    expect(panRegex).not.toBeNull();
+    expect(panRegex!.test('ABCDE1234F')).toBe(true);
+
+    const customRegex = resolveSearchRegex('custom', 'CONFIDENTIAL');
+    expect(customRegex).not.toBeNull();
+    expect(customRegex!.test('THIS IS CONFIDENTIAL')).toBe(true);
+
+    expect(resolveSearchRegex('none')).toBeNull();
+  });
+
+  it('sanitizes metadata and security dictionaries', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage([200, 200]);
+    doc.setTitle('Classified Document');
+    doc.setAuthor('Secret Author');
+
+    sanitizePdfSecurity(doc, { stripMetadata: true, stripAttachments: true });
+
+    expect(doc.getTitle()).toBeUndefined();
+    expect(doc.getAuthor()).toBeUndefined();
   });
 });

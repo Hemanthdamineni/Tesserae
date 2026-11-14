@@ -17,26 +17,61 @@ export const meta: ToolMeta = {
     'censor pdf',
     'burn redaction',
     'remove text layer',
+    'aadhaar',
+    'pan card',
+    'email redact',
+    'phone redact',
+    'strip metadata',
+    'true redaction',
   ],
   privacy: { processing: 'on-device', network: 'none', offline: true },
   input: 'file',
   accept: 'application/pdf',
   multiple: false,
-  // The generic option form cannot express "draw rectangles on a page preview",
-  // so the tool opts into the dedicated redaction panel
-  // (src/components/panels/pdf-redact.astro). The options below are the redaction
-  // plan that panel drives — they are read by `run()` through `resolveOptions`
-  // and keep the tool usable without the UI.
   panel: 'pdf-redact',
   options: [
     {
-      // Filled in by the redaction panel with the JSON array of pages and the
-      // percent rectangles to burn on each. An empty value means no redaction.
       key: 'plan',
       label: 'Redaction plan (JSON)',
       type: 'textarea',
       default: '[]',
       help: 'An array of { page, regions } entries; regions are { x, y, w, h } rectangles in percent of the page. Filled in by the page preview.',
+    },
+    {
+      key: 'pattern',
+      label: 'Auto-search pattern to redact',
+      type: 'select',
+      default: 'none',
+      help: 'Automatically scan pages for sensitive data patterns to redact.',
+      choices: [
+        { value: 'none', label: 'None (manual boxes only)' },
+        { value: 'email', label: 'Email addresses' },
+        { value: 'phone', label: 'Phone numbers' },
+        { value: 'aadhaar', label: 'Aadhaar numbers (12 digits)' },
+        { value: 'pan', label: 'PAN card numbers (ABCDE1234F)' },
+        { value: 'custom', label: 'Custom text / regex pattern' },
+      ],
+    },
+    {
+      key: 'customRegex',
+      label: 'Custom text or regex',
+      type: 'text',
+      default: '',
+      showWhen: { key: 'pattern', value: 'custom' },
+    },
+    {
+      key: 'stripMetadata',
+      label: 'Permanently remove author & metadata',
+      type: 'boolean',
+      default: true,
+      help: 'Wipes title, author, producer, and hidden XMP metadata.',
+    },
+    {
+      key: 'stripAttachments',
+      label: 'Remove attachments and embedded scripts',
+      type: 'boolean',
+      default: true,
+      help: 'Strips embedded files, form scripts, and JavaScript actions.',
     },
     {
       key: 'scale',
