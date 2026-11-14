@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your passport size photo or certificate scan into the workspace.',
+  'The 50KB target size limit is preset automatically.',
+  'Click Process to compress locally with maximum clarity under 50KB.',
+  'Download your optimized image instantly for portal upload.',
+];
+
+const faqs = [
+  {
+    q: 'Will my photo be clear after compression to 50KB?',
+    a: 'Yes, our smart binary-search optimizer selects the highest possible quality setting that remains within 50KB.',
+  },
+  {
+    q: 'Can I process multiple photos at once?',
+    a: 'Yes, batch compression works seamlessly for multiple candidate photos simultaneously.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Resize Image to 50KB Online — Instant Passport Photo Compression"
+  heading="Compress and resize image under 50KB"
+  description="Optimize passport photos, identity cards, and exam documents to strictly under 50KB completely in your browser."
+  mode="resize-50kb"
+  path="/resize-image-to-50kb"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-compress', 'image-resize', 'heic-to-jpg']}
+/>

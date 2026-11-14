@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your photo or signature into the workspace.',
+  'The 20KB target file size limit is automatically selected.',
+  'Click Process — our iterative optimizer searches the best quality to fit under 20KB.',
+  'Download your perfectly sized photo ready for government portal uploads.',
+];
+
+const faqs = [
+  {
+    q: 'Why do Indian exam portals require images under 20KB?',
+    a: 'Portals such as SSC, UPSC, and IBPS enforce strict 20KB limits on signatures and photos to manage database storage.',
+  },
+  {
+    q: 'Is the image guaranteed to be under 20KB?',
+    a: 'Yes, our iterative algorithm checks output bytes and scales dimensions dynamically if needed to ensure the file never exceeds 20KB.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Resize Image to 20KB Online — For Exam & Govt Forms"
+  heading="Compress and resize image under 20KB"
+  description="Easily compress photos and signatures to exactly under 20KB for SSC, UPSC, IBPS, and state PSC job application portals."
+  mode="resize-20kb"
+  path="/resize-image-to-20kb"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-compress', 'image-resize', 'heic-to-jpg']}
+/>

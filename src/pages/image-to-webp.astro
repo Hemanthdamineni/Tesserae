@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your JPG, PNG, or GIF pictures into the converter.',
+  'Choose WebP format and preferred compression level.',
+  'Click Process to compress with next-generation WebP algorithms.',
+  'Download your optimized, lightning-fast WebP images.',
+];
+
+const faqs = [
+  {
+    q: 'How much smaller is WebP compared to JPEG and PNG?',
+    a: 'WebP images are typically 25% to 35% smaller than comparable JPEG and PNG images while preserving visual quality.',
+  },
+  {
+    q: 'Do all modern browsers support WebP?',
+    a: 'Yes, WebP is universally supported in all modern web browsers including Chrome, Safari, Firefox, Edge, and iOS/Android.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Image to WebP Converter Online — Next-Gen Speed Free"
+  heading="Convert images to next-gen WebP format"
+  description="Accelerate your website performance by converting pictures to high efficiency WebP format locally."
+  mode="image-to-webp"
+  path="/image-to-webp"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-convert', 'image-compress', 'image-resize']}
+/>

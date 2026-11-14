@@ -1,0 +1,28 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Upload your WebP files.',
+  'Choose JPEG as the target format.',
+  'Click Process to decode and convert on-device.',
+  'Save your JPG files ready for sharing or printing.',
+];
+
+const faqs = [
+  {
+    q: 'Can any device open JPG files?',
+    a: 'Yes, JPEG is supported on virtually every operating system, device, and browser ever built.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="WebP to JPG Converter Online — Free & Fast"
+  heading="Convert WebP images to JPG"
+  description="Easily convert modern WebP images to universally compatible JPG format right in your browser."
+  mode="webp-to-jpg"
+  path="/webp-to-jpg"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-convert', 'image-compress', 'image-resize']}
+/>

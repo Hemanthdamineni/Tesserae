@@ -1,0 +1,32 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PNG images into the workspace.',
+  'Select JPEG as the output format.',
+  'Transparent backgrounds are automatically blended onto clean white.',
+  'Download your lightweight JPG files.',
+];
+
+const faqs = [
+  {
+    q: 'What happens to transparent PNG backgrounds?',
+    a: 'Since JPEG does not support transparency, transparent areas are automatically flattened onto clean white backgrounds.',
+  },
+  {
+    q: 'Will PNG to JPG save space?',
+    a: 'Yes, photographic PNG files can frequently be reduced in size by 70% to 90% when converted to JPG.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="PNG to JPG Converter Online — Fast & Private"
+  heading="Convert PNG images to JPG"
+  description="Convert high-resolution PNG graphics and screenshots to lightweight JPG pictures on-device."
+  mode="png-to-jpg"
+  path="/png-to-jpg"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-convert', 'image-compress', 'image-resize']}
+/>
