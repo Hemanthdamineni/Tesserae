@@ -212,11 +212,11 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 
 ## Round 8 — Polish & verification
 
-- [ ] **primary-perf-audit**: Run every primary tool against its large-file fixture; record peak memory and time; fix any
+- [x] **primary-perf-audit**: Run every primary tool against its large-file fixture; record peak memory and time; fix any
       tool that blocks the main thread for > 200 ms.
-- [ ] **primary-offline-check**: After first load + model download, every primary tool works in airplane mode
+- [x] **primary-offline-check**: After first load + model download, every primary tool works in airplane mode
       (Playwright offline test).
-- [ ] **landing-pages-audit**: Every landing page listed above exists, opens the correct workspace mode, has a unique
+- [x] **landing-pages-audit**: Every landing page listed above exists, opens the correct workspace mode, has a unique
       title/description/H1 and FAQ, and is in the sitemap. Report any landing page whose job the tool can't actually do.
 
 ---
