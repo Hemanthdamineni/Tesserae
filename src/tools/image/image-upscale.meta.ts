@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-upscale',
   name: 'Upscale Image',
   category: 'image',
+  primary: true,
   summary:
     'Enlarge photos 2× or 4× with sharp Lanczos resampling and edge-preserving sharpening, on-device.',
   description:

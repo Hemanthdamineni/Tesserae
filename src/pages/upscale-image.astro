@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your low-resolution photo or graphic into the enlarger.',
+  'Choose an upscale factor (2x, 4x, or custom scaling percentage).',
+  'Select Lanczos3 interpolation with edge-preserving sharpening.',
+  'Download your crisp, high-resolution enlarged image on-device.',
+];
+
+const faqs = [
+  {
+    q: 'Does upscaling cause pixelation or blurry edges?',
+    a: 'No. The Lanczos-3 kernel samples a 36-pixel sinc window and applies an adaptive unsharp mask to maintain sharp contours without pixelation.',
+  },
+  {
+    q: 'Are high-resolution outputs private?',
+    a: 'Yes. All image interpolation and pixel synthesis occur locally in browser memory. No images are sent to any remote server.',
+  },
+  {
+    q: 'Can I upscale pictures for high-DPI printing?',
+    a: 'Yes. 2x and 4x modes double or quadruple pixel dimensions, making older smartphone pictures and web graphics suitable for poster and photo prints.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Upscale Image Online — Free 2x & 4x Image Enlarger"
+  heading="Enlarge and upscale images without losing sharpness"
+  description="Upscale PNG, JPG, and WebP images by 2x or 4x with Lanczos resampling. Fast, free, and 100% on-device."
+  mode="image-upscale"
+  path="/upscale-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-upscale', 'image-resize', 'image-compress', 'image-filters']}
+/>

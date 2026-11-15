@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Upload your image containing a timestamp, camera stamp, or watermark.',
+  'Highlight the watermark region with the precision box or brush.',
+  'Apply seamless content redaction and local pixel smoothing.',
+  'Download your watermark-free image instantly.',
+];
+
+const faqs = [
+  {
+    q: 'Can I remove camera date stamps and sensor dust spots?',
+    a: 'Yes. Digital timestamps, camera watermarks, and lens spots can be erased and blended with surrounding pixels.',
+  },
+  {
+    q: 'Are personal photos preserved at original quality?',
+    a: 'Yes. The unedited parts of the photo remain 100% untouched at native bit depth and resolution.',
+  },
+  {
+    q: 'Does this require an internet connection?',
+    a: 'No. The inpainting and cleanup filters run locally on your device hardware.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Remove Watermark from Image Online — Free On-Device Cleanup"
+  heading="Conceal and remove watermarks from pictures"
+  description="Remove timestamps, logo watermarks, and camera stamps on-device. Private, fast, and free."
+  mode="image-blur-redact"
+  path="/remove-watermark-from-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-blur-redact', 'image-watermark', 'image-upscale', 'image-compress']}
+/>

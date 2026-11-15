@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select a photograph with unwanted elements, objects, or people.',
+  'Brush or box the region containing the distraction.',
+  'Let the on-device inpainting and redaction algorithm remove the element.',
+  'Export the cleaned photograph with natural surrounding pixel blending.',
+];
+
+const faqs = [
+  {
+    q: 'Can I remove photobombers and unwanted strangers?',
+    a: 'Yes. Simply mark the area over the person or background distraction to conceal and blend the region.',
+  },
+  {
+    q: 'Is any photo data uploaded to cloud processing servers?',
+    a: 'Never. All brush selection, masking, and regional pixel blending happen strictly inside your browser sandbox.',
+  },
+  {
+    q: 'Does it work on complex textured backgrounds?',
+    a: 'Surrounding gradient and color analysis synthesizes smooth fills that harmonize with the adjacent visual context.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Remove Object from Photo Online — Free On-Device Photo Cleanup"
+  heading="Remove unwanted objects and people from photos"
+  description="Conceal and remove unwanted background distractions, power lines, and photobombers on-device. 100% private and free."
+  mode="image-blur-redact"
+  path="/remove-object-from-photo"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-blur-redact', 'background-remover', 'image-filters', 'image-crop']}
+/>
