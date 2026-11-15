@@ -103,12 +103,12 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
 
 ## Round 3 — Office conversion (top-5 demand, hardest engineering)
 
-- [ ] **office-to-pdf**: Word/Excel/PowerPoint/ODT/ODS/ODP/RTF/TXT/Markdown → PDF fully in the browser using
+- [x] **office-to-pdf**: Word/Excel/PowerPoint/ODT/ODS/ODP/RTF/TXT/Markdown → PDF fully in the browser using
       LibreOffice compiled to WASM (e.g. ZetaOffice/allotropia build; MPL — verify). Large one-time download (~100 MB+):
       show the size, cache it, load only on this page. Fallback for DOCX when WASM is unavailable: docx-preview render +
       print-to-PDF. Also HTML file / pasted HTML → PDF (no URL fetching — that needs a server).
       Landing pages: word-to-pdf, excel-to-pdf, powerpoint-to-pdf, odt-to-pdf, markdown-to-pdf, html-to-pdf.
-- [ ] **pdf-to-office**: PDF → Word (DOCX keeping paragraphs, headings, images, simple tables; pdf.js text positions →
+- [x] **pdf-to-office**: PDF → Word (DOCX keeping paragraphs, headings, images, simple tables; pdf.js text positions →
       `docx` library), PDF → Excel (table detection by text-position clustering, user-adjustable column boundaries),
       PDF → PowerPoint (one slide per page: page image + editable text boxes), PDF → text / Markdown / HTML. Scanned
       PDFs: offer OCR first. The UI says plainly that complex layouts are approximate. If the LibreOffice WASM build from
