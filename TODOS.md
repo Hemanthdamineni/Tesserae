@@ -135,7 +135,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
       9:16 / 1:1 / 4:5 (blurred background or crop with draggable focus), burn in subtitles (SRT/VTT).
       Landing pages: video-editor, crop-video, rotate-video, merge-videos, mute-video, add-audio-to-video,
       add-text-to-video, change-video-speed, resize-video-for-instagram, add-subtitles-to-video.
-- [ ] **screen-recorder**: Record screen/window/tab (getDisplayMedia) + optional webcam bubble + mic + system audio;
+- [x] **screen-recorder**: Record screen/window/tab (getDisplayMedia) + optional webcam bubble + mic + system audio;
       webcam-only recorder mode; pause/resume; write straight to disk via OPFS / File System Access so long recordings
       don't exhaust RAM; hand off to video-trim-cut. Landing pages: screen-recorder, webcam-recorder.
 - [ ] **audio-studio**: Waveform editor with zoom: trim, cut, fade, join tracks, change volume, normalise loudness
