@@ -3,6 +3,7 @@ export const meta: ToolMeta = {
   id: 'zip-create',
   name: 'Create ZIP Archive',
   category: 'archive',
+  primary: true,
   summary: 'Create a ZIP archive from one or more files.',
   description: 'Bundle files into a ZIP archive locally in your browser.',
   keywords: ['zip', 'archive', 'compress', 'bundle'],

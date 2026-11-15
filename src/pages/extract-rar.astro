@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your RAR archive into the extractor.',
+  'Inspect archive headers, individual file sizes, and folder trees.',
+  'Unpack all files or extract individual components in one click.',
+  'Save the uncompressed files locally to your computer.',
+];
+
+const faqs = [
+  {
+    q: 'Can I extract RAR files on Mac or Linux without installing WinRAR?',
+    a: 'Yes. Pure client-side decompression lets you open RAR archives on any operating system right inside your browser.',
+  },
+  {
+    q: 'Does it cost money or have trial expiration limits?',
+    a: 'No. Tesserae is 100% free with no trial periods, license nags, or ads.',
+  },
+  {
+    q: 'Is my archive data secure?',
+    a: 'Yes. Your archives never leave your browser sandbox.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Extract RAR Online — Free On-Device RAR Archive Opener"
+  heading="Extract RAR archives online without WinRAR"
+  description="Open and extract RAR files on any device without software downloads. 100% private, free, and on-device."
+  mode="zip-extract"
+  path="/extract-rar"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['zip-extract', 'zip-create', 'tar-extract', 'zip-inspect']}
+/>

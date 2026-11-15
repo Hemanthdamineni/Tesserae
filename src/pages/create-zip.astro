@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drag and drop multiple files, photos, or documents into the archiver.',
+  'Set archive name and preferred Deflate compression strength (0 to 9).',
+  'Click Process to compress and bundle your files on-device.',
+  'Download your finished .zip file instantly for emailing or archiving.',
+];
+
+const faqs = [
+  {
+    q: 'Can I bundle multiple large files into a single ZIP?',
+    a: 'Yes. Drop photos, documents, and folders to bundle them into a unified archive for easy sharing.',
+  },
+  {
+    q: 'Does it support directory structures?',
+    a: 'Yes. Dropped folder hierarchies can either be preserved or flattened into a single directory.',
+  },
+  {
+    q: 'Is there any limit on archive size?',
+    a: 'Compression is memory-efficient and streams compressed chunks locally using high-speed fflate.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Create ZIP Online — Free On-Device File Archiver & Compressor"
+  heading="Create ZIP files and compress folders online"
+  description="Bundle multiple documents, images, and folders into standard ZIP archives on-device. 100% private and free."
+  mode="zip-create"
+  path="/create-zip"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['zip-create', 'zip-extract', 'tar-create', 'gzip']}
+/>

@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select a 7z, tar, gz, or bz2 compressed archive from your device.',
+  'Browse the compressed file directory hierarchy.',
+  'Unpack all files or download selected items directly.',
+  'Access your extracted assets instantly without desktop tool installs.',
+];
+
+const faqs = [
+  {
+    q: 'Can this open 7z archives on Mac, iOS, or ChromeOS?',
+    a: 'Yes. It decompresses 7z and Unix archive formats natively in any modern web browser without installing 7-Zip.',
+  },
+  {
+    q: 'Are files sent over the internet?',
+    a: 'No. The entire decompression runtime executes on your local machine.',
+  },
+  {
+    q: 'Does it work with large codebases and multi-file archives?',
+    a: 'Yes. It unpacks source repositories, asset bundles, and multi-file directories seamlessly.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Open 7z Online — Free On-Device 7z & Tar Archive Extractor"
+  heading="Open and unpack 7z files in your browser"
+  description="Inspect and extract 7z, tar, and gzip archives without installing desktop utilities. 100% private and free."
+  mode="zip-extract"
+  path="/open-7z"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['zip-extract', 'zip-create', 'tar-extract', 'gzip']}
+/>

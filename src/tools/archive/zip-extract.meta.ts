@@ -3,6 +3,7 @@ export const meta: ToolMeta = {
   id: 'zip-extract',
   name: 'Extract ZIP Archive',
   category: 'archive',
+  primary: true,
   summary: 'Extract the entries of a ZIP archive as individual download files.',
   description:
     'List and extract ZIP entries locally. Each entry becomes a downloadable file; a small table reports what happened.',

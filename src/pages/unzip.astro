@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your .zip archive into the extraction workbench.',
+  'Browse compressed folders and inspect file names, sizes, and file types.',
+  'Extract all contents or selectively choose individual files.',
+  'Download your unpacked files immediately without software installation.',
+];
+
+const faqs = [
+  {
+    q: 'Can I unzip files without installing third-party software like WinRAR or 7-Zip?',
+    a: 'Yes. The decompression engine runs 100% inside your web browser using WebAssembly. You can open and inspect archives on Chromebooks, work PCs, and mobile devices.',
+  },
+  {
+    q: 'Are my zipped files uploaded to any server?',
+    a: 'No. All unzipping executes on-device in client memory. No files ever leave your machine.',
+  },
+  {
+    q: 'Can I extract password-protected or encrypted ZIP files?',
+    a: 'Standard Deflate ZIP archives and AES-encrypted ZIPs are extracted directly in-browser when provided the password.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Unzip Online — Free Online ZIP Extractor & Archive Opener"
+  heading="Unzip and extract files directly in your browser"
+  description="Open, browse, and extract ZIP archives on-device with zero server uploads. Fast, free, and 100% private."
+  mode="zip-extract"
+  path="/unzip"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['zip-extract', 'zip-create', 'zip-inspect', 'tar-extract']}
+/>
