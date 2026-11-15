@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Choose the target size (under 16 MB to fit WhatsApp attachment limits).',
+  'Click Process to compress the video into a WhatsApp-compatible MP4 file.',
+  'Download and share your video on WhatsApp without quality crushing.',
+];
+
+const faqs = [
+  {
+    q: 'Why does WhatsApp compress my videos so aggressively?',
+    a: 'WhatsApp heavily downsamples media over 16 MB. Compressing your clip beforehand with a clean H.264 profile ensures high visual sharpness within the 16 MB limit.',
+  },
+  {
+    q: 'Will audio stay in sync on WhatsApp?',
+    a: 'Yes. The AAC audio stream is properly synchronized and encoded to standard stereo parameters recognized by iOS and Android WhatsApp clients.',
+  },
+  {
+    q: 'Is my personal video uploaded anywhere?',
+    a: 'No. The compression happens entirely in your local browser sandbox. Your personal videos are never uploaded to any server.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Compress Video for WhatsApp — Fit 16MB File Limit"
+  heading="Compress videos for WhatsApp"
+  description="Shrink your videos under the 16 MB WhatsApp file size limit while keeping crisp details and crystal-clear audio. 100% private and on-device."
+  mode="video-compress-whatsapp"
+  path="/compress-video-for-whatsapp"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

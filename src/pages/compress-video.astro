@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip (MP4, WebM, MOV, MKV) into the workspace.',
+  'Choose a target compression level (50% smaller, target megabytes, or quality level).',
+  'Click Process to decode and re-encode the video locally with WebCodecs.',
+  'Download your compressed video file immediately.',
+];
+
+const faqs = [
+  {
+    q: 'Are my videos uploaded to a cloud server?',
+    a: 'Never. All decoding, compression, and muxing run 100% on-device inside your web browser using modern WebCodecs APIs. No bytes ever leave your device.',
+  },
+  {
+    q: 'Can I compress multi-gigabyte video files?',
+    a: 'Yes. Mediabunny streams frames directly through browser hardware encoders without loading the entire uncompressed stream into RAM.',
+  },
+  {
+    q: 'Does it keep the audio track in sync?',
+    a: 'Yes. Audio tracks are re-encoded and muxed into the output container with exact timestamp alignment.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Compress Video Online — Free & Fast Video Compressor"
+  heading="Compress video files without losing quality"
+  description="Shrink MP4, WebM, and MOV video file sizes directly in your browser. Fast hardware acceleration, 100% private, and completely free."
+  mode="video-compress"
+  path="/compress-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

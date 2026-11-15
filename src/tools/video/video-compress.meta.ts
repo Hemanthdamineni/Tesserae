@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'video-compress',
   name: 'Video Compressor',
   category: 'video',
+  primary: true,
   summary:
     'Shrink a video in your browser: aim at a target file size or at a quality level. Nothing is uploaded.',
   description:

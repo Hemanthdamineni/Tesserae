@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your gameplay clip or screen recording into the workspace.',
+  'Choose the target size (under 8 MB for standard Discord or 25 MB for Nitro).',
+  'Click Process to compress the video to the exact Discord upload threshold.',
+  'Download your Discord-ready MP4 or WebM video.',
+];
+
+const faqs = [
+  {
+    q: 'What is the upload size limit for free Discord accounts?',
+    a: 'Free Discord users can upload files up to 8 MB (or 25 MB on some boosted servers). This tool guarantees the encoded output stays strictly within the limit.',
+  },
+  {
+    q: 'Can I compress 60 fps gameplay clips?',
+    a: 'Yes. You can preserve 60 fps for smooth gameplay playback, or cap to 30 fps to maximize visual clarity at low bitrates.',
+  },
+  {
+    q: 'Do I need to install any desktop software?',
+    a: 'No desktop software or FFmpeg binaries required. WebCodecs runs hardware-accelerated directly inside your browser.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Compress Video for Discord — Fit 8MB & 25MB Limits"
+  heading="Compress videos for Discord"
+  description="Shrink clips, memes, and screen recordings to fit under Discord's 8 MB and 25 MB upload limits. Fast, free, and hardware-accelerated on-device."
+  mode="video-compress-discord"
+  path="/compress-video-for-discord"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

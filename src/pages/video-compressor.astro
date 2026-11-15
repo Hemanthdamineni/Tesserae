@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video into the compressor workspace.',
+  'Select a target file size or custom resolution limit.',
+  'Process your video with on-device hardware acceleration.',
+  'Save your optimized video file.',
+];
+
+const faqs = [
+  {
+    q: 'What video containers are supported for output?',
+    a: 'You can export as MP4 (H.264) for maximum compatibility across smartphones and TVs, or WebM (VP9) for smaller web-friendly payloads.',
+  },
+  {
+    q: 'Does compressing reduce video resolution?',
+    a: 'You can choose to preserve the native resolution or cap the width (e.g. 1080p, 720p) and frame rate (30 fps) to save extra bandwidth.',
+  },
+  {
+    q: 'Is there any file size limit?',
+    a: 'Source files up to 2 GB are supported directly on-device without subscription fees or usage caps.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Online Video Compressor — Reduce Video Size Free"
+  heading="Online Video Compressor"
+  description="Reduce MP4 and WebM file sizes with intelligent bitrate allocation. Works offline, securely, and completely in your browser."
+  mode="video-compress"
+  path="/video-compressor"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

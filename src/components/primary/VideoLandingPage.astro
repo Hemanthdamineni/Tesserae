@@ -1,0 +1,101 @@
+---
+import Layout from '@/components/Layout.astro';
+import PrimaryShell from '@/components/primary/PrimaryShell.astro';
+import ToolCard from '@/components/ToolCard.astro';
+import Icon from '@/components/Icon.astro';
+import { getTool } from '@/lib/registry';
+
+export interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  mode: string;
+  path: string;
+  accept?: string;
+  howToSteps: string[];
+  faqs: { q: string; a: string }[];
+  relatedToolIds?: string[];
+}
+
+const {
+  title,
+  heading,
+  description,
+  mode,
+  path,
+  accept = 'video/*,.mp4,.mov,.webm,.mkv,.m4v,.ts,.ogv',
+  howToSteps,
+  faqs,
+  relatedToolIds = ['video-compress', 'video-trim', 'video-convert', 'video-to-gif'],
+} = Astro.props;
+
+const relatedTools = relatedToolIds
+  .map((id) => getTool(id))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t))
+  .map((t) => t.meta);
+---
+
+<Layout title={title} description={description} path={path}>
+  <div class="mb-6 space-y-3 border-b border-[rgb(var(--border))] pb-6">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+        <Icon name="shield-check" size={13} />
+        Your files never leave this device
+      </span>
+    </div>
+
+    <h1 class="text-3xl font-bold tracking-tight text-[rgb(var(--text))] sm:text-4xl">
+      {heading}
+    </h1>
+
+    <p class="max-w-2xl text-[rgb(var(--text-muted))]">
+      {description}
+    </p>
+  </div>
+
+  <PrimaryShell
+    title="Video Compressor Workspace"
+    description="Drop your video below to compress it entirely on your computer using WebCodecs."
+    defaultMode={mode}
+    accept={accept}
+  />
+
+  <div class="mt-14 grid gap-10 lg:grid-cols-2">
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold text-[rgb(var(--text))]">How it works</h2>
+      <ol class="space-y-3">
+        {howToSteps.map((step, idx) => (
+          <li class="flex items-start gap-3 text-sm text-[rgb(var(--text-muted))]">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[rgb(var(--border))] text-xs font-semibold text-[rgb(var(--text))]">
+              {idx + 1}
+            </span>
+            <span class="mt-0.5">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold text-[rgb(var(--text))]">Frequently asked questions</h2>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <div class="rounded-lg border border-[rgb(var(--border))] p-4">
+            <h3 class="text-sm font-semibold text-[rgb(var(--text))]">{faq.q}</h3>
+            <p class="mt-1 text-xs text-[rgb(var(--text-muted))] leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  {relatedTools.length > 0 && (
+    <section class="mt-12 border-t border-[rgb(var(--border))] pt-8">
+      <h2 class="text-lg font-semibold text-[rgb(var(--text))]">Related video tools</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {relatedTools.map((meta) => (
+          <ToolCard meta={meta} showCategory={false} />
+        ))}
+      </div>
+    </section>
+  )}
+</Layout>
