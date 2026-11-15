@@ -206,7 +206,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **local-doc-ai**: Summarise, ask questions about, and generate quiz questions from a PDF/DOCX/TXT with a small local
       LLM (WebLLM or transformers.js). Show model size; warn that it is slow on weak devices; cite page numbers in answers.
       Landing pages: summarize-pdf, chat-with-pdf.
-- [ ] **translate-documents**: Offline translation of text, DOCX and PDF (text layer) using Opus-MT models via
+- [x] **translate-documents**: Offline translation of text, DOCX and PDF (text layer) using Opus-MT models via
       transformers.js (CC-BY 4.0 — attribute; NOT NLLB, which is non-commercial). Language packs downloaded on demand;
       output DOCX/TXT, PDF best-effort. Landing pages: translate-pdf, translate-document.
 
