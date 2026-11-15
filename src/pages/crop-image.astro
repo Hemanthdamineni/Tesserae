@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select an image from your computer or phone.',
+  'Choose a preset aspect ratio (1:1 square, 16:9 widescreen, 4:5 portrait, or custom).',
+  'Drag the selection box to frame your subject perfectly.',
+  'Download your cropped image instantly without quality loss.',
+];
+
+const faqs = [
+  {
+    q: 'Can I crop to exact pixel dimensions?',
+    a: 'Yes. You can specify exact pixel width and height or freeform crop bounds.',
+  },
+  {
+    q: 'Does cropping reduce picture quality?',
+    a: 'No. Selected pixel regions are preserved at their native resolution without re-sampling artifacts.',
+  },
+  {
+    q: 'Are crops performed privately?',
+    a: 'Yes. All image processing occurs strictly on your device.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Crop Image Online — Free Picture Cropper with Aspect Presets"
+  heading="Crop photos to exact ratios on-device"
+  description="Crop JPG, PNG, and WebP images to square, portrait, or landscape presets. Fast, free, and 100% private."
+  mode="image-crop"
+  path="/crop-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-crop', 'image-resize', 'image-rotate', 'exam-photo-resizer']}
+/>

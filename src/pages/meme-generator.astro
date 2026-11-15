@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select your own photo or meme image template from your computer.',
+  'Enter top text and bottom text in classic Impact style.',
+  'Tune font size, outline stroke weight, and capitalization.',
+  'Download your finished meme instantly to share with friends.',
+];
+
+const faqs = [
+  {
+    q: 'Are any copyrighted templates bundled or uploaded?',
+    a: 'No. Tesserae respects privacy and copyright: you bring your own image, and all meme text rendering is generated 100% locally on your machine.',
+  },
+  {
+    q: 'Does it use the classic meme font style?',
+    a: 'Yes. Impact font styling with black outline stroke and white text is rendered natively for crisp readability.',
+  },
+  {
+    q: 'Can I generate memes on mobile browsers?',
+    a: 'Yes. The responsive workbench works smoothly on smartphones, tablets, and laptops alike.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Meme Generator Online — Free On-Device Meme Maker"
+  heading="Create custom memes from your own photos"
+  description="Add classic meme text, top captions, and bottom punchlines on-device. 100% private and free."
+  mode="image-add-text"
+  path="/meme-generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-add-text', 'image-crop', 'image-filters', 'image-collage']}
+/>

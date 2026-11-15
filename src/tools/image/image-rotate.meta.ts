@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-rotate',
   name: 'Rotate / Flip Image',
   category: 'image',
+  primary: true,
   summary: 'Rotate images by 90-degree steps or flip them horizontally and vertically.',
   description:
     'Rotate or mirror one or more images in your browser without sending files to a server. Choose a 90-degree rotation, flip horizontally or vertically, and export as PNG, JPEG or WebP.',

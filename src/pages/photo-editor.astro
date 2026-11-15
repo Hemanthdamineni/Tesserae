@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your photograph or graphic into the photo editor workbench.',
+  'Crop, rotate, adjust brightness/contrast, and apply color grading filters.',
+  'Add text captions, annotations, or watermarks as desired.',
+  'Export your edited photo immediately in original full resolution.',
+];
+
+const faqs = [
+  {
+    q: 'Are my personal photos uploaded anywhere?',
+    a: 'No. All photo adjustments, filters, cropping, and color grading run 100% on-device inside your browser using hardware-accelerated Canvas and WebGL. Your photos never leave your device.',
+  },
+  {
+    q: 'Can I undo or revert adjustments?',
+    a: 'Yes. All filter adjustments and edits can be tweaked interactively before exporting.',
+  },
+  {
+    q: 'What image formats can I edit?',
+    a: 'JPG, PNG, WebP, AVIF, GIF, BMP, and SVG files are fully supported.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Photo Editor Online — Free On-Device Picture Editor"
+  heading="Edit photos online with private on-device tools"
+  description="Crop, rotate, filter, adjust colors, and annotate pictures directly in your browser. 100% private, free, and works offline."
+  mode="image-filters"
+  path="/photo-editor"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-filters', 'image-crop', 'image-rotate', 'image-add-text']}
+/>

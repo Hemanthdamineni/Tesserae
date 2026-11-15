@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Upload your picture, banner, or screenshot into the tool.',
+  'Type your caption, title, or watermark text into the text area.',
+  'Customise font family, text size, color, background pill, and positioning.',
+  'Download your labeled graphic with crisp rendered typography.',
+];
+
+const faqs = [
+  {
+    q: 'Can I add multiple lines of text?',
+    a: 'Yes. Multi-line captions and headers are fully supported with adjustable line height and alignments.',
+  },
+  {
+    q: 'Does it support Indian scripts and Unicode emojis?',
+    a: 'Yes. Full Unicode, Devnagari, regional scripts, and emoji glyphs render cleanly.',
+  },
+  {
+    q: 'Are any images uploaded to a server?',
+    a: 'Never. Text rendering runs locally via HTML5 Canvas rasterization.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Add Text to Image Online — Free Photo Caption & Label Tool"
+  heading="Add text, captions, and titles to pictures"
+  description="Overlay beautiful typography, captions, and labels onto photos on-device. 100% private, free, and fast."
+  mode="image-add-text"
+  path="/add-text-to-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-add-text', 'image-watermark', 'image-filters', 'image-crop']}
+/>

@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-crop',
   name: 'Crop Image',
   category: 'image',
+  primary: true,
   summary: 'Crop an image to an aspect ratio or explicit pixel rectangle.',
   description:
     'Select an aspect ratio and anchor or define an exact crop rectangle. Cropping happens locally in the browser.',

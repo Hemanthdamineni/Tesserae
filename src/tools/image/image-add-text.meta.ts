@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-add-text',
   name: 'Add Text to Image',
   category: 'image',
+  primary: true,
   summary: 'Write captions and meme text on an image: fonts, outline, shadow, drag to place.',
   description:
     'Add a caption, label or meme line to a photo. Drag the text block into place on a live preview, then export a PNG, JPEG or WebP. Everything is drawn on your device — the image is never uploaded.',

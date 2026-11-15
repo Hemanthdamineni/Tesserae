@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your sideways or upside-down photo into the workspace.',
+  'Click Rotate 90°, 180°, or Flip Horizontally/Vertically.',
+  'Preview the corrected image orientation instantly.',
+  'Save your properly aligned image to your device.',
+];
+
+const faqs = [
+  {
+    q: 'Does rotating fix smartphone EXIF orientation issues?',
+    a: 'Yes. It renders the pixels in the corrected orientation and strips orientation ambiguity tags.',
+  },
+  {
+    q: 'Can I flip images like a mirror reflection?',
+    a: 'Yes. Horizontal and vertical mirroring are both supported with one click.',
+  },
+  {
+    q: 'Is there any loss of image quality during rotation?',
+    a: 'Orthogonal 90-degree rotations and flips preserve exact pixel color values without blurring.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Rotate Image Online — Free 90° Picture Rotator & Flip"
+  heading="Rotate and flip photos in your browser"
+  description="Fix sideways smartphone photos or mirror images horizontally and vertically. 100% private and on-device."
+  mode="image-rotate"
+  path="/rotate-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-rotate', 'image-crop', 'image-compress', 'image-metadata']}
+/>

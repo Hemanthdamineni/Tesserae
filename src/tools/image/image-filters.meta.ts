@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-filters',
   name: 'Image Filters',
   category: 'image',
+  primary: true,
   summary: 'Brightness, contrast, saturation, grayscale, sepia and sharpen with a live preview.',
   description:
     'Adjust brightness, contrast, saturation, sharpen and apply grayscale or sepia to a photo with a live preview on the real pixels. Compare before and after, then export a full-resolution PNG, JPEG or WebP. Everything runs on your device — the image is never uploaded.',
