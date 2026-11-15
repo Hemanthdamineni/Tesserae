@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-collage',
   name: 'Image Collage Maker',
   category: 'image',
+  primary: true,
   summary: 'Arrange photos in a grid: layouts, spacing, background, corners, drag to reorder.',
   description:
     'Drop in several photos and arrange them on a grid — pick a layout, spacing, background colour, optional rounded corners and a cell border, then drag the thumbnails into a new order. Export a PNG or JPEG at full resolution, rendered entirely on your device.',

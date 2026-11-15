@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select two or more photos from your device.',
+  'Choose your preferred grid layout (columns, spacing, margins, corner radius).',
+  'Drag thumbnails into your preferred visual order.',
+  'Download your high-resolution photo collage in PNG or JPG format.',
+];
+
+const faqs = [
+  {
+    q: 'Can I reorder the images in the collage?',
+    a: 'Yes. You can drag and drop photo thumbnails interactively into any grid slot before exporting.',
+  },
+  {
+    q: 'Can I add a custom background colour between photos?',
+    a: 'Yes. Select a transparent background, white, black, or any custom hex colour for photo border margins.',
+  },
+  {
+    q: 'Are high-resolution pictures downscaled or compressed?',
+    a: 'Original image resolution is maintained for sharp, print-ready collage posters and cards.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Collage Maker Online — Free Photo Grid & Collage Creator"
+  heading="Create beautiful photo collages and grids on-device"
+  description="Arrange pictures into customizable photo grids, adjust spacing and rounded corners. 100% private, free, and runs in your browser."
+  mode="image-collage"
+  path="/collage-maker"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-collage', 'image-crop', 'image-resize', 'image-filters']}
+/>

@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop two or more images into the combiner workspace.',
+  'Choose horizontal side-by-side or vertical stacked layout.',
+  'Tune gap spacing, background margins, and border styles.',
+  'Download your combined single composite graphic instantly.',
+];
+
+const faqs = [
+  {
+    q: 'Can I combine images side by side for before-and-after comparisons?',
+    a: 'Yes. Setting 2 columns aligns two pictures side by side with equal height scaling for clean comparison posts.',
+  },
+  {
+    q: 'Can I stack images vertically into a single long image?',
+    a: 'Yes. Setting 1 column stacks your images into a continuous vertical strip suitable for Pinterest or infographics.',
+  },
+  {
+    q: 'Are confidential business documents or screenshots safe?',
+    a: '100% safe. Image synthesis executes locally inside browser Canvas memory with zero network uploads.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Combine Images Online — Merge Photos Side by Side Free"
+  heading="Combine multiple photos into one image"
+  description="Merge pictures side-by-side or stacked vertically. Free, fast, and 100% on-device."
+  mode="image-collage"
+  path="/combine-images"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-collage', 'image-crop', 'image-compress', 'image-to-datauri']}
+/>
