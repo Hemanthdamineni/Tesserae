@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Drag the crop handles to frame the essential part of your clip.',
+  'Click Process to crop video frames without quality loss.',
+  'Download your cropped video.',
+];
+
+const faqs = [
+  {
+    q: 'Does cropping reduce visual quality?',
+    a: 'No. The cropped area is rendered directly from source pixels with sharp bilinear scaling.',
+  },
+  {
+    q: 'Can I crop to fixed aspect ratios?',
+    a: 'Yes. Presets include 16:9 widescreen, 9:16 vertical, 1:1 square, and 4:5 portrait.',
+  },
+  {
+    q: 'Is it free?',
+    a: '100% free with no watermarks or time limits.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Crop Video Online — Free Video Framing Tool"
+  heading="Crop video clips online"
+  description="Crop and frame video areas directly in your browser. Remove borders, zoom in on subjects, and export without quality loss."
+  mode="crop-video"
+  path="/crop-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-trim', 'video-compress']}
+/>

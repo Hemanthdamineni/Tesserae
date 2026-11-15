@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop two or more video clips into the workspace.',
+  'Drag to reorder clips into your desired sequence.',
+  'Click Process to join the clips into one continuous video.',
+  'Download your merged video file.',
+];
+
+const faqs = [
+  {
+    q: 'Can I merge videos with different resolutions?',
+    a: 'Yes. The merger automatically scales all clips to match the target canvas dimensions seamlessly.',
+  },
+  {
+    q: 'Is there a limit on how many clips I can combine?',
+    a: 'Combine as many video clips as needed without cloud upload quotas.',
+  },
+  {
+    q: 'Are merged files watermarked?',
+    a: 'Never. Output videos are completely watermark-free.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Merge Videos Online — Free Video Joiner & Combiner"
+  heading="Merge video clips into one"
+  description="Combine multiple video clips into a single video file directly on your computer. Fast, free, and completely secure."
+  mode="merge-videos"
+  path="/merge-videos"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-trim', 'video-compress']}
+/>

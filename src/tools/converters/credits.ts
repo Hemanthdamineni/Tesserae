@@ -31,3 +31,10 @@ export const fflateCredit = {
   url: 'https://github.com/101arrowz/fflate',
   license: 'MIT',
 };
+
+export const creditMarked = markedCredit;
+export const creditXlsx = xlsxCredit;
+export const creditPdfLib = pdfLibCredit;
+export const creditPdfJs = pdfjsCredit;
+export const creditFflate = fflateCredit;
+

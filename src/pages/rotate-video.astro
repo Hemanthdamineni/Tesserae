@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your sideways or upside-down video into the workspace.',
+  'Select rotation angle: 90° clockwise, 180°, or 270° counter-clockwise.',
+  'Click Process to reorient the video frames properly.',
+  'Download your corrected video file.',
+];
+
+const faqs = [
+  {
+    q: 'Why do smartphone videos sometimes play sideways?',
+    a: 'Phones record orientation metadata tags that some media players fail to read. Rotating the actual video frames permanently fixes the orientation.',
+  },
+  {
+    q: 'Can I flip or mirror the video horizontally?',
+    a: 'Yes. Toggle Flip Horizontal to mirror front-camera selfie recordings.',
+  },
+  {
+    q: 'Does it take long to rotate?',
+    a: 'Hardware-accelerated transforms rotate video frames in seconds.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Rotate Video Online — Fix Sideways Videos Free"
+  heading="Rotate and flip video online"
+  description="Rotate sideways phone videos 90, 180, or 270 degrees and mirror selfie takes directly in your browser. 100% private."
+  mode="rotate-video"
+  path="/rotate-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-trim', 'video-convert']}
+/>

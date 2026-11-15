@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the editor workspace.',
+  'Choose your edits: crop, rotate, flip, adjust playback speed, or reframe.',
+  'Preview edits in real-time with on-device hardware acceleration.',
+  'Export and download your edited video.',
+];
+
+const faqs = [
+  {
+    q: 'Does editing video require uploading my footage?',
+    a: 'No. All frame transformations and encodes run purely in your browser session using WebCodecs.',
+  },
+  {
+    q: 'What resolution can I export in?',
+    a: 'Export in full 1080p HD, 4K, or custom mobile dimensions (9:16, 1:1, 4:5).',
+  },
+  {
+    q: 'Can I speed up or slow down video?',
+    a: 'Yes. Playback speeds range from 0.25x slow motion to 4.0x timelapse speed.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Online Video Editor — Free Client-Side Video Editing"
+  heading="Edit videos online in your browser"
+  description="Crop, rotate, adjust speed, and reframe videos for social media directly in your browser. 100% private, free, and on-device."
+  mode="video-editor"
+  path="/video-editor"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-trim', 'video-compress', 'video-convert']}
+/>

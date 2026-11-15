@@ -1,6 +1,4 @@
-import type { ToolContent } from '@/lib/types';
-
-export const content: ToolContent = {
+export const content = {
   faq: [
     {
       q: 'Can I edit the converted Word DOCX file in Microsoft Office or Google Docs?',

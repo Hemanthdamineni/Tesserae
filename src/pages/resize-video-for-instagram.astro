@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your widescreen or raw video clip into the workspace.',
+  'Choose an Instagram preset: 9:16 (Reels/Stories), 1:1 (Square), or 4:5 (Portrait).',
+  'Click Process to reframe with blurred edge padding or smart center cropping.',
+  'Download your Instagram-ready video.',
+];
+
+const faqs = [
+  {
+    q: 'How are black bars avoided on vertical Instagram Reels?',
+    a: 'Instead of harsh black bars, the tool creates an aesthetically blurred background from your footage behind the main centered video.',
+  },
+  {
+    q: 'What resolution is exported for Instagram Reels?',
+    a: 'Output is rendered in crisp 1080 × 1920 pixels meeting Instagram’s exact vertical video specifications.',
+  },
+  {
+    q: 'Is it completely free?',
+    a: '100% free with no watermarks and no cloud upload limits.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Resize Video for Instagram — Fit Reels, Stories & Feed"
+  heading="Resize video for Instagram Reels and Stories"
+  description="Reframe landscape videos into 9:16 vertical Reels and 1:1 square posts with blurred backgrounds. 100% private and on-device."
+  mode="resize-video-for-instagram"
+  path="/resize-video-for-instagram"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-compress', 'video-trim']}
+/>

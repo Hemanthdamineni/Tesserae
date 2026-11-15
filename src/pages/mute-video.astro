@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Click Process to strip audio tracks completely from the container.',
+  'Download your silent video file.',
+];
+
+const faqs = [
+  {
+    q: 'Does muting reduce the video file size?',
+    a: 'Yes. Removing the audio track eliminates audio bitrate overhead, making the file smaller.',
+  },
+  {
+    q: 'Is muting instant?',
+    a: 'Yes. When stream copying video packets, audio tracks are stripped in seconds without recompression.',
+  },
+  {
+    q: 'Does it work with any video format?',
+    a: 'Works with MP4, WebM, MOV, MKV, and AVI video files.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Mute Video Online — Remove Audio from Video Free"
+  heading="Remove sound and mute video online"
+  description="Strip audio tracks from video clips in seconds directly in your browser. 100% private, fast, and completely free."
+  mode="mute-video"
+  path="/mute-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-compress', 'video-trim']}
+/>

@@ -1,6 +1,6 @@
 # Complete Tool List
 
-Total: **547** tools across **20** categories.
+Total: **548** tools across **20** categories.
 
 Generated from `src/tools/**/*.meta.ts` (source of truth).
 
@@ -76,7 +76,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `docx-to-markdown` | DOCX to Markdown | file | stable | Turn a Word .docx into Markdown or plain text locally — headings, lists and tables. |
 | `latlon-inspector` | Latitude / Longitude Inspector | text | stable | Parse a latitude and longitude on-device: decimal and DMS forms, hemisphere, range checks. |
 | `office-to-pdf` | Office to PDF | file | stable | Convert Word, Excel, PowerPoint, ODT, RTF, Markdown, and HTML documents to PDF on-device. |
-| `pdf-to-office` | PDF to Office Converter | text | stable | Convert PDF documents into editable Word DOCX, Excel XLSX, PowerPoint PPTX, Markdown, HTML, and plain text. |
+| `pdf-to-office` | PDF to Office Converter | file | stable | Convert PDF documents into editable Word DOCX, Excel XLSX, PowerPoint PPTX, Markdown, HTML, and plain text. |
 | `subtitle-converter` | Subtitle Converter | text | stable | Convert subtitle files between SRT and WebVTT, and shift cue timings, entirely on-device. |
 | `torrent-file-inspector` | Torrent File Inspector | file | stable | Read a .torrent: info-hash, magnet link, file list, piece size and tracker, decoded on-device. |
 
@@ -507,7 +507,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `word-frequency` | Word Frequency Counter | text | stable | Count how often each word appears, with case folding, a minimum length, stop-word removal and a top-N limit. |
 | `wrap-text` | Wrap / Unwrap Text | text | stable | Hard-wrap text to a fixed column width with greedy word wrap, or unwrap wrapped lines back into paragraphs. |
 
-## video (13)
+## video (14)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
@@ -519,6 +519,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `video-trim` | Trim Video | file | beta | Cut a video to a start and end time — stream copy when the container allows it, re-encode when it does not. |
 | `video-compress` | Video Compressor | file | beta | Shrink a video in your browser: aim at a target file size or at a quality level. Nothing is uploaded. |
 | `video-convert` | Video Converter | file | beta | Convert a video between MP4, WebM, MOV and MKV in your browser. Nothing is uploaded. |
+| `video-editor` | Video Editor | file | beta | Edit video in your browser: crop, rotate, flip, resize, adjust speed, mute, and add overlays on-device. |
 | `video-info` | Video File Info | file | beta | Inspect a video: container, duration, resolution, codecs, frame rate and bitrate. |
 | `video-frames` | Video Frames | file | beta | Pull still frames out of a video every N seconds, or as N evenly spaced shots — each as a PNG, or as one contact sheet. |
 | `video-to-gif` | Video to GIF | file | beta | Turn a clip into an animated GIF: trim it, pick the frame rate, width and palette quality. |

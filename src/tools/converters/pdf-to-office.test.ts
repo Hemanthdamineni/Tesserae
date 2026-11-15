@@ -8,7 +8,7 @@ async function makeTestPdf(): Promise<File> {
   const page = doc.addPage([500, 500]);
   page.drawText('Sample text for conversion test', { x: 50, y: 400, size: 14, font });
   const bytes = await doc.save();
-  return new File([bytes], 'test-doc.pdf', { type: 'application/pdf' });
+  return new File([bytes as unknown as BlobPart], 'test-doc.pdf', { type: 'application/pdf' });
 }
 
 describe('pdf-to-office tool module', () => {

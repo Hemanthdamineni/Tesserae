@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Enter your title, caption, or watermark text.',
+  'Position the text overlay and pick font size, color, and background styling.',
+  'Click Process to render and burn the text directly into the video.',
+];
+
+const faqs = [
+  {
+    q: 'Can I add multiple text overlays?',
+    a: 'Yes. Add lower-thirds, titles, watermarks, and credit cards across various timestamps.',
+  },
+  {
+    q: 'Does it support emojis and custom fonts?',
+    a: 'Yes. All system fonts and standard UTF-8 emojis render cleanly onto the canvas.',
+  },
+  {
+    q: 'Is conversion completely client-side?',
+    a: 'Yes. WebCodecs renders text overlays locally with zero cloud dependencies.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Add Text to Video Online — Free Video Caption & Title Tool"
+  heading="Add text and titles to video online"
+  description="Burn text, titles, lower thirds, and captions onto your videos in your browser. 100% private, free, and on-device."
+  mode="add-text-to-video"
+  path="/add-text-to-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-compress', 'video-trim']}
+/>

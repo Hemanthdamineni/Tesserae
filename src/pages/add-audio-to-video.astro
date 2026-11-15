@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip and an audio track (MP3 or WAV) into the workspace.',
+  'Choose volume balance or replace the original audio completely.',
+  'Click Process to mux the new soundtrack into the video.',
+  'Download your video with added background music.',
+];
+
+const faqs = [
+  {
+    q: 'Can I keep original dialogue while adding background music?',
+    a: 'Yes. Background music can be mixed with the original audio at an adjustable volume level.',
+  },
+  {
+    q: 'Does it re-encode the video picture?',
+    a: 'Whenever possible, the video stream is copied losslessly while only the audio tracks are multiplexed.',
+  },
+  {
+    q: 'Is it private?',
+    a: '100% private. Files never leave your browser.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Add Audio to Video Online — Free Background Music Muxer"
+  heading="Add music and audio to video"
+  description="Add background songs, voiceovers, or sound effects to video clips directly in your browser. 100% private and on-device."
+  mode="add-audio-to-video"
+  path="/add-audio-to-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-compress', 'video-trim']}
+/>

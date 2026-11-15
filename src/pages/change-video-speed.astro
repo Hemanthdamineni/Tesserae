@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Choose your speed multiplier (e.g. 0.5x for slow motion, 2.0x for timelapse).',
+  'Click Process to resample video and audio timestamps.',
+  'Download your speed-adjusted video file.',
+];
+
+const faqs = [
+  {
+    q: 'Can I speed up videos without changing audio pitch?',
+    a: 'Yes. The audio pipeline pitch-corrects speech so it sounds natural without chipmunk distortions.',
+  },
+  {
+    q: 'What speed ranges are supported?',
+    a: 'Speeds from 0.25x (quarter speed slow-motion) up to 4.0x (fast timelapse) are supported.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Operates fully offline without internet connectivity once loaded.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Change Video Speed Online — Fast Forward & Slow Motion"
+  heading="Speed up or slow down video online"
+  description="Make slow motion replays or fast forward timelapses from video clips directly in your browser. 100% private and on-device."
+  mode="change-video-speed"
+  path="/change-video-speed"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-compress', 'video-trim']}
+/>

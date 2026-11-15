@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Upload an SRT or VTT subtitle file (or type captions directly).',
+  'Choose your subtitle styling: font, color, outline, and background box.',
+  'Click Process to permanently burn styled open captions into the video.',
+];
+
+const faqs = [
+  {
+    q: 'What subtitle formats are supported?',
+    a: 'Both SubRip (.srt) and WebVTT (.vtt) timed caption files are supported.',
+  },
+  {
+    q: 'Will the subtitles be visible when shared on social media?',
+    a: 'Yes. Burning subtitles directly into the video frames guarantees they appear even when video players default to muted playback.',
+  },
+  {
+    q: 'Are videos uploaded to any server?',
+    a: 'No. Subtitle parsing and video rendering execute locally in your browser sandbox.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Add Subtitles to Video Online — Burn SRT & VTT Captions Free"
+  heading="Add and burn subtitles into video"
+  description="Burn hardcoded SRT and VTT subtitles into MP4 and WebM videos for social media feeds. 100% private, free, and on-device."
+  mode="add-subtitles-to-video"
+  path="/add-subtitles-to-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-editor', 'video-compress', 'video-trim']}
+/>
