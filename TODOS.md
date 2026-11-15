@@ -188,7 +188,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **file-vault**: Encrypt/decrypt any file or folder with a password (WebCrypto AES-256-GCM, Argon2id or PBKDF2,
       streamed in chunks), self-describing versioned output format; create/open AES password-protected ZIPs. Clear
       "a lost password cannot be recovered" warning. Landing pages: encrypt-file, password-protect-zip.
-- [ ] **archive-studio**: Open and extract ZIP, 7z, RAR, TAR, GZ, BZ2, XZ (libarchive.js WASM), browse the tree,
+- [x] **archive-studio**: Open and extract ZIP, 7z, RAR, TAR, GZ, BZ2, XZ (libarchive.js WASM), browse the tree,
       preview files, extract selected items; create ZIP / TAR.GZ from files or dropped folders; convert between archive
       formats. Landing pages: unzip, extract-rar, open-7z, create-zip.
 - [ ] **file-compare**: Side-by-side diff for text/code, DOCX (extracted text), PDF (per-page text diff + visual overlay),
