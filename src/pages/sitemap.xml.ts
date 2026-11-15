@@ -11,16 +11,22 @@ export const GET: APIRoute = () => {
   const categoryPaths = categoriesWithCounts().map((c) => `/categories/${c.id}`);
   const guidePaths = GUIDES.map((g) => g.path);
 
-  const entries: { path: string; lastmod?: string }[] = [
+  const landingPageModules = import.meta.glob('/src/pages/*.astro');
+  const landingPaths = Object.keys(landingPageModules)
+    .map((p) => p.replace(/^\/src\/pages/, '').replace(/\.astro$/, ''))
+    .filter((p) => !['/index', '/404', '/privacy', '/about'].includes(p));
+
+  const entries: { path: string; priority?: string; lastmod?: string }[] = [
     ...[...staticPaths, ...categoryPaths, ...guidePaths].map((path) => ({ path })),
+    ...landingPaths.map((path) => ({ path, priority: '0.8' })),
     ...VISIBLE_TOOLS.map((t) => ({ path: `/tools/${t.meta.id}`, lastmod: t.meta.updated })),
   ];
 
-  const urls = entries.map(({ path, lastmod }) => {
+  const urls = entries.map(({ path, priority: customPriority, lastmod }) => {
     // GitHub Pages 301s directory URLs to a trailing slash; emit the final URL
     // so crawlers never burn a redirect hop. The home page stays slash-less.
     const loc = absoluteUrl(path === '/' ? path : `${path}/`);
-    const priority = path === '/' ? '1.0' : path.startsWith('/tools/') ? '0.8' : '0.6';
+    const priority = customPriority ?? (path === '/' ? '1.0' : path.startsWith('/tools/') ? '0.8' : '0.6');
     const lastmodTag = lastmod && ISO_DATE.test(lastmod) ? `<lastmod>${lastmod}</lastmod>` : '';
     return `  <url><loc>${loc}</loc>${lastmodTag}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
   });
