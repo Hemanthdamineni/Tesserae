@@ -138,7 +138,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **screen-recorder**: Record screen/window/tab (getDisplayMedia) + optional webcam bubble + mic + system audio;
       webcam-only recorder mode; pause/resume; write straight to disk via OPFS / File System Access so long recordings
       don't exhaust RAM; hand off to video-trim-cut. Landing pages: screen-recorder, webcam-recorder.
-- [ ] **audio-studio**: Waveform editor with zoom: trim, cut, fade, join tracks, change volume, normalise loudness
+- [x] **audio-studio**: Waveform editor with zoom: trim, cut, fade, join tracks, change volume, normalise loudness
       (-14 / -16 LUFS), change speed, change pitch, equaliser, reverse, **noise removal** (RNNoise WASM), voice recorder,
       ringtone maker (≤30 s export, M4R for iPhone). Landing pages: mp3-cutter, audio-joiner, voice-recorder,
       remove-background-noise, change-pitch, ringtone-maker.
