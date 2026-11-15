@@ -120,7 +120,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
 Use **WebCodecs + Mediabunny** for fast paths (trim, convert, compress, resize): it streams and handles multi-GB files.
 Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters WebCodecs can't do.
 
-- [ ] **video-compress**: Compress to a **target size** (8 / 25 / 50 / 100 MB, plus WhatsApp, Discord, email presets) or
+- [x] **video-compress**: Compress to a **target size** (8 / 25 / 50 / 100 MB, plus WhatsApp, Discord, email presets) or
       quality level; resolution and fps caps; H.264 / VP9 / AV1 where the browser encoder supports it; estimated output size.
       Landing pages: compress-video, video-compressor, compress-video-for-whatsapp, compress-video-for-discord.
 - [ ] **video-trim-cut**: Timeline with thumbnail strip and waveform; set in/out; cut multiple segments out; "lossless"
