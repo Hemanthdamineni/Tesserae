@@ -1,0 +1,36 @@
+---
+import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+
+const howToSteps = [
+  'Select an audio file from your computer or record directly.',
+  'Choose the transcription model fidelity.',
+  'Review live progress as speech is converted to readable words.',
+  'Export the completed text document or subtitles.',
+];
+
+const faqs = [
+  {
+    q: 'Can I transcribe voice notes and phone recordings?',
+    a: 'Yes. Voice notes from WhatsApp, phone voice memos, and Zoom call recordings are fully supported.',
+  },
+  {
+    q: 'Is my data secure?',
+    a: 'Your audio is processed purely in client memory and is never stored, logged, or uploaded anywhere.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Once the model weights are cached in your browser storage, transcription works completely offline.',
+  },
+];
+---
+
+<AudioLandingPage
+  title="Transcribe Audio Online — Private & Fast Audio Transcription"
+  heading="Transcribe audio files into clear text"
+  description="Turn voice notes, meetings, and audio files into readable transcripts without cloud uploads. 100% private."
+  mode="speech-to-text"
+  path="/transcribe-audio"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['speech-to-text', 'audio-studio', 'voice-recorder', 'text-to-speech']}
+/>

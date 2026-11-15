@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Select an audio or video file with spoken dialogue.',
+  'Whisper generates accurate start and end timestamps for every speech sentence.',
+  'Preview the sequential SRT subtitle blocks.',
+  'Export the .srt subtitle file with standard UTF-8 encoding.',
+];
+
+const faqs = [
+  {
+    q: 'What is an SRT file?',
+    a: 'An SRT (SubRip Subtitle) file is a plain-text file containing subtitle text accompanied by beginning and end timecodes in hours:minutes:seconds,milliseconds format.',
+  },
+  {
+    q: 'Can I upload SRT files directly to social media?',
+    a: 'Yes. SRT files can be uploaded directly to YouTube, Facebook, LinkedIn, Twitter/X, and video hosting platforms.',
+  },
+  {
+    q: 'Does it support accents and noisy environments?',
+    a: 'Whisper is trained on diverse acoustic environments and delivers robust subtitle generation even with faint or accented speech.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="SRT Subtitle Generator Online — Free Auto SRT Creator"
+  heading="Create SRT subtitle files from audio & video"
+  description="Generate SubRip .srt subtitle files with microsecond precision on-device. Free, fast, and 100% private."
+  mode="speech-to-text"
+  path="/srt-generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

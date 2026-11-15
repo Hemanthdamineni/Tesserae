@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Upload your video or audio clip into the subtitling suite.',
+  'Let Whisper automatically detect speech and generate timed subtitle cues.',
+  'Review and adjust generated subtitle phrases and timestamps.',
+  'Download standard .srt or .vtt subtitle tracks.',
+];
+
+const faqs = [
+  {
+    q: 'What subtitle formats are supported?',
+    a: 'Both SubRip (.srt) and WebVTT (.vtt) subtitle files are generated with microsecond timing cues.',
+  },
+  {
+    q: 'Can I use generated subtitles in my video editor?',
+    a: 'Yes. Import the SRT file into any video editor (Adobe Premiere, DaVinci Resolve, Final Cut Pro, CapCut) or media player (VLC).',
+  },
+  {
+    q: 'Are confidential video projects kept private?',
+    a: 'Yes. Subtitle generation executes 100% locally on your computer with zero video or audio data sent over the internet.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Generate Subtitles Online — Free Auto Subtitle Generator"
+  heading="Generate subtitles and captions automatically"
+  description="Create perfectly timed SRT and VTT subtitles from video and audio. 100% private, free, and on-device."
+  mode="speech-to-text"
+  path="/generate-subtitles"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

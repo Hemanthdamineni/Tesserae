@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'speech-to-text',
   name: 'Transcribe Speech to Text',
   category: 'audio',
+  primary: true,
   summary:
     'Transcribe speech from an audio file or the microphone, on-device, and export TXT, SRT or VTT subtitles.',
   description:
@@ -22,7 +23,7 @@ export const meta: ToolMeta = {
   ],
   privacy: { processing: 'on-device', network: ['huggingface.co'], offline: false },
   input: 'file',
-  accept: 'audio/*',
+  accept: 'audio/*,video/*',
   panel: 'speech-to-text',
   worker: false,
   options: [

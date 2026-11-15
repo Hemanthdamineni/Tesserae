@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video file (MP4, WebM, MOV, MKV) into the workspace.',
+  'The engine extracts audio tracks and passes them to the Whisper model.',
+  'Spoken dialogue is transcribed into synchronized text phrases.',
+  'Download transcripts or subtitle files ready for video editing.',
+];
+
+const faqs = [
+  {
+    q: 'Can I transcribe video files directly without converting to MP3 first?',
+    a: 'Yes. The engine decodes video audio tracks on the fly using WebCodecs and transcribes them automatically.',
+  },
+  {
+    q: 'Are large video files supported?',
+    a: 'Yes. Audio tracks are extracted in a streaming pass without uncompressing heavy video frames into RAM.',
+  },
+  {
+    q: 'Can I use this transcript to generate subtitles for YouTube or TikTok?',
+    a: 'Yes. Download the SRT or VTT file and upload it directly into YouTube Studio, Premiere, Final Cut, or CapCut.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Video to Text Converter — Transcribe Video to Text Free"
+  heading="Convert video speech into text and subtitles"
+  description="Extract speech and dialogue from video files into text, SRT, and VTT. 100% private, free, and on-device."
+  mode="speech-to-text"
+  path="/video-to-text"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

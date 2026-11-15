@@ -1,0 +1,36 @@
+---
+import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+
+const howToSteps = [
+  'Drop an audio or video recording, or record speech live from your microphone.',
+  'Choose the Whisper model (Fast English or Multilingual) and spoken language.',
+  'Click Transcribe to process spoken phrases with timestamped alignment.',
+  'Export your transcript as plain text (TXT), SubRip (SRT), or WebVTT (VTT).',
+];
+
+const faqs = [
+  {
+    q: 'Are my audio recordings uploaded to an external transcription service?',
+    a: 'No. OpenAI Whisper runs completely on-device inside your browser using WebAssembly and ONNX Runtime. Your audio files and transcripts never leave your computer.',
+  },
+  {
+    q: 'Does it auto-detect spoken languages?',
+    a: 'Yes. The multilingual model automatically identifies the spoken language across 90+ supported languages.',
+  },
+  {
+    q: 'Can I export subtitles with millisecond timestamps?',
+    a: 'Yes. Both SRT and WebVTT formats include precise timestamp start and end markers for video player synchronisation.',
+  },
+];
+---
+
+<AudioLandingPage
+  title="Speech to Text Online — Free On-Device Whisper Transcription"
+  heading="Transcribe speech to text with on-device Whisper AI"
+  description="Convert voice recordings and spoken audio into accurate text and subtitles. 100% private, free, and runs entirely in your browser."
+  mode="speech-to-text"
+  path="/speech-to-text"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['speech-to-text', 'text-to-speech', 'voice-recorder', 'audio-studio']}
+/>
