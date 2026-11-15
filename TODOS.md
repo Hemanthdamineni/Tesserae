@@ -194,7 +194,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **file-compare**: Side-by-side diff for text/code, DOCX (extracted text), PDF (per-page text diff + visual overlay),
       Excel/CSV (cell diff), and images (pixel diff with threshold slider). Landing pages: compare-pdf, compare-text,
       compare-excel, compare-images.
-- [ ] **ebook-studio**: EPUB reader; EPUB → PDF; PDF / Markdown / HTML / DOCX → EPUB; MOBI/AZW3 reading where a JS
+- [x] **ebook-studio**: EPUB reader; EPUB → PDF; PDF / Markdown / HTML / DOCX → EPUB; MOBI/AZW3 reading where a JS
       parser supports it (writing MOBI/AZW3 is out of scope — say so in the UI). Landing pages: epub-to-pdf, pdf-to-epub,
       epub-reader.
 - [x] **invoice-generator**: Invoice / quotation / receipt builder: logo, items, tax lines (including Indian GST:
