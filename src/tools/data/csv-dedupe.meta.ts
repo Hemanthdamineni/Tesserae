@@ -3,6 +3,7 @@ import type { ToolMeta } from '../../lib/types';
 export const meta: ToolMeta = {
   id: 'csv-dedupe',
   name: 'CSV Duplicate Remover',
+  primary: true,
   category: 'data',
   summary: 'Remove duplicate rows from a CSV on-device, respecting quotes and embedded delimiters.',
   description:

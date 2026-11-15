@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Paste your CSV text or upload a CSV/TSV file.',
+  'Choose output format: Array of Objects, Array of Arrays, or Key-Value Hash.',
+  'Toggle automatic type conversion for numbers and booleans.',
+  'Download the formatted JSON file or copy it to your clipboard.',
+];
+
+const faqs = [
+  {
+    q: 'Can it convert nested headers or dotted columns?',
+    a: 'Yes. Column names with dots (e.g. user.address.city) can be unflattened into deep JSON structures.',
+  },
+  {
+    q: 'Does it support custom delimiters like pipes or tabs?',
+    a: 'Yes. Autodetect or manually select commas, tabs, semicolons, or pipe delimiters.',
+  },
+  {
+    q: 'Is there any telemetry or server transfer?',
+    a: 'None. All conversions run locally in client-side JavaScript.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Convert CSV to JSON Online — Fast, Accurate & Free"
+  heading="Convert CSV tables into structured JSON"
+  description="Turn delimiter-separated CSV files into structured JSON arrays and objects. Type detection, unflattening, and zero server upload."
+  mode="csv-to-json"
+  path="/csv-to-json"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['csv-to-json', 'json-to-csv', 'spreadsheet-viewer', 'csv-dedupe']}
+/>

@@ -3,6 +3,7 @@ import type { ToolMeta } from '@/lib/types';
 export const meta: ToolMeta = {
   id: 'csv-diff',
   name: 'CSV Diff',
+  primary: true,
   category: 'data',
   summary: 'Compare two CSV files keyed by a column: added, removed and changed cells.',
   description:

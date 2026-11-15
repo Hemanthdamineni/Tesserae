@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Paste your JSON data or upload a .json file.',
+  'Choose flatten options for nested objects and arrays.',
+  'Select column sorting and delimiter preferences (comma, tab, semicolon).',
+  'Download your clean CSV file or copy it directly to your clipboard.',
+];
+
+const faqs = [
+  {
+    q: 'How does it handle nested objects and arrays?',
+    a: 'Nested objects are flattened into dotted column headers (e.g., profile.name), and array items are joined cleanly with configurable delimiters.',
+  },
+  {
+    q: 'What if some objects have missing keys?',
+    a: 'The converter performs a full union across all objects to produce unified columns, padding missing fields with empty values.',
+  },
+  {
+    q: 'Can this convert large JSON payloads?',
+    a: 'Yes. In-memory streaming handles multi-megabyte payloads in fractions of a second on-device.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Convert JSON to CSV Online — Flatten & Export Tabular Data"
+  heading="Convert JSON arrays and objects to clean CSV"
+  description="Transform complex JSON objects into flat CSV tables with automatic schema union, nested key flattening, and RFC 4180 quoting. 100% private."
+  mode="json-to-csv"
+  path="/json-to-csv"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['json-to-csv', 'csv-to-json', 'spreadsheet-viewer', 'json-format']}
+/>

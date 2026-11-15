@@ -3,6 +3,7 @@ import type { ToolMeta } from '@/lib/types';
 export const meta: ToolMeta = {
   id: 'json-to-csv',
   name: 'JSON to CSV',
+  primary: true,
   category: 'data',
   summary: 'Turn a JSON array of objects into CSV, with delimiter, header, and flatten options.',
   description:

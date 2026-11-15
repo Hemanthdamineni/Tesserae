@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your Excel workbook (.xlsx, .xls) into the tool.',
+  'Choose to split by worksheet tabs, by row chunks, or by unique column categories.',
+  'Review the generated sheet parts and filename prefixes.',
+  'Download your separate Excel workbooks or export them as a batch archive.',
+];
+
+const faqs = [
+  {
+    q: 'Can I split an Excel file into separate files for each worksheet?',
+    a: 'Yes. One-click tab splitting creates independent single-sheet workbooks for every tab in your workbook.',
+  },
+  {
+    q: 'Can I split a single huge sheet into smaller Excel files?',
+    a: 'Yes. Set a row count limit (e.g., 10,000 rows per file) to divide large data sheets into multiple workbooks.',
+  },
+  {
+    q: 'Are formulas and formatting kept?',
+    a: 'Data tables and calculated cell values are preserved cleanly across the split output files.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Split Excel Online — Divide Workbooks by Sheets or Rows"
+  heading="Split large Excel spreadsheets into multiple workbooks"
+  description="Break multi-sheet Excel files into separate workbooks or split large sheets by row count on-device. Private and free."
+  mode="spreadsheet-viewer"
+  path="/split-excel"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['spreadsheet-viewer', 'csv-to-excel', 'split-csv', 'excel-to-csv']}
+/>

@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your Excel spreadsheet (.xlsx, .xls, .xlsm, .ods) into the tool.',
+  'Select the sheet you want to export or convert all sheets.',
+  'Choose your delimiter (comma, semicolon, tab) and quote escaping preferences.',
+  'Download your clean CSV file or copy the text to your clipboard.',
+];
+
+const faqs = [
+  {
+    q: 'Can I export specific sheets from multi-sheet workbooks?',
+    a: 'Yes. Switch between tabs to preview and export individual sheets as separate CSV files.',
+  },
+  {
+    q: 'Does it strip formulas and keep calculated values?',
+    a: 'Yes. Calculated cell outputs are accurately exported as text values.',
+  },
+  {
+    q: 'Are financial records kept confidential?',
+    a: 'Yes. All parsing happens in-browser with zero network calls.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Convert Excel to CSV Online — Extract Sheets to Clean CSV"
+  heading="Convert Excel workbooks to clean CSV files"
+  description="Turn XLSX, XLS, and ODS spreadsheets into clean, standard CSV or TSV files on-device. Fast, accurate, and confidential."
+  mode="spreadsheet-viewer"
+  path="/excel-to-csv"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['spreadsheet-viewer', 'csv-to-json', 'csv-dedupe', 'csv-diff']}
+/>

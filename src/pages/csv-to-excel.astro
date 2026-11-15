@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your CSV or TSV file into the converter.',
+  'Verify delimiter, column detection, and date formatting options.',
+  'Click Convert to generate a formatted Microsoft Excel (.xlsx) workbook.',
+  'Download your ready-to-open Excel spreadsheet immediately.',
+];
+
+const faqs = [
+  {
+    q: 'Does it preserve numbers, dates, and special characters?',
+    a: 'Yes. Type detection accurately identifies numbers, timestamps, and UTF-8 characters without scientific notation truncation.',
+  },
+  {
+    q: 'Is there a file size limit?',
+    a: 'No artificial limit. Because conversion runs locally with WebAssembly and SheetJS, it handles large tables up to your device memory limits.',
+  },
+  {
+    q: 'Is my data secure?',
+    a: '100% private. Files never leave your local machine.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Convert CSV to Excel Online — Fast, Free & Private"
+  heading="Convert CSV and TSV tables to Microsoft Excel spreadsheets"
+  description="Turn delimiter-separated CSV files into standard Excel (.xlsx) workbooks instantly on-device. Zero upload, 100% private."
+  mode="spreadsheet-viewer"
+  path="/csv-to-excel"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['spreadsheet-viewer', 'csv-to-json', 'csv-dedupe', 'diff-text']}
+/>

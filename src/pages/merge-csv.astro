@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop multiple CSV or TSV files into the merge tool.',
+  'Arrange file order or let the tool match columns automatically by header name.',
+  'Choose deduplication and missing column padding options.',
+  'Download your unified, consolidated CSV file or Excel workbook.',
+];
+
+const faqs = [
+  {
+    q: 'Can it merge files with slightly different column orders?',
+    a: 'Yes. Header matching automatically aligns data by column names rather than blind row concatenation.',
+  },
+  {
+    q: 'Can it remove duplicate rows during merge?',
+    a: 'Yes. Toggle deduplication to strip identical records across merged sources automatically.',
+  },
+  {
+    q: 'Is my data secure?',
+    a: 'Completely private. Merging is performed 100% locally in your web browser with zero server uploads.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Merge CSV Online — Combine Multiple CSV Files into One"
+  heading="Combine and consolidate multiple CSV files into one"
+  description="Merge multiple CSV and TSV files into a unified dataset with column alignment, missing header handling, and deduplication. 100% on-device."
+  mode="spreadsheet-viewer"
+  path="/merge-csv"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['spreadsheet-viewer', 'csv-dedupe', 'csv-diff', 'csv-to-excel']}
+/>

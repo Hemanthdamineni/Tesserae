@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Upload or drop your XML document into the converter.',
+  'The tool automatically identifies recurring record tags and extracts fields.',
+  'Review flattened attributes and nested elements as table columns.',
+  'Download your converted Microsoft Excel (.xlsx) workbook directly.',
+];
+
+const faqs = [
+  {
+    q: 'How does XML element flattening work?',
+    a: 'Repeating sibling elements become table rows, while attributes (prefixed with @) and inner tags become named spreadsheet columns.',
+  },
+  {
+    q: 'Can it convert complex XML schemas from ERPs or feeds?',
+    a: 'Yes. It robustly parses standard XML feeds, RSS, catalog exports, and invoice structures without server dependencies.',
+  },
+  {
+    q: 'Is my data secure?',
+    a: 'Completely. XML parsing and Excel generation occur solely inside your browser sandbox.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Convert XML to Excel Online — Flatten XML Feeds to XLSX"
+  heading="Convert XML documents into Microsoft Excel spreadsheets"
+  description="Turn complex XML records and data feeds into organized Excel spreadsheets and CSV tables on-device. Zero upload, 100% private."
+  mode="xml-to-csv"
+  path="/xml-to-excel"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['xml-to-csv', 'spreadsheet-viewer', 'csv-to-excel', 'xml-json-convert']}
+/>

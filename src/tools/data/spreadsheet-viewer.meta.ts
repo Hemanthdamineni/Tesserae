@@ -3,6 +3,7 @@ import type { ToolMeta } from '@/lib/types';
 export const meta: ToolMeta = {
   id: 'spreadsheet-viewer',
   name: 'Spreadsheet Viewer',
+  primary: true,
   category: 'data',
   summary:
     'Open XLSX, XLS, ODS or CSV on-device — switch sheets, scan the grid and convert to CSV, JSON or XLSX.',

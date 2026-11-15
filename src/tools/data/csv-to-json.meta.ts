@@ -3,6 +3,7 @@ import type { ToolMeta } from '@/lib/types';
 export const meta: ToolMeta = {
   id: 'csv-to-json',
   name: 'CSV to JSON',
+  primary: true,
   category: 'data',
   summary: 'Parse CSV (RFC 4180) into a JSON array, with delimiter sniffing and type inference.',
   description:

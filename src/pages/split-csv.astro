@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your large CSV or TSV file into the splitter.',
+  'Choose split strategy: by number of rows per file or by unique values in a chosen column.',
+  'Verify chunk boundaries and header row preservation.',
+  'Download your split CSV parts individually or as a single packaged ZIP archive.',
+];
+
+const faqs = [
+  {
+    q: 'Does each split file retain the original header row?',
+    a: 'Yes. Every generated file automatically includes the exact column headers from the original file.',
+  },
+  {
+    q: 'Can I split by unique values in a specific column (e.g. Country or Department)?',
+    a: 'Yes. Grouping by a category column creates separate clean CSVs for each distinct value.',
+  },
+  {
+    q: 'Is there a row count limit?',
+    a: 'No. Large files with hundreds of thousands of lines are split efficiently in chunks in your browser.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Split CSV Online — Divide Large CSV Files by Rows or Column"
+  heading="Split big CSV files into smaller parts on-device"
+  description="Break giant CSV tables into manageable chunks by row count or group by unique column values. Fast, private, and free."
+  mode="spreadsheet-viewer"
+  path="/split-csv"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['spreadsheet-viewer', 'csv-dedupe', 'csv-to-json', 'csv-diff']}
+/>
