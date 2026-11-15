@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop a photo, scan, receipt, or screenshot (PNG, JPG, WebP) into the workspace.',
+  'Select the document language (English, Hindi, and 100+ global languages).',
+  'Click Process to extract all readable characters on-device with Tesseract OCR.',
+  'Copy the extracted text or download it as a formatted text file.',
+];
+
+const faqs = [
+  {
+    q: 'Are my confidential documents uploaded to any OCR cloud service?',
+    a: 'Never. Tesseract OCR executes 100% on-device inside your browser sandbox via WebAssembly. Your photos, bank receipts, and scanned records never leave your computer.',
+  },
+  {
+    q: 'Which languages are supported?',
+    a: 'Over 100 languages including English, Hindi, Spanish, French, German, Japanese, Chinese, and major Indian regional languages.',
+  },
+  {
+    q: 'Can I extract text from screenshots and smartphone photos?',
+    a: 'Yes. The OCR engine automatically handles orientation correction, contrast normalisation, and text line alignment.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Image to Text Converter — Free On-Device OCR Online"
+  heading="Extract text from photos and screenshots"
+  description="Turn scanned images, receipts, and screenshots into editable text. 100% private, free, and runs entirely in your browser."
+  mode="image-ocr"
+  path="/image-to-text"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-ocr', 'pdf-ocr', 'pdf-extract-text', 'image-compress']}
+/>

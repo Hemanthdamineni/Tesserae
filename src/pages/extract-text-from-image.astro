@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select an image, camera capture, or screenshot from your device.',
+  'Choose the primary language of the text in the image.',
+  'The OCR engine recognizes character baselines and extracts clean text blocks.',
+  'One-click copy the text to your clipboard or export as a .txt file.',
+];
+
+const faqs = [
+  {
+    q: 'How accurate is the character recognition?',
+    a: 'Tesseract 5 neural network LSTM models achieve high accuracy on typed text, scanned forms, book pages, and digital screenshots.',
+  },
+  {
+    q: 'Does it work with low-resolution or skewed images?',
+    a: 'Yes. The pre-processing pipeline performs binarization and deskewing before running character classification.',
+  },
+  {
+    q: 'Can I extract text without an internet connection?',
+    a: 'Yes. Once the language pack is cached by the service worker, OCR works completely offline.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Extract Text From Image — Free Online Picture to Text OCR"
+  heading="Extract editable text from any image"
+  description="Accurate, on-device optical character recognition for photos, book scans, and graphics. Free and private."
+  mode="image-ocr"
+  path="/extract-text-from-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-ocr', 'pdf-ocr', 'image-resize', 'image-convert']}
+/>

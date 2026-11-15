@@ -5,6 +5,7 @@ export const meta: ToolMeta = {
   id: 'image-ocr',
   name: 'Image OCR',
   category: 'image',
+  primary: true,
   summary:
     'Read text out of images with on-device OCR — nothing is uploaded, nothing leaves your browser.',
   description:

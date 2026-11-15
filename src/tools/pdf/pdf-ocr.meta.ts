@@ -17,6 +17,7 @@ export const meta: ToolMeta = {
   id: 'pdf-ocr',
   name: 'PDF OCR',
   category: 'pdf',
+  primary: true,
   summary:
     'Make a scanned PDF searchable — read the text on every page and hide a selectable text layer inside.',
   description:

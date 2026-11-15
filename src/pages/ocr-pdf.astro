@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your scanned or image-based PDF into the workspace.',
+  'Select the primary document language (English, Hindi, and 100+ global languages).',
+  'Click Process to scan each page with Tesseract OCR and inject an invisible searchable text layer.',
+  'Download your searchable PDF with full copy-paste and text search capabilities.',
+];
+
+const faqs = [
+  {
+    q: 'What is a searchable PDF?',
+    a: 'A searchable PDF retains the exact visual look of your original scanned document while adding an invisible, selectable text layer behind the page image, allowing Ctrl+F searching and text copying.',
+  },
+  {
+    q: 'Are confidential legal contracts or bank statements uploaded to a cloud server?',
+    a: 'Never. Both PDF rendering, OCR character recognition, and PDF document re-assembly occur 100% on-device inside your web browser sandbox.',
+  },
+  {
+    q: 'Does it change the visual layout or degrade image quality?',
+    a: 'No. The original scan images are preserved at full resolution. Only an invisible vector text layer is embedded.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="OCR PDF Online — Make Scanned PDFs Searchable Free"
+  heading="Make scanned PDF documents searchable on-device"
+  description="Convert scanned and image-only PDFs into searchable, selectable documents with embedded text layers. 100% private and free."
+  mode="pdf-ocr"
+  path="/ocr-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-ocr', 'image-ocr', 'pdf-studio', 'pdf-compress']}
+/>
