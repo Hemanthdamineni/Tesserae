@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF, contract, or document into the viewer.',
+  'Enter any specific question or inquiry about the content.',
+  'The on-device intelligence finds the most relevant passages and answers.',
+  'Inspect exact paragraph citations, confidence scores, and context.',
+];
+
+const faqs = [
+  {
+    q: 'How does Chat with PDF work without external servers?',
+    a: 'The tool performs on-device semantic search and text indexing directly in your browser. Questions are answered using exact document evidence without cloud leakage.',
+  },
+  {
+    q: 'Can I chat with confidential legal agreements or medical records?',
+    a: 'Yes. Because zero network requests are made, sensitive contracts, NDAs, and medical records remain completely confidential.',
+  },
+  {
+    q: 'Does it quote the exact page and paragraph?',
+    a: 'Yes. Answers are accompanied by page and paragraph citations and exact excerpt blocks from the source document.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Chat with PDF Online — Ask Questions Privately On-Device"
+  heading="Ask questions and search PDF documents privately"
+  description="Ask targeted questions about your PDFs and documents with verified page citations and zero cloud uploads. 100% private and free."
+  mode="local-doc-ai"
+  path="/chat-with-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['local-doc-ai', 'pdf-extract-text', 'text-summarizer', 'diff-text']}
+/>

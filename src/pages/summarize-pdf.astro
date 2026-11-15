@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF report, research paper, or document into the analyzer.',
+  'Select your desired detail level (Concise, Standard, or Comprehensive).',
+  'Generate an executive summary with highlighted key findings.',
+  'Review or export the cited markdown summary table directly.',
+];
+
+const faqs = [
+  {
+    q: 'Does this upload my PDF to OpenAI or any cloud server?',
+    a: 'No. Summarization runs 100% locally in your browser memory using on-device text extraction and ranking algorithms. Zero bytes are uploaded.',
+  },
+  {
+    q: 'Are citations included for key points?',
+    a: 'Yes. Every key takeaway and highlight is tagged with its corresponding source page number so you can verify each point.',
+  },
+  {
+    q: 'Can it summarize large documents?',
+    a: 'Yes. The engine processes multi-page research papers, financial reports, and books efficiently without device lockup.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Summarize PDF Online — Free, Fast & 100% Private"
+  heading="Summarize PDF documents and reports on-device"
+  description="Generate accurate executive summaries and key takeaway points from PDFs with page citations. 100% private, free, and on-device."
+  mode="local-doc-ai"
+  path="/summarize-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['local-doc-ai', 'text-summarizer', 'pdf-extract-text', 'pdf-editor']}
+/>
