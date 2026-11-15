@@ -126,7 +126,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **video-trim-cut**: Timeline with thumbnail strip and waveform; set in/out; cut multiple segments out; "lossless"
       (stream copy, keyframe-aligned, warns about snapping) and "precise" (re-encode) modes.
       Acceptance: trims a 2 GB MP4 without crashing. Landing pages: trim-video, cut-video.
-- [ ] **media-converter**: Convert video containers/codecs (MP4, WebM, MOV, MKV, AVI input) and audio formats
+- [x] **media-converter**: Convert video containers/codecs (MP4, WebM, MOV, MKV, AVI input) and audio formats
       (MP3, AAC/M4A, WAV, Opus, OGG, FLAC); extract audio from video; video → GIF / animated WebP (palette-optimised)
       and GIF → MP4. Landing pages: mp4-to-mp3, video-to-mp3, mov-to-mp4, mkv-to-mp4, webm-to-mp4, m4a-to-mp3,
       wav-to-mp3, video-to-gif, gif-to-mp4.
