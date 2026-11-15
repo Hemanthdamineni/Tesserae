@@ -191,7 +191,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **archive-studio**: Open and extract ZIP, 7z, RAR, TAR, GZ, BZ2, XZ (libarchive.js WASM), browse the tree,
       preview files, extract selected items; create ZIP / TAR.GZ from files or dropped folders; convert between archive
       formats. Landing pages: unzip, extract-rar, open-7z, create-zip.
-- [ ] **file-compare**: Side-by-side diff for text/code, DOCX (extracted text), PDF (per-page text diff + visual overlay),
+- [x] **file-compare**: Side-by-side diff for text/code, DOCX (extracted text), PDF (per-page text diff + visual overlay),
       Excel/CSV (cell diff), and images (pixel diff with threshold slider). Landing pages: compare-pdf, compare-text,
       compare-excel, compare-images.
 - [ ] **ebook-studio**: EPUB reader; EPUB → PDF; PDF / Markdown / HTML / DOCX → EPUB; MOBI/AZW3 reading where a JS
