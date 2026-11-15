@@ -185,7 +185,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
       files; split a big CSV/Excel into parts (by rows or by column value); quick charts; export CSV/XLSX/Parquet/JSON/XML.
       Acceptance: opens a 1 GB CSV and runs a GROUP BY in reasonable time. Landing pages: csv-viewer, csv-to-excel,
       excel-to-csv, csv-to-json, json-to-csv, xml-to-excel, split-csv, split-excel, merge-csv.
-- [ ] **file-vault**: Encrypt/decrypt any file or folder with a password (WebCrypto AES-256-GCM, Argon2id or PBKDF2,
+- [x] **file-vault**: Encrypt/decrypt any file or folder with a password (WebCrypto AES-256-GCM, Argon2id or PBKDF2,
       streamed in chunks), self-describing versioned output format; create/open AES password-protected ZIPs. Clear
       "a lost password cannot be recovered" warning. Landing pages: encrypt-file, password-protect-zip.
 - [ ] **archive-studio**: Open and extract ZIP, 7z, RAR, TAR, GZ, BZ2, XZ (libarchive.js WASM), browse the tree,
