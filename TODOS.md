@@ -203,7 +203,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 
 ## Round 7 — Local document AI (optional; WebGPU required, hide when unsupported)
 
-- [ ] **local-doc-ai**: Summarise, ask questions about, and generate quiz questions from a PDF/DOCX/TXT with a small local
+- [x] **local-doc-ai**: Summarise, ask questions about, and generate quiz questions from a PDF/DOCX/TXT with a small local
       LLM (WebLLM or transformers.js). Show model size; warn that it is slow on weak devices; cite page numbers in answers.
       Landing pages: summarize-pdf, chat-with-pdf.
 - [ ] **translate-documents**: Offline translation of text, DOCX and PDF (text layer) using Opus-MT models via
