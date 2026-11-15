@@ -123,7 +123,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **video-compress**: Compress to a **target size** (8 / 25 / 50 / 100 MB, plus WhatsApp, Discord, email presets) or
       quality level; resolution and fps caps; H.264 / VP9 / AV1 where the browser encoder supports it; estimated output size.
       Landing pages: compress-video, video-compressor, compress-video-for-whatsapp, compress-video-for-discord.
-- [ ] **video-trim-cut**: Timeline with thumbnail strip and waveform; set in/out; cut multiple segments out; "lossless"
+- [x] **video-trim-cut**: Timeline with thumbnail strip and waveform; set in/out; cut multiple segments out; "lossless"
       (stream copy, keyframe-aligned, warns about snapping) and "precise" (re-encode) modes.
       Acceptance: trims a 2 GB MP4 without crashing. Landing pages: trim-video, cut-video.
 - [ ] **media-converter**: Convert video containers/codecs (MP4, WebM, MOV, MKV, AVI input) and audio formats
