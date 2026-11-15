@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop two spreadsheet workbooks, CSVs, or tabular data files into the tool.',
+  'Align matching rows by key identifier column or row index.',
+  'Inspect cell-by-cell numerical variations, formula differences, and altered rows.',
+  'Download the clean difference report table.',
+];
+
+const faqs = [
+  {
+    q: 'Can I compare financial spreadsheets with thousands of rows?',
+    a: 'Yes. Fast in-memory parsing computes tabular deltas across large data sets without browser freeze.',
+  },
+  {
+    q: 'Does it highlight modified individual cells?',
+    a: 'Yes. Changed cell values display before and after values with color-coded diff markers.',
+  },
+  {
+    q: 'Are financial and payroll spreadsheets kept private?',
+    a: '100% private. No spreadsheet bytes ever leave your device.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Compare Excel Online — Free Spreadsheet & CSV Diff Checker"
+  heading="Compare spreadsheets and CSV files cell-by-cell"
+  description="Spot changed rows, cell edits, and numerical differences between two Excel or CSV files on-device. Private and free."
+  mode="csv-diff"
+  path="/compare-excel"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['csv-diff', 'diff-text', 'csv-to-json', 'data-studio']}
+/>

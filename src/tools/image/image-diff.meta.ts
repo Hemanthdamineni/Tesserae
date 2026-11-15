@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-diff',
   name: 'Image Difference',
   category: 'image',
+  primary: true,
   summary: 'Compare two images and visualize their pixel differences.',
   description:
     'Compare two images locally, export a heatmap/highlight/side-by-side PNG, and inspect difference statistics. Nothing is uploaded.',

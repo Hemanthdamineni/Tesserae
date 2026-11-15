@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Select two PDF contracts, legal briefs, or book drafts.',
+  'The engine extracts text streams and page geometries from both documents.',
+  'Review highlighted textual additions, deletions, and clause revisions.',
+  'Export the comprehensive PDF difference audit report.',
+];
+
+const faqs = [
+  {
+    q: 'Can I compare contracts for legal revisions?',
+    a: 'Yes. It compares clause text, paragraph modifications, and price changes across contract versions with high precision.',
+  },
+  {
+    q: 'Are confidential legal agreements uploaded to a server?',
+    a: 'No. All PDF page parsing and diffing occur 100% locally inside your web browser.',
+  },
+  {
+    q: 'Does it flag added and deleted words?',
+    a: 'Yes. Exact deletions and additions are marked with line and word highlighting.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Compare PDF Online — Free Contract & Document Diff Tool"
+  heading="Compare two PDF documents and spot revisions"
+  description="Highlight text changes, additions, and deletions between two PDF documents on-device. 100% private, free, and fast."
+  mode="diff-text"
+  path="/compare-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['diff-text', 'pdf-editor', 'pdf-studio', 'pdf-extract-text']}
+/>

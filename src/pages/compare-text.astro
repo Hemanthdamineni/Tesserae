@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Paste your original text block or code in Box A, and revised text in Box B.',
+  'Choose comparison granularity (lines, words, or individual characters).',
+  'Review the side-by-side or inline unified diff with highlighted insertions and deletions.',
+  'Copy the change report or diff patch directly to your clipboard.',
+];
+
+const faqs = [
+  {
+    q: 'Can I compare large files or source code?',
+    a: 'Yes. Line, word, and character Myers-diff algorithms compute exact differences with standard @@ hunk notations.',
+  },
+  {
+    q: 'Are my confidential documents uploaded to a cloud diff service?',
+    a: 'No. Diff computation runs entirely in browser JavaScript. No text is ever uploaded or logged.',
+  },
+  {
+    q: 'Does it support inline word differences?',
+    a: 'Yes. The inline view flags [-removed-] and {+added+} words directly inside sentence contexts.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Compare Text Online — Free Side-by-Side Diff Checker"
+  heading="Compare text, code, and documents on-device"
+  description="Spot line, word, and character differences between two text blocks with unified and inline diffs. 100% private and free."
+  mode="diff-text"
+  path="/compare-text"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['diff-text', 'csv-diff', 'json-diff', 'image-diff']}
+/>

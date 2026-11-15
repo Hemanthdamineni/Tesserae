@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'diff-text',
   name: 'Text Diff',
   category: 'developer',
+  primary: true,
   summary:
     'Compare two blocks of text and see the differences as a unified diff or an inline word/character diff.',
   description:

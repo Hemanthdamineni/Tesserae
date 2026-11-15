@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop two images (JPG, PNG, WebP) into the comparison canvas.',
+  'Set the difference sensitivity threshold with the slider.',
+  'Toggle between heatmap, highlighted difference overlays, or side-by-side view.',
+  'Export the pixel difference visualization report as a high-resolution PNG.',
+];
+
+const faqs = [
+  {
+    q: 'How does pixel diffing work?',
+    a: 'Each RGBA pixel channel is compared against its corresponding position. Differing pixels are highlighted in vibrant contrasting colors or mapped to an intensity heatmap.',
+  },
+  {
+    q: 'Can I spot subtle rendering bugs in UI regression testing?',
+    a: 'Yes. Lowering the threshold slider to 0% reveals micro-pixel visual shifts, anti-aliasing differences, and compression artifacts.',
+  },
+  {
+    q: 'Are images uploaded anywhere?',
+    a: 'Never. Both images are decoded and compared strictly within your local browser Canvas.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Compare Images Online — Free Visual Pixel Difference Checker"
+  heading="Visual image comparison and pixel diff tool"
+  description="Spot visual differences, rendering shifts, and edits between two photos with heatmaps and side-by-side overlays on-device."
+  mode="image-diff"
+  path="/compare-images"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-diff', 'image-crop', 'diff-text', 'image-filters']}
+/>
