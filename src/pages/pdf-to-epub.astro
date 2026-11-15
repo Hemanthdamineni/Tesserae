@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your text, manuscript, or document into the EPUB builder.',
+  'Enter your book title, author name, and language preferences.',
+  'Package your chapters into a standard, validated EPUB archive.',
+  'Download your EPUB book ready for Kindle, Apple Books, or Kobo.',
+];
+
+const faqs = [
+  {
+    q: 'Can I upload this EPUB to Amazon Kindle?',
+    a: 'Yes. Amazon natively accepts standard EPUB files through the Send to Kindle service and Kindle apps.',
+  },
+  {
+    q: 'Does it generate standard navigation and table of contents?',
+    a: 'Yes. It automatically packages META-INF/container.xml, OPF package manifests, and NCX tables of contents.',
+  },
+  {
+    q: 'Is my manuscript private?',
+    a: '100% private. All packaging occurs strictly inside your browser sandbox with zero network telemetry.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Convert to EPUB Online — Create Ebooks for Kindle & Apple Books"
+  heading="Convert documents and text into standard EPUB ebooks"
+  description="Package manuscripts, markdown notes, and documents into valid EPUB ebooks for Kindle, e-readers, and reading apps. Private and free."
+  mode="epub-converter"
+  path="/pdf-to-epub"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['epub-converter', 'office-to-pdf', 'docx-to-markdown', 'pdf-to-office']}
+/>

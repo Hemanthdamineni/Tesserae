@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop any .epub ebook directly into the online reader.',
+  'Browse the table of contents and chapter outlines in the sidebar.',
+  'Read full chapter text with distraction-free layout and typography.',
+  'Export chapters or converted formats on demand.',
+];
+
+const faqs = [
+  {
+    q: 'Do I need to install any reader software or extension?',
+    a: 'No. The reader runs directly in your web browser with zero plugins or installation required.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Once loaded, Tesserae works as a progressive web app (PWA) completely offline.',
+  },
+  {
+    q: 'Are my books stored on a remote server?',
+    a: 'Never. Book files stay entirely inside your local browser memory.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="EPUB Reader Online — Free Private In-Browser Ebook Reader"
+  heading="Read EPUB ebooks directly in your browser"
+  description="Free, distraction-free in-browser EPUB reader. Browse chapters, read reflowable text, and inspect book metadata 100% on-device."
+  mode="epub-converter"
+  path="/epub-reader"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['epub-converter', 'office-to-pdf', 'pdf-editor', 'docx-to-markdown']}
+/>

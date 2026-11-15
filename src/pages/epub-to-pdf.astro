@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your EPUB ebook into the converter.',
+  'Choose your target PDF page size (A4 or Letter) and layout options.',
+  'Click Convert to typeset chapters into a formatted PDF document.',
+  'Download your clean PDF file immediately.',
+];
+
+const faqs = [
+  {
+    q: 'Does it format chapters and paragraphs cleanly?',
+    a: 'Yes. The converter extracts book headings, formats margins, and typesets body paragraphs into printable PDF pages.',
+  },
+  {
+    q: 'Are my private ebooks uploaded to a server?',
+    a: 'No. The entire conversion process runs 100% locally in your browser memory. Zero files are uploaded.',
+  },
+  {
+    q: 'Can I convert large books?',
+    a: 'Yes. Multi-chapter books and manuscripts are processed in-memory quickly without browser freeze.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Convert EPUB to PDF Online — Free, Fast & Private"
+  heading="Convert EPUB ebooks into clean, printable PDF documents"
+  description="Transform EPUB ebooks into standardized PDF files for printing, reading, and sharing. 100% on-device, private, and free."
+  mode="epub-converter"
+  path="/epub-to-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['epub-converter', 'office-to-pdf', 'pdf-to-office', 'docx-to-markdown']}
+/>
