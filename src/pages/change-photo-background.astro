@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop your portrait, ID photo, or product shot into the tool.',
+  'Let the on-device matting model cut out the current background.',
+  'Select a solid studio backdrop colour (white, blue, grey, or custom hex).',
+  'Download your renewed studio-grade photograph instantly.',
+];
+
+const faqs = [
+  {
+    q: 'Can I create official white background passport and visa photos?',
+    a: 'Yes. Select the pure white (#ffffff) or light blue preset to prepare compliant passport, visa, and exam application photos.',
+  },
+  {
+    q: 'Can I pick any custom background color?',
+    a: 'Yes. Use the built-in color picker or enter any standard 6-digit hex code to match your brand style guide.',
+  },
+  {
+    q: 'Are my personal portrait photos kept private?',
+    a: 'Absolutely. All processing occurs locally in your browser memory. No photos are transmitted over the internet.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Change Photo Background Online — White, Solid & Studio Backdrops"
+  heading="Change picture background colour in one click"
+  description="Swap out distracting backgrounds for clean white studio backdrops, solid colours, or custom palettes directly in your browser."
+  mode="background-remover"
+  path="/change-photo-background"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['background-remover', 'exam-photo-resizer', 'image-blur-redact', 'image-resize']}
+/>

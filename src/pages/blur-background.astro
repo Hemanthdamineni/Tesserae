@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select an image or portrait from your computer.',
+  'The on-device model creates an exact matte separating foreground and background.',
+  'Apply depth-of-field Gaussian blur to the background layer.',
+  'Export your professional bokeh-style portrait photograph.',
+];
+
+const faqs = [
+  {
+    q: 'How does the background blur effect work?',
+    a: 'The segmentation engine isolates the foreground subject while applying an adjustable multi-pass blur filter to the remaining background pixels, simulating DSLR aperture bokeh.',
+  },
+  {
+    q: 'Does it work with non-portrait photos?',
+    a: 'Yes. It isolates pets, objects, cars, and products as well as human portraits.',
+  },
+  {
+    q: 'Can I adjust the blur strength?',
+    a: 'Yes. You can tune the radius from a gentle softening to an intense aesthetic bokeh.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Blur Image Background Online — DSLR Bokeh Portrait Effect"
+  heading="Blur photo backgrounds for professional portrait bokeh"
+  description="Add realistic depth of field and blur background clutter behind subjects and products. 100% private, free, and on-device."
+  mode="background-remover"
+  path="/blur-background"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['background-remover', 'image-blur-redact', 'image-filters', 'image-compress']}
+/>

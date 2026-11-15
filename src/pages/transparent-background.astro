@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select an image from your computer or drag and drop it into the workspace.',
+  'Our neural segmentation engine isolates the foreground subject.',
+  'Export the cutout with full alpha transparency preserved.',
+  'Save your transparent PNG for graphic design, e-commerce, or composites.',
+];
+
+const faqs = [
+  {
+    q: 'Why should I use a transparent PNG?',
+    a: 'Transparent PNG files allow you to place your subject seamlessly over any website, flyer, presentation, or graphic layout without an unsightly white box.',
+  },
+  {
+    q: 'Is there a limit on the image resolution?',
+    a: 'Full-resolution image dimensions are preserved. The model processes the matting plane and applies it directly to original pixel arrays.',
+  },
+  {
+    q: 'Does it cost anything or require signing up?',
+    a: 'No. Tesserae is completely free, open source, and requires no account creation or subscription.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Make Image Background Transparent — Free Online Cutout Tool"
+  heading="Create transparent PNG images on-device"
+  description="Convert portrait, product, and object backgrounds into transparent alpha channels. Private, fast, and free."
+  mode="background-remover"
+  path="/transparent-background"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['background-remover', 'image-compress', 'png-chunk-inspector', 'image-convert']}
+/>

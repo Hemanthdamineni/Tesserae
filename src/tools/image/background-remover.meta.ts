@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'background-remover',
   name: 'Remove Background',
   category: 'image',
+  primary: true,
   summary: 'Cut a subject out of a photo with an on-device AI matting model (MODNet).',
   description:
     'Isolate the subject of a portrait or photo with MODNet, an on-device portrait-matting model. On the first run the model weights are fetched from the Hugging Face Hub and cached in your browser. The runtime assets are served by this site. Your images never leave your device.',

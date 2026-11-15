@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Upload your photo (JPG, PNG, or WebP) into the workspace.',
+  'The on-device MODNet AI model automatically detects and separates the subject.',
+  'Choose transparent background, solid colour, or custom background styling.',
+  'Download your clean cutout image instantly as a high-resolution PNG.',
+];
+
+const faqs = [
+  {
+    q: 'Are my photos uploaded to an AI server or cloud provider?',
+    a: 'Never. The portrait matting model executes 100% on-device inside your web browser using WebAssembly and ONNX Runtime. Your photos never leave your device.',
+  },
+  {
+    q: 'Does it work with complex hair and soft edges?',
+    a: 'Yes. The matting model produces a continuous alpha matte that preserves fine hair strands, fur, and semi-transparent edges smoothly.',
+  },
+  {
+    q: 'Can I batch remove backgrounds from multiple photos?',
+    a: 'Yes. Drop multiple images at once to process them sequentially with zero queue times, rate limits, or subscriptions.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Remove Background Online — 100% Free AI Background Remover"
+  heading="Remove image background automatically in seconds"
+  description="Isolate subjects, portraits, and product photos with on-device AI matting. 100% private, free, and runs entirely in your browser."
+  mode="background-remover"
+  path="/remove-background"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['background-remover', 'image-compress', 'image-resize', 'image-blur-redact']}
+/>
