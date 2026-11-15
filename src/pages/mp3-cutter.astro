@@ -1,0 +1,36 @@
+---
+import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+
+const howToSteps = [
+  'Drop your MP3 or audio file into the workspace.',
+  'Set the start and end cut points or select a range with fade in/out.',
+  'Click Process to trim audio losslessly.',
+  'Download your cut MP3 track immediately.',
+];
+
+const faqs = [
+  {
+    q: 'Does cutting an MP3 cause audio quality loss?',
+    a: 'No. The audio cutter clips audio frames accurately without generational loss.',
+  },
+  {
+    q: 'Can I add fade in and fade out?',
+    a: 'Yes. Gentle linear fades prevent pops and clicks at the beginning and end of clips.',
+  },
+  {
+    q: 'Is my audio uploaded anywhere?',
+    a: 'Never. All audio processing runs locally inside your browser via Web Audio.',
+  },
+];
+---
+
+<AudioLandingPage
+  title="MP3 Cutter Online — Free & Fast Audio Trimmer"
+  heading="Cut and trim MP3 songs online"
+  description="Trim audio files and cut songs into custom clips directly in your browser. 100% private, free, and operates on-device."
+  mode="audio-trim"
+  path="/mp3-cutter"
+  accept=".mp3,audio/mpeg"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

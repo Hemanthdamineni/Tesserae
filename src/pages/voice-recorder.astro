@@ -1,0 +1,35 @@
+---
+import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+
+const howToSteps = [
+  'Allow microphone access in your browser.',
+  'Click Record to start capturing your voice take with live level feedback.',
+  'Pause, resume, or finish recording at any time.',
+  'Play back and download your clean WAV or WebM voice recording.',
+];
+
+const faqs = [
+  {
+    q: 'Can I record voice offline?',
+    a: 'Yes. Once loaded, the voice recorder functions fully offline without needing an internet connection.',
+  },
+  {
+    q: 'What formats can I save my voice take in?',
+    a: 'You can export as uncompressed studio-quality WAV or lightweight WebM audio.',
+  },
+  {
+    q: 'Are recordings confidential?',
+    a: '100% confidential. Audio never leaves your computer or browser memory.',
+  },
+];
+---
+
+<AudioLandingPage
+  title="Online Voice Recorder — Free Microphone Audio Recorder"
+  heading="Record your voice online"
+  description="Record high-clarity voice takes, interviews, and notes from your microphone. Clean level meters, zero upload, 100% on-device."
+  mode="voice-recorder"
+  path="/voice-recorder"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

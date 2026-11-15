@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'voice-recorder',
   name: 'Voice Recorder',
   category: 'audio',
+  primary: true,
   summary:
     'Record your microphone as WAV or WebM with a live level meter, pause/resume and a take you can play back.',
   description:

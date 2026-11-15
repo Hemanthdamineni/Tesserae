@@ -1,0 +1,35 @@
+---
+import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+
+const howToSteps = [
+  'Drop your noisy speech or voice recording into the workspace.',
+  'Choose noise suppression aggressiveness and blend ratio.',
+  'Click Process to filter background hum and hiss using RNNoise neural WASM.',
+  'Download your crystal-clear denoised voice track.',
+];
+
+const faqs = [
+  {
+    q: 'What types of background noise are removed?',
+    a: 'RNNoise is specifically trained to eliminate background air conditioning, fan hum, electrical hiss, and ambient room noise while preserving natural vocal warmth.',
+  },
+  {
+    q: 'Does it run in real-time in the browser?',
+    a: 'Yes. The lightweight RNNoise WebAssembly model executes on your CPU directly without GPU dependencies or server calls.',
+  },
+  {
+    q: 'Can I compare before and after?',
+    a: 'Yes. Waveform plots allow you to visually inspect noise floors before and after filtering.',
+  },
+];
+---
+
+<AudioLandingPage
+  title="Remove Background Noise from Audio — Free AI Denoise"
+  heading="Remove background noise from audio"
+  description="Clean up fan hum, hiss, and room tone from voice recordings with on-device neural noise reduction. Fast, free, and private."
+  mode="noise-reduction"
+  path="/remove-background-noise"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

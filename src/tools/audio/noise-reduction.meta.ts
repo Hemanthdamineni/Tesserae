@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'noise-reduction',
   name: 'Noise Reduction',
   category: 'audio',
+  primary: true,
   summary:
     'Remove background noise from speech with RNNoise, then blend the result back into the original.',
   description:

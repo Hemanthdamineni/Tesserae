@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'audio-trim',
   name: 'Trim / Clip Audio',
   category: 'audio',
+  primary: true,
   summary: 'Cut an audio file to a range and apply click-free fade in/out edges.',
   description:
     'Trim audio to a start and end time (accepting "SS", "M:SS" or "H:MM:SS") and optionally add a short fade in and fade out so the clip starts and ends cleanly.',

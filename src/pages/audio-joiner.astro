@@ -1,0 +1,35 @@
+---
+import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+
+const howToSteps = [
+  'Drop two or more audio tracks into the workspace.',
+  'Arrange the tracks into your desired playlist sequence.',
+  'Choose crossfade duration or silence gap between tracks.',
+  'Click Process to merge tracks into a continuous audio file.',
+];
+
+const faqs = [
+  {
+    q: 'Can I combine different audio formats like MP3 and WAV?',
+    a: 'Yes. The engine automatically resamples and aligns channel layouts to produce a seamless merged track.',
+  },
+  {
+    q: 'Does it support simultaneous audio mixing?',
+    a: 'Yes. You can switch from sequential playlist join to simultaneous multi-track mix with peak clipping protection.',
+  },
+  {
+    q: 'Is there a track limit?',
+    a: 'Combine as many audio tracks as you need directly on your machine.',
+  },
+];
+---
+
+<AudioLandingPage
+  title="Audio Joiner Online — Free Song & Sound Merger"
+  heading="Merge and join audio tracks together"
+  description="Combine multiple MP3, WAV, and audio files into a single seamless audio file directly in your browser. 100% private."
+  mode="audio-merge"
+  path="/audio-joiner"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

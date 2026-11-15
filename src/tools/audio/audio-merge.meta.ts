@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'audio-merge',
   name: 'Merge / Concatenate Audio',
   category: 'audio',
+  primary: true,
   summary: 'Join audio files end-to-end or mix them together into one WAV.',
   description:
     'Combine two or more audio files as a playlist or a simultaneous mix. Concatenation resamples and maps inputs to a shared format, with an optional silent gap; mix mode combines overlapping clips and prevents output clipping.',
