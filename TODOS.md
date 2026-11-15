@@ -156,7 +156,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
       any user-chosen language, packs downloaded on demand). Outputs: plain text, per-page copyable text, and a
       **searchable PDF** (invisible text layer over the original page). Landing pages: image-to-text, ocr-pdf,
       extract-text-from-image.
-- [ ] **transcribe-subtitles**: Speech-to-text with Whisper via transformers.js (tiny/base/small; show sizes). Audio or
+- [x] **transcribe-subtitles**: Speech-to-text with Whisper via transformers.js (tiny/base/small; show sizes). Audio or
       video input. Outputs TXT, SRT, VTT; language auto-detect; translate-to-English option; editable transcript with
       click-to-seek; one-click hand-off to video-editor to burn in. Landing pages: audio-to-text, video-to-text,
       transcribe-audio, subtitle-generator.
