@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'invoice-generator',
   name: 'Invoice Generator',
   category: 'generators',
+  primary: true,
   summary:
     'Build a clean, printable PDF invoice with line items, tax and totals, and save drafts locally.',
   description:

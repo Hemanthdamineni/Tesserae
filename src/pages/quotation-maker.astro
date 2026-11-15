@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Input your company branding, client prospect information, and quotation validity date.',
+  'Itemize project scope deliverables, labor hours, and component pricing.',
+  'Review itemized cost summaries and terms of service conditions.',
+  'Download your professional business quote as a polished vector PDF.',
+];
+
+const faqs = [
+  {
+    q: 'Can I convert a quotation directly into an invoice later?',
+    a: 'Yes. Save the quote draft locally and switch document type to invoice when the client approves the estimate.',
+  },
+  {
+    q: 'Can I add custom terms and conditions?',
+    a: 'Yes. You can include notes, payment schedule terms, bank transfer details, and sign-off signature blocks.',
+  },
+  {
+    q: 'Does it cost anything for freelancers and small businesses?',
+    a: 'Tesserae is completely free with zero subscription limits, watermarks, or user paywalls.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Free Quotation Maker Online — Create Business Quotes & Estimates"
+  heading="Create professional business quotations and estimates"
+  description="Generate itemized quotations, cost estimates, and proposals with clean formatting on-device. 100% private and free."
+  mode="invoice-generator"
+  path="/quotation-maker"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['invoice-generator', 'pdf-editor', 'pdf-sign', 'calculator']}
+/>

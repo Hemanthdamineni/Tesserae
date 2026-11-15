@@ -23,6 +23,7 @@ export const meta: ToolMeta = {
   input: 'file',
   accept: 'application/pdf,image/*',
   multiple: true,
+  camera: true,
   panel: 'pdf-organize',
   options: [
     {

@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Fill in your business details, client billing address, and invoice date/due date.',
+  'Add line items with descriptions, quantities, unit rates, and tax percentages.',
+  'Preview computed subtotal, tax breakdown, and total amounts calculated in exact integer cents.',
+  'Download your professional A4 PDF invoice instantly or print directly.',
+];
+
+const faqs = [
+  {
+    q: 'Are my clients, financial figures, or invoices saved on external servers?',
+    a: 'Never. All invoice drafting, balance calculations, and PDF rendering run 100% on-device inside your web browser. Your client data stays completely private.',
+  },
+  {
+    q: 'Can I save draft templates for recurring invoices?',
+    a: 'Yes. Draft invoices, company details, and line items are remembered securely in local browser storage on this device.',
+  },
+  {
+    q: 'Does it support multiple currencies?',
+    a: 'Yes. You can select USD ($), EUR (€), GBP (£), INR (₹), CAD, AUD, or any global currency symbol.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Free Invoice Generator Online — Create Professional PDF Invoices"
+  heading="Create professional PDF invoices on-device"
+  description="Generate clean, printable PDF invoices and receipts with automated tax calculation. 100% private, free, and works offline."
+  mode="invoice-generator"
+  path="/invoice-generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['invoice-generator', 'pdf-editor', 'pdf-sign', 'calculator']}
+/>
