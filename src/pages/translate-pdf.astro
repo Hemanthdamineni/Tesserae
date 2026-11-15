@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF document into the translator.',
+  'Choose your source and target languages.',
+  'Click Translate to process the document text offline.',
+  'Download your translated, formatted PDF document.',
+];
+
+const faqs = [
+  {
+    q: 'Does it translate PDFs without uploading file bytes to cloud servers?',
+    a: 'Yes. Machine translation runs 100% locally on your computer with on-device models. Zero bytes leave your browser.',
+  },
+  {
+    q: 'Does it preserve PDF page formatting and margins?',
+    a: 'Yes. The translated text is typeset cleanly with wrapped paragraphs and standard page headers.',
+  },
+  {
+    q: 'What languages are supported?',
+    a: 'Major languages including English, Spanish, French, German, Italian, and Portuguese are supported offline.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Translate PDF Online — Free Offline Document Translation"
+  heading="Translate PDF documents offline with complete privacy"
+  description="Translate PDF documents into Spanish, French, German, and more directly on your device. 100% private, free, and offline."
+  mode="translate-documents"
+  path="/translate-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['translate-documents', 'local-doc-ai', 'office-to-pdf', 'pdf-editor']}
+/>

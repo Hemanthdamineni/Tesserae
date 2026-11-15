@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop your Word (.docx), text (.txt), Markdown (.md), or PDF file into the tool.',
+  'Select your source and target language pair.',
+  'Translate document paragraphs while preserving document structures and lists.',
+  'Download your translated document in its original file format.',
+];
+
+const faqs = [
+  {
+    q: 'Can I translate confidential corporate contracts safely?',
+    a: 'Yes. Because all neural translation models run locally in-browser without network requests, confidential files stay 100% private.',
+  },
+  {
+    q: 'Does it keep Word document formatting intact?',
+    a: 'Yes. For Microsoft Word (.docx) documents, paragraph styles, lists, and XML structures are preserved cleanly.',
+  },
+  {
+    q: 'Are the translation models commercially usable?',
+    a: 'Yes. The underlying Opus-MT models are distributed under the permissive CC-BY 4.0 license, allowing commercial and personal use.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Translate Documents Online — Free Private Document Translator"
+  heading="Translate Word, PDF, and text documents offline"
+  description="Translate Word DOCX, PDF, Markdown, and text documents privately on your device with CC-BY 4.0 neural models. Zero upload."
+  mode="translate-documents"
+  path="/translate-document"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['translate-documents', 'local-doc-ai', 'docx-to-markdown', 'office-to-pdf']}
+/>
