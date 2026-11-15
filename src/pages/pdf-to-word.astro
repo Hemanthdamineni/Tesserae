@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF document into the conversion workspace.',
+  'Select Word (.docx) format and choose table detection preferences.',
+  'Click Process to extract headings, paragraphs, and tables into an editable DOCX file.',
+  'Download your editable Microsoft Word document immediately.',
+];
+
+const faqs = [
+  {
+    q: 'Can I edit the converted Word file in Microsoft Office or Google Docs?',
+    a: 'Yes. The resulting .docx file is a compliant Office Open XML document that opens seamlessly in Word, Google Docs, LibreOffice, and Apple Pages.',
+  },
+  {
+    q: 'Does it preserve fonts and heading levels?',
+    a: 'Yes. Major headers and section titles are mapped directly to standard Word heading styles (Heading 1, Heading 2), while body text preserves paragraph breaks.',
+  },
+  {
+    q: 'Is my PDF private?',
+    a: '100% private. All processing takes place entirely on your device using client-side JavaScript. Nothing is sent to any server.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="PDF to Word Converter — Free Online PDF to DOCX"
+  heading="Convert PDF documents to editable Word DOCX"
+  description="Turn PDF files into editable Microsoft Word documents directly in your browser. Fast, accurate, and completely private."
+  mode="pdf-to-word"
+  path="/pdf-to-word"
+  accept=".pdf,application/pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-text', 'pdf-studio', 'pdf-compress', 'docx-to-markdown']}
+/>

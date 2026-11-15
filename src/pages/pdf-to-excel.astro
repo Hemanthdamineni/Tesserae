@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF spreadsheet, invoice, or financial statement into the workspace.',
+  'Enable table detection to cluster aligned text into spreadsheet columns.',
+  'Click Process to extract and format data into genuine Excel rows and cells.',
+  'Download your editable XLSX workbook immediately.',
+];
+
+const faqs = [
+  {
+    q: 'How does table detection work?',
+    a: 'The engine analyses horizontal and vertical coordinate alignment of numeric and text items, reconstructing grid columns and rows without losing numeric precision.',
+  },
+  {
+    q: 'Does it create multiple sheets for multi-page PDFs?',
+    a: 'Yes. Each page of your PDF is translated into a dedicated worksheet tab inside the exported Excel workbook.',
+  },
+  {
+    q: 'Are financial records kept confidential?',
+    a: 'Absolutely. No file or text is uploaded to any cloud server; conversion is executed purely in your local browser sandbox.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="PDF to Excel Converter — Free Online PDF to XLSX"
+  heading="Convert PDF tables and reports to Excel XLSX"
+  description="Extract tables and financial figures from PDF files into editable Microsoft Excel spreadsheets. 100% private and on-device."
+  mode="pdf-to-excel"
+  path="/pdf-to-excel"
+  accept=".pdf,application/pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-text', 'pdf-studio', 'pdf-compress']}
+/>

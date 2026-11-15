@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF document or research paper into the workspace.',
+  'Choose whether to detect tables and insert page break dividers.',
+  'Click Process to transform document structures into clean GitHub Flavored Markdown.',
+  'Download your .md file or paste it into your favorite markdown editor.',
+];
+
+const faqs = [
+  {
+    q: 'How are titles and sections formatted in Markdown?',
+    a: 'Document titles and section headers are detected from font metrics and mapped to # H1 and ## H2 heading levels.',
+  },
+  {
+    q: 'Are PDF tables translated to Markdown tables?',
+    a: 'Yes. Aligned tabular rows and columns are converted into pipe-delimited Markdown tables with standard header separators.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. The entire parser runs locally without requiring an internet connection.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="PDF to Markdown Converter — Free Online PDF to MD"
+  heading="Convert PDF files to clean Markdown"
+  description="Convert PDF whitepapers, articles, and manuals into structured, beautifully formatted Markdown (.md) documents on-device."
+  mode="pdf-to-markdown"
+  path="/pdf-to-markdown"
+  accept=".pdf,application/pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-text', 'docx-to-markdown', 'pdf-studio']}
+/>

@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF file into the workspace.',
+  'Choose whether to preserve section page breaks and tables.',
+  'Click Process to render PDF structures into clean semantic HTML markup.',
+  'Download your standalone HTML web page.',
+];
+
+const faqs = [
+  {
+    q: 'Is the generated HTML self-contained?',
+    a: 'Yes. The output is a complete HTML5 document with embedded styles that can be opened in any web browser or embedded into websites.',
+  },
+  {
+    q: 'Are tables and headers converted into HTML tags?',
+    a: 'Yes. Content is parsed into semantic <h1>, <h2>, <p>, and <table> tags rather than absolute pixel coordinates.',
+  },
+  {
+    q: 'Does it leak any data to external CDNs?',
+    a: 'None. All markup generation and stylesheet definitions are self-contained and run on-device.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="PDF to HTML Converter — Free Online PDF to Web Page"
+  heading="Convert PDF documents into clean HTML"
+  description="Transform PDF publications and reports into responsive, semantic HTML web pages directly in your browser. Completely private."
+  mode="pdf-to-html"
+  path="/pdf-to-html"
+  accept=".pdf,application/pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-text', 'docx-to-markdown', 'pdf-studio']}
+/>
