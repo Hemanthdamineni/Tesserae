@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Select the screen, window, or browser tab you wish to record.',
+  'Toggle microphone audio or system audio capture as needed.',
+  'Click Start Recording to begin high-definition video capture.',
+  'Click Stop and download your WebM or MP4 video directly.',
+];
+
+const faqs = [
+  {
+    q: 'Can I record specific application windows or browser tabs?',
+    a: 'Yes. The browser Screen Capture API allows you to capture your entire desktop monitor, a single app window, or a specific browser tab.',
+  },
+  {
+    q: 'Is there a time limit or watermark?',
+    a: 'No time limits and zero watermarks. Recordings stream directly through client-side memory buffers.',
+  },
+  {
+    q: 'Are screen recordings private?',
+    a: '100% private. All video capture and container muxing execute locally in your browser. Nothing is ever broadcast or uploaded.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Free Screen Recorder Online — No Watermark & Private"
+  heading="Record your screen online without watermarks"
+  description="Capture your desktop screen, windows, browser tabs, and microphone audio directly in your browser. Free, unlimited, and 100% on-device."
+  mode="screen-recorder"
+  path="/screen-recorder"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['screen-recorder', 'webcam-recorder', 'video-trim', 'video-compress']}
+/>

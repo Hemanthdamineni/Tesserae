@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'webcam-recorder',
   name: 'Webcam Recorder',
   category: 'video',
+  primary: true,
   summary:
     'Record your webcam in the browser and download the clip — the video never leaves your device.',
   description:

@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'screen-recorder',
   name: 'Screen Recorder',
   category: 'video',
+  primary: true,
   summary:
     'Record your screen with an optional microphone and save it as WebM — or MP4 where the browser can record it.',
   description:

@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Allow camera and microphone access in your browser.',
+  'Choose your preferred camera resolution (720p, 1080p, 4K).',
+  'Click Record to start your video take with live preview.',
+  'Stop and save your high-resolution video clip.',
+];
+
+const faqs = [
+  {
+    q: 'Can I choose between multiple cameras?',
+    a: 'Yes. If you have an external USB webcam or multiple phone cameras, you can switch between active video input devices.',
+  },
+  {
+    q: 'What video format is produced?',
+    a: 'Videos are saved as MP4 (where browser hardware encoders support it) or standard WebM.',
+  },
+  {
+    q: 'Can I record offline without an internet connection?',
+    a: 'Yes. Once the web application is loaded, it operates completely offline via service worker caching.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Online Webcam Recorder — Free Camera Video Recorder"
+  heading="Record webcam video online"
+  description="Capture video and microphone audio directly from your webcam in full HD. 100% private, free, and operates on-device."
+  mode="webcam-recorder"
+  path="/webcam-recorder"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['webcam-recorder', 'screen-recorder', 'video-trim', 'video-compress']}
+/>
