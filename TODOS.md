@@ -130,7 +130,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
       (MP3, AAC/M4A, WAV, Opus, OGG, FLAC); extract audio from video; video → GIF / animated WebP (palette-optimised)
       and GIF → MP4. Landing pages: mp4-to-mp3, video-to-mp3, mov-to-mp4, mkv-to-mp4, webm-to-mp4, m4a-to-mp3,
       wav-to-mp3, video-to-gif, gif-to-mp4.
-- [ ] **video-editor**: Crop, rotate, flip, resize, change speed, loop, change volume, mute, merge clips, add
+- [x] **video-editor**: Crop, rotate, flip, resize, change speed, loop, change volume, mute, merge clips, add
       background music (with ducking), add text and image/logo overlays, blur/cover a logo region, reframe to
       9:16 / 1:1 / 4:5 (blurred background or crop with draggable focus), burn in subtitles (SRT/VTT).
       Landing pages: video-editor, crop-video, rotate-video, merge-videos, mute-video, add-audio-to-video,
