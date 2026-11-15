@@ -160,7 +160,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
       video input. Outputs TXT, SRT, VTT; language auto-detect; translate-to-English option; editable transcript with
       click-to-seek; one-click hand-off to video-editor to burn in. Landing pages: audio-to-text, video-to-text,
       transcribe-audio, subtitle-generator.
-- [ ] **image-editor**: Single-image editor: crop (free + 1:1, 4:5, 9:16, 16:9, passport presets), rotate/flip, adjust
+- [x] **image-editor**: Single-image editor: crop (free + 1:1, 4:5, 9:16, 16:9, passport presets), rotate/flip, adjust
       (brightness, contrast, saturation, sharpen, B&W), filters, text, arrows/shapes, borders, round/circle crop, pixelate
       and blur brush, screenshot annotation, meme templates (user's own images + top/bottom text; no copyrighted template
       images bundled), image splitter (grid for Instagram). Landing pages: photo-editor, crop-image, rotate-image,
