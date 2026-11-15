@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Select a screenshot, document scan, or photo from your computer.',
+  'Highlight passwords, email addresses, phone numbers, or confidential regions.',
+  'Select your preferred censoring style (blur, pixelate, or black-out box).',
+  'Save your sanitized graphic securely without metadata leakage.',
+];
+
+const faqs = [
+  {
+    q: 'Can I redact sensitive information in screenshots?',
+    a: 'Yes. It is ideal for concealing credit card numbers, passwords, API tokens, and confidential names in screenshots before sharing.',
+  },
+  {
+    q: 'Can I customize the blur strength and pixel size?',
+    a: 'Yes. Adjustable sliders let you fine-tune blur radius and pixelation cell density.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Once the web app is loaded, image redaction works completely offline with zero network connectivity.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Blur Image Online — Free Photo & Screenshot Blur Tool"
+  heading="Blur sensitive regions in pictures and screenshots"
+  description="Draw and blur passwords, confidential text, and background clutter on-device. Fast, permanent, and 100% private."
+  mode="image-blur-redact"
+  path="/blur-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-blur-redact', 'metadata-scrubber', 'image-filters', 'image-crop']}
+/>

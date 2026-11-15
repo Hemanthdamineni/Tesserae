@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-blur-redact',
   name: 'Blur & Redact Image',
   category: 'image',
+  primary: true,
   summary:
     'Blur, pixelate or black out parts of an image and export a clean copy with no metadata.',
   description:

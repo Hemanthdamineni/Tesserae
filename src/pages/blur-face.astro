@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Upload a photo or crowd snapshot into the privacy redaction tool.',
+  'Draw boxes over faces or sensitive identification details.',
+  'Choose Gaussian blur, mosaic pixelation, or solid black redaction.',
+  'Download your permanently censored image with all EXIF and GPS metadata removed.',
+];
+
+const faqs = [
+  {
+    q: 'Can the blurred faces be un-blurred or reversed by someone else?',
+    a: 'No. The blur and mosaic effects permanently overwrite the original pixel values during client-side re-encoding. No hidden original data or reversible layers exist in the output.',
+  },
+  {
+    q: 'Does it remove location tags and camera serial numbers?',
+    a: 'Yes. The exporter completely strips all EXIF, GPS location tags, timestamp records, and device metadata from the saved image.',
+  },
+  {
+    q: 'Are photos sent to any cloud server for processing?',
+    a: 'Never. All privacy blurring and metadata stripping execute 100% locally on your machine.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Blur Face Online — Free Photo Face Blur & Privacy Redaction"
+  heading="Blur and pixelate faces in photos on-device"
+  description="Protect privacy by blurring, pixelating, or redacting faces, license plates, and IDs. 100% private, free, and permanent."
+  mode="image-blur-redact"
+  path="/blur-face"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-blur-redact', 'metadata-scrubber', 'image-crop', 'image-compress']}
+/>
