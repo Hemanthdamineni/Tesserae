@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Specify the exact timestamps for the cut.',
+  'Click Process to extract your desired video range.',
+  'Save your cut video clip immediately.',
+];
+
+const faqs = [
+  {
+    q: 'Can I cut out unwanted sections from the middle of a clip?',
+    a: 'Yes. You can select multiple segment ranges to keep or cut, joining remaining sections seamlessly.',
+  },
+  {
+    q: 'What video containers can be cut?',
+    a: 'Supported input formats include MP4, WebM, MOV, MKV, and AVI containers.',
+  },
+  {
+    q: 'Is conversion private?',
+    a: 'Completely private. Slicing runs on your CPU/GPU directly without network requests.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Cut Video Online — Free Video Cutter Tool"
+  heading="Cut and clip videos online"
+  description="Quickly cut unwanted scenes from video clips directly on your computer without uploading. Free, fast, and completely secure."
+  mode="video-cut"
+  path="/cut-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>

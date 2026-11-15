@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'video-trim',
   name: 'Trim Video',
   category: 'video',
+  primary: true,
   summary:
     'Cut a video to a start and end time — stream copy when the container allows it, re-encode when it does not.',
   description:

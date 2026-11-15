@@ -1,0 +1,35 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video file into the workspace.',
+  'Set your start and end cut points or select segments to extract.',
+  'Choose between lossless stream copy (instant) or precise re-encoding.',
+  'Download your trimmed video clip.',
+];
+
+const faqs = [
+  {
+    q: 'What is lossless video trimming?',
+    a: 'Lossless trimming copies video packets directly without decoding or recompressing them, preserving 100% original quality and finishing in milliseconds.',
+  },
+  {
+    q: 'Can it trim large multi-gigabyte videos?',
+    a: 'Yes. The stream copy pipeline operates directly on file chunks, allowing you to trim 2 GB+ video files without browser memory exhaustion.',
+  },
+  {
+    q: 'Does my video upload to any server?',
+    a: 'Never. All demuxing, packet slicing, and remuxing occur purely inside your browser sandbox.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Trim Video Online — Free & Fast Video Trimmer"
+  heading="Trim video clips losslessly in your browser"
+  description="Cut and shorten MP4, WebM, and MOV videos with millisecond precision. Zero quality loss, hardware-accelerated, and 100% on-device."
+  mode="video-trim"
+  path="/trim-video"
+  howToSteps={howToSteps}
+  faqs={faqs}
+/>
