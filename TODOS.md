@@ -197,7 +197,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [ ] **ebook-studio**: EPUB reader; EPUB → PDF; PDF / Markdown / HTML / DOCX → EPUB; MOBI/AZW3 reading where a JS
       parser supports it (writing MOBI/AZW3 is out of scope — say so in the UI). Landing pages: epub-to-pdf, pdf-to-epub,
       epub-reader.
-- [ ] **invoice-generator**: Invoice / quotation / receipt builder: logo, items, tax lines (including Indian GST:
+- [x] **invoice-generator**: Invoice / quotation / receipt builder: logo, items, tax lines (including Indian GST:
       CGST/SGST/IGST, HSN/SAC), currency, notes; saved clients and items in IndexedDB; export PDF; optional UPI QR on the
       invoice. Landing pages: invoice-generator, gst-invoice-generator, quotation-maker.
 
