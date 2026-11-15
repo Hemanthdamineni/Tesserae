@@ -165,7 +165,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
       and blur brush, screenshot annotation, meme templates (user's own images + top/bottom text; no copyrighted template
       images bundled), image splitter (grid for Instagram). Landing pages: photo-editor, crop-image, rotate-image,
       add-text-to-image, meme-generator, image-splitter, circle-crop.
-- [ ] **collage-maker**: Grid/freeform layouts, spacing, borders, background colour, aspect presets, combine images
+- [x] **collage-maker**: Grid/freeform layouts, spacing, borders, background colour, aspect presets, combine images
       side-by-side or stacked, export PNG/JPG/PDF. Landing pages: collage-maker, combine-images.
 - [ ] **ai-image-fix**: On-device upscaler (2x/4x, Real-ESRGAN-class ONNX, tiled processing for big images) and
       object / watermark / text / person removal by brushing (LaMa-class inpainting ONNX). Verify model licences allow
