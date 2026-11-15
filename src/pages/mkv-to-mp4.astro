@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your Matroska (.mkv) video file into the workspace.',
+  'Click Process to remux or convert to standard MP4.',
+  'Download your high-definition MP4 video file.',
+];
+
+const faqs = [
+  {
+    q: 'How fast is MKV to MP4 remuxing?',
+    a: 'Since most MKV videos already contain H.264/H.265 video and AAC audio, remuxing simply rewrites the container headers in seconds without recompression.',
+  },
+  {
+    q: 'Does it keep subtitle tracks?',
+    a: 'Standard audio and video tracks are preserved into the output MP4 container.',
+  },
+  {
+    q: 'Can I convert large movies or anime episodes?',
+    a: 'Yes. Multi-GB MKV files are processed via streaming without browser memory crashes.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="MKV to MP4 Converter — Free Online Matroska to MP4"
+  heading="Convert MKV videos to MP4 format"
+  description="Convert Matroska .mkv files to standard MP4 videos directly in your browser. Fast stream remuxing, no quality loss, completely free."
+  mode="mkv-to-mp4"
+  accept=".mkv,video/x-matroska"
+  path="/mkv-to-mp4"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-convert', 'video-compress', 'video-trim']}
+/>

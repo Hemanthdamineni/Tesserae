@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip (MP4, WebM, MOV, MKV, AVI) into the workspace.',
+  'Select MP3 output format.',
+  'Click Process to rip the soundtrack directly on your machine.',
+  'Save your converted MP3 file.',
+];
+
+const faqs = [
+  {
+    q: 'What video formats can be converted to MP3?',
+    a: 'Any video playable on your machine: MP4, WebM, MOV, MKV, AVI, FLV, and TS streams.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Once loaded in your browser, the tool operates completely offline without internet connectivity.',
+  },
+  {
+    q: 'Can I batch convert several videos?',
+    a: 'Yes. Queue multiple files to process them sequentially with on-device hardware acceleration.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Video to MP3 Converter — Extract Sound from Video Free"
+  heading="Convert video to MP3 online"
+  description="Rip audio from any video file format into standalone MP3 audio. Free, fast, private, and works entirely in your browser."
+  mode="video-to-mp3"
+  path="/video-to-mp3"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-extract-audio', 'video-convert', 'video-compress']}
+/>

@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your Apple M4A (.m4a) voice memo or music file into the workspace.',
+  'Click Process to decode AAC audio and encode to MP3.',
+  'Download your high-fidelity MP3 audio track.',
+];
+
+const faqs = [
+  {
+    q: 'What is an M4A file?',
+    a: 'M4A is an audio-only MPEG-4 container commonly used by Apple Voice Memos, iTunes, and QuickTime.',
+  },
+  {
+    q: 'Does it preserve voice recording quality?',
+    a: 'Yes. Full frequency ranges are sampled and rendered to standard high-bitrate MP3.',
+  },
+  {
+    q: 'Can I convert voice memos on my iPhone or iPad?',
+    a: 'Yes. Tesserae runs smoothly in mobile Safari and Chrome on iOS and Android.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="M4A to MP3 Converter — Free Online Apple Audio to MP3"
+  heading="Convert Apple M4A audio to MP3"
+  description="Convert Apple Voice Memos and M4A audio recordings to universal MP3 format directly on your computer. Private, fast, and free."
+  mode="m4a-to-mp3"
+  accept=".m4a,audio/mp4,audio/x-m4a"
+  path="/m4a-to-mp3"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-extract-audio', 'audio-compress', 'audio-convert']}
+/>

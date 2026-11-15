@@ -1,0 +1,37 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your MP4 video file into the workspace.',
+  'Choose MP3 as the target audio format.',
+  'Click Process to extract the soundtrack with lossless decoder precision.',
+  'Download your high-bitrate MP3 audio file.',
+];
+
+const faqs = [
+  {
+    q: 'Does extracting MP3 from MP4 re-encode the audio?',
+    a: 'When the MP4 contains compatible audio packets, extraction is near-instant. Otherwise, WebCodecs re-encodes to a clean 192–320 kbps MP3.',
+  },
+  {
+    q: 'Can I extract music from large video files?',
+    a: 'Yes. Files up to 2 GB are streamed without excessive browser RAM consumption.',
+  },
+  {
+    q: 'Is my video kept confidential?',
+    a: '100% confidential. No video or audio bytes ever leave your device.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="MP4 to MP3 Converter — Free Online Audio Extractor"
+  heading="Convert MP4 video to MP3 audio"
+  description="Extract audio tracks, music, and voice from MP4 videos into high-quality MP3 format. 100% private, free, and on-device."
+  mode="mp4-to-mp3"
+  path="/mp4-to-mp3"
+  accept=".mp4,video/mp4"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-extract-audio', 'video-convert', 'video-compress']}
+/>

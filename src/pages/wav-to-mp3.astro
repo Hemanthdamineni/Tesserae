@@ -1,0 +1,37 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your uncompressed WAV (.wav) audio file into the workspace.',
+  'Select your target MP3 bitrate (e.g. 192k or 320k).',
+  'Click Process to compress the large PCM audio file into compact MP3.',
+  'Download your lightweight MP3 track.',
+];
+
+const faqs = [
+  {
+    q: 'How much space does converting WAV to MP3 save?',
+    a: 'WAV files are uncompressed PCM audio taking roughly 10 MB per minute. Converting to 320 kbps MP3 reduces file size by up to 80–90% with indistinguishable perceptual quality.',
+  },
+  {
+    q: 'Does it support 24-bit and 32-bit studio WAV files?',
+    a: 'Yes. Multi-channel, 44.1 kHz, 48 kHz, and 96 kHz studio master WAV files are cleanly decoded.',
+  },
+  {
+    q: 'Is conversion on-device?',
+    a: 'Yes. 100% on-device processing via pure WebAssembly and Web Audio decoders.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="WAV to MP3 Converter — Free Online Audio Compressor"
+  heading="Convert uncompressed WAV to compact MP3"
+  description="Shrink massive WAV audio recordings into lightweight, studio-quality MP3 files in seconds. Completely private and offline-capable."
+  mode="wav-to-mp3"
+  accept=".wav,audio/wav"
+  path="/wav-to-mp3"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-extract-audio', 'audio-compress', 'audio-convert']}
+/>

@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your animated GIF into the workspace.',
+  'Click Process to decode GIF animation frames and encode to H.264 MP4.',
+  'Download your high-compression MP4 video.',
+];
+
+const faqs = [
+  {
+    q: 'Why convert GIF to MP4?',
+    a: 'GIF is a legacy format with massive file sizes. Converting a GIF to an H.264 MP4 video typically slashes the file size by 80–95% while making it playable on mobile video players.',
+  },
+  {
+    q: 'Does it loop smoothly?',
+    a: 'Yes. The MP4 video encodes all animation frames preserving the exact millisecond delay between frames.',
+  },
+  {
+    q: 'Are any files uploaded?',
+    a: 'None. Decoding and encoding happen entirely in your local browser session.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="GIF to MP4 Converter — Reduce GIF Size with MP4 Video"
+  heading="Convert animated GIF to MP4 video"
+  description="Turn heavy GIF animations into lightweight, fast-loading MP4 videos with modern H.264 compression. 100% private and on-device."
+  mode="gif-to-mp4"
+  accept=".gif,image/gif"
+  path="/gif-to-mp4"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-to-gif', 'video-convert', 'video-compress']}
+/>

@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'video-extract-audio',
   name: 'Extract Audio from Video',
   category: 'video',
+  primary: true,
   summary: 'Pull the sound track out of a video as WAV, MP3 or AAC — entirely on your device.',
   description:
     'Take the audio out of a clip without touching the picture. The sound is decoded on your device and written back as a lossless WAV, or as MP3 or AAC when your browser ships an encoder for it. Nothing is uploaded.',

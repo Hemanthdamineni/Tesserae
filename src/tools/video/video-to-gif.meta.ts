@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'video-to-gif',
   name: 'Video to GIF',
   category: 'video',
+  primary: true,
   summary:
     'Turn a clip into an animated GIF: trim it, pick the frame rate, width and palette quality.',
   description:

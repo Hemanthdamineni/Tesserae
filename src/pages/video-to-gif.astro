@@ -1,0 +1,36 @@
+---
+import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+
+const howToSteps = [
+  'Drop your video clip into the workspace.',
+  'Select the frame rate (fps), width, and palette optimization quality.',
+  'Click Process to quantize colors and generate an animated GIF.',
+  'Download your lightweight animated GIF.',
+];
+
+const faqs = [
+  {
+    q: 'How does palette optimization work?',
+    a: 'GIFs are restricted to 256 colors per frame. The converter uses an adaptive NeuQuant-style color quantization palette to eliminate color banding and produce silky-smooth animations.',
+  },
+  {
+    q: 'Can I choose the loop count?',
+    a: 'Yes. GIFs can be configured to loop forever (standard for memes and web banners) or play once.',
+  },
+  {
+    q: 'Is it completely private?',
+    a: '100% private. All frame extraction and color quantization occur on your local CPU.',
+  },
+];
+---
+
+<VideoLandingPage
+  title="Video to GIF Converter — Create Animated GIFs Online Free"
+  heading="Convert video clips to animated GIF"
+  description="Turn MP4, WebM, and MOV videos into high-quality animated GIFs directly in your browser. Fast, free, and completely on-device."
+  mode="video-to-gif"
+  path="/video-to-gif"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['video-to-gif', 'video-trim', 'video-compress']}
+/>

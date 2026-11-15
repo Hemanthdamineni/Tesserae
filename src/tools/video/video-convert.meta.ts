@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'video-convert',
   name: 'Video Converter',
   category: 'video',
+  primary: true,
   summary: 'Convert a video between MP4, WebM, MOV and MKV in your browser. Nothing is uploaded.',
   description:
     'Change a video from one container to another entirely on your device. The tool copies the streams when they already fit the target container — fast and lossless — and re-encodes only what has to change, telling you exactly which happened. MP4, WebM, MOV and MKV are all supported, in both directions.',
