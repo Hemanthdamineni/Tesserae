@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'image-watermark',
   name: 'Watermark Image',
   category: 'image',
+  primary: true,
   summary: 'Stamp text or a logo onto one or many images — opacity, position or tiled.',
   description:
     'Add a text or logo watermark to one or many images without uploading anything. Scale the mark to the image, place it in any of nine positions, or repeat it across the whole picture at any angle, then export as PNG, JPEG or WebP.',

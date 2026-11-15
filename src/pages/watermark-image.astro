@@ -1,0 +1,36 @@
+---
+import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+
+const howToSteps = [
+  'Drop one or multiple photos into the watermarking workbench.',
+  'Choose custom text or upload your transparent brand logo.',
+  'Select placement (center, corners, or tiled grid), opacity, and size.',
+  'Export your protected images in batch without quality degradation.',
+];
+
+const faqs = [
+  {
+    q: 'Can I batch watermark hundreds of photos at once?',
+    a: 'Yes. Drop multiple images at once to apply your logo or copyright stamp uniformly across every photo.',
+  },
+  {
+    q: 'Does it support transparent PNG logos?',
+    a: 'Yes. Upload any PNG logo with transparency and adjust scale and opacity to blend seamlessly into your photos.',
+  },
+  {
+    q: 'Are high-resolution pictures uploaded to any server?',
+    a: 'Never. All watermark stamping and export encoding execute 100% locally on your computer.',
+  },
+];
+---
+
+<ImageLandingPage
+  title="Watermark Image Online — Free Photo Watermark & Logo Stamp"
+  heading="Add text or logo watermarks to photos on-device"
+  description="Batch stamp copyright notices, text, or logos across photos with custom opacity and tiling. 100% private and free."
+  mode="image-watermark"
+  path="/watermark-image"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-watermark', 'image-compress', 'image-resize', 'image-add-text']}
+/>
