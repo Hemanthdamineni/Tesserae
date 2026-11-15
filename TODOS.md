@@ -149,7 +149,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
       MODNet ONNX — verify licence; not RMBG-1.4). Transparent PNG, solid colour, custom image or blurred background;
       batch mode; edge-refine brush. Landing pages: remove-background, transparent-background, change-photo-background,
       blur-background.
-- [ ] **text-to-speech**: Offline TTS (Kokoro-class ONNX model via kokoro-js / transformers.js; check licence), multiple
+- [x] **text-to-speech**: Offline TTS (Kokoro-class ONNX model via kokoro-js / transformers.js; check licence), multiple
       voices, speed control, long text auto-chunked, read a PDF/DOCX/TXT aloud with sentence highlighting, export MP3/WAV.
       Landing pages: text-to-speech, read-pdf-aloud.
 - [ ] **ocr-searchable-pdf**: OCR images and scanned PDFs with tesseract.js (English + Hindi + major Indian languages +
