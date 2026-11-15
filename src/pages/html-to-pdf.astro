@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your HTML (.html, .htm) file into the workspace.',
+  'Select your preferred page size and orientation.',
+  'Click Process to parse markup tags into formatted PDF pages.',
+  'Download your high-quality PDF document.',
+];
+
+const faqs = [
+  {
+    q: 'Does it strip external scripts for security?',
+    a: 'Yes. HTML parsing runs in an isolated sandboxed DOM parser where scripts and network calls are not executed.',
+  },
+  {
+    q: 'Are tables and lists rendered?',
+    a: 'Yes. Headings, paragraphs, unordered and ordered lists, and standard table elements are rendered into PDF.',
+  },
+  {
+    q: 'Can I convert offline without uploading files?',
+    a: 'Yes. Everything is processed directly in memory within your browser session.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="HTML to PDF Converter — Free Online Web Page to PDF"
+  heading="Convert HTML files to PDF"
+  description="Convert HTML pages and web snippets into clean, portable PDF documents entirely on-device."
+  mode="html-to-pdf"
+  path="/html-to-pdf"
+  accept=".html,.htm,text/html"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['office-to-pdf', 'docx-to-markdown', 'pdf-studio']}
+/>

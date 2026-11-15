@@ -1,6 +1,6 @@
 # Complete Tool List
 
-Total: **537** tools across **20** categories.
+Total: **546** tools across **20** categories.
 
 Generated from `src/tools/**/*.meta.ts` (source of truth).
 
@@ -24,7 +24,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `file-split` | Split File into Chunks | file | stable | Split a large file into numbered part chunks plus a JSON manifest. |
 | `warc-archive-inspector` | WARC Archive Inspector | file | stable | Inspect WARC web archives: records, block digests, target URIs, lengths and damage. |
 
-## audio (26)
+## audio (27)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `audio-info` | Audio File Info | file | stable | Inspect an audio file: duration, sample rate, channels, bitrate, peak and clipping. |
 | `bpm-detector` | BPM Detector | file | stable | Find the tempo of a song from a file or the mic, with a tap-tempo fallback. |
 | `audio-speed` | Change Audio Speed | file | stable | Speed up or slow down audio, optionally preserving pitch approximately. |
+| `audio-compress` | Compress Audio | file | stable | Shrink an audio file to MP3 or Opus/OGG — locally in your browser, no uploads. |
 | `audio-convert` | Convert Audio | file | stable | Convert audio to WAV, MP3 or Opus/OGG — locally in your browser, no uploads. |
 | `audio-to-wav` | Convert Audio to WAV | file | stable | Convert browser-supported audio files to uncompressed 16-bit PCM WAV. |
 | `audio-fade` | Fade Audio In / Out | file | stable | Apply a linear, exponential or logarithmic fade in and fade out to audio. |
@@ -68,12 +69,13 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `color-convert` | Colour Converter | text | stable | Convert a colour between HEX, RGB, HSL, HSV, CMYK and OKLCH. |
 | `color-random` | Random Color Generator | text | stable | Generate random colors in a chosen style - warm, cool, pastel, vivid and more. |
 
-## converters (4)
+## converters (5)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
 | `docx-to-markdown` | DOCX to Markdown | file | stable | Turn a Word .docx into Markdown or plain text locally — headings, lists and tables. |
 | `latlon-inspector` | Latitude / Longitude Inspector | text | stable | Parse a latitude and longitude on-device: decimal and DMS forms, hemisphere, range checks. |
+| `office-to-pdf` | Office to PDF | file | stable | Convert Word, Excel, PowerPoint, ODT, RTF, Markdown, and HTML documents to PDF on-device. |
 | `subtitle-converter` | Subtitle Converter | text | stable | Convert subtitle files between SRT and WebVTT, and shift cue timings, entirely on-device. |
 | `torrent-file-inspector` | Torrent File Inspector | file | stable | Read a .torrent: info-hash, magnet link, file list, piece size and tracker, decoded on-device. |
 
@@ -310,7 +312,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `uuid` | UUID Generator | text | stable | Generate RFC 4122 UUIDs (v4 random or v7 time-ordered) in bulk. |
 | `vcard` | vCard Generator | text | stable | Build vCard 3.0 contact files, or parse a pasted vCard back into fields. |
 
-## image (42)
+## image (44)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
@@ -318,11 +320,12 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `image-blur-redact` | Blur & Redact Image | file | beta | Blur, pixelate or black out parts of an image and export a clean copy with no metadata. |
 | `bmp-inspector` | BMP Image Inspector | file | stable | Inspect a Windows BMP: file header, DIB info, dimensions, bit depth, compression, and color table. |
 | `image-compress` | Compress Image | file | stable | Reduce image file size by re-encoding locally in your browser. |
-| `image-convert` | Convert Image Format | file | stable | Convert images between PNG, JPEG, WebP and AVIF in your browser. |
+| `image-convert` | Convert Image Format | file | stable | Convert images between PNG, JPEG, WebP, AVIF and BMP in your browser. |
 | `image-crop` | Crop Image | file | stable | Crop an image to an aspect ratio or explicit pixel rectangle. |
 | `datauri-to-image` | Data URI to Image | file | beta | Decode an image data URI from a text file into an image file. |
 | `dds-inspector` | DDS Texture Inspector | file | stable | Inspect a DirectDraw Surface texture: header flags, dimensions, mipmap count, and pixel format. |
 | `dicom-inspector` | DICOM Inspector | file | stable | Parse a medical DICOM .dcm on-device: the preamble, DICM prefix, every tag and VR, and key patient and imaging fields. |
+| `exam-photo-resizer` | Exam Photo & Signature Resizer | file | stable | Resize photos and signatures to exact government exam and passport specifications with guaranteed KB size limits. |
 | `image-palette` | Extract Colour Palette | file | stable | Extract the dominant colour palette from an image locally. |
 | `favicon-generator` | Favicon Generator | file | stable | Generate favicon, Apple touch, and Android icon assets from one image. |
 | `gif-inspector` | GIF Inspector | file | stable | Decode the structure of a GIF: logical screen, color tables, frames, graphic-control/comment/application blocks. |
@@ -336,6 +339,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `image-filters` | Image Filters | file | stable | Brightness, contrast, saturation, grayscale, sepia and sharpen with a live preview. |
 | `image-metadata` | Image Metadata & EXIF Viewer | file | stable | Inspect image dimensions, file details, and common JPEG EXIF tags. |
 | `image-ocr` | Image OCR | file | beta | Read text out of images with on-device OCR — nothing is uploaded, nothing leaves your browser. |
+| `image-studio-batch` | Image Studio | file | stable | Batch convert, compress, and resize images with exact target file sizes or quality levels. |
 | `image-to-datauri` | Image to Data URI | file | beta | Encode an image as a data URI for HTML, CSS, or source code. |
 | `jpeg-inspector` | JPEG Segment Inspector | file | stable | Walk a JPEG as a marker stream: every segment offset, type and length, plus frame, quantisation and Huffman details. |
 | `netpbm-inspector` | Netpbm Inspector | file | stable | Parse a Netpbm image (PBM, PGM, PPM) on-device: the P1-P6 magic, dimensions, maxval, and the raw or ASCII pixel data. |
@@ -405,11 +409,12 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `vin-validator` | VIN Validator & Decoder | text | stable | Validate and decode 17-character VINs with check digit. |
 | `words-to-number` | Words to Number | text | stable | Parse English number words like "two hundred thirty-four" into 234, with decimals and negatives. |
 
-## pdf (20)
+## pdf (24)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
 | `pdf-protect` | @jspawn/qpdf-wasm | file | beta | Add a password to a PDF with AES-256 encryption and optional printing limits. |
+| `pdf-repair` | @jspawn/qpdf-wasm | file | beta | Fix corrupted, damaged, or unreadable PDF files using qpdf on-device. |
 | `pdf-unlock` | @jspawn/qpdf-wasm | file | beta | Remove a password you already know from a PDF, on your own device. |
 | `pdf-page-numbers` | Add Page Numbers | file | stable | Stamp page numbers onto a PDF in the position and format you choose. |
 | `pdf-compress` | Compress PDF | file | beta | Shrink a PDF by re-encoding its images and rebuilding the file, with before/after size. |
@@ -420,7 +425,10 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `images-to-pdf` | Images to PDF | file | stable | Combine image files into a PDF, with one image per page. |
 | `pdf-merge` | Merge PDFs | file | stable | Combine several PDF files into one document, page by page. |
 | `pdf-organize` | Organize PDF Pages | file | beta | Reorder, rotate, delete and add blank pages to a PDF, then save the new order as a PDF. |
+| `pdf-image-convert` | PDF & Image Converter | file | stable | Convert Images (JPG, PNG, WebP, HEIC, TIFF, SVG) to PDF, or export PDF pages to crisp images at chosen DPI. |
+| `pdf-editor` | PDF Editor & Annotator | file | beta | Add text boxes, white-out corrections, shapes, signatures, AcroForm fields, and annotations. |
 | `pdf-structure-inspector` | PDF Structure Inspector | file | stable | Inspect a PDF’s internals: header version, xref, objects, trailer, encryption and damage. |
+| `pdf-studio` | PDF Studio | file | stable | Organize, merge, split, rotate, crop, resize, impose booklets, and extract embedded images completely on-device. |
 | `pdf-to-images` | PDF to Images | file | stable | Render selected PDF pages as PNG, JPEG, or WebP images. |
 | `pdf-redact` | Redact PDF | file | beta | Burn opaque black boxes over selected areas and export a PDF where the hidden content is truly gone. |
 | `pdf-rotate` | Rotate Pages | file | stable | Rotate every page — or a selection — of a PDF by 90, 180, or 270 degrees. |
@@ -430,7 +438,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `pdf-metadata` | View / Edit PDF Metadata | file | stable | Inspect document properties or update PDF title, author, subject, keywords and more. |
 | `pdf-watermark` | Watermark PDF | file | stable | Overlay translucent text on selected PDF pages as a centered or tiled watermark. |
 
-## security (22)
+## security (23)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
@@ -443,6 +451,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `checksum-validator` | Identifier Checksum Validator | text | stable | Check Luhn, IBAN MOD-97, ISBN-10, and ISBN-13 checksums locally. |
 | `iptables-ruleset-auditor` | iptables Ruleset Auditor | file | stable | Audit an iptables-save ruleset: chains, policies, reachable ports, shadowed rules and open ports. |
 | `known-hosts-inspector` | Known Hosts Inspector | file | stable | Audit ~/.ssh/known_hosts: hashed vs plain host entries, host-key fingerprints, duplicates and collisions. |
+| `metadata-scrubber` | Metadata Scrubber & Inspector | file | stable | Inspect and permanently scrub hidden EXIF, GPS, author, and revision metadata from photos, PDFs, and Office files. |
 | `nginx-config-auditor` | nginx Config Auditor | text | stable | Audit an nginx config on-device: TLS, version hiding, redirects, server names and braces. |
 | `passphrase` | Passphrase Generator | text | stable | Diceware-style passphrases from an embedded word list — memorable and high-entropy. |
 | `password` | Password Generator | text | stable | Generate strong random passwords with your browser CSPRNG — no bias, nothing uploaded. |

@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your Microsoft Word document (.docx or .doc) into the workspace.',
+  'Choose your preferred page size (A4, Letter, or Legal) and orientation.',
+  'Click Process to convert your Word document to PDF on-device.',
+  'Download your formatted PDF document immediately.',
+];
+
+const faqs = [
+  {
+    q: 'Are my Word documents kept confidential?',
+    a: 'Yes. All parsing and PDF rendering occurs entirely inside your browser using client-side JavaScript. No file bytes or content ever leave your computer.',
+  },
+  {
+    q: 'Does this converter preserve formatting and styles?',
+    a: 'Headings, paragraphs, alignments, bullet points, font metrics, and embedded tables are preserved into clean PDF vector layouts.',
+  },
+  {
+    q: 'Can I batch convert multiple Word documents at once?',
+    a: 'Yes. Drop multiple .docx files into the workspace to convert them sequentially without upload delays or quotas.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="Word to PDF Converter — Free Online DOCX to PDF"
+  heading="Convert Word DOCX documents to PDF"
+  description="Turn Microsoft Word documents into clean, professional PDF files directly in your browser. 100% private, free, and on-device."
+  mode="word-to-pdf"
+  path="/word-to-pdf"
+  accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['office-to-pdf', 'docx-to-markdown', 'pdf-studio', 'pdf-compress']}
+/>

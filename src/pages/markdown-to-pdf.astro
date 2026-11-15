@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your Markdown (.md, .markdown) file into the workspace.',
+  'Choose your page size, orientation, and whether to include page numbers.',
+  'Click Process to render markdown headings, lists, code, and tables into PDF.',
+  'Download your formatted PDF report or article.',
+];
+
+const faqs = [
+  {
+    q: 'Does it support GitHub Flavored Markdown (GFM)?',
+    a: 'Yes. Tables, task lists, strikethrough, and fenced code blocks are supported.',
+  },
+  {
+    q: 'Can I convert documentation or technical notes?',
+    a: 'Yes. Monospace code blocks, blockquotes, and header hierarchies are rendered cleanly with proportional margins.',
+  },
+  {
+    q: 'Is an active internet connection required?',
+    a: 'No. The markdown renderer and PDF compiler run completely offline and on-device.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="Markdown to PDF Converter — Free Online MD to PDF"
+  heading="Convert Markdown documents to PDF"
+  description="Transform Markdown files into formatted, beautifully styled PDF documents. Client-side, fast, and completely private."
+  mode="markdown-to-pdf"
+  path="/markdown-to-pdf"
+  accept=".md,.markdown,text/markdown,text/plain"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['office-to-pdf', 'docx-to-markdown', 'pdf-studio']}
+/>

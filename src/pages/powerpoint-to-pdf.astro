@@ -1,0 +1,37 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PowerPoint presentation (.pptx or .ppt) into the workspace.',
+  'Choose landscape orientation for standard 16:9 or 4:3 slide formats.',
+  'Click Process to extract and render presentation slides into PDF pages.',
+  'Download your high-resolution slide deck PDF.',
+];
+
+const faqs = [
+  {
+    q: 'Can I view slides on devices without PowerPoint installed?',
+    a: 'Yes. Converting PPTX to PDF creates a universal vector document readable on any phone, tablet, or computer.',
+  },
+  {
+    q: 'Are confidential slides uploaded anywhere?',
+    a: 'Never. All slide processing and PDF compilation executes purely on your local machine.',
+  },
+  {
+    q: 'Are slide titles and bullet points preserved?',
+    a: 'Yes. Presentation text, shapes, titles, and slide sequences are translated directly into PDF pages.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="PowerPoint to PDF Converter — Free Online PPTX to PDF"
+  heading="Convert PowerPoint presentations to PDF"
+  description="Convert PPTX slides into shareable, high-fidelity PDF presentations right in your browser. Fast, free, and private."
+  mode="powerpoint-to-pdf"
+  path="/powerpoint-to-pdf"
+  accept=".pptx,.ppt,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['office-to-pdf', 'pdf-studio', 'pdf-compress']}
+/>
