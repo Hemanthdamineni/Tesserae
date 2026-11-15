@@ -145,7 +145,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 
 ## Round 5 — On-device AI & image editing (run in a worker; WebGPU first, WASM fallback; cache weights)
 
-- [ ] **background-remover**: Remove image background with a permissively licensed segmentation model (e.g. BiRefNet or
+- [x] **background-remover**: Remove image background with a permissively licensed segmentation model (e.g. BiRefNet or
       MODNet ONNX — verify licence; not RMBG-1.4). Transparent PNG, solid colour, custom image or blurred background;
       batch mode; edge-refine brush. Landing pages: remove-background, transparent-background, change-photo-background,
       blur-background.
