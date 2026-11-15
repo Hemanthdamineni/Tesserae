@@ -1,0 +1,36 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your PDF file into the workspace.',
+  'Click Process to extract all readable text content.',
+  'Download your clean plain text (.txt) file or copy directly to clipboard.',
+];
+
+const faqs = [
+  {
+    q: 'Does it extract text across all pages?',
+    a: 'Yes. Every page is systematically parsed, with page headers and line breaks cleanly preserved.',
+  },
+  {
+    q: 'Can it handle scanned PDFs without text layers?',
+    a: 'For scanned PDFs consisting only of bitmap pictures, use the on-device OCR tool to recognize optical characters.',
+  },
+  {
+    q: 'Are any file logs retained?',
+    a: 'Zero retention. Tesserae operates entirely on-device with no telemetry or external storage.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="PDF to Text Converter — Free Online PDF to TXT"
+  heading="Extract plain text from PDF documents"
+  description="Strip formatting and extract clean, readable plain text from PDF files directly in your browser. Completely private and offline-capable."
+  mode="pdf-to-text"
+  path="/pdf-to-text"
+  accept=".pdf,application/pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-text', 'pdf-studio', 'pdf-compress']}
+/>

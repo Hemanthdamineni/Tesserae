@@ -1,6 +1,6 @@
 # Complete Tool List
 
-Total: **546** tools across **20** categories.
+Total: **547** tools across **20** categories.
 
 Generated from `src/tools/**/*.meta.ts` (source of truth).
 
@@ -69,13 +69,14 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `color-convert` | Colour Converter | text | stable | Convert a colour between HEX, RGB, HSL, HSV, CMYK and OKLCH. |
 | `color-random` | Random Color Generator | text | stable | Generate random colors in a chosen style - warm, cool, pastel, vivid and more. |
 
-## converters (5)
+## converters (6)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
 | `docx-to-markdown` | DOCX to Markdown | file | stable | Turn a Word .docx into Markdown or plain text locally — headings, lists and tables. |
 | `latlon-inspector` | Latitude / Longitude Inspector | text | stable | Parse a latitude and longitude on-device: decimal and DMS forms, hemisphere, range checks. |
 | `office-to-pdf` | Office to PDF | file | stable | Convert Word, Excel, PowerPoint, ODT, RTF, Markdown, and HTML documents to PDF on-device. |
+| `pdf-to-office` | PDF to Office Converter | text | stable | Convert PDF documents into editable Word DOCX, Excel XLSX, PowerPoint PPTX, Markdown, HTML, and plain text. |
 | `subtitle-converter` | Subtitle Converter | text | stable | Convert subtitle files between SRT and WebVTT, and shift cue timings, entirely on-device. |
 | `torrent-file-inspector` | Torrent File Inspector | file | stable | Read a .torrent: info-hash, magnet link, file list, piece size and tracker, decoded on-device. |
 

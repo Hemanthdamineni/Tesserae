@@ -1,0 +1,36 @@
+---
+import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+
+const howToSteps = [
+  'Drop your presentation PDF or slide deck into the workspace.',
+  'Click Process to convert PDF pages into editable PowerPoint (.pptx) slides.',
+  'Download your editable slide presentation ready for PowerPoint or Keynote.',
+];
+
+const faqs = [
+  {
+    q: 'Can I edit the slide text in PowerPoint?',
+    a: 'Yes. Titles, subheadings, and bulleted text blocks are generated as editable DrawingML text shapes on each slide.',
+  },
+  {
+    q: 'What slide aspect ratio is used?',
+    a: 'Slides are exported in standard widescreen and 4:3 compatible dimensions matching typical presentation decks.',
+  },
+  {
+    q: 'Can I convert large decks offline?',
+    a: 'Yes. The presentation generator streams directly through client-side zip builders without memory leaks or upload timeouts.',
+  },
+];
+---
+
+<OfficeLandingPage
+  title="PDF to PowerPoint Converter — Free Online PDF to PPTX"
+  heading="Convert PDF slides into editable PowerPoint PPTX"
+  description="Turn PDF presentations into customizable, editable PowerPoint decks directly in your browser. Fast, free, and completely on-device."
+  mode="pdf-to-powerpoint"
+  path="/pdf-to-powerpoint"
+  accept=".pdf,application/pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-text', 'pdf-studio', 'pdf-compress']}
+/>

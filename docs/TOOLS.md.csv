@@ -52,6 +52,7 @@ id,name,category,input,status,summary
 "docx-to-markdown","DOCX to Markdown","converters","file","stable","Turn a Word .docx into Markdown or plain text locally — headings, lists and tables."
 "latlon-inspector","Latitude / Longitude Inspector","converters","text","stable","Parse a latitude and longitude on-device: decimal and DMS forms, hemisphere, range checks."
 "office-to-pdf","Office to PDF","converters","file","stable","Convert Word, Excel, PowerPoint, ODT, RTF, Markdown, and HTML documents to PDF on-device."
+"pdf-to-office","PDF to Office Converter","converters","text","stable","Convert PDF documents into editable Word DOCX, Excel XLSX, PowerPoint PPTX, Markdown, HTML, and plain text."
 "subtitle-converter","Subtitle Converter","converters","text","stable","Convert subtitle files between SRT and WebVTT, and shift cue timings, entirely on-device."
 "torrent-file-inspector","Torrent File Inspector","converters","file","stable","Read a .torrent: info-hash, magnet link, file list, piece size and tracker, decoded on-device."
 "asn1-inspector","ASN.1 / DER Inspector","crypto","file","stable","Parse a DER (or PEM) ASN.1 structure into a readable tree: tag, class, length, type, offset and value."
