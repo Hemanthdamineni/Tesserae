@@ -180,7 +180,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 
 ## Round 6 — Data, files & work documents
 
-- [ ] **data-studio**: Open CSV / TSV / JSON / XML / Parquet / XLSX locally with DuckDB-WASM; virtualised table for files
+- [x] **data-studio**: Open CSV / TSV / JSON / XML / Parquet / XLSX locally with DuckDB-WASM; virtualised table for files
       up to a few GB; filter/sort/group with UI controls + SQL editor; dedupe, split column, change types; join two
       files; split a big CSV/Excel into parts (by rows or by column value); quick charts; export CSV/XLSX/Parquet/JSON/XML.
       Acceptance: opens a 1 GB CSV and runs a GROUP BY in reasonable time. Landing pages: csv-viewer, csv-to-excel,
