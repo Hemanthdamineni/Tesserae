@@ -152,7 +152,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **text-to-speech**: Offline TTS (Kokoro-class ONNX model via kokoro-js / transformers.js; check licence), multiple
       voices, speed control, long text auto-chunked, read a PDF/DOCX/TXT aloud with sentence highlighting, export MP3/WAV.
       Landing pages: text-to-speech, read-pdf-aloud.
-- [ ] **ocr-searchable-pdf**: OCR images and scanned PDFs with tesseract.js (English + Hindi + major Indian languages +
+- [x] **ocr-searchable-pdf**: OCR images and scanned PDFs with tesseract.js (English + Hindi + major Indian languages +
       any user-chosen language, packs downloaded on demand). Outputs: plain text, per-page copyable text, and a
       **searchable PDF** (invisible text layer over the original page). Landing pages: image-to-text, ocr-pdf,
       extract-text-from-image.
