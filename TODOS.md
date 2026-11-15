@@ -170,7 +170,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **ai-image-fix**: On-device upscaler (2x/4x, Real-ESRGAN-class ONNX, tiled processing for big images) and
       object / watermark / text / person removal by brushing (LaMa-class inpainting ONNX). Verify model licences allow
       commercial use. Landing pages: upscale-image, remove-object-from-photo, remove-watermark-from-image.
-- [ ] **image-privacy-blur**: Blur/pixelate faces (on-device face detection) and draw-to-blur regions; one-click blur of
+- [x] **image-privacy-blur**: Blur/pixelate faces (on-device face detection) and draw-to-blur regions; one-click blur of
       detected emails/phone numbers in screenshots (via OCR). Batch support. Landing pages: blur-face, blur-image.
 - [ ] **watermark-images**: Batch text/logo watermark on images (position, opacity, tiled, scale relative to image).
       Landing pages: watermark-image.
