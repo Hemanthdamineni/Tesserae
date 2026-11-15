@@ -4,16 +4,16 @@
 export const content = {
   article: [
     {
-      heading: 'A full PDF workshop in your browser',
-      body: 'PDF Studio brings together every essential PDF page manipulation task into a single client-side workspace. Merge documents, split chapters, extract pages, crop margins, convert to booklet printing formats, or extract high-resolution images without sending a single byte across the network.',
+      heading: 'A comprehensive PDF workshop in your browser',
+      body: 'PDF Studio unifies every core PDF document manipulation workflow into a single private browser workspace. You can assemble multiple PDF files into unified packages, split large documents by specific ranges, extract individual pages, quarter-turn rotate orientation, trim white margins, and re-impose pages into 2-up or 4-up presentation grids. Foldable booklet imposition is also supported for standard saddle-stitch printing, along with extracting embedded raster images directly from document streams.',
     },
     {
-      heading: 'Private and secure by design',
-      body: 'Your sensitive financial records, IDs, and business contracts are processed entirely on-device using WebAssembly and pdf-lib. No external server receives your data, and operations work fully offline once loaded.',
+      heading: 'Guaranteed on-device privacy and offline operation',
+      body: 'Your private legal contracts, academic publications, identification scans, and personal records never touch an external server or third-party cloud infrastructure. All document transformations, stream reconstructions, and page geometry computations run locally in client-side memory using WebAssembly and Web Workers. Once loaded in your browser, the workspace functions completely offline without an internet connection.',
     },
     {
-      heading: 'High-performance batch and multi-document assembly',
-      body: 'Whether combining dozens of scanned pages or splitting massive 300+ page archives, operations run in dedicated background Web Workers with instant progress tracking and zero browser freezing.',
+      heading: 'Fast background processing for multi-page archives',
+      body: 'Heavy PDF reorganizations and image extractions run inside background threads to keep the user interface smooth, responsive, and stutter-free even when handling archives with hundreds of pages. Live progress updates inform you of each page operation, and the resulting documents are prepared for immediate high-speed downloading without server queues or watermarks.',
     },
   ],
   faq: [

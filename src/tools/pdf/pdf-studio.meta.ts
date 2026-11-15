@@ -7,7 +7,7 @@ export const meta: ToolMeta = {
   category: 'pdf',
   primary: true,
   summary:
-    'Complete PDF workspace: organize pages, merge documents, split, rotate, crop, resize, booklet imposition, and extract embedded images.',
+    'Organize, merge, split, rotate, crop, resize, impose booklets, and extract embedded images completely on-device.',
   description:
     'All-in-one local PDF workbench. Arrange pages, merge multiple files, split by ranges, rotate orientation, crop margins, convert to 2-up/4-up sheets or foldable booklets, and extract embedded images completely on-device.',
   keywords: [
