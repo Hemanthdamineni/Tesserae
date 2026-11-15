@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'text-to-speech',
   name: 'Text to Speech',
   category: 'audio',
+  primary: true,
   summary:
     'Read text aloud with your browser’s built-in voices — pick a voice, tune rate, pitch and volume.',
   description:
