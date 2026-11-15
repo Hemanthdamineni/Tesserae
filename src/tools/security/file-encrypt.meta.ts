@@ -4,6 +4,7 @@ export const meta: ToolMeta = {
   id: 'file-encrypt',
   name: 'File Encryption (AES-GCM)',
   category: 'security',
+  primary: true,
   summary:
     'Encrypt or decrypt any file with a password using AES-256-GCM — chunked, with a versioned header.',
   description:
