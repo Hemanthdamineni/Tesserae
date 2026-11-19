@@ -1,36 +1,12 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
-
-const howToSteps = [
-  'Enter your business GSTIN, buyer GSTIN, state code, and invoice series number.',
-  'Add goods or services with HSN/SAC codes, quantities, rates, and GST tax brackets.',
-  'The engine automatically computes CGST, SGST, or IGST based on place of supply.',
-  'Export a compliant tax invoice PDF with UPI payment QR code.',
-];
-
-const faqs = [
-  {
-    q: 'Does it calculate CGST/SGST vs IGST automatically?',
-    a: 'Yes. For intra-state transactions it applies equal CGST and SGST splits, and for inter-state deliveries it computes integrated IGST.',
-  },
-  {
-    q: 'Can I add UPI payment QR codes on the invoice?',
-    a: 'Yes. Enter your UPI ID (VPA) to embed a scannable payment QR code on the invoice footer so clients can scan and pay immediately.',
-  },
-  {
-    q: 'Is my turnover, client GSTIN, or billing data confidential?',
-    a: '100% confidential. No billing numbers or customer details are ever uploaded or tracked.',
-  },
-];
+import ComingSoonPage from '@/components/ComingSoonPage.astro';
 ---
 
-<PdfLandingPage
-  title="Free GST Invoice Generator Online — Tax Invoice with HSN & UPI QR"
-  heading="Generate compliant GST tax invoices online"
-  description="Create Indian GST invoices with CGST, SGST, IGST, HSN/SAC codes, and scannable UPI payment QR codes. 100% private and free."
-  mode="invoice-generator"
+<ComingSoonPage
+  title="GST Invoice Generator Online — Not Available Yet"
+  heading="GST invoicing is not available yet"
+  description="Tesserae's invoice generator produces plain, multi-currency invoices. It does not yet support GST-specific fields such as GSTIN, HSN/SAC codes, CGST/SGST/IGST breakdowns, or GST-compliant numbering."
+  note="Pages that advertised GST invoicing were previously live here. Rather than present a generic invoice as GST-compliant, this page now says so plainly."
+  relatedToolIds={['invoice-generator']}
   path="/gst-invoice-generator"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['invoice-generator', 'qr-code', 'pdf-editor', 'pdf-compress']}
 />

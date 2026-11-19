@@ -1,36 +1,12 @@
 ---
-import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
-
-const howToSteps = [
-  'Open your PDF document or copy passages into the reading workspace.',
-  'Select a natural narrator voice, playback speed, and pitch.',
-  'Click Play to listen to the document read aloud with sentence highlighting.',
-  'Pause, rewind, or skip sections easily as you listen.',
-];
-
-const faqs = [
-  {
-    q: 'Can this read textbooks, study guides, and research papers aloud?',
-    a: 'Yes. It converts complex paragraphs, research papers, and eBooks into spoken words for auditory learning, multitasking, and accessibility.',
-  },
-  {
-    q: 'Does it work offline without an internet connection?',
-    a: 'Yes. Once cached, speech generation and document reading work without an active internet connection.',
-  },
-  {
-    q: 'Are confidential legal or financial PDFs kept safe?',
-    a: '100% safe. No documents, paragraphs, or synthesized speech audio are ever transmitted over the network.',
-  },
-];
+import ComingSoonPage from '@/components/ComingSoonPage.astro';
 ---
 
-<AudioLandingPage
-  title="Read PDF Aloud Online — Free PDF Audio Reader & TTS"
-  heading="Listen to PDF documents read aloud"
-  description="Convert PDF text, books, and study notes into natural spoken voice. Free, 100% private, and runs directly in your browser."
-  mode="text-to-speech"
+<ComingSoonPage
+  title="Read PDF Aloud — Not Available Yet"
+  heading="PDF read-aloud is not available yet"
+  description="Tesserae's text-to-speech tool reads plain text and Markdown you paste or type — it does not yet extract and speak PDF documents."
+  note="Pages that advertised reading PDFs aloud were previously live here. Rather than accept your file and silently return it unchanged, this page now says so plainly."
+  relatedToolIds={['text-to-speech', 'pdf-extract-text']}
   path="/read-pdf-aloud"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['text-to-speech', 'pdf-extract-text', 'speech-to-text', 'pdf-studio']}
 />

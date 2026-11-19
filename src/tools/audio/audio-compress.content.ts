@@ -1,44 +1,48 @@
 /**
  * Editorial content for the audio-compress tool page.
  *
- * Kept out of ``audio-compress.meta.ts`` so the eager client registry never ships this
- * prose: pages and SEO endpoints import it at build time only.
+ * Kept out of ``audio-compress.meta.ts`` so the eager client registry never ships
+ * this prose: pages and SEO endpoints import it at build time only.
  */
 export const content = {
   article: [
     {
-      heading: 'How on-device audio compression works',
-      body: 'Audio compression reduces file size by re-encoding audio samples into high-efficiency lossy formats such as MP3 or Opus. The audio file is decoded in-memory via the Web Audio API without streaming data over the network. The samples are then processed through client-side encoders directly within your web browser.',
+      heading: 'How compression works',
+      body: 'Each file is decoded to raw samples with the Web Audio API, then re-encoded to MP3 or Opus/OGG by a lossy codec. Because decoding uses an OfflineAudioContext, no speaker or microphone is involved and the whole pipeline stays on your device. You pick a size target or a quality tier and the tool works out the bitrate that fits.',
     },
     {
-      heading: 'Choosing between MP3 and Opus formats',
-      body: 'MP3 delivers universal playback compatibility across virtually every device, vehicle media system, and legacy media player. Opus provides superior compression efficiency at equivalent or lower bitrates, making it the optimal choice for speech recordings, voice memos, and mobile-friendly media distribution.',
+      heading: 'Size presets aim at a file size',
+      body: 'The "50% smaller" and "25% smaller" presets halve or quarter the original byte count by choosing a bitrate that fits the clip length. The "specific target size" preset does the same for a size you type in megabytes. When a clip is too short to reach a target at the lowest allowed bitrate, the result comes out a little larger and the tool says so.',
     },
     {
-      heading: 'Target size versus bitrate presets',
-      body: 'You can target a specific reduction percentage, specify an exact megabyte target size, or configure explicit bitrate tiers. Preset percentage profiles calculate an appropriate bitrate based on track duration, preserving intelligible dynamics while shedding redundant high-frequency content.',
+      heading: 'Quality presets aim at a bitrate',
+      body: 'The high, medium and low presets pick a fixed, codec-appropriate bitrate and let the size fall where it may. High is near-CD quality (320 kbps MP3, 192 kbps Opus); medium is a good everyday balance (192/128); low is for speech and slow links (96/64). Use a size preset when the final size matters more than the exact quality.',
     },
     {
-      heading: 'Privacy and offline reliability',
-      body: 'Because all processing happens on your local device, sensitive voice notes and proprietary audio recordings never traverse third-party servers. The application continues functioning entirely offline once loaded into the browser application cache.',
+      heading: 'MP3 vs Opus',
+      body: 'MP3 is produced by lamejs, a JavaScript port of LAME, and plays on virtually everything. Opus uses the browser’s built-in WebCodecs AudioEncoder and is smaller than MP3 at the same quality — pick it when the destination can play Opus/OGG. Both run entirely in your browser.',
     },
   ],
   faq: [
     {
-      q: 'Are audio files uploaded to a remote server for compression?',
-      a: 'No. All audio decoding, resampling, and re-encoding take place entirely on your device using client-side Web Audio and WebCodecs technologies. No audio payload is ever sent to any remote server.',
+      q: 'Can I compress audio without uploading it?',
+      a: 'Yes. The file is decoded and re-encoded entirely in your browser. There are no uploads, accounts or network requests, and the tool works with no connection once it has been cached.',
     },
     {
-      q: 'Which output format yields the smallest file size?',
-      a: 'Opus typically produces significantly smaller files than MP3 at equivalent perceived audio quality, especially for voice recordings and spoken-word podcasts.',
+      q: 'Is this free?',
+      a: 'Yes, completely. Compression runs on your own device, so there is no server to pay for and no quota. The MP3 encoder (lamejs) is an open-source library shipped with the tool.',
     },
     {
-      q: 'Can I compress files without an active internet connection?',
-      a: 'Yes. Once the web application assets are cached by your browser, the compression engine works completely offline without requiring internet access.',
+      q: 'How small will the file get?',
+      a: 'The size presets aim to cut the file to 50% or 25% of the original. With a quality preset, the result depends on the clip — a speech recording can drop far below half at the low preset, while an already-compressed music file may barely shrink. The tool shows an estimate before it starts and reports the real before/after sizes when it finishes.',
     },
     {
-      q: 'What happens when I choose a specific target size in MB?',
-      a: 'The tool calculates the duration of the audio clip and automatically determines the maximum bitrate that allows the compressed file to fit within your designated target size.',
+      q: 'Does compression keep the sound?',
+      a: 'It keeps the music and speech, but lossy coding discards some detail — that is what makes the file smaller. High quality is nearly indistinguishable from the original; low quality is fine for speech but audibly softer on complex music. Keep the original file if you need it at full quality later.',
+    },
+    {
+      q: 'Why is Opus unavailable in my browser?',
+      a: 'Opus export uses the browser’s built-in WebCodecs AudioEncoder, which needs Chrome 94 or newer (or an equivalent browser). On older browsers choose MP3 instead — it is more compatible and still shrinks the file a lot.',
     },
   ],
 } as const;

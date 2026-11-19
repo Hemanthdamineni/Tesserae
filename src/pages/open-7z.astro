@@ -1,36 +1,12 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
-
-const howToSteps = [
-  'Select a 7z, tar, gz, or bz2 compressed archive from your device.',
-  'Browse the compressed file directory hierarchy.',
-  'Unpack all files or download selected items directly.',
-  'Access your extracted assets instantly without desktop tool installs.',
-];
-
-const faqs = [
-  {
-    q: 'Can this open 7z archives on Mac, iOS, or ChromeOS?',
-    a: 'Yes. It decompresses 7z and Unix archive formats natively in any modern web browser without installing 7-Zip.',
-  },
-  {
-    q: 'Are files sent over the internet?',
-    a: 'No. The entire decompression runtime executes on your local machine.',
-  },
-  {
-    q: 'Does it work with large codebases and multi-file archives?',
-    a: 'Yes. It unpacks source repositories, asset bundles, and multi-file directories seamlessly.',
-  },
-];
+import ComingSoonPage from '@/components/ComingSoonPage.astro';
 ---
 
-<PdfLandingPage
-  title="Open 7z Online — Free On-Device 7z & Tar Archive Extractor"
-  heading="Open and unpack 7z files in your browser"
-  description="Inspect and extract 7z, tar, and gzip archives without installing desktop utilities. 100% private and free."
-  mode="zip-extract"
+<ComingSoonPage
+  title="Open 7z Files Online — Not Available Yet"
+  heading="7z extraction is not available yet"
+  description="Tesserae cannot currently unpack 7z archives. The 7z format uses LZMA/LZMA2 compression that has not been ported to this project yet."
+  note="Pages that advertised a 7z opener were previously live here. Rather than accept your files and silently return them unchanged, this page now says so plainly."
+  relatedToolIds={['zip-extract', 'zip-create', 'tar-extract']}
   path="/open-7z"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['zip-extract', 'zip-create', 'tar-extract', 'gzip']}
 />

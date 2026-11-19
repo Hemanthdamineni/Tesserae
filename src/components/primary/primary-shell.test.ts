@@ -118,3 +118,30 @@ describe('primary-shell queue and capabilities', () => {
     expect(oomReported).toBe(true);
   });
 });
+
+describe('primary-shell real-tool routing', () => {
+  it('errors with a helpful message when the mode has no route', async () => {
+    const manager = new PrimaryQueueManager({ mode: 'no-such-mode' });
+    manager.addFiles([new File([new Blob(['x'])], 'a.txt')]);
+    while (manager.isProcessing) {
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    expect(manager.items[0]!.status).toBe('error');
+    expect(manager.items[0]!.message).toContain('not wired up yet');
+  });
+
+  it('runs a real registry tool for a mapped mode (passthrough zip-create)', async () => {
+    const manager = new PrimaryQueueManager({ mode: 'zip-create' });
+    const file = new File([new Blob(['hello zip'])], 'note.txt', { type: 'text/plain' });
+    manager.addFiles([file]);
+    let waited = 0;
+    while (manager.isProcessing && waited < 300) {
+      await new Promise((r) => setTimeout(r, 20));
+      waited++;
+    }
+    const item = manager.items[0]!;
+    expect(item.status).toBe('done');
+    expect(item.outputBlob).toBeDefined();
+    expect(item.outputName).toMatch(/\.zip$/);
+  });
+});

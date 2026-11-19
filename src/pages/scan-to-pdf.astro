@@ -1,36 +1,12 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
-
-const howToSteps = [
-  'Snap pictures of documents using your smartphone or laptop webcam.',
-  'Arrange captured pages in sequence and set margin or paper size (A4 / Letter).',
-  'Click Process to compile your multi-page document into a vector PDF.',
-  'Download your clean PDF scan immediately with full on-device privacy.',
-];
-
-const faqs = [
-  {
-    q: 'Can I scan multi-page receipts, invoices, and homework notes?',
-    a: 'Yes. Capture as many pages as you need and combine them into a single ordered multi-page PDF document.',
-  },
-  {
-    q: 'Are captured camera images uploaded to any remote server?',
-    a: 'Never. Camera frames are captured locally using the HTML5 MediaStream API and converted directly to PDF in memory.',
-  },
-  {
-    q: 'Does it work offline as a Progressive Web App (PWA)?',
-    a: 'Yes. Install Tesserae as a PWA on your home screen to scan documents anytime without an internet connection.',
-  },
-];
+import ComingSoonPage from '@/components/ComingSoonPage.astro';
 ---
 
-<PdfLandingPage
-  title="Scan to PDF Online — Free On-Device Camera Document Scanner"
-  heading="Scan paper documents to PDF using your camera"
-  description="Turn receipts, homework, and signed forms into clean multi-page PDFs using your camera. 100% private, free, and on-device."
-  mode="pdf-image-convert"
+<ComingSoonPage
+  title="Scan to PDF Online — Not Available Yet"
+  heading="Scan to PDF is not available yet"
+  description="Tesserae does not yet offer a camera-based document scanner with edge detection and shadow removal. Its image-to-PDF tool assembles existing photos into a PDF, but performs no scan enhancement."
+  note="Pages that advertised document scanning were previously live here. Rather than accept your files and silently return them unchanged, this page now says so plainly."
+  relatedToolIds={['pdf-image-convert', 'image-filters']}
   path="/scan-to-pdf"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['pdf-image-convert', 'pdf-ocr', 'pdf-studio', 'pdf-compress']}
 />

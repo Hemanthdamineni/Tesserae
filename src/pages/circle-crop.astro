@@ -1,36 +1,12 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
-
-const howToSteps = [
-  'Drop your avatar, profile photo, or graphic into the workspace.',
-  'Center the circular mask over your portrait or logo.',
-  'Export the round crop with transparent corners.',
-  'Download your circular avatar ready for social media or resumes.',
-];
-
-const faqs = [
-  {
-    q: 'Why use a circular crop?',
-    a: 'Circular profile pictures and avatars provide a modern aesthetic for Discord, Slack, GitHub, LinkedIn, and personal portfolios.',
-  },
-  {
-    q: 'Does it keep the area outside the circle transparent?',
-    a: 'Yes. Exported PNG files contain an alpha transparent background surrounding the circular crop boundary.',
-  },
-  {
-    q: 'Are avatar photos stored or sent anywhere?',
-    a: 'No. Avatar processing happens strictly within your browser sandbox.',
-  },
-];
+import ComingSoonPage from '@/components/ComingSoonPage.astro';
 ---
 
-<ImageLandingPage
-  title="Circle Crop Image Online — Free Round Profile Picture Cropper"
-  heading="Crop photos into circles and round avatars"
-  description="Make circular avatars and round profile pictures with transparent backgrounds on-device. 100% private and free."
-  mode="image-crop"
+<ComingSoonPage
+  title="Circle Crop Image Online — Not Available Yet"
+  heading="Circular crop is not available yet"
+  description="Tesserae's image cropper currently supports free-form and fixed-aspect rectangular crops — it does not yet export circular masks with transparent corners."
+  note="Pages that advertised a circle cropper were previously live here. Rather than accept your file and silently return it unchanged, this page now says so plainly."
+  relatedToolIds={['image-crop', 'image-resize', 'favicon-generator']}
   path="/circle-crop"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['image-crop', 'image-resize', 'background-remover', 'favicon-generator']}
 />

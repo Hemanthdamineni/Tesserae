@@ -1,0 +1,51 @@
+---
+import Layout from './Layout.astro';
+import ToolCard from './ToolCard.astro';
+
+export interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  /** Human explanation of why this page has no working tool yet. */
+  note: string;
+  /** Closest real, working tools the visitor can actually use today. */
+  relatedToolIds: string[];
+  path: string;
+}
+
+const { title, heading, description, note, relatedToolIds, path } = Astro.props;
+
+// Resolve real tools so every link on this page works and is honest.
+import { getTool } from '@/lib/registry';
+const tools = relatedToolIds
+  .map((id) => getTool(id))
+  .filter((t): t is NonNullable<ReturnType<typeof getTool>> => !!t && !t.meta.redirectTo);
+---
+
+<Layout title={title} description={description} path={path} noindex>
+  <section class="mx-auto max-w-3xl px-4 py-16">
+    <p class="text-sm font-semibold uppercase tracking-wide text-accent">Not available yet</p>
+    <h1 class="mt-2 text-3xl font-bold sm:text-4xl">{heading}</h1>
+    <p class="mt-4 text-lg text-fg-muted">{description}</p>
+    <p class="mt-3 text-fg-muted">{note}</p>
+
+    {
+      tools.length > 0 && (
+        <div class="mt-10">
+          <h2 class="text-xl font-semibold">Working tools you can use today</h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            {tools.map((t) => (
+              <ToolCard meta={t.meta} />
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <p class="mt-10 text-sm text-fg-muted">
+      Tesserae only ships pages for tools that run entirely in your browser. This page is kept so old
+      links keep working — it is marked <code>noindex</code> so search engines do not surface it as a
+      working feature.
+    </p>
+  </section>
+</Layout>

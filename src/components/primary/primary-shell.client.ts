@@ -1,4 +1,6 @@
 import { downloadZip } from '@/lib/files';
+import { resolveModeRoute } from '@/lib/mode-routes';
+import { runToolById, type RunOptions } from '@/lib/worker/client';
 
 export type JobStatus = 'queued' | 'processing' | 'done' | 'error' | 'cancelled';
 
@@ -142,12 +144,32 @@ export class PrimaryQueueManager {
       this.notify();
 
       try {
-        if (!this.processor) {
-          // Default echo processor for testing / demo
-          await new Promise((r) => setTimeout(r, 100));
-          next.outputName = `processed-${next.file.name}`;
-          next.outputBlob = next.file;
-        } else {
+        if (!this.processor && this.mode) {
+          // Real tool execution: the landing page's mode is routed to the
+          // registered tool that implements it (see src/lib/mode-routes.ts).
+          const route = resolveModeRoute(this.mode);
+          if (!route) {
+            throw new Error(
+              `This page's tool (“${this.mode}”) is not wired up yet — use the tool's workbench page instead.`,
+            );
+          }
+          const result = await runToolById<{ outputs: { filename: string; blob: Blob }[] }>(
+            route.toolId,
+            { files: [next.file], options: route.options ?? {} },
+            {
+              signal: ac.signal,
+              onProgress: (pct: number, msg?: string) => {
+                next.progress = Math.max(0, Math.min(1, pct));
+                if (msg) next.message = msg;
+                this.notify();
+              },
+            } satisfies RunOptions,
+          );
+          const first = result.outputs?.[0];
+          if (!first) throw new Error('The tool produced no output file for this input.');
+          next.outputName = first.filename || `processed-${next.file.name}`;
+          next.outputBlob = first.blob;
+        } else if (this.processor) {
           const res = await this.processor(next.file, ac.signal, (pct, msg) => {
             next.progress = pct;
             if (msg) next.message = msg;
@@ -155,6 +177,12 @@ export class PrimaryQueueManager {
           });
           next.outputName = res.filename;
           next.outputBlob = res.blob;
+        } else {
+          // No mode and no explicit processor: passthrough so the queue still
+          // demonstrates its bookkeeping (used only by unit tests).
+          await new Promise((r) => setTimeout(r, 0));
+          next.outputName = `processed-${next.file.name}`;
+          next.outputBlob = next.file;
         }
         next.status = 'done';
         next.progress = 1;

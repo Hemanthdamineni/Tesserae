@@ -1,36 +1,12 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
-
-const howToSteps = [
-  'Select a photograph with unwanted elements, objects, or people.',
-  'Brush or box the region containing the distraction.',
-  'Let the on-device inpainting and redaction algorithm remove the element.',
-  'Export the cleaned photograph with natural surrounding pixel blending.',
-];
-
-const faqs = [
-  {
-    q: 'Can I remove photobombers and unwanted strangers?',
-    a: 'Yes. Simply mark the area over the person or background distraction to conceal and blend the region.',
-  },
-  {
-    q: 'Is any photo data uploaded to cloud processing servers?',
-    a: 'Never. All brush selection, masking, and regional pixel blending happen strictly inside your browser sandbox.',
-  },
-  {
-    q: 'Does it work on complex textured backgrounds?',
-    a: 'Surrounding gradient and color analysis synthesizes smooth fills that harmonize with the adjacent visual context.',
-  },
-];
+import ComingSoonPage from '@/components/ComingSoonPage.astro';
 ---
 
-<ImageLandingPage
-  title="Remove Object from Photo Online — Free On-Device Photo Cleanup"
-  heading="Remove unwanted objects and people from photos"
-  description="Conceal and remove unwanted background distractions, power lines, and photobombers on-device. 100% private and free."
-  mode="image-blur-redact"
+<ComingSoonPage
+  title="Remove Object from Photo Online — Not Available Yet"
+  heading="Object removal is not available yet"
+  description="Tesserae does not yet offer AI object removal or inpainting. Its image-blur tool can obscure faces and details, but it cannot erase objects and fill in the background."
+  note="Pages that advertised object removal were previously live here. Rather than accept your file and silently return it unchanged, this page now says so plainly."
+  relatedToolIds={['image-blur-redact', 'background-remover', 'image-crop']}
   path="/remove-object-from-photo"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['image-blur-redact', 'background-remover', 'image-filters', 'image-crop']}
 />

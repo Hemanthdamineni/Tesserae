@@ -1,36 +1,12 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
-
-const howToSteps = [
-  'Open your device camera or upload photo captures of physical documents.',
-  'Tune page orientation, paper margins, and page ordering.',
-  'Synthesize high-fidelity PDF pages on-device with zero delay.',
-  'Export your standardized document package ready for printing or sharing.',
-];
-
-const faqs = [
-  {
-    q: 'Can I scan documents on my phone browser without installing an app from an app store?',
-    a: 'Yes. Tesserae functions as an on-device web scanner directly in Safari, Chrome, Firefox, or Edge without any app installation.',
-  },
-  {
-    q: 'Are my confidential legal documents, bank statements, or medical forms private?',
-    a: '100% private. All processing runs on your local CPU/GPU inside the browser sandbox. No file data is ever transmitted.',
-  },
-  {
-    q: 'Can I combine both camera snapshots and existing image files into one document?',
-    a: 'Yes. You can mix live camera captures with existing JPG and PNG files into a unified multi-page PDF.',
-  },
-];
+import ComingSoonPage from '@/components/ComingSoonPage.astro';
 ---
 
-<PdfLandingPage
-  title="Document Scanner Online — Free Private Web Document Scanner"
-  heading="Scan and compile multi-page documents on-device"
-  description="Digitize receipts, contracts, and notes into professional PDF documents directly in your browser. 100% private and free."
-  mode="pdf-image-convert"
+<ComingSoonPage
+  title="Document Scanner Online — Not Available Yet"
+  heading="Document scanning is not available yet"
+  description="Tesserae does not yet offer a camera-based document scanner with edge detection, perspective correction, or shadow removal. Its image-to-PDF tool assembles existing photos into a PDF without scan enhancement."
+  note="Pages that advertised document scanning were previously live here. Rather than accept your files and silently return them unchanged, this page now says so plainly."
+  relatedToolIds={['pdf-image-convert', 'image-filters']}
   path="/document-scanner"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['pdf-image-convert', 'pdf-studio', 'pdf-ocr', 'pdf-compress']}
 />

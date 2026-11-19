@@ -58,7 +58,7 @@
   --border-strong: 194 185 166;
   --text: 30 30 28;
   --text-muted: 93 88 76;
-  --text-faint: 133 126 110;
+  --text-faint: 108 101 86;
   --accent: var(--lab-accent, 99 69 44);
   --accent-strong: var(--lab-accent-strong, 77 54 34);
   --accent-soft: var(--lab-accent-soft, 227 220 208);
@@ -405,4 +405,3 @@
   border-radius: 0.375rem;
   background: rgb(var(--bg-inset));
 }
-

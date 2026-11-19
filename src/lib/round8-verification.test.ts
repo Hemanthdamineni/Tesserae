@@ -10,7 +10,10 @@ import {
   answerDocumentQuestion,
   generateDocumentQuiz,
 } from '../tools/text/local-doc-ai.core';
-import { splitTextIntoSentences, translateTextContent } from '../tools/converters/translate-documents.core';
+import {
+  splitTextIntoSentences,
+  translateTextContent,
+} from '../tools/converters/translate-documents.core';
 
 describe('Round 8 — Verification & Polish Gates', () => {
   const rootDir = path.resolve(__dirname, '../..');
@@ -24,7 +27,7 @@ describe('Round 8 — Verification & Polish Gates', () => {
     const listedPages: string[] = [];
 
     while ((match = regex.exec(todos)) !== null) {
-      const line = match[1];
+      const line = match[1] ?? '';
       const pages = line
         .split(/[,\s]+/)
         .map((p) => p.trim().replace(/^\//, '').replace(/\.$/, ''))
@@ -48,7 +51,13 @@ describe('Round 8 — Verification & Polish Gates', () => {
   it('landing-pages-audit: landing pages have unique titles, descriptions and H1s', () => {
     const pageFiles = fs
       .readdirSync(pagesDir)
-      .filter((f) => f.endsWith('.astro') && !['404.astro', 'about.astro', 'privacy.astro', 'index.astro', 'offline.astro'].includes(f));
+      .filter(
+        (f) =>
+          f.endsWith('.astro') &&
+          !['404.astro', 'about.astro', 'privacy.astro', 'index.astro', 'offline.astro'].includes(
+            f,
+          ),
+      );
     expect(pageFiles.length).toBeGreaterThanOrEqual(150);
 
     const titles = new Map<string, string>();
@@ -58,7 +67,7 @@ describe('Round 8 — Verification & Polish Gates', () => {
       const content = fs.readFileSync(path.join(pagesDir, f), 'utf-8');
       const titleMatch = content.match(/title="([^"]+)"/);
       if (titleMatch) {
-        const title = titleMatch[1];
+        const title = titleMatch[1] ?? '';
         if (titles.has(title)) {
           duplicates.push(`${f} shares title with ${titles.get(title)}: "${title}"`);
         } else {
@@ -81,10 +90,17 @@ describe('Round 8 — Verification & Polish Gates', () => {
     const t0 = performance.now();
     const epubBytes = createEpub({
       title: 'Perf Test Book',
-      creator: 'Tesserae Test Suite',
+      author: 'Tesserae Test Suite',
       chapters: [
-        { title: 'Chapter 1', content: 'First chapter contents for offline testing.\n\nAdditional text paragraph for verification.' },
-        { title: 'Chapter 2', content: 'Second chapter with additional paragraphs and text data.\n\nSecond paragraph.' },
+        {
+          title: 'Chapter 1',
+          content:
+            'First chapter contents for offline testing.\n\nAdditional text paragraph for verification.',
+        },
+        {
+          title: 'Chapter 2',
+          content: 'Second chapter with additional paragraphs and text data.\n\nSecond paragraph.',
+        },
       ],
     });
     const parsed = parseEpub(epubBytes);
@@ -97,7 +113,7 @@ describe('Round 8 — Verification & Polish Gates', () => {
     const sampleDocText = Array.from(
       { length: 20 },
       (_, i) =>
-        `# Section ${i}\nThe client-side architecture in Tesserae runs completely within local device memory. Zero telemetry or personal document content is sent across networks. This privacy-first invariant ensures fast and deterministic processing.`
+        `# Section ${i}\nThe client-side architecture in Tesserae runs completely within local device memory. Zero telemetry or personal document content is sent across networks. This privacy-first invariant ensures fast and deterministic processing.`,
     ).join('\n\n');
 
     const t1 = performance.now();
@@ -116,12 +132,12 @@ describe('Round 8 — Verification & Polish Gates', () => {
     // 3. Document Translation sentence splitting and text handling performance
     const t2 = performance.now();
     const sentences = splitTextIntoSentences(
-      'Tesserae is an offline private tool suite. It operates locally in your browser. All models run client-side.'
+      'Tesserae is an offline private tool suite. It operates locally in your browser. All models run client-side.',
     );
     const translated = await translateTextContent(
       'Tesserae is an offline private tool suite. All models run client-side.',
       'en',
-      'es'
+      'es',
     );
     const translateDuration = performance.now() - t2;
 
@@ -135,8 +151,8 @@ describe('Round 8 — Verification & Polish Gates', () => {
     expect(fs.existsSync(swPath)).toBe(true);
 
     const swContent = fs.readFileSync(swPath, 'utf-8');
-    expect(swContent).toContain("const RUNTIME = `tess-runtime-${VERSION}`");
-    expect(swContent).toContain("const PRECACHE = `tess-precache-${VERSION}`");
+    expect(swContent).toContain('const RUNTIME = `tess-runtime-${VERSION}`');
+    expect(swContent).toContain('const PRECACHE = `tess-precache-${VERSION}`');
     expect(swContent).toContain('/offline');
     expect(swContent).toContain('/tools-index.json');
 
