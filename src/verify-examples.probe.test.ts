@@ -16,7 +16,7 @@ describe('meta examples vs actual tool behavior', () => {
     for (const ex of harTool.meta.examples ?? []) {
       console.log(`\n=== HAR: ${ex.title} ===`);
       try {
-        console.log(tableShape(harTool.run({ text: ex.input, options: {} })));
+        console.log(tableShape(harTool.run({ text: ex.input ?? '', options: {} })));
       } catch (err) {
         console.log(`THREW: ${(err as Error).message}`);
       }
@@ -27,7 +27,7 @@ describe('meta examples vs actual tool behavior', () => {
     for (const ex of kmlTool.meta.examples ?? []) {
       console.log(`\n=== KML: ${ex.title} ===`);
       try {
-        console.log(tableShape(kmlTool.run({ text: ex.input, options: {} })));
+        console.log(tableShape(kmlTool.run({ text: ex.input ?? '', options: {} })));
       } catch (err) {
         console.log(`THREW: ${(err as Error).message}`);
       }

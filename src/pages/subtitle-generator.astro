@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop an audio or video file into the workspace.',
+  'Pick the Whisper model — tiny for speed, base for multilingual accuracy.',
+  'Click Process; transcription runs on your device with a timestamp for every phrase.',
+  'Download the result as SRT or VTT subtitles, or as plain text.',
+];
+
+const faqs = [
+  {
+    q: 'Which subtitle formats can I download?',
+    a: 'The output includes an SRT file, a WebVTT file and a plain-text transcript. SRT and VTT carry the timestamps; both open in video editors and players.',
+  },
+  {
+    q: 'Does subtitle generation upload my media?',
+    a: 'No. The Whisper model runs inside your browser. Only the model weights are downloaded on first use; your audio or video never leaves the device.',
+  },
+  {
+    q: 'Which languages are supported?',
+    a: 'The base model handles many languages with auto-detect. The tiny model is English-only and is the fastest option for short clips.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Subtitle Generator — SRT & VTT from Audio or Video"
+  heading="Generate subtitles from audio or video"
+  description="Transcribe speech on your device and download ready-to-use SRT or WebVTT subtitles with timestamps."
+  mode="subtitle-generator"
+  path="/subtitle-generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['speech-to-text', 'video-editor', 'audio-trim']}
+/>

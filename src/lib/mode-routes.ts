@@ -66,6 +66,7 @@ export const MODE_ROUTES: Record<string, ModeRoute> = {
   /* ------------------------------------------------------------------ images */
   'background-remover': { toolId: 'background-remover' },
   'image-crop': { toolId: 'image-crop' },
+  'image-split': { toolId: 'image-splitter' },
   'image-rotate': { toolId: 'image-rotate' },
   'image-filters': { toolId: 'image-filters' },
   'image-add-text': { toolId: 'image-add-text' },
@@ -121,6 +122,7 @@ export const MODE_ROUTES: Record<string, ModeRoute> = {
   'm4a-to-mp3': { toolId: 'audio-convert', options: { format: 'mp3' } },
   'wav-to-mp3': { toolId: 'audio-convert', options: { format: 'mp3' } },
   'speech-to-text': { toolId: 'speech-to-text' },
+  'subtitle-generator': { toolId: 'speech-to-text' },
   'text-to-speech': { toolId: 'text-to-speech' },
   'voice-recorder': { toolId: 'voice-recorder' },
   'ringtone-maker': { toolId: 'audio-trim' },

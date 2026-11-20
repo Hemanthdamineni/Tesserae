@@ -1,0 +1,36 @@
+---
+import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+
+const howToSteps = [
+  'Drop an image into the workspace.',
+  'Set how many rows and columns the grid should have — 3 × 3 is the classic Instagram layout.',
+  'Choose the output format, then click Process.',
+  'Download every tile; they are named in row-major order (r1c1, r1c2, …).',
+];
+
+const faqs = [
+  {
+    q: 'Can I split an image into an Instagram grid?',
+    a: 'Yes. Choose 3 rows and 3 columns, export PNG, and upload the nine tiles in the order they are listed. Each tile is cut 1:1 from the original with no scaling.',
+  },
+  {
+    q: 'Do the tiles lose quality?',
+    a: 'PNG and WebP tiles are lossless. JPEG re-encodes at high quality and flattens transparency onto white, so prefer PNG when you want pixel-identical tiles.',
+  },
+  {
+    q: 'Is my image uploaded anywhere?',
+    a: 'No. Decoding, splitting and encoding all happen in your browser, and the tool makes no network requests with your files.',
+  },
+];
+---
+
+<PdfLandingPage
+  title="Split Image into Grid Tiles Online — Free & Private"
+  heading="Split an image into a grid"
+  description="Cut one image into equal rows and columns for Instagram grids, carousels and puzzles. Everything runs on your device."
+  mode="image-split"
+  path="/image-splitter"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-crop', 'image-collage', 'image-resize']}
+/>

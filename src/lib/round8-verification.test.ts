@@ -22,7 +22,9 @@ describe('Round 8 — Verification & Polish Gates', () => {
 
   it('landing-pages-audit: all landing pages listed in TODOS.md exist and map to pages', () => {
     const todos = fs.readFileSync(todosPath, 'utf-8');
-    const regex = /Landing pages:\s*([^\n\r]+)/g;
+    // A landing-page list may wrap onto indented continuation lines, so capture
+    // everything up to the sentence-ending full stop rather than one line.
+    const regex = /Landing pages:\s*([\s\S]*?)\.(?=\s|$)/g;
     let match: RegExpExecArray | null;
     const listedPages: string[] = [];
 
