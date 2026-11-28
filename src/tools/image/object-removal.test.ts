@@ -174,6 +174,8 @@ describe('regionToPixels', () => {
   it('returns null for a rectangle with no overlap', () => {
     expect(regionToPixels(region(200, 0, 10, 10), 100, 100)).toBeNull();
     expect(regionToPixels(region(0, 0, 0.1, 10), 10, 10)).toBeNull();
+    expect(regionToPixels(region(-50, 0, 10, 10), 100, 100)).toBeNull();
+    expect(regionToPixels(region(0, -50, 10, 10), 100, 100)).toBeNull();
     expect(regionToPixels(region(Number.NaN, 0, 10, 10), 10, 10)).toBeNull();
   });
 });

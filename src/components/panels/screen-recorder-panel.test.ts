@@ -354,10 +354,28 @@ describe('mountScreenRecorderPanel', () => {
     expect(FakeMediaRecorder.instances).toHaveLength(1);
     expect(FakeMediaRecorder.instances[0]!.mimeType).toBe('video/webm;codecs=vp9,opus');
 
+    // Hold the hand-off open so the progress message can be observed.
+    let resolveRun!: (value: unknown) => void;
+    runToolByIdMock.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveRun = resolve;
+        }) as never,
+    );
+
     query<HTMLButtonElement>(root, '[data-stop]').click();
 
     await vi.waitFor(() => {
       expect(runToolByIdMock).toHaveBeenCalledTimes(1);
+    });
+    await vi.waitFor(() => {
+      expect(query<HTMLElement>(root, '[data-progress-msg]').textContent).toBe(
+        'Processing the recording…',
+      );
+    });
+    resolveRun({
+      outputs: [{ filename: 'screen-recording.webm', blob: new Blob(['video']) }],
+      report: { output: JSON.stringify({ headers: ['Property'], rows: [] }), render: 'table' },
     });
 
     const [toolId, payload] = runToolByIdMock.mock.calls[0]!;

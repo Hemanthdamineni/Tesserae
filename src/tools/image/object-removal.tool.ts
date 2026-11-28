@@ -131,7 +131,7 @@ export function regionToPixels(region: Region, width: number, height: number): P
   // A region that starts past the far edge, or is thinner than half a pixel,
   // has no overlap. One that merely rounds to zero pixels on a tiny image is
   // clamped to a single pixel so the defaults still work on a 2×2 source.
-  if (left >= width || top >= height) return null;
+  if (left >= width || top >= height || right <= 0 || bottom <= 0) return null;
   if ((region.w / 100) * width < 0.5 || (region.h / 100) * height < 0.5) return null;
   const x = clamp(left, 0, width - 1);
   const y = clamp(top, 0, height - 1);
