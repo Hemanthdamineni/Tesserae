@@ -25,6 +25,7 @@ changing the catalogue.
 
 ## Verification
 
-Run `npm run verify` before declaring work done. During multi-file work, run the
+Run `npm run verify` before declaring work done — it includes the catalogue
+audit (`test:audit`); use `npm run verify:fast` only while iterating. During multi-file work, run the
 targeted test file for the code you touched; do not run the full suite between
 edits.

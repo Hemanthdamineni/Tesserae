@@ -14,7 +14,8 @@ Every change is checked by the same commands a maintainer runs locally.
 | `npm run bundle:check`  | Chunk-size budget                                   |
 | `npm run test:e2e`      | Playwright smoke, workbench, privacy, a11y          |
 | `npm run test:audit`    | Playwright catalogue audit (sharded in CI)          |
-| `npm run verify`        | check, lint, format, docs, test, build, bundle, e2e |
+| `npm run verify`        | everything above, including the catalogue audit     |
+| `npm run verify:fast`   | everything except the catalogue audit (~6 min less) |
 
 ## Unit tests
 
@@ -39,6 +40,14 @@ its summary under 120 characters, valid `related` ids, and 3–5 article section
 `e2e/*.spec.ts` drives the built site with Playwright (chromium). Every tool
 page must render a working workbench; `e2e/privacy.spec.ts` fails any tool that
 declares `network: 'none'` but makes a cross-origin request.
+
+`npm run test:audit` drops a real fixture on every tool page, clicks its first
+example and asserts a result or a friendly error, so tool runtime changes need
+it. It prints `audited=… passed=… expected=… skipped=… realFailures=…`; any
+`realFailures` above zero fails the run. `verify` runs it last; `verify:fast`
+skips it while iterating. An allowlist entry is only for a tool the generic
+audit cannot drive (password, drawn region, model download), never to hide a
+failure.
 
 ## What not to test
 
