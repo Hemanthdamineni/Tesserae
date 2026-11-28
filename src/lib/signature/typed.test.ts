@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { renderTypedSignature, signatureStyle, SIGNATURE_STYLES } from './typed';
-import { decodeDataUrl, readPngInfo } from './pixels';
+import { decodeDataUrl } from '@/lib/base64';
+import { readPngInfo } from './pixels';
 import { installCanvasMock, type CanvasMockHandle } from '../../../test/signature-fakes';
 
 let mock: CanvasMockHandle;

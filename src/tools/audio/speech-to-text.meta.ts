@@ -73,7 +73,7 @@ export const meta: ToolMeta = {
     { title: 'English with the accurate base model', options: { model: 'base', language: 'en' } },
     { title: 'French audio', options: { model: 'base', language: 'fr' } },
   ],
-  related: ['audio-info', 'audio-trim', 'audio-convert'],
+  related: ['audio-trim', 'audio-convert'],
   credits: [
     {
       name: 'Whisper (OpenAI) via Xenova/whisper-tiny.en & Xenova/whisper-base',

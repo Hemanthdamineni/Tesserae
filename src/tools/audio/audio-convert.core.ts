@@ -1,15 +1,14 @@
 /**
  * Pure, dependency-light logic for the audio-convert tool.
  *
- * Everything here is testable without a browser: format selection, WAV header
- * bytes (reusing `encodeWavPCM16`), MP3 frame-size bookkeeping, the Opus
- * feature-detect, and output filename/extension mapping. Real encoding lives
- * in `audio-convert.tool.ts` (which lazily loads the MP3 encoder chunk); it is
- * deliberately not exercised in tests.
+ * Everything here is testable without a browser: format selection, MP3
+ * frame-size bookkeeping, the Opus feature-detect, and output filename /
+ * extension mapping. Real encoding lives in `audio-convert.tool.ts` (which
+ * lazily loads the MP3 encoder chunk); it is deliberately not exercised in
+ * tests.
  */
 
 import { ToolError } from '@/lib/types';
-import { encodeWavPCM16 } from '@/lib/audio';
 
 export type ConvertFormat = 'wav' | 'mp3' | 'opus';
 
@@ -58,16 +57,6 @@ export function outputMime(format: ConvertFormat): string {
  */
 export function outputFilename(name: string, format: ConvertFormat): string {
   return `${name.replace(/\.[^.]*$/, '') || 'audio'}.${outputExtension(format)}`;
-}
-
-/**
- * WAV encoding — the header and sample bytes are produced by the shared
- * `encodeWavPCM16` writer (canonical 44-byte RIFF/WAVE header, 16-bit PCM,
- * little-endian). Kept behind a named function so the header contract is
- * reused byte-for-byte by the tests and the tool alike.
- */
-export function encodeWav(channels: Float32Array[], sampleRate: number): Uint8Array {
-  return encodeWavPCM16(channels, sampleRate);
 }
 
 /** Samples consumed by a single MP3 frame in a LAME/MPEG-1 encoder. */

@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select two or more photos from your device.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Collage Maker Online — Free Photo Grid & Collage Creator"
   heading="Create beautiful photo collages and grids on-device"
   description="Arrange pictures into customizable photo grids, adjust spacing and rounded corners. 100% private, free, and runs in your browser."

@@ -1,36 +1,40 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your CSV or TSV file into the converter.',
-  'Verify delimiter, column detection, and date formatting options.',
-  'Click Convert to generate a formatted Microsoft Excel (.xlsx) workbook.',
-  'Download your ready-to-open Excel spreadsheet immediately.',
+  'The file is parsed on-device and its rows become a worksheet.',
+  'Click Convert to generate a Microsoft Excel (.xlsx) workbook.',
+  'Download the workbook — it opens in Excel, LibreOffice or Numbers.',
 ];
 
 const faqs = [
   {
-    q: 'Does it preserve numbers, dates, and special characters?',
-    a: 'Yes. Type detection accurately identifies numbers, timestamps, and UTF-8 characters without scientific notation truncation.',
+    q: 'Does it handle commas, semicolons and tabs?',
+    a: 'SheetJS detects the delimiter while parsing the file, so comma-, semicolon- and tab-separated files all convert. There are no delimiter or date-format controls.',
+  },
+  {
+    q: 'Are numbers and dates preserved?',
+    a: 'Values are written as they were parsed from the file. Dates keep the values stored in the source rather than being reformatted.',
   },
   {
     q: 'Is there a file size limit?',
-    a: 'No artificial limit. Because conversion runs locally with WebAssembly and SheetJS, it handles large tables up to your device memory limits.',
-  },
-  {
-    q: 'Is my data secure?',
-    a: '100% private. Files never leave your local machine.',
+    a: 'There is no fixed limit. Conversion runs in a background worker, so very large tables are bounded by your device’s memory.',
   },
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Convert CSV to Excel Online — Fast, Free & Private"
   heading="Convert CSV and TSV tables to Microsoft Excel spreadsheets"
-  description="Turn delimiter-separated CSV files into standard Excel (.xlsx) workbooks instantly on-device. Zero upload, 100% private."
+  description="Drop a CSV or TSV file and save it as a standard Excel (.xlsx) workbook on-device. Conversion runs in a background worker; nothing is uploaded."
   mode="spreadsheet-viewer"
   path="/csv-to-excel"
+  accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain"
+  shellTitle="CSV → XLSX"
+  shellDescription="Drop CSV or TSV files below to save each as an Excel workbook on-device."
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['spreadsheet-viewer', 'csv-to-json', 'csv-dedupe', 'diff-text']}
+  relatedHeading="Related data tools"
 />

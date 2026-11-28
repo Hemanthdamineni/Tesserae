@@ -9,7 +9,7 @@
  * origin dependency. No request ever leaves the site.
  */
 import type { FileRunResult } from '@/lib/types';
-import { createDropZone, downloadBlob, validateFileSelection } from '@/lib/files';
+import { createDropZone, validateFileSelection } from '@/lib/files';
 import { escapeHtml, formatBytes } from '@/lib/format';
 import { SIGNATURE_CHANGE_EVENT, type SignatureAsset } from '@/lib/signature/types';
 import {
@@ -20,7 +20,7 @@ import {
   type DisplayRect,
 } from '@/tools/pdf/pdf-sign.core';
 import { runToolById } from '@/lib/worker/client';
-import { clearError, showError } from './shared';
+import { clearError, createRun, renderFileOutputs, showError } from './shared';
 
 type PdfJsModule = typeof import('pdfjs-dist');
 type PdfDocument = Awaited<ReturnType<PdfJsModule['getDocument']>['promise']>;
@@ -116,8 +116,6 @@ export function mountSignatureWorkbench(root: HTMLElement): void {
   /** CSS pixels per point. */
   let scale = 1;
   let pdfDoc: PdfDocument | null = null;
-  let controller: AbortController | null = null;
-  let runGeneration = 0;
 
   /* ---------------------------------------------------------------------- */
   /*  Placement helpers                                                      */
@@ -406,102 +404,49 @@ export function mountSignatureWorkbench(root: HTMLElement): void {
   /*  Run                                                                    */
   /* ---------------------------------------------------------------------- */
 
-  async function run(): Promise<void> {
+  function renderOutputs(result: FileRunResult): void {
+    resultWrap.hidden = false;
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'plain',
+    });
+  }
+
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
+        toolId,
+        {
+          files: [file!],
+          options: {
+            page: pageNumber,
+            x: Math.round(placement!.x * 100) / 100,
+            y: Math.round(placement!.y * 100) / 100,
+            width: Math.round(placement!.width * 100) / 100,
+            signature: asset!.dataUrl,
+          },
+        },
+        { signal, onProgress },
+      ),
+    onResult: renderOutputs,
+    failureMessage: 'Signing failed',
+  });
+
+  function run(): void {
     if (!file) return;
     if (!asset || !placement) {
       showError(errorBox, 'Create a signature first — draw it, type it or upload one.');
       return;
     }
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    runBtn.disabled = true;
-    cancelBtn.hidden = false;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Working…';
-    resultWrap.hidden = true;
-
-    try {
-      const result = await runToolById<FileRunResult>(
-        toolId,
-        {
-          files: [file],
-          options: {
-            page: pageNumber,
-            x: Math.round(placement.x * 100) / 100,
-            y: Math.round(placement.y * 100) / 100,
-            width: Math.round(placement.width * 100) / 100,
-            signature: asset.dataUrl,
-          },
-        },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${pct}%`;
-            progressMsg.textContent = message ? `${message} — ${pct}%` : `${pct}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      progressBar.style.width = '100%';
-      progressMsg.textContent = 'Done';
-      renderOutputs(result);
-    } catch (error) {
-      if (generation !== runGeneration) return;
-      const err = error as Error & { hint?: string };
-      if (err.name !== 'AbortError') showError(errorBox, err.message || 'Signing failed', err.hint);
-      else progressMsg.textContent = 'Cancelled';
-    } finally {
-      if (generation === runGeneration) {
-        runBtn.disabled = false;
-        cancelBtn.hidden = true;
-        controller = null;
-      }
-    }
+    void runner.run();
   }
 
-  function renderOutputs(result: FileRunResult): void {
-    resultWrap.hidden = false;
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-      const name = document.createElement('span');
-      name.className = 'truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const download = document.createElement('button');
-      download.type = 'button';
-      download.className = 'btn btn-subtle btn-sm shrink-0';
-      download.textContent = 'Save';
-      download.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      li.append(name, download);
-      outputsEl.append(li);
-    }
-    notesEl.innerHTML = '';
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.append(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.append(li);
-    }
-  }
-
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', () => runner.abort());
   resetBtn.addEventListener('click', () => {
-    runGeneration += 1;
-    controller?.abort();
-    controller = null;
+    runner.invalidate();
     void setFile(null);
     progressWrap.hidden = true;
     outputsEl.innerHTML = '';
@@ -513,8 +458,7 @@ export function mountSignatureWorkbench(root: HTMLElement): void {
   window.addEventListener(
     'beforeunload',
     () => {
-      controller?.abort();
-      runGeneration += 1;
+      runner.invalidate();
       dz.destroy();
       void pdfDoc?.destroy().catch(() => undefined);
     },

@@ -1,12 +1,6 @@
-import {
-  PDFDocument,
-  StandardFonts,
-  rgb,
-  type PDFPage,
-  type PDFFont,
-  type RGB,
-} from 'pdf-lib';
+import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from 'pdf-lib';
 import { ToolError } from '@/lib/types';
+import { base64ToBytes } from '@/lib/base64';
 
 export interface BaseEditAction {
   page: number; // 1-based page number
@@ -75,13 +69,15 @@ export interface ShapeEditAction extends BaseEditAction {
 
 export interface FormFieldEditAction extends BaseEditAction {
   type: 'field';
-  fieldType: 'text' | 'checkbox' | 'date';
+  fieldType: 'text' | 'checkbox' | 'date' | 'radio' | 'dropdown';
   name: string;
   x: number;
   y: number;
   width: number;
   height: number;
   defaultValue?: string | boolean;
+  /** Choices for radio groups and dropdowns. Required for those field types. */
+  options?: string[];
 }
 
 export interface SignEditAction extends BaseEditAction {
@@ -145,12 +141,26 @@ function parseDataUrlBytes(dataUrl: string): { bytes: Uint8Array; isPng: boolean
     if (/image\/(jpeg|jpg)/i.test(header)) isPng = false;
     base64 = dataUrl.substring(commaIdx + 1);
   }
-  const binary = atob(base64.trim());
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
+  return { bytes: base64ToBytes(base64.trim()), isPng };
+}
+
+/**
+ * Normalize the `options` array for radio groups and dropdowns: trimmed,
+ * non-empty, de-duplicated. Throws a ToolError that tells the author what to
+ * fix when the action has no usable choices.
+ */
+function requireChoices(action: FormFieldEditAction): string[] {
+  const choices = (action.options ?? [])
+    .map((option) => String(option).trim())
+    .filter(Boolean)
+    .filter((option, index, all) => all.indexOf(option) === index);
+  if (choices.length === 0) {
+    throw new ToolError(
+      `The ${action.fieldType} field “${action.name}” needs at least one choice.`,
+      'Add an "options" array with the choice labels to the action.',
+    );
   }
-  return { bytes, isPng };
+  return choices;
 }
 
 export async function applyEditorPlan(doc: PDFDocument, plan: EditorPlan): Promise<PDFDocument> {
@@ -320,6 +330,35 @@ export async function applyEditorPlan(doc: PDFDocument, plan: EditorPlan): Promi
           });
           if (action.defaultValue === true) {
             cb.check();
+          }
+        } else if (action.fieldType === 'radio') {
+          const choices = requireChoices(action);
+          const group = form.createRadioGroup(action.name);
+          // Lay the options out in one row across the action's rectangle.
+          const cellWidth = action.width / choices.length;
+          choices.forEach((choice, index) => {
+            group.addOptionToPage(choice, page, {
+              x: action.x + index * cellWidth,
+              y: fieldY,
+              width: cellWidth,
+              height: action.height,
+            });
+          });
+          if (typeof action.defaultValue === 'string' && choices.includes(action.defaultValue)) {
+            group.select(action.defaultValue);
+          }
+        } else if (action.fieldType === 'dropdown') {
+          const choices = requireChoices(action);
+          const dropdown = form.createDropdown(action.name);
+          dropdown.setOptions(choices);
+          dropdown.addToPage(page, {
+            x: action.x,
+            y: fieldY,
+            width: action.width,
+            height: action.height,
+          });
+          if (typeof action.defaultValue === 'string' && choices.includes(action.defaultValue)) {
+            dropdown.select(action.defaultValue);
           }
         } else {
           // text or date field

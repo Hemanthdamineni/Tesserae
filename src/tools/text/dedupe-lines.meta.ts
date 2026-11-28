@@ -36,6 +36,6 @@ export const meta: ToolMeta = {
       options: { keep: 'last', ignoreCase: true },
     },
   ],
-  related: ['sort-lines', 'whitespace-visualizer', 'word-frequency'],
+  related: ['sort-lines'],
   status: 'stable',
 };

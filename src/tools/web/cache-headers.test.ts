@@ -1,16 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { TextToolModule } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import tool from './cache-headers.tool';
 import { meta } from './cache-headers.meta';
-import { getTool, redirectTarget, VISIBLE_TOOLS, SEARCH_INDEX } from '@/lib/registry';
-import cacheControlTool from './cache-control.tool';
-import cdnCacheControlTool from './cdn-cache-control.tool';
-import surrogateControlTool from './surrogate-control.tool';
-import expiresTool from './expires-header.tool';
-import ageTool from './age-header.tool';
-import cacheStatusTool from './cache-status.tool';
-import varyTool from './vary-header.tool';
+import { getTool } from '@/lib/registry';
 
 type Result = {
   output: string;
@@ -20,8 +12,6 @@ type Result = {
 };
 type Options = Record<string, string | number | boolean>;
 const run = (text: string, options: Options = {}) => tool.run({ text, options }) as Result;
-const runTool = (mod: TextToolModule, text: string, options: Options = {}) =>
-  mod.run({ text, options }) as Result;
 const rows = (result: Result) => JSON.parse(result.output).rows as string[][];
 const DATE = 'Wed, 21 Oct 2030 07:28:00 GMT';
 
@@ -237,69 +227,6 @@ describe('cache-headers — malformed input raises ToolError', () => {
   });
 });
 
-describe('cache-headers — legacy ids delegate with unchanged behaviour', () => {
-  it('cache-control delegation', () => {
-    const result = runTool(cacheControlTool, '', {
-      mode: 'build',
-      visibility: 'public',
-      maxAge: 31536000,
-      immutable: true,
-      staleWhileRevalidate: 60,
-    });
-    expect(result.output).toBe('public, max-age=31536000, immutable, stale-while-revalidate=60');
-    expect(result.filename).toBe('cache-control.txt');
-    expect(cacheControlTool.meta.id).toBe('cache-control');
-  });
-
-  it('cdn-cache-control delegation', () => {
-    const result = runTool(cdnCacheControlTool, '', {
-      mode: 'build',
-      directives: 'max-age=3600, stale-while-revalidate=60',
-    });
-    expect(result.output).toBe('max-age=3600, stale-while-revalidate=60');
-    expect(result.filename).toBe('cdn-cache-control.txt');
-  });
-
-  it('surrogate-control delegation', () => {
-    const result = runTool(surrogateControlTool, '', {
-      mode: 'build',
-      directives: 'max-age=3600, content="ESI/1.0"',
-    });
-    expect(result.output).toBe('max-age=3600, content="ESI/1.0"');
-    expect(result.filename).toBe('surrogate-control.txt');
-  });
-
-  it('expires-header delegation', () => {
-    const result = runTool(expiresTool, '', { mode: 'build', date: DATE });
-    expect(result.output).toBe(DATE);
-    expect(result.filename).toBe('expires.txt');
-  });
-
-  it('age-header delegation', () => {
-    const result = runTool(ageTool, '', { mode: 'build', seconds: '120' });
-    expect(result.output).toBe('Age: 120');
-    expect(result.filename).toBe('age-header.txt');
-  });
-
-  it('cache-status delegation', () => {
-    const result = runTool(cacheStatusTool, '', {
-      mode: 'build',
-      cc: 'CDN',
-      hit: 'hit',
-      ttl: '60',
-      fwd: '',
-    });
-    expect(result.output).toBe('CDN; hit; ttl=60');
-    expect(result.filename).toBe('cache-status.txt');
-  });
-
-  it('vary-header delegation', () => {
-    const result = runTool(varyTool, '', { mode: 'build', fields: 'Accept-Encoding, Origin' });
-    expect(result.output).toBe('accept-encoding, origin');
-    expect(result.filename).toBe('vary.txt');
-  });
-});
-
 describe('cache-headers — Unicode and token edges', () => {
   it('rejects non-ASCII directive names but keeps Unicode inside quoted values', () => {
     const bad = run('max-âge=60', { header: 'cache-control' });
@@ -368,17 +295,7 @@ describe('cache-headers — published examples', () => {
   });
 });
 
-describe('cache-headers — alias wiring for the seven merged ids', () => {
-  const legacyIds = [
-    'cache-control',
-    'cdn-cache-control',
-    'surrogate-control',
-    'expires-header',
-    'age-header',
-    'cache-status',
-    'vary-header',
-  ];
-
+describe('cache-headers — consolidation target', () => {
   it('exposes cache-headers as the visible, beta replacement', () => {
     const target = getTool('cache-headers');
     expect(target).toBeTruthy();
@@ -387,26 +304,5 @@ describe('cache-headers — alias wiring for the seven merged ids', () => {
     expect(target?.meta.category).toBe('web');
     expect(target?.meta.status).toBe('beta');
     expect(target?.meta.input).toBe('text');
-  });
-
-  it('keeps every legacy cache id routable as a hidden one-hop redirect', () => {
-    for (const id of legacyIds) {
-      const legacy = getTool(id);
-      expect(legacy, `${id} should still resolve`).toBeTruthy();
-      expect(legacy?.meta.hidden, `${id} must be hidden`).toBe(true);
-      expect(legacy?.meta.redirectTo, `${id} must redirect`).toBe('cache-headers');
-      const target = redirectTarget(legacy!.meta);
-      expect(target?.meta.id, `${id} must resolve its target`).toBe('cache-headers');
-      expect(target?.meta.redirectTo, `${id} must not chain`).toBeUndefined();
-    }
-  });
-
-  it('drops the merged ids from listings, search and the sitemap-facing index', () => {
-    for (const id of legacyIds) {
-      expect(VISIBLE_TOOLS.some((t) => t.meta.id === id)).toBe(false);
-      expect(SEARCH_INDEX.some((entry) => entry.id === id)).toBe(false);
-    }
-    expect(VISIBLE_TOOLS.some((t) => t.meta.id === 'cache-headers')).toBe(true);
-    expect(SEARCH_INDEX.some((entry) => entry.id === 'cache-headers')).toBe(true);
   });
 });

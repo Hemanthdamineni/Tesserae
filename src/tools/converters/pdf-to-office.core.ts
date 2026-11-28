@@ -117,7 +117,11 @@ export async function extractPdfLayout(buffer: Uint8Array): Promise<ExtractedPag
       // Sort parts horizontally and combine
       for (const line of lines) {
         line.parts.sort((a, b) => a.x - b.x);
-        line.text = line.parts.map((p) => p.str).join(' ').replace(/\s{2,}/g, ' ').trim();
+        line.text = line.parts
+          .map((p) => p.str)
+          .join(' ')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
       }
 
       // Classify lines into headings, paragraphs, and tables
@@ -130,7 +134,8 @@ export async function extractPdfLayout(buffer: Uint8Array): Promise<ExtractedPag
 
         // Check if line looks like a tabular row (multiple spaced columns or tabs)
         const parts = line.parts;
-        const isTableLine = parts.length >= 2 && parts.some((p, idx) => idx > 0 && p.x - (parts[idx - 1]!.x) > 50);
+        const isTableLine =
+          parts.length >= 2 && parts.some((p, idx) => idx > 0 && p.x - parts[idx - 1]!.x > 50);
 
         if (isTableLine) {
           const cells = parts.map((p) => p.str.trim()).filter(Boolean);
@@ -198,7 +203,10 @@ export async function extractPdfLayout(buffer: Uint8Array): Promise<ExtractedPag
   }
 
   if (pages.length === 0) {
-    throw new ToolError('Unable to extract content from PDF.', 'Please verify the PDF is valid and not encrypted.');
+    throw new ToolError(
+      'Unable to extract content from PDF.',
+      'Please verify the PDF is valid and not encrypted.',
+    );
   }
 
   return pages;
@@ -235,7 +243,8 @@ export function generateDocx(pages: ExtractedPage[], options?: PdfToOfficeOption
       } else if (block.type === 'paragraph') {
         bodyXml += `<w:p><w:r><w:t>${escapeXml(block.text || '')}</w:t></w:r></w:p>`;
       } else if (block.type === 'table' && block.table && options?.tableDetection !== false) {
-        bodyXml += '<w:tbl><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="E0E0E0"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="E0E0E0"/></w:tblBorders></w:tblPr>';
+        bodyXml +=
+          '<w:tbl><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="E0E0E0"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="E0E0E0"/></w:tblBorders></w:tblPr>';
         for (const row of block.table) {
           bodyXml += '<w:tr>';
           for (const cell of row) {
@@ -518,7 +527,8 @@ export function generateHtml(pages: ExtractedPage[], options?: PdfToOfficeOption
 
     bodyHtml += '</section>\n';
     if (i < pages.length - 1 && options?.pageBreaks !== false) {
-      bodyHtml += '<div class="page-break" style="page-break-after: always; margin: 2rem 0; border-top: 1px dashed #ccc;"></div>\n';
+      bodyHtml +=
+        '<div class="page-break" style="page-break-after: always; margin: 2rem 0; border-top: 1px dashed #ccc;"></div>\n';
     }
   }
 

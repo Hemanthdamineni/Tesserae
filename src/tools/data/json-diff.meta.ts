@@ -52,6 +52,6 @@ export const meta: ToolMeta = {
       options: { second: '{ "tags": ["c", "b", "a"] }', ignoreArrayOrder: true },
     },
   ],
-  related: ['json-format', 'json-to-yaml', 'querystring', 'ndjson'],
+  related: ['json-format'],
   status: 'stable',
 };

@@ -55,6 +55,6 @@ export const meta: ToolMeta = {
     },
     { title: 'Check a config file', input: '{"port":8080}', options: { operation: 'validate' } },
   ],
-  related: ['json-diff', 'ndjson'],
+  related: ['json-diff'],
   status: 'stable',
 };

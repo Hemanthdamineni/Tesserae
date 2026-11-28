@@ -119,8 +119,8 @@ export function getFeaturedTools(limit = 12): RegisteredTool[] {
   const tagged = PRIMARY_TOOLS;
   if (tagged.length >= 8) return tagged.slice(0, limit);
   const fallbacks = [
-    'pdf-merge',
-    'pdf-split',
+    'pdf-studio',
+    'image-studio-batch',
     'image-resize',
     'qr-code',
     'base64',

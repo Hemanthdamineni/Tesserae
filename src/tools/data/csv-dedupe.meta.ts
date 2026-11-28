@@ -61,6 +61,6 @@ export const meta: ToolMeta = {
       input: 'sku,color\nA-1,red\nB-2,blue\nA-1,green\nC-3,red\nB-2,blue',
     },
   ],
-  related: ['csv-diff', 'csv-sanitize', 'csv-profiler', 'dedupe-lines'],
+  related: ['csv-diff', 'dedupe-lines'],
   status: 'stable',
 };

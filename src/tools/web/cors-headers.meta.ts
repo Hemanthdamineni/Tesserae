@@ -114,6 +114,6 @@ export const meta: ToolMeta = {
     },
     { title: 'Analyze a wildcard grant', input: '*' },
   ],
-  related: ['security-headers', 'http-header-analyzer', 'cross-origin-resource-policy'],
+  related: ['http-header-analyzer'],
   status: 'beta',
 };

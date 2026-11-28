@@ -49,6 +49,6 @@ export const meta: ToolMeta = {
     { title: 'user_id → camelCase', input: 'user_id_value', options: { target: 'camel' } },
     { title: 'MyComponent → kebab', input: 'MyHTTPComponent', options: { target: 'kebab' } },
   ],
-  related: ['slugify', 'text-stats', 'whitespace-visualizer'],
+  related: ['slugify'],
   status: 'stable',
 };

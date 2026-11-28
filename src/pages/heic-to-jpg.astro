@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select your Apple iPhone HEIC or HEIF photos.',
@@ -20,7 +20,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="HEIC to JPG Converter Online — Fast & Free"
   heading="Convert Apple HEIC photos to JPG"
   description="Easily convert iPhone HEIC/HEIF photos to high quality JPGs entirely in your browser without cloud uploads."
@@ -28,5 +33,5 @@ const faqs = [
   path="/heic-to-jpg"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['heic-to-jpg', 'image-convert', 'image-compress']}
+  relatedToolIds={['image-studio-batch', 'image-convert']}
 />

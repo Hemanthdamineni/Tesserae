@@ -24,7 +24,9 @@ describe('pdf-to-office tool module', () => {
 
     expect(result.outputs).toHaveLength(1);
     expect(result.outputs[0]?.filename).toBe('test-doc.docx');
-    expect(result.outputs[0]?.blob.type).toBe('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    expect(result.outputs[0]?.blob.type).toBe(
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    );
     expect(result.outputs[0]?.blob.size).toBeGreaterThan(500);
     expect(result.stats?.filesConverted).toBe(1);
     expect(progress.at(-1)).toBe(1);

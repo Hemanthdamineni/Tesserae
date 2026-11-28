@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your Apple M4A (.m4a) voice memo or music file into the workspace.',
@@ -23,7 +23,10 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
   title="M4A to MP3 Converter — Free Online Apple Audio to MP3"
   heading="Convert Apple M4A audio to MP3"
   description="Convert Apple Voice Memos and M4A audio recordings to universal MP3 format directly on your computer. Private, fast, and free."

@@ -8,7 +8,7 @@ import {
   createCanvas,
   encodeCanvas,
   throwIfAborted,
-} from './image-batch';
+} from '@/lib/image';
 import { assertSafeSvg, normalizeSvgSize } from './svg-safety';
 import { meta } from './svg-to-png.meta';
 

@@ -12,16 +12,18 @@ npm run dev
 
 ## Adding a tool
 
-See [docs/ADDING-A-TOOL.md](docs/ADDING-A-TOOL.md). Three files, no wiring.
+See [docs/ADDING-A-TOOL.md](docs/ADDING-A-TOOL.md) and [docs/TOOL-POLICY.md](docs/TOOL-POLICY.md). The catalogue is a fixed budget: new tools need a proposal in `docs/tool-proposals/` and a `src/lib/tool-budget.json` entry.
 
 ## Before you open a PR
 
 ```bash
-npm run verify   # astro check + eslint + vitest + build — all must pass
+npm run verify   # check + lint + format + docs + unit + build + bundle + e2e
 ```
 
 - New runtime dependency? Explain why in the PR, confirm the licence is
-  permissive (MIT / ISC / BSD / Apache-2.0), and add it to `NOTICE`.
+  permissive (MIT / ISC / BSD / Apache-2.0), and add a row to the dependency
+  table in `THIRD_PARTY.md`. Model weights need a row there and an entry in
+  `src/lib/ml/licenses.ts`.
 - No network calls from a tool. If one is unavoidable it must be opt-in,
   declared in `meta.privacy.network`, and added to the e2e allow-list with a
   comment.

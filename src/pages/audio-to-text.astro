@@ -1,5 +1,5 @@
 ---
-import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload an MP3, WAV, M4A, AAC, OGG, or FLAC audio file.',
@@ -24,7 +24,11 @@ const faqs = [
 ];
 ---
 
-<AudioLandingPage
+<LandingPage
+  accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac"
+  shellTitle="Audio Studio Workspace"
+  shellDescription="Drop your audio tracks below to edit, join, trim, and enhance directly on your device."
+  relatedHeading="Related audio tools"
   title="Audio to Text Converter — Free On-Device Audio Transcriber"
   heading="Convert audio recordings to text instantly"
   description="Accurate speech-to-text transcription for interviews, voice memos, and meetings. Private, free, and on-device."

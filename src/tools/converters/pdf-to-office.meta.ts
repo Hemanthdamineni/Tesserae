@@ -4,12 +4,25 @@ import { fflateCredit, pdfjsCredit, pdfLibCredit, xlsxCredit } from './credits';
 export const meta: ToolMeta = {
   id: 'pdf-to-office',
   name: 'PDF to Office Converter',
-  summary: 'Convert PDF documents into editable Word DOCX, Excel XLSX, PowerPoint PPTX, Markdown, HTML, and plain text.',
+  summary:
+    'Convert PDF documents into editable Word DOCX, Excel XLSX, PowerPoint PPTX, Markdown, HTML, and plain text.',
   description: `Convert PDF documents into editable office formats completely on-device.
 
 Exports to Microsoft Word (.docx), Excel spreadsheets (.xlsx), PowerPoint presentations (.pptx), Markdown (.md), HTML (.html), and plain text (.txt) without uploading files to any external server.`,
   category: 'converters',
-  keywords: ['pdf', 'word', 'docx', 'excel', 'xlsx', 'powerpoint', 'pptx', 'markdown', 'html', 'office', 'converter'],
+  keywords: [
+    'pdf',
+    'word',
+    'docx',
+    'excel',
+    'xlsx',
+    'powerpoint',
+    'pptx',
+    'markdown',
+    'html',
+    'office',
+    'converter',
+  ],
   primary: true,
   input: 'file',
   accept: '.pdf,application/pdf',
@@ -50,7 +63,7 @@ Exports to Microsoft Word (.docx), Excel spreadsheets (.xlsx), PowerPoint presen
     network: 'none',
     offline: true,
   },
-  related: ['pdf-extract-text', 'pdf-studio', 'pdf-compress', 'docx-to-markdown'],
+  related: ['pdf-extract-text', 'pdf-studio', 'pdf-compress'],
   examples: [
     {
       title: 'Convert PDF report to editable Word document',

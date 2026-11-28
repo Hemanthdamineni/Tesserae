@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { encodeWavPCM16, wavDataUri } from './audio';
+import { encodeWavPCM16, wavBlob, wavDataUri } from './audio';
 
 describe('encodeWavPCM16', () => {
   it('produces the canonical 44-byte header for a 1-sample mono file', () => {
@@ -49,6 +49,15 @@ describe('encodeWavPCM16', () => {
 
   it('rejects a non-positive sample rate', () => {
     expect(() => encodeWavPCM16([Float32Array.of(0)], 0)).toThrow(/samplerate/i);
+  });
+});
+
+describe('wavBlob', () => {
+  it('wraps the PCM16 bytes in an audio/wav blob', () => {
+    const ch = new Float32Array([0, 0.25, -0.25, 0]);
+    const blob = wavBlob([ch], 44100);
+    expect(blob.type).toBe('audio/wav');
+    expect(blob.size).toBe(44 + ch.length * 2);
   });
 });
 

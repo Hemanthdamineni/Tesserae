@@ -1,17 +1,20 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
+import { OCR_LANGUAGES } from '@/tools/image/ocr-languages';
+
+const languageList = OCR_LANGUAGES.map((language) => language.label).join(', ');
 
 const howToSteps = [
   'Drop your scanned or image-based PDF into the workspace.',
-  'Select the primary document language (English, Hindi, and 100+ global languages).',
+  `Select the primary document language — ${languageList}.`,
   'Click Process to scan each page with Tesseract OCR and inject an invisible searchable text layer.',
-  'Download your searchable PDF with full copy-paste and text search capabilities.',
+  'Download your searchable PDF. Copy and search work for Latin-script text; Chinese, Hindi and Cyrillic words are left out of the layer.',
 ];
 
 const faqs = [
   {
     q: 'What is a searchable PDF?',
-    a: 'A searchable PDF retains the exact visual look of your original scanned document while adding an invisible, selectable text layer behind the page image, allowing Ctrl+F searching and text copying.',
+    a: 'A searchable PDF retains the exact visual look of your original scanned document while adding an invisible, selectable text layer behind the page image, allowing Ctrl+F searching and text copying. The built-in PDF font is Latin-only, so words in Chinese, Hindi or Cyrillic are recognised on the page but skipped from that layer.',
   },
   {
     q: 'Are confidential legal contracts or bank statements uploaded to a cloud server?',
@@ -24,7 +27,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="OCR PDF Online — Make Scanned PDFs Searchable Free"
   heading="Make scanned PDF documents searchable on-device"
   description="Convert scanned and image-only PDFs into searchable, selectable documents with embedded text layers. 100% private and free."

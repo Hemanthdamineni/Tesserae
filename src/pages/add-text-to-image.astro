@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload your picture, banner, or screenshot into the tool.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Add Text to Image Online — Free Photo Caption & Label Tool"
   heading="Add text, captions, and titles to pictures"
   description="Overlay beautiful typography, captions, and labels onto photos on-device. 100% private, free, and fast."

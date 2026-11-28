@@ -1,6 +1,7 @@
 import type { TextToolModule, TextRunInput, TextRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
+import { bytesToBase64, bytesToBase64Url } from '@/lib/base64';
 import { meta } from './hash.meta';
 
 const SUBTLE: Record<string, string> = {
@@ -88,12 +89,6 @@ function toHex(bytes: Uint8Array): string {
   return s;
 }
 
-function toBase64(bytes: Uint8Array): string {
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]!);
-  return btoa(bin);
-}
-
 async function shaDigest(name: string, data: BufferSource): Promise<Uint8Array> {
   if (!crypto?.subtle) throw new ToolError('Web Crypto is not available in this environment.');
   const buf = await crypto.subtle.digest(name, data);
@@ -119,9 +114,9 @@ async function run(input: TextRunInput): Promise<TextRunResult> {
   const encoding = String(o.output);
   let out: string;
   if (encoding === 'base64') {
-    out = toBase64(bytes);
+    out = bytesToBase64(bytes);
   } else if (encoding === 'base64url') {
-    out = toBase64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    out = bytesToBase64Url(bytes);
   } else {
     out = toHex(bytes);
     if (o.uppercase) out = out.toUpperCase();

@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload your WebP files.',
@@ -16,7 +16,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="WebP to JPG Converter Online — Free & Fast"
   heading="Convert WebP images to JPG"
   description="Easily convert modern WebP images to universally compatible JPG format right in your browser."
@@ -24,5 +29,5 @@ const faqs = [
   path="/webp-to-jpg"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-convert', 'image-compress', 'image-resize']}
+  relatedToolIds={['image-convert', 'image-studio-batch', 'image-resize']}
 />

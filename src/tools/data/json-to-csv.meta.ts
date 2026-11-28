@@ -62,6 +62,6 @@ export const meta: ToolMeta = {
       options: { delimiter: 'semicolon', header: false },
     },
   ],
-  related: ['csv-to-json', 'json-to-yaml', 'yaml-to-json'],
+  related: ['csv-to-json'],
   status: 'stable',
 };

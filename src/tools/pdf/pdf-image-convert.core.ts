@@ -17,7 +17,6 @@
  */
 import { PDFDocument } from 'pdf-lib';
 import { ToolError } from '@/lib/types';
-import { parseRange } from './pdf-studio.core';
 
 export interface ImageInputItem {
   name: string;
@@ -194,5 +193,3 @@ export async function convertImagesToPdf(
 
   return doc;
 }
-
-export { parseRange };

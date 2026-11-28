@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select the PDF you wish to print multiple pages per sheet.',
@@ -20,7 +20,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="N-Up PDF Pages — 2-Up & 4-Up Multiple Pages Per Sheet"
   heading="Combine multiple PDF pages per sheet (N-Up)"
   description="Fit 2 or 4 pages onto a single sheet of paper. Create handout grids and multi-page layouts locally."
@@ -28,5 +28,5 @@ const faqs = [
   path="/n-up-pdf"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['pdf-booklet', 'pdf-organize', 'pdf-merge']}
+  relatedToolIds={['pdf-booklet', 'pdf-organize', 'pdf-studio']}
 />

@@ -10,16 +10,8 @@
  */
 export type { SignatureAsset, SignatureMode, SignatureStyle } from './types';
 export { SIGNATURE_CHANGE_EVENT } from './types';
-export {
-  bytesToDataUrl,
-  decodeDataUrl,
-  isPngBytes,
-  readPngInfo,
-  trimAlpha,
-  type DecodedDataUrl,
-  type PixelRect,
-  type PngInfo,
-} from './pixels';
+export { bytesToDataUrl, decodeDataUrl, type DecodedDataUrl } from '@/lib/base64';
+export { isPngBytes, readPngInfo, trimAlpha, type PixelRect, type PngInfo } from './pixels';
 export { cropToInk, fitWithin, get2d, type InkBox } from './canvas';
 export { createSignaturePad, PAD_HEIGHT, PAD_WIDTH, type SignaturePad } from './draw';
 export {

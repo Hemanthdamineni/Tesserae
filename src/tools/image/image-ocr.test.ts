@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ToolError } from '@/lib/types';
 import { meta } from './image-ocr.meta';
@@ -126,6 +126,14 @@ describe('meta', () => {
     expect(language.choices.map((c) => c.value)).toEqual([...OCR_LANGUAGE_CODES]);
     expect(language.default).toBe(DEFAULT_OCR_LANGUAGE);
     expect(language.choices.every((c) => c.label.trim().length > 0)).toBe(true);
+  });
+
+  it('advertises no language or count that is not vendored', () => {
+    for (const page of ['image-to-text.astro', 'ocr-pdf.astro', 'extract-text-from-image.astro']) {
+      const source = readFileSync(join(process.cwd(), 'src', 'pages', page), 'utf8');
+      expect(source).not.toMatch(/100\s*\+|over 100/i);
+      expect(source).not.toMatch(/japanese|korean|arabic/i);
+    }
   });
 
   it('offers the text layouts with a Tesseract page segmentation mode each', () => {

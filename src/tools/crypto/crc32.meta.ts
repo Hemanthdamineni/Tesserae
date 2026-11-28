@@ -60,6 +60,6 @@ export const meta: ToolMeta = {
       options: { variant: 'adler32', output: 'decimal' },
     },
   ],
-  related: ['hash', 'hmac', 'file-hash'],
+  related: ['hash', 'hmac'],
   status: 'stable',
 };

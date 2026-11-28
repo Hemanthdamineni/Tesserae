@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select a screenshot, document scan, or photo from your computer.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Blur Image Online — Free Photo & Screenshot Blur Tool"
   heading="Blur sensitive regions in pictures and screenshots"
   description="Draw and blur passwords, confidential text, and background clutter on-device. Fast, permanent, and 100% private."

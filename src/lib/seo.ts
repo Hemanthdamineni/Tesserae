@@ -203,10 +203,7 @@ export function categoryBreadcrumbJsonLd(categoryId: string, categoryName: strin
  * ItemList of a tool's related tools, emitted on the tool page so search
  * engines and AI assistants can recommend the surrounding tool family.
  */
-export function relatedToolsJsonLd(
-  tool: ToolMeta,
-  related: { id: string; name: string }[],
-) {
+export function relatedToolsJsonLd(tool: ToolMeta, related: { id: string; name: string }[]) {
   if (!related.length) return null;
   return {
     '@context': 'https://schema.org',

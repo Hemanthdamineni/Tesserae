@@ -52,6 +52,6 @@ export const meta: ToolMeta = {
       options: { mode: 'encode', separator: '0x', uppercase: true },
     },
   ],
-  related: ['base64', 'base32', 'text-to-binary', 'quoted-printable'],
+  related: ['base64'],
   status: 'stable',
 };

@@ -206,7 +206,7 @@ export const meta: ToolMeta = {
       },
     },
   ],
-  related: ['image-crop', 'image-resize', 'image-palette', 'image-rotate'],
+  related: ['image-crop', 'image-resize', 'image-rotate'],
   status: 'beta',
   updated: '2026-10-24',
 };

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { PrimaryQueueManager, type PrimaryFileItem } from './primary-shell.client';
 import { capabilities } from '@/lib/capabilities';
-import { writeOpfsFile, readOpfsFile, deleteOpfsFile, clearOpfsTemp } from '@/lib/opfs';
 
 describe('primary-shell queue and capabilities', () => {
   it('detects system capabilities safely in jsdom', () => {
@@ -9,20 +8,6 @@ describe('primary-shell queue and capabilities', () => {
     expect(typeof capabilities.hardwareThreads).toBe('number');
     expect(typeof capabilities.webCodecs).toBe('boolean');
     expect(typeof capabilities.webgpu).toBe('boolean');
-  });
-
-  it('writes and reads temporary files via OPFS fallback store', async () => {
-    const filename = 'test-doc.txt';
-    const content = new Blob(['hello opfs world'], { type: 'text/plain' });
-    const res = await writeOpfsFile(filename, content);
-    expect(res.filename).toBe(filename);
-    expect(res.size).toBe(content.size);
-
-    const readBack = await readOpfsFile(filename);
-    expect(await readBack.text()).toBe('hello opfs world');
-
-    await deleteOpfsFile(filename);
-    await clearOpfsTemp();
   });
 
   it('queues and processes 50 files sequentially with progress updates', async () => {

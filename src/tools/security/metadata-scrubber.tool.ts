@@ -2,7 +2,7 @@ import type { FileToolModule, FileRunInput, FileRunResult, OutputFile } from '@/
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
 import { stem } from '../image/common';
-import { runBatch } from '../image/image-batch';
+import { runBatch } from '@/lib/image';
 import {
   scrubImageMetadata,
   scrubOfficeBytes,
@@ -14,11 +14,7 @@ import { meta } from './metadata-scrubber.meta';
 function detectFileType(name: string, type: string): 'pdf' | 'office' | 'image' | 'other' {
   const lowerName = name.toLowerCase();
   if (type === 'application/pdf' || lowerName.endsWith('.pdf')) return 'pdf';
-  if (
-    lowerName.endsWith('.docx') ||
-    lowerName.endsWith('.xlsx') ||
-    lowerName.endsWith('.pptx')
-  ) {
+  if (lowerName.endsWith('.docx') || lowerName.endsWith('.xlsx') || lowerName.endsWith('.pptx')) {
     return 'office';
   }
   if (
@@ -84,11 +80,15 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
         const filename = `${stem(file.name)}-clean.${ext}`;
         outputs.push({
           filename,
-          blob: new Blob([cleanBytes.buffer as ArrayBuffer], { type: file.type || 'application/octet-stream' }),
+          blob: new Blob([cleanBytes.buffer as ArrayBuffer], {
+            type: file.type || 'application/octet-stream',
+          }),
         });
       }
     } catch (err) {
-      warnings.push(`${file.name}: failed to process (${err instanceof Error ? err.message : String(err)})`);
+      warnings.push(
+        `${file.name}: failed to process (${err instanceof Error ? err.message : String(err)})`,
+      );
     }
   });
 

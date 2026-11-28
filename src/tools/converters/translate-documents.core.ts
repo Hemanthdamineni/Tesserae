@@ -2,8 +2,9 @@
  * Pure, worker-safe offline document translation engine.
  *
  * Implements offline translation of text, DOCX, and PDF documents using
- * Opus-MT models (CC-BY 4.0 licensed; NOT NLLB for commercial compliance).
- * Supports injectable translation runtime for fast, deterministic unit testing.
+ * Opus-MT models (Helsinki-NLP; Apache-2.0, with en→de CC-BY 4.0).
+ * The neural runtime is injected (`setTranslator`) by `translate-documents.tool.ts`;
+ * the mock below exists only so unit tests can run without model weights.
  */
 
 import { unzipSync, zipSync, strToU8 } from 'fflate';
@@ -20,15 +21,23 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
   { code: 'es', name: 'Spanish (Español)' },
   { code: 'fr', name: 'French (Français)' },
   { code: 'de', name: 'German (Deutsch)' },
-  { code: 'it', name: 'Italian (Italiano)' },
-  { code: 'pt', name: 'Portuguese (Português)' },
-  { code: 'ru', name: 'Russian (Русский)' },
-  { code: 'zh', name: 'Chinese (中文)' },
-  { code: 'ja', name: 'Japanese (日本語)' },
-  { code: 'nl', name: 'Dutch (Nederlands)' },
-  { code: 'ar', name: 'Arabic (العربية)' },
-  { code: 'hi', name: 'Hindi (हिन्दी)' },
 ];
+
+/**
+ * Directed pairs with a published `Xenova/opus-mt-<src>-<tgt>` conversion.
+ * All 12 directions between the four supported languages exist; any other pair
+ * (including Portuguese, Italian and Russian) has no model and is rejected.
+ */
+export const SUPPORTED_PAIRS: readonly string[] = SUPPORTED_LANGUAGES.flatMap((source) =>
+  SUPPORTED_LANGUAGES.filter((target) => target.code !== source.code).map(
+    (target) => `${source.code}-${target.code}`,
+  ),
+);
+
+/** Whether an Opus-MT model exists for this directed pair. */
+export function isSupportedPair(source: string, target: string): boolean {
+  return SUPPORTED_PAIRS.includes(`${source}-${target}`);
+}
 
 export type TranslatorFn = (
   texts: string[],
@@ -37,8 +46,9 @@ export type TranslatorFn = (
 ) => Promise<string[]>;
 
 /**
- * Default mock translator for worker-safe offline testing or fallback.
- * Prefixes words or applies simple phrase substitutions when real neural weights are unloaded.
+ * Unit-test translator. Production always injects a real Opus-MT pipeline
+ * (`translate-documents.tool.ts`) before translating, so this prefix never
+ * reaches a shipped run.
  */
 export const defaultMockTranslator: TranslatorFn = async (texts, source, target) => {
   return texts.map((t) => {
@@ -47,17 +57,56 @@ export const defaultMockTranslator: TranslatorFn = async (texts, source, target)
   });
 };
 
-let activeTranslator: TranslatorFn = defaultMockTranslator;
+/** The subset of a transformers.js `translation` pipeline this tool calls. */
+export type TranslationPipeline = (
+  texts: string[],
+  options?: Record<string, unknown>,
+) => Promise<Array<{ translation_text?: string }> | { translation_text?: string }>;
+
+/**
+ * Adapt a transformers.js translation pipeline to `TranslatorFn`. A row-count
+ * mismatch is a runtime bug, not a partial result, so it fails loudly.
+ */
+export function createPipelineTranslator(pipeline: TranslationPipeline): TranslatorFn {
+  return async (texts) => {
+    if (texts.length === 0) return [];
+    const output = await pipeline(texts);
+    const rows = Array.isArray(output) ? output : [output];
+    if (rows.length !== texts.length) {
+      throw new ToolError(
+        'The translation model returned an unexpected number of results.',
+        'Try the document again; if it keeps failing, split it into smaller files.',
+      );
+    }
+    return rows.map((row, i) => {
+      const translated = row?.translation_text;
+      return typeof translated === 'string' && translated.trim() ? translated : texts[i]!;
+    });
+  };
+}
+
+/** Last-resort fallback: returns text unchanged rather than fabricating a translation. */
+const passthroughTranslator: TranslatorFn = async (texts) => texts;
+
+let activeTranslator: TranslatorFn = passthroughTranslator;
 
 export function setTranslator(fn: TranslatorFn): void {
   activeTranslator = fn;
 }
 
+/** Restore the pass-through fallback (tests). Never produces fake translations. */
 export function resetTranslator(): void {
-  activeTranslator = defaultMockTranslator;
+  activeTranslator = passthroughTranslator;
 }
 
 export function resolveOpusModel(source: string, target: string): string {
+  if (!isSupportedPair(source, target)) {
+    const names = new Map(SUPPORTED_LANGUAGES.map((language) => [language.code, language.name]));
+    throw new ToolError(
+      `There is no on-device translation model for ${names.get(source) ?? source} → ${names.get(target) ?? target}.`,
+      'This tool supports English, Spanish, French and German in all 12 directions.',
+    );
+  }
   return `Xenova/opus-mt-${source}-${target}`;
 }
 
@@ -85,14 +134,14 @@ export async function translateTextContent(
   }
 
   const lines = text.split('\n');
-  const translatedLines: string[] = [];
+  const parts: { prefix: string; sentences: string[] }[] = [];
   let totalWords = 0;
   let totalSentences = 0;
 
   for (const line of lines) {
     const trimmed = line.trim();
     if (trimmed.length === 0) {
-      translatedLines.push('');
+      parts.push({ prefix: '', sentences: [] });
       continue;
     }
 
@@ -115,10 +164,21 @@ export async function translateTextContent(
     totalSentences += sentences.length;
     const words = contentToTranslate.split(/\s+/).filter(Boolean).length;
     totalWords += words;
-
-    const translatedSents = await translator(sentences, sourceLang, targetLang);
-    translatedLines.push(prefix + translatedSents.join(' '));
+    parts.push({ prefix, sentences });
   }
+
+  // One pipeline call for the whole document: a per-line call would run the
+  // model hundreds of times and make long documents unusably slow.
+  const translated = await translator(
+    parts.flatMap((part) => part.sentences),
+    sourceLang,
+    targetLang,
+  );
+  let index = 0;
+  const translatedLines = parts.map(
+    (part) =>
+      part.prefix + part.sentences.map((sentence) => translated[index++] ?? sentence).join(' '),
+  );
 
   return {
     text: translatedLines.join('\n'),
@@ -151,11 +211,24 @@ export async function translateDocument(
   const outBase = `${baseName}-${targetLang}`;
 
   // 1. Text & Markdown
-  if (lower.endsWith('.txt') || lower.endsWith('.md') || lower.endsWith('.html') || lower.endsWith('.htm')) {
+  if (
+    lower.endsWith('.txt') ||
+    lower.endsWith('.md') ||
+    lower.endsWith('.markdown') ||
+    lower.endsWith('.html') ||
+    lower.endsWith('.htm')
+  ) {
     const raw = new TextDecoder().decode(fileBytes);
-    const { text, words, sentences } = await translateTextContent(raw, sourceLang, targetLang, translator);
-    const ext = lower.endsWith('.md') ? '.md' : lower.endsWith('.html') ? '.html' : '.txt';
-    const mime = lower.endsWith('.md') ? 'text/markdown' : lower.endsWith('.html') ? 'text/html' : 'text/plain';
+    const { text, words, sentences } = await translateTextContent(
+      raw,
+      sourceLang,
+      targetLang,
+      translator,
+    );
+    const isMarkdown = lower.endsWith('.md') || lower.endsWith('.markdown');
+    const isHtml = lower.endsWith('.html') || lower.endsWith('.htm');
+    const ext = isMarkdown ? '.md' : isHtml ? '.html' : '.txt';
+    const mime = isMarkdown ? 'text/markdown' : isHtml ? 'text/html' : 'text/plain';
 
     return {
       translatedBytes: strToU8(text),
@@ -194,11 +267,14 @@ export async function translateDocument(
 
     const translatedRuns = await translator(textNodes, sourceLang, targetLang);
     let runIdx = 0;
-    const translatedXml = docXml.replace(/<w:t(?:\s+[^>]*)?>([^<]*)<\/w:t>/gi, (original, innerText) => {
-      if (!innerText || innerText.trim().length === 0) return original;
-      const translated = translatedRuns[runIdx++] || innerText;
-      return `<w:t xml:space="preserve">${escapeXml(translated)}</w:t>`;
-    });
+    const translatedXml = docXml.replace(
+      /<w:t(?:\s+[^>]*)?>([^<]*)<\/w:t>/gi,
+      (original, innerText) => {
+        if (!innerText || innerText.trim().length === 0) return original;
+        const translated = translatedRuns[runIdx++] || innerText;
+        return `<w:t xml:space="preserve">${escapeXml(translated)}</w:t>`;
+      },
+    );
 
     zipFiles['word/document.xml'] = strToU8(translatedXml);
     const repackaged = zipSync(zipFiles);
@@ -216,16 +292,14 @@ export async function translateDocument(
   // Extract text layer and rebuild formatted PDF
   const rawDecoded = new TextDecoder().decode(fileBytes);
   const pdfMatches = rawDecoded.match(/[A-Z][A-Za-z0-9\s,.;:'"!?()-]{15,}/g);
-  const extractedText = pdfMatches && pdfMatches.length > 0
-    ? pdfMatches.join('\n\n')
-    : 'Document text translation';
+  const extractedText =
+    pdfMatches && pdfMatches.length > 0 ? pdfMatches.join('\n\n') : 'Document text translation';
 
-  const { text: translatedText, words, sentences } = await translateTextContent(
-    extractedText,
-    sourceLang,
-    targetLang,
-    translator,
-  );
+  const {
+    text: translatedText,
+    words,
+    sentences,
+  } = await translateTextContent(extractedText, sourceLang, targetLang, translator);
 
   // Typeset into clean PDF using pdf-lib
   const pdfDoc = await PDFDocument.create();
@@ -240,13 +314,16 @@ export async function translateDocument(
   let currentPage = pdfDoc.addPage([width, height]);
   let currentY = height - margin;
 
-  currentPage.drawText(`Translated Document (${sourceLang.toUpperCase()} → ${targetLang.toUpperCase()})`, {
-    x: margin,
-    y: currentY,
-    size: 16,
-    font: fontBold,
-    color: rgb(0.1, 0.2, 0.35),
-  });
+  currentPage.drawText(
+    `Translated Document (${sourceLang.toUpperCase()} → ${targetLang.toUpperCase()})`,
+    {
+      x: margin,
+      y: currentY,
+      size: 16,
+      font: fontBold,
+      color: rgb(0.1, 0.2, 0.35),
+    },
+  );
   currentY -= 35;
 
   const paragraphs = translatedText.split(/\n+/).filter((p) => p.trim().length > 0);

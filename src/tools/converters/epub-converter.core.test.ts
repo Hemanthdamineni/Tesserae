@@ -11,7 +11,8 @@ describe('epub-converter.core', () => {
       chapters: [
         {
           title: 'Chapter 1: The Departure',
-          content: 'The morning mist clung to the valleys as we set out on our voyage.\n\nEverything was silent.',
+          content:
+            'The morning mist clung to the valleys as we set out on our voyage.\n\nEverything was silent.',
         },
         {
           title: 'Chapter 2: The Open Sea',

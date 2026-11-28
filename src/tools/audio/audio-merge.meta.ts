@@ -55,6 +55,6 @@ export const meta: ToolMeta = {
       options: { mode: 'concat', matchLoudness: true },
     },
   ],
-  related: ['audio-channels', 'audio-normalize'],
+  related: ['audio-convert'],
   status: 'stable',
 };

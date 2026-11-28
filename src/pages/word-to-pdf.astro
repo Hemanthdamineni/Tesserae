@@ -1,8 +1,8 @@
 ---
-import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Drop your Microsoft Word document (.docx or .doc) into the workspace.',
+  'Drop your Microsoft Word document (.docx) into the workspace. Older binary .doc files must be re-saved as .docx first.',
   'Choose your preferred page size (A4, Letter, or Legal) and orientation.',
   'Click Process to convert your Word document to PDF on-device.',
   'Download your formatted PDF document immediately.',
@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'Does this converter preserve formatting and styles?',
-    a: 'Headings, paragraphs, alignments, bullet points, font metrics, and embedded tables are preserved into clean PDF vector layouts.',
+    a: 'Paragraph text, heading levels, bold runs, and tables are carried into the PDF. Images, shapes, multi-column layouts, and exact fonts are not — this is a structural conversion, not a layout-perfect copy.',
   },
   {
     q: 'Can I batch convert multiple Word documents at once?',
@@ -24,13 +24,16 @@ const faqs = [
 ];
 ---
 
-<OfficeLandingPage
+<LandingPage
+  shellTitle="Document Converter Workspace"
+  shellDescription="Drop your office documents below to convert them entirely on-device."
+  relatedHeading="Related document tools"
   title="Word to PDF Converter — Free Online DOCX to PDF"
   heading="Convert Word DOCX documents to PDF"
-  description="Turn Microsoft Word documents into clean, professional PDF files directly in your browser. 100% private, free, and on-device."
+  description="Turn Word DOCX files into clean, searchable PDFs directly in your browser. Text, headings, and tables are converted structurally — 100% private and on-device."
   mode="word-to-pdf"
   path="/word-to-pdf"
-  accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword"
+  accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['office-to-pdf', 'docx-to-markdown', 'pdf-studio', 'pdf-compress']}

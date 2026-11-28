@@ -1,4 +1,5 @@
 import type { FileRunInput, FileRunResult, FileToolModule } from '@/lib/types';
+import { clamp } from '@/lib/format';
 import { ToolError } from '@/lib/types';
 import { PDFDict, PDFName, PDFRef } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -100,10 +101,6 @@ export const MIN_REDACT_PERCENT = 1;
 /** Scale range accepted from the option form: rendered pixels per PDF point. */
 export const MIN_REDACT_SCALE = 1;
 export const MAX_REDACT_SCALE = 4;
-
-function clamp(n: number, min: number, max: number): number {
-  return n < min ? min : n > max ? max : n;
-}
 
 /**
  * The size a page takes when printed to a bitmap: the media box in points with

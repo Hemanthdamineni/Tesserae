@@ -56,6 +56,6 @@ export const meta: ToolMeta = {
       input: "default-src 'self'; img-src *; script-src 'unsafe-inline'",
     },
   ],
-  related: ['security-headers', 'x-frame-options', 'http-header-analyzer'],
+  related: ['http-header-analyzer'],
   status: 'stable',
 };

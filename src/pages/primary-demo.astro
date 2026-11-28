@@ -9,9 +9,13 @@ import PrimaryShell from '@/components/primary/PrimaryShell.astro';
   path="/primary-demo"
   noindex={true}
 >
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[rgb(var(--border))] pb-6">
+  <div
+    class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[rgb(var(--border))] pb-6"
+  >
     <div>
-      <h1 class="text-2xl font-bold tracking-tight text-[rgb(var(--text))]">Primary Shell Batch Demo</h1>
+      <h1 class="text-2xl font-bold tracking-tight text-[rgb(var(--text))]">
+        Primary Shell Batch Demo
+      </h1>
       <p class="mt-1 text-sm text-[rgb(var(--text-muted))]">
         Tests batch queue robustness, progress monitoring, and archive bundling for 50 items.
       </p>
@@ -34,14 +38,17 @@ import PrimaryShell from '@/components/primary/PrimaryShell.astro';
     const shellEl = document.querySelector('[data-primary-shell]');
 
     btn?.addEventListener('click', () => {
-      const manager = (shellEl as unknown as { __queueManager?: PrimaryQueueManager })?.__queueManager;
+      const manager = (shellEl as unknown as { __queueManager?: PrimaryQueueManager })
+        ?.__queueManager;
       if (!manager) return;
 
       const dummyFiles: File[] = [];
       for (let i = 1; i <= 50; i++) {
         const content = `Demo document #${i}\nGenerated at: ${new Date().toISOString()}\nContent verification payload for PrimaryShell acceptance testing.`;
         const blob = new Blob([content], { type: 'text/plain' });
-        const file = new File([blob], `document-${String(i).padStart(2, '0')}.txt`, { type: 'text/plain' });
+        const file = new File([blob], `document-${String(i).padStart(2, '0')}.txt`, {
+          type: 'text/plain',
+        });
         dummyFiles.push(file);
       }
 

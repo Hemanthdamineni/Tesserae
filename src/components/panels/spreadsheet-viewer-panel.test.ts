@@ -3,17 +3,26 @@ import type { WorkBook, WorkSheet } from 'xlsx';
 import {
   buildGridViewModel,
   cellDisplayText,
+  chartPoints,
   columnLabel,
   csvEscape,
   describeSheet,
   detectHeaderRow,
+  isParquetName,
   isSpreadsheetName,
   mountSpreadsheetViewerPanel,
+  parseReportTable,
   projectSheet,
+  renderChartSvg,
   resolveSheetName,
   sheetSummaries,
+  sheetToTable,
+  tableNameFor,
+  tableToCsv,
+  tableToJson,
   toCsvText,
   toJsonText,
+  uniqueHeaders,
   worksheetSize,
   worksheetToCells,
 } from './spreadsheet-viewer-panel';
@@ -65,6 +74,17 @@ function fixture(): HTMLElement {
     <p data-summary></p>
     <p data-header-hint hidden></p>
     <div data-grid></div>
+    <div data-join-drop></div>
+    <ul data-join-list></ul>
+    <p data-table-names>none yet</p>
+    <textarea data-sql></textarea>
+    <button type="button" data-query disabled>Run query</button>
+    <select data-chart><option value="">No chart</option><option value="bar">Bar</option><option value="line">Line</option><option value="pie">Pie</option></select>
+    <button type="button" data-export-csv hidden>CSV</button>
+    <button type="button" data-export-json hidden>JSON</button>
+    <div data-chart-host></div>
+    <div data-query-result></div>
+    <p data-query-note hidden></p>
     <select data-format><option value="csv">CSV</option><option value="json">JSON</option><option value="xlsx">XLSX</option></select>
     <select data-max-rows><option value="50">50</option><option value="200" selected>200</option></select>
     <button type="button" data-run disabled>Convert</button>
@@ -81,6 +101,13 @@ function fixture(): HTMLElement {
 /** A file whose bytes are ignored — the mocked xlsx.read returns the fixture. */
 function fakeFile(name = 'people.xlsx'): File {
   return new File([new Uint8Array([1, 2, 3])], name, { type: 'text/plain' });
+}
+
+/** Hand a file to the join drop zone. */
+function chooseJoinFile(root: HTMLElement, file: File): void {
+  const input = root.querySelector<HTMLInputElement>('[data-join-drop] input[type="file"]')!;
+  Object.defineProperty(input, 'files', { value: [file], configurable: true });
+  input.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 /** Hand a file to the mounted panel the way the drop zone does. */
@@ -331,6 +358,93 @@ describe('buildGridViewModel / describeSheet', () => {
   });
 });
 
+describe('parquet names and SQL table names', () => {
+  it('recognises Parquet files by extension', () => {
+    expect(isParquetName('sales.parquet')).toBe(true);
+    expect(isParquetName('SALES.PARQUET')).toBe(true);
+    expect(isParquetName('sales.csv')).toBe(false);
+  });
+
+  it('turns file names into distinct SQL identifiers', () => {
+    expect(tableNameFor('People 2024.xlsx', 0)).toBe('people_2024');
+    expect(tableNameFor('1 sales.csv', 1)).toBe('t_1_sales');
+    expect(tableNameFor('people-2024.csv', 1, ['people_2024'])).toBe('people_2024_2');
+    expect(tableNameFor('', 1)).toBe('table_2');
+  });
+});
+
+describe('table helpers', () => {
+  const table = {
+    headers: ['name', 'score'],
+    rows: [
+      ['Ada', 36],
+      ['Linus, Jr.', '54'],
+    ],
+  };
+
+  it('turns a sheet into headers plus typed rows', () => {
+    expect(sheetToTable(peopleSheet())).toEqual({
+      headers: ['name', 'score', 'team'],
+      rows: [
+        ['Ada', 36, 'A'],
+        ['Linus, Jr.', 54, 'B'],
+        ['Grace "Hopper"', 81, 'C'],
+      ],
+    });
+  });
+
+  it('makes blank and duplicate headers unique', () => {
+    expect(uniqueHeaders(['a', '', 'a', 'A'])).toEqual(['a', 'col2', 'a_2', 'A_3']);
+  });
+
+  it('writes CSV and JSON from a table', () => {
+    expect(tableToCsv(table)).toBe('name,score\nAda,36\n"Linus, Jr.",54');
+    expect(JSON.parse(tableToJson(table))).toEqual([
+      { name: 'Ada', score: 36 },
+      { name: 'Linus, Jr.', score: '54' },
+    ]);
+  });
+
+  it('parses the worker table report and rejects junk', () => {
+    expect(parseReportTable('{"headers":["a"],"rows":[[1],[null]]}')).toEqual({
+      headers: ['a'],
+      rows: [[1], [null]],
+    });
+    expect(parseReportTable('not json')).toBeNull();
+    expect(parseReportTable('{"headers":[]}')).toBeNull();
+  });
+});
+
+describe('charts', () => {
+  const table = {
+    headers: ['name', 'score'],
+    rows: [
+      ['Ada', 36],
+      ['Linus', '54'],
+      ['Grace', 'n/a'],
+    ],
+  };
+
+  it('reads labels and numeric values', () => {
+    expect(chartPoints(table)).toEqual([
+      { label: 'Ada', value: 36 },
+      { label: 'Linus', value: 54 },
+    ]);
+  });
+
+  it('renders bar, line and pie SVG', () => {
+    for (const kind of ['bar', 'line', 'pie'] as const) {
+      const svg = renderChartSvg(kind, table);
+      expect(svg, kind).toContain('<svg');
+      expect(svg, kind).toContain('Ada');
+    }
+  });
+
+  it('renders nothing without numeric points', () => {
+    expect(renderChartSvg('bar', { headers: [], rows: [] })).toBe('');
+  });
+});
+
 /* -------------------------------------------------------------------------- */
 /*  Mounted panel (SheetJS and the worker are mocked)                          */
 /* -------------------------------------------------------------------------- */
@@ -436,5 +550,78 @@ describe('mountSpreadsheetViewerPanel', () => {
     expect(root.querySelector<HTMLElement>('[data-error]')!.textContent).toMatch(
       /not a spreadsheet/,
     );
+  });
+
+  it('previews a Parquet file through the worker', async () => {
+    runToolByIdMock.mockResolvedValue({
+      outputs: [],
+      report: {
+        output: JSON.stringify({ headers: ['name', 'score'], rows: [['Ada', 36]] }),
+        render: 'table',
+      },
+      stats: { rows: 1 },
+    } as never);
+    const root = fixture();
+    mountSpreadsheetViewerPanel(root);
+    const input = root.querySelector<HTMLInputElement>('[data-drop] input[type="file"]')!;
+    Object.defineProperty(input, 'files', {
+      value: [fakeFile('sales.parquet')],
+      configurable: true,
+    });
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.waitFor(() => {
+      expect(root.querySelectorAll('[data-grid] table tbody tr')).toHaveLength(1);
+    });
+
+    const payload = runToolByIdMock.mock.calls[0]![1] as {
+      files: File[];
+      options: Record<string, unknown>;
+    };
+    expect(payload.files[0]!.name).toBe('sales.parquet');
+    expect(payload.options.action).toBe('preview');
+    expect(readMock).not.toHaveBeenCalled();
+    expect(root.querySelector<HTMLElement>('[data-summary]')!.textContent).toMatch(/1 row/);
+  });
+
+  it('runs a SQL join over two loaded files and charts the result', async () => {
+    const root = fixture();
+    mountSpreadsheetViewerPanel(root);
+    await chooseFile(root, fakeFile('people.xlsx'));
+    chooseJoinFile(root, fakeFile('teams.csv'));
+    expect(root.querySelector<HTMLElement>('[data-table-names]')!.textContent).toContain('teams');
+
+    root.querySelector<HTMLTextAreaElement>('[data-sql]')!.value =
+      'SELECT p.name, p.score FROM people p JOIN teams t ON p.team = t.code';
+    runToolByIdMock.mockResolvedValue({
+      outputs: [],
+      report: {
+        output: JSON.stringify({
+          headers: ['name', 'score'],
+          rows: [
+            ['Ada', 36],
+            ['Linus', 54],
+          ],
+        }),
+        render: 'table',
+      },
+    } as never);
+
+    root.querySelector<HTMLButtonElement>('[data-query]')!.click();
+    await vi.waitFor(() => {
+      expect(root.querySelectorAll('[data-query-result] table tbody tr')).toHaveLength(2);
+    });
+
+    const call = runToolByIdMock.mock.calls[runToolByIdMock.mock.calls.length - 1]!;
+    expect(call[0]).toBe('spreadsheet-viewer');
+    const payload = call[1] as { files: File[]; options: Record<string, unknown> };
+    expect(payload.files.map((entry) => entry.name)).toEqual(['people.xlsx', 'teams.csv']);
+    expect(payload.options.action).toBe('query');
+    expect(String(payload.options.query)).toContain('JOIN teams');
+    expect(root.querySelector<HTMLButtonElement>('[data-export-csv]')!.hidden).toBe(false);
+
+    const chart = root.querySelector<HTMLSelectElement>('[data-chart]')!;
+    chart.value = 'bar';
+    chart.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(root.querySelector('[data-chart-host] svg')).not.toBeNull();
   });
 });

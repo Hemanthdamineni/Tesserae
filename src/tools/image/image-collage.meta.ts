@@ -94,7 +94,7 @@ export const meta: ToolMeta = {
     { title: 'Auto square grid', options: { columns: 'auto', spacing: 8 } },
     { title: 'Rounded tiles on a JPEG', options: { radius: 12, format: 'jpeg', quality: 90 } },
   ],
-  related: ['image-spritesheet', 'image-crop', 'image-resize', 'image-rotate'],
+  related: ['image-crop', 'image-resize', 'image-rotate'],
   status: 'stable',
   updated: '2026-10-24',
 };

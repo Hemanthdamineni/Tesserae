@@ -1,0 +1,30 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+---
+
+<LandingPage
+  title="Convert XML to CSV Online — Rows and Attributes"
+  heading="Turn XML into a CSV table"
+  description="Paste or drop XML and get a CSV with one row per repeated element, columns from child elements and attributes, computed in your browser."
+  path="/xml-to-csv"
+  ctaHref="/tools/xml-to-csv"
+  ctaLabel="Open the XML converter"
+  howToSteps={[
+    'Open the converter and paste or drop your XML.',
+    'The repeated row element is detected automatically, or you can name it.',
+    'Choose the delimiter and whether attributes become columns.',
+    'Copy or download the CSV.',
+  ]}
+  faqs={[
+    {
+      q: 'What if my XML has no repeated element?',
+      a: 'Name the row element yourself; if it does not repeat, the tool explains why it cannot build rows.',
+    },
+    {
+      q: 'Does it write XLSX?',
+      a: 'No, it produces CSV text only. Open the CSV in a spreadsheet to save it as XLSX.',
+    },
+  ]}
+  relatedToolIds={['xml-format', 'json-to-csv', 'csv-to-json']}
+  relatedHeading="Related data tools"
+/>

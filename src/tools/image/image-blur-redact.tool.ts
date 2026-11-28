@@ -18,7 +18,7 @@ import {
   encodeCanvas,
   flattenForJpeg,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
 import {
   NOTHING_TO_REDACT,
   applyRegions,

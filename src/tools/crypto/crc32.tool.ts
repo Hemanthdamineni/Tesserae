@@ -17,12 +17,29 @@ function makeTable(poly: number): Uint32Array {
 const CRC32_TABLE = makeTable(0xedb88320);
 const CRC32C_TABLE = makeTable(0x82f63b78);
 
-function crc(bytes: Uint8Array, table: Uint32Array): number {
-  let c = 0xffffffff;
+/**
+ * Reflected CRC over `bytes` with an explicit init and final XOR.
+ * `init`/`xorOut` are 0xffffffff/0xffffffff for zip/gzip/PNG; Ogg uses 0/0.
+ */
+function crc(
+  bytes: Uint8Array,
+  table: Uint32Array,
+  init = 0xffffffff,
+  xorOut = 0xffffffff,
+): number {
+  let c = init;
   for (let i = 0; i < bytes.length; i++) {
     c = (table[(c ^ bytes[i]!) & 0xff]! ^ (c >>> 8)) >>> 0;
   }
-  return (c ^ 0xffffffff) >>> 0;
+  return (c ^ xorOut) >>> 0;
+}
+
+/**
+ * CRC-32 (IEEE 802.3, reflected, polynomial 0xEDB88320).
+ * The Ogg container calls this with `init`/`xorOut` of 0.
+ */
+export function crc32(bytes: Uint8Array, init?: number, xorOut?: number): number {
+  return crc(bytes, CRC32_TABLE, init, xorOut);
 }
 
 function adler32(bytes: Uint8Array): number {
@@ -46,7 +63,7 @@ function run(input: TextRunInput): TextRunResult {
   let value: number;
   let label: string;
   if (variant === 'crc32') {
-    value = crc(bytes, CRC32_TABLE);
+    value = crc32(bytes);
     label = 'CRC-32';
   } else if (variant === 'crc32c') {
     value = crc(bytes, CRC32C_TABLE);

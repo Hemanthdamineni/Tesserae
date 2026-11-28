@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your passport size photo or certificate scan into the workspace.',
@@ -20,7 +20,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Resize Image to 50KB Online — Instant Passport Photo Compression"
   heading="Compress and resize image under 50KB"
   description="Optimize passport photos, identity cards, and exam documents to strictly under 50KB completely in your browser."
@@ -28,5 +33,5 @@ const faqs = [
   path="/resize-image-to-50kb"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-compress', 'image-resize', 'heic-to-jpg']}
+  relatedToolIds={['image-studio-batch', 'image-resize']}
 />

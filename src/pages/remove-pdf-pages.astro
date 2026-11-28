@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select the PDF document from your device.',
@@ -20,7 +20,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Remove PDF Pages Online — Delete Pages Free"
   heading="Remove and delete unwanted PDF pages"
   description="Strip blank pages, remove unnecessary appendices, and trim unneeded sheets from any PDF without server uploads."
@@ -28,5 +28,5 @@ const faqs = [
   path="/remove-pdf-pages"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['pdf-extract-pages', 'pdf-organize', 'pdf-split']}
+  relatedToolIds={['pdf-studio', 'pdf-organize']}
 />

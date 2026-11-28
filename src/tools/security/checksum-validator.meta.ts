@@ -43,6 +43,6 @@ export const meta: ToolMeta = {
     { title: 'IBAN checksum', input: 'GB82 WEST 1234 5698 7654 32', options: { format: 'iban' } },
     { title: 'ISBN-10 with X check digit', input: '0-306-40615-2', options: { format: 'isbn' } },
   ],
-  related: ['file-hash', 'hash', 'secret-scanner'],
+  related: ['hash'],
   status: 'stable',
 };

@@ -156,6 +156,6 @@ export const meta: ToolMeta = {
       options: { mode: 'compare', secondTag: '"abc"', comparison: 'weak' },
     },
   ],
-  related: ['cache-headers', 'http-range', 'http-status'],
+  related: ['cache-headers'],
   status: 'beta',
 };

@@ -7,7 +7,8 @@ const tool = getTool('qr-scanner');
 if (!tool) throw new Error('Tool qr-scanner not found');
 
 const title = 'QR Code Scanner Online — Camera & Image Code Reader';
-const description = 'Scan and decode QR codes and barcodes instantly from live camera or image files completely on-device without server uploads.';
+const description =
+  'Scan and decode QR codes and barcodes instantly from live camera or image files completely on-device without server uploads.';
 ---
 
 <Layout title={title} description={description} path="/qr-code-scanner">

@@ -1,5 +1,5 @@
 ---
-import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select an audio file from your computer or record directly.',
@@ -24,7 +24,11 @@ const faqs = [
 ];
 ---
 
-<AudioLandingPage
+<LandingPage
+  accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac"
+  shellTitle="Audio Studio Workspace"
+  shellDescription="Drop your audio tracks below to edit, join, trim, and enhance directly on your device."
+  relatedHeading="Related audio tools"
   title="Transcribe Audio Online — Private & Fast Audio Transcription"
   heading="Transcribe audio files into clear text"
   description="Turn voice notes, meetings, and audio files into readable transcripts without cloud uploads. 100% private."

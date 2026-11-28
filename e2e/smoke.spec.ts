@@ -69,9 +69,19 @@ test('every tool page renders a working workbench', async ({ page, baseURL }) =>
   // Budget scales with the catalogue, and each tool gets ~1.2 s for a
   // navigation, an example click and a result render.
   test.setTimeout(Math.max(30_000, tools.length * 1_200));
+  // The app registers a service worker and reloads once per tab to pick up the
+  // cross-origin-isolation headers. Let that first reload happen here so it
+  // cannot interrupt a tool navigation mid-sweep.
+  await page.goto(`${baseURL}/`);
+  await page
+    .waitForFunction(() => sessionStorage.getItem('tess-coi-reloaded') === '1', null, {
+      timeout: 15_000,
+    })
+    .catch(() => {});
   const failures: string[] = [];
   for (const tool of tools) {
-    await page.goto(`${baseURL}${tool.href}`);
+    // A cold dev-server navigation can exceed the 30 s default under load.
+    await page.goto(`${baseURL}${tool.href}`, { timeout: 60_000 });
     if (!(await page.locator('h1', { hasText: tool.name }).count())) {
       failures.push(`${tool.id}: no <h1> "${tool.name}"`);
       continue;

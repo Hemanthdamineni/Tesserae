@@ -1,36 +1,16 @@
 ---
-import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+import Layout from '@/components/Layout.astro';
+import ToolPage from '@/components/ToolPage.astro';
+import { getTool } from '@/lib/registry';
 
-const howToSteps = [
-  'Type or paste your text, script, or article into the workbench.',
-  'Choose your preferred voice, speaking speed (0.5x to 2x), and pitch.',
-  'Click Play to listen to real-time speech narration.',
-  'Follow along with on-device text highlight navigation.',
-];
-
-const faqs = [
-  {
-    q: 'Are my spoken texts uploaded to any server or cloud API?',
-    a: 'No. Speech synthesis runs completely locally using your browser and operating system native speech engine. Your text remains 100% private.',
-  },
-  {
-    q: 'Which voices and languages are supported?',
-    a: 'All natural speech voices installed on your device operating system (Windows, macOS, Linux, iOS, Android) are automatically detected and available.',
-  },
-  {
-    q: 'Can I listen to long articles or documents?',
-    a: 'Yes. Long passages are auto-chunked into natural sentences so you can listen comfortably without browser audio buffer truncations.',
-  },
-];
+const tool = getTool('text-to-speech');
+if (!tool) throw new Error('Tool text-to-speech not found');
 ---
 
-<AudioLandingPage
+<Layout
   title="Text to Speech Online — Free On-Device Voice Reader"
-  heading="Natural text to speech reader on-device"
-  description="Convert written text, articles, and notes into spoken audio directly in your browser. 100% private, free, and works offline."
-  mode="text-to-speech"
+  description="Read text, PDFs, Word documents and Markdown aloud in your browser. Browser voices or an on-device neural voice, with WAV and MP3 export."
   path="/text-to-speech"
-  howToSteps={howToSteps}
-  faqs={faqs}
-  relatedToolIds={['text-to-speech', 'speech-to-text', 'voice-recorder', 'audio-studio']}
-/>
+>
+  <ToolPage meta={tool.meta} />
+</Layout>

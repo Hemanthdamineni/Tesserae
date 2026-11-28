@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop two or more images into the combiner workspace.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Combine Images Online — Merge Photos Side by Side Free"
   heading="Combine multiple photos into one image"
   description="Merge pictures side-by-side or stacked vertically. Free, fast, and 100% on-device."
@@ -32,5 +37,5 @@ const faqs = [
   path="/combine-images"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-collage', 'image-crop', 'image-compress', 'image-to-datauri']}
+  relatedToolIds={['image-collage', 'image-crop', 'image-studio-batch', 'image-to-datauri']}
 />

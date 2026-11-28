@@ -3,7 +3,6 @@ import {
   resampleChannel,
   remixChannels,
   clampChannels,
-  toWavBlob,
   formatDuration,
   parseTime,
   dbToGain,
@@ -104,12 +103,5 @@ describe('audio lib - formatting & conversions', () => {
     expect(amplitudeToDb(0)).toBe(-Infinity);
     expect(amplitudeToDb(-0.5)).toBe(-Infinity);
     expect(amplitudeToDb(0.5)).toBeCloseTo(-6.02, 1);
-  });
-
-  it('encodes to a valid WAV blob', () => {
-    const ch = new Float32Array([0, 0.25, -0.25, 0]);
-    const blob = toWavBlob([ch], 44100);
-    expect(blob.type).toBe('audio/wav');
-    expect(blob.size).toBeGreaterThan(44);
   });
 });

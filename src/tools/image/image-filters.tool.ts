@@ -18,7 +18,7 @@ import {
   encodeCanvas,
   flattenForJpeg,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
 import { applyFilters, describeParams, isNeutral, parseParams } from './image-filters.core';
 import { meta } from './image-filters.meta';
 

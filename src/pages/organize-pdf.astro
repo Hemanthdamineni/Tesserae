@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your PDF into the workspace to view page thumbnails.',
@@ -20,7 +20,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Organize PDF Pages — Reorder, Rotate & Delete"
   heading="Organize, reorder and arrange PDF pages"
   description="Drag and drop PDF page thumbnails to rearrange pages, turn sideways pages, delete unwanted sheets, or insert blank dividers."
@@ -28,5 +28,5 @@ const faqs = [
   path="/organize-pdf"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['pdf-merge', 'pdf-split', 'pdf-rotate', 'pdf-delete-pages']}
+  relatedToolIds={['pdf-studio']}
 />

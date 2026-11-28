@@ -7,9 +7,9 @@ export const meta: ToolMeta = {
   category: 'converters',
   primary: true,
   summary:
-    'Convert Word, Excel, PowerPoint, ODT, RTF, Markdown, and HTML documents to PDF on-device.',
+    'Convert Word (DOCX), Excel (XLSX/XLS/ODS), PowerPoint (PPTX), ODT, RTF, Markdown, and HTML files to PDF on-device.',
   description:
-    'Convert Microsoft Office files (DOCX, XLSX, PPTX), OpenDocument formats (ODT, ODS, ODP), RTF, Markdown, plain text, and HTML documents into clean, searchable PDF files entirely inside your browser.',
+    'Turn DOCX, XLSX, XLS, ODS, PPTX, ODT, RTF, Markdown, HTML, and plain-text files into searchable PDFs entirely inside your browser. Text, headings, lists, and tables are laid out structurally; the original page layout, images, fonts, and styling are not reproduced.',
   keywords: [
     'office to pdf',
     'word to pdf',
@@ -26,7 +26,7 @@ export const meta: ToolMeta = {
   privacy: { processing: 'on-device', network: 'none', offline: true },
   input: 'file',
   accept:
-    '.docx,.doc,.xlsx,.xls,.pptx,.ppt,.odt,.ods,.odp,.rtf,.txt,.md,.html,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/markdown,text/html',
+    '.docx,.xlsx,.xls,.ods,.csv,.tsv,.pptx,.odt,.rtf,.txt,.md,.markdown,.html,.htm,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadsheet,text/csv,text/tab-separated-values,text/plain,text/markdown,text/html',
   multiple: true,
   options: [
     {
@@ -57,6 +57,6 @@ export const meta: ToolMeta = {
       default: true,
     },
   ],
-  related: ['docx-to-markdown', 'pdf-studio', 'images-to-pdf', 'pdf-compress', 'pdf-editor'],
+  related: ['pdf-studio', 'pdf-image-convert', 'pdf-compress', 'pdf-editor'],
   credits: [markedCredit, xlsxCredit, pdfLibCredit, fflateCredit],
 };

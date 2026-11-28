@@ -1,12 +1,24 @@
 # Adding a tool
 
-A tool is **three co-located files** under `src/tools/<category>/`:
+A tool is **three co-located files** under `src/tools/<category>/`, plus an
+optional article module:
 
-| File           | Purpose                                          | Loaded                                          |
-| -------------- | ------------------------------------------------ | ----------------------------------------------- |
-| `<id>.meta.ts` | metadata only (`export const meta`)              | eagerly, at build (cards, search, SEO, routing) |
-| `<id>.tool.ts` | implementation (`export default` a `ToolModule`) | lazily, only when someone runs the tool         |
-| `<id>.test.ts` | Vitest unit tests for `run()`                    | test run only                                   |
+| File              | Purpose                                             | Loaded                                          |
+| ----------------- | --------------------------------------------------- | ----------------------------------------------- |
+| `<id>.meta.ts`    | metadata only (`export const meta`)                 | eagerly, at build (cards, search, SEO, routing) |
+| `<id>.tool.ts`    | implementation (`export default` a `ToolModule`)    | lazily, only when someone runs the tool         |
+| `<id>.content.ts` | optional long-form article (`export const content`) | only on the tool page                           |
+| `<id>.test.ts`    | Vitest unit tests for `run()`                       | test run only                                   |
+
+A tool may split pure logic into `<id>.core.ts` (no DOM, no meta import) and add
+a bespoke panel at `src/components/panels/<id>.astro` + `<id>-panel.ts`, selected
+with `meta.panel: '<id>'`; panels are lazily imported like tools.
+
+**The catalogue is a fixed budget.** Adding a tool means updating
+`src/lib/tool-budget.json`, writing `docs/tool-proposals/<id>.md` (Job, Demand,
+Overlap, Test), and only then registering it. `src/lib/tool-budget.test.ts` fails
+otherwise. Read `docs/TOOL-POLICY.md` before writing code — new tools without a
+proposal and a real use case are rejected.
 
 **Rules the registry enforces at build time** (`src/lib/registry.ts`):
 
@@ -83,8 +95,10 @@ const tool: FileToolModule = { meta, run };
 export default tool;
 ```
 
-File tools run in a Web Worker automatically. Honour `input.signal` (abort) and
-call `input.onProgress(fraction 0..1, message)` for anything that isn't instant.
+File tools run in a Web Worker automatically; set `meta.worker: false` only when
+the implementation needs DOM APIs the worker lacks (e.g. `DOMParser`). Honour
+`input.signal` (abort) and call `input.onProgress(fraction 0..1, message)` for
+anything that isn't instant.
 
 #### Inline reports (`report`)
 
@@ -129,8 +143,10 @@ export const meta: ToolMeta = {
 };
 ```
 
-If the tool bundles a third-party library, add it to `credits` **and** to
-`NOTICE`:
+If the tool bundles a third-party library, add it to `credits` **and** to the
+dependency table in `THIRD_PARTY.md` (that table, not `NOTICE`, is the licence
+record). Model weights need a row in its model table and an entry in
+`src/lib/ml/licenses.ts` before the loader will fetch them:
 
 ```ts
 credits: [{ name: 'pdf-lib', url: 'https://github.com/Hopding/pdf-lib', license: 'MIT' }],
@@ -158,8 +174,12 @@ const out = (opts = {}) => (tool.run({ text: 'abc', options: opts }) as { output
 
 ## Checklist
 
+- [ ] `docs/tool-proposals/<id>.md` written and `src/lib/tool-budget.json` updated
 - [ ] `npm run check` — 0 errors
-- [ ] `npm run lint` — clean
-- [ ] `npm test` — new tests pass, registry test still green
+- [ ] `npm run lint` and `npm run format:check` — clean
+- [ ] `npm test` — new tests pass, registry and contract tests green
+- [ ] `npm run docs:tools` — `docs/TOOLS.md` regenerated
 - [ ] `npm run build` — tool page renders
 - [ ] Tool page: examples work, options work, errors are friendly, output copies/downloads
+- [ ] Copy matches behaviour: no capability the code does not implement
+- [ ] `npm run verify` before opening a PR

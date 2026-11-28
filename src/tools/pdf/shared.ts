@@ -52,6 +52,91 @@ export async function loadPdf(file: File): Promise<PDFDocument> {
   const buffer = await file.arrayBuffer();
   return loadPdfBytes(new Uint8Array(buffer));
 }
+/** A standard page size, in PDF points (1 pt = 1/72 in). */
+export interface PdfPageSize {
+  /** Canonical lowercase id (`a4`, `letter`, …). */
+  id: string;
+  width: number;
+  height: number;
+  /** Human-readable label for the UI. */
+  label: string;
+}
+
+/** Every page size the PDF tools can name, keyed by its lowercase id. */
+export const PDF_PAGE_SIZES: Record<string, PdfPageSize> = {
+  a4: { id: 'a4', width: 595.28, height: 841.89, label: 'A4 portrait' },
+  'a4-landscape': { id: 'a4-landscape', width: 841.89, height: 595.28, label: 'A4 landscape' },
+  letter: { id: 'letter', width: 612, height: 792, label: 'Letter portrait' },
+  'letter-landscape': {
+    id: 'letter-landscape',
+    width: 792,
+    height: 612,
+    label: 'Letter landscape',
+  },
+  a3: { id: 'a3', width: 841.89, height: 1190.55, label: 'A3 portrait' },
+  legal: { id: 'legal', width: 612, height: 1008, label: 'Legal portrait' },
+};
+
+/**
+ * Sizes offered for inserted blank pages. `a3` and `legal` are resize targets
+ * only — the organiser has always offered exactly these four.
+ */
+export const BLANK_PAGE_SIZES: Record<string, PdfPageSize> = {
+  a4: PDF_PAGE_SIZES.a4!,
+  'a4-landscape': PDF_PAGE_SIZES['a4-landscape']!,
+  letter: PDF_PAGE_SIZES.letter!,
+  'letter-landscape': PDF_PAGE_SIZES['letter-landscape']!,
+};
+
+/** The blank-page size used when nothing else is specified. */
+export const DEFAULT_BLANK_SIZE = 'a4';
+
+/**
+ * Parse a human-entered page range into 1-based page indices.
+ * Supports `1, 3, 5-8`, open ranges (`5-`, `-4`), `even`, `odd`, `all`/`*`.
+ *
+ * Unlike `parsePages` this never throws on an out-of-range number — it drops
+ * it — because the studio tools preview the selection as the user types.
+ */
+export function parsePageRange(rangeStr: string, totalPages: number): number[] {
+  if (totalPages <= 0) return [];
+  const str = (rangeStr || 'all').trim().toLowerCase();
+  if (str === 'all' || str === '*') {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+  if (str === 'even' || str === 'odd') {
+    const start = str === 'even' ? 2 : 1;
+    const pages: number[] = [];
+    for (let i = start; i <= totalPages; i += 2) pages.push(i);
+    return pages;
+  }
+
+  const selected = new Set<number>();
+  const parts = str.split(/[,;\s]+/).filter(Boolean);
+
+  for (const part of parts) {
+    if (part.includes('-')) {
+      const [startStr, endStr] = part.split('-');
+      let start = startStr ? parseInt(startStr, 10) : 1;
+      let end = endStr ? parseInt(endStr, 10) : totalPages;
+      if (isNaN(start)) start = 1;
+      if (isNaN(end)) end = totalPages;
+      if (start < 1) start = 1;
+      if (end > totalPages) end = totalPages;
+      for (let i = start; i <= end; i++) {
+        selected.add(i);
+      }
+    } else {
+      const p = parseInt(part, 10);
+      if (!isNaN(p) && p >= 1 && p <= totalPages) {
+        selected.add(p);
+      }
+    }
+  }
+
+  return Array.from(selected).sort((a, b) => a - b);
+}
+
 export function parsePages(value: unknown, total: number, allowAll = true): number[] {
   const text = String(value ?? '').trim();
   if (allowAll && (!text || text.toLowerCase() === 'all'))

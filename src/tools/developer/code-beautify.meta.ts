@@ -125,7 +125,7 @@ export const meta: ToolMeta = {
       options: { language: 'yaml' },
     },
   ],
-  related: ['json-format', 'sql-format', 'diff-text', 'markdown-to-html'],
+  related: ['json-format', 'diff-text'],
   credits: [{ name: 'Prettier', url: 'https://github.com/prettier/prettier', license: 'MIT' }],
   status: 'beta',
 };

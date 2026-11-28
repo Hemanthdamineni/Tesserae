@@ -1,6 +1,7 @@
 import type { TextToolModule, TextRunInput, TextRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
+import { bytesToBase64 } from '@/lib/base64';
 import { meta } from './hmac.meta';
 
 const HASH: Record<string, string> = {
@@ -14,12 +15,6 @@ function toHex(bytes: Uint8Array): string {
   let s = '';
   for (let i = 0; i < bytes.length; i++) s += bytes[i]!.toString(16).padStart(2, '0');
   return s;
-}
-
-function toBase64(bytes: Uint8Array): string {
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]!);
-  return btoa(bin);
 }
 
 async function run(input: TextRunInput): Promise<TextRunResult> {
@@ -51,7 +46,7 @@ async function run(input: TextRunInput): Promise<TextRunResult> {
   ]);
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', cryptoKey, data));
 
-  const out = String(o.output) === 'base64' ? toBase64(sig) : toHex(sig);
+  const out = String(o.output) === 'base64' ? bytesToBase64(sig) : toHex(sig);
 
   return {
     output: out,

@@ -252,7 +252,9 @@ describe('pdf-compress run: target size, grayscale, and flatten', () => {
     textField.setText('Ada Lovelace');
     textField.addToPage(page, { x: 20, y: 50, width: 100, height: 20 });
     const bytes = await doc.save();
-    const formFile = new File([bytes.buffer as ArrayBuffer], 'form.pdf', { type: 'application/pdf' });
+    const formFile = new File([bytes.buffer as ArrayBuffer], 'form.pdf', {
+      type: 'application/pdf',
+    });
 
     const result = await tool.run({
       files: [formFile],

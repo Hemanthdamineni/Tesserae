@@ -24,7 +24,7 @@ describe('pdf-repair core: arguments and limits', () => {
     const res1 = describeRepairFailure(['qpdf: invalid password for input'], 2);
     expect(res1.message).toMatch(/password-protected/i);
 
-    const res2 = describeRepairFailure(['qpdf: can\'t find pdf header'], 2);
+    const res2 = describeRepairFailure(["qpdf: can't find pdf header"], 2);
     expect(res2.message).toMatch(/not appear to be a PDF/i);
 
     const res3 = describeRepairFailure(['qpdf: unexpected EOF'], 2);

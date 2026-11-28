@@ -12,18 +12,27 @@
  * - Booklet imposition (saddle-stitch folding order)
  * - Halve pages (split 2-page landscape spreads into individual pages)
  * - Embedded image extraction (detect image XObjects in PDF streams)
+ * - Bookmark / outline reading and writing (pdf-lib has no outline API, so the
+ *   `/Outlines` dictionary is walked and built by hand)
  */
 import {
   PDFDocument,
   degrees,
   PDFName,
   PDFDict,
+  PDFArray,
+  PDFHexString,
+  PDFNumber,
+  PDFRef,
+  PDFString,
   PDFRawStream,
   decodePDFRawStream,
+  type PDFObject,
   type PDFPage,
   type PDFEmbeddedPage,
 } from 'pdf-lib';
 import { ToolError } from '@/lib/types';
+import { PDF_PAGE_SIZES, parsePageRange } from './shared';
 
 export interface StudioPageEntry {
   /** 1-based source page number. Omitted for blank pages. */
@@ -38,67 +47,6 @@ export interface StudioPageEntry {
   width?: number;
   /** Optional custom height in points. */
   height?: number;
-}
-
-export const STANDARD_PAGE_SIZES: Record<string, [number, number]> = {
-  a4: [595.28, 841.89],
-  'a4-landscape': [841.89, 595.28],
-  letter: [612, 792],
-  'letter-landscape': [792, 612],
-  a3: [841.89, 1190.55],
-  legal: [612, 1008],
-};
-
-/**
- * Parse a human-entered page range string into 1-based page indices.
- * Supports:
- * - "1, 3, 5-8"
- * - "5-" (5 to end)
- * - "-4" (1 to 4)
- * - "even" / "odd"
- * - "all"
- */
-export function parseRange(rangeStr: string, totalPages: number): number[] {
-  if (totalPages <= 0) return [];
-  const str = (rangeStr || 'all').trim().toLowerCase();
-  if (str === 'all' || str === '*') {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-  if (str === 'even') {
-    const pages: number[] = [];
-    for (let i = 2; i <= totalPages; i += 2) pages.push(i);
-    return pages;
-  }
-  if (str === 'odd') {
-    const pages: number[] = [];
-    for (let i = 1; i <= totalPages; i += 2) pages.push(i);
-    return pages;
-  }
-
-  const selected = new Set<number>();
-  const parts = str.split(/[,;\s]+/).filter(Boolean);
-
-  for (const part of parts) {
-    if (part.includes('-')) {
-      const [startStr, endStr] = part.split('-');
-      let start = startStr ? parseInt(startStr, 10) : 1;
-      let end = endStr ? parseInt(endStr, 10) : totalPages;
-      if (isNaN(start)) start = 1;
-      if (isNaN(end)) end = totalPages;
-      if (start < 1) start = 1;
-      if (end > totalPages) end = totalPages;
-      for (let i = start; i <= end; i++) {
-        selected.add(i);
-      }
-    } else {
-      const p = parseInt(part, 10);
-      if (!isNaN(p) && p >= 1 && p <= totalPages) {
-        selected.add(p);
-      }
-    }
-  }
-
-  return Array.from(selected).sort((a, b) => a - b);
 }
 
 /**
@@ -127,19 +75,19 @@ export async function mergePdfDocuments(
 /**
  * Split a PDF by range into a single new PDF document.
  */
-export async function splitByRange(
-  doc: PDFDocument,
-  rangeStr: string,
-): Promise<PDFDocument> {
+export async function splitByRange(doc: PDFDocument, rangeStr: string): Promise<PDFDocument> {
   const total = doc.getPageCount();
-  const pagesToKeep = parseRange(rangeStr, total);
+  const pagesToKeep = parsePageRange(rangeStr, total);
   if (pagesToKeep.length === 0) {
     throw new ToolError('No matching pages found for the specified range.', 'Verify page numbers.');
   }
 
   const result = await PDFDocument.create();
   // 0-based page indices
-  const copied = await result.copyPages(doc, pagesToKeep.map((p) => p - 1));
+  const copied = await result.copyPages(
+    doc,
+    pagesToKeep.map((p) => p - 1),
+  );
   for (const page of copied) {
     result.addPage(page);
   }
@@ -149,10 +97,7 @@ export async function splitByRange(
 /**
  * Split a PDF every N pages into separate PDF documents.
  */
-export async function splitEveryNPages(
-  doc: PDFDocument,
-  n: number,
-): Promise<PDFDocument[]> {
+export async function splitEveryNPages(doc: PDFDocument, n: number): Promise<PDFDocument[]> {
   const step = Math.max(1, Math.floor(n));
   const total = doc.getPageCount();
   const results: PDFDocument[] = [];
@@ -186,8 +131,8 @@ export async function applyStudioPagePlan(
   for (let i = 0; i < plan.length; i++) {
     const entry = plan[i]!;
     if (entry.blank) {
-      const width = entry.width || STANDARD_PAGE_SIZES.a4![0]!;
-      const height = entry.height || STANDARD_PAGE_SIZES.a4![1]!;
+      const width = entry.width || PDF_PAGE_SIZES.a4!.width;
+      const height = entry.height || PDF_PAGE_SIZES.a4!.height;
       const page = result.addPage([width, height]);
       if (entry.rotate) {
         page.setRotation(degrees(entry.rotate));
@@ -259,12 +204,11 @@ export async function resizePdfPages(
   targetSize: [number, number] | string,
   fit: 'fit' | 'stretch' | 'center' = 'fit',
 ): Promise<PDFDocument> {
-  const size: [number, number] =
+  const named =
     typeof targetSize === 'string'
-      ? STANDARD_PAGE_SIZES[targetSize.toLowerCase()] || STANDARD_PAGE_SIZES.a4!
-      : targetSize;
-
-  const [targetW, targetH] = size;
+      ? (PDF_PAGE_SIZES[targetSize.toLowerCase()] ?? PDF_PAGE_SIZES.a4!)
+      : undefined;
+  const [targetW, targetH] = named ? [named.width, named.height] : (targetSize as [number, number]);
   const out = await PDFDocument.create();
   const originalPages = doc.getPages();
 
@@ -318,10 +262,7 @@ export async function resizePdfPages(
 /**
  * 2-up or 4-up page layout imposition.
  */
-export async function nUpPdfPages(
-  doc: PDFDocument,
-  layout: 2 | 4,
-): Promise<PDFDocument> {
+export async function nUpPdfPages(doc: PDFDocument, layout: 2 | 4): Promise<PDFDocument> {
   const pages = doc.getPages();
   for (const p of pages) {
     p.drawLine({ start: { x: 0, y: 0 }, end: { x: 0, y: 0 }, opacity: 0 });
@@ -332,7 +273,7 @@ export async function nUpPdfPages(
 
   if (layout === 2) {
     // 2 pages per sheet (A4 Landscape)
-    const [sheetW, sheetH] = STANDARD_PAGE_SIZES['a4-landscape']!;
+    const { width: sheetW, height: sheetH } = PDF_PAGE_SIZES['a4-landscape']!;
     const halfW = sheetW / 2;
 
     for (let i = 0; i < embedded.length; i += 2) {
@@ -366,7 +307,7 @@ export async function nUpPdfPages(
     }
   } else {
     // 4 pages per sheet (A4 Portrait)
-    const [sheetW, sheetH] = STANDARD_PAGE_SIZES.a4!;
+    const { width: sheetW, height: sheetH } = PDF_PAGE_SIZES.a4!;
     const halfW = sheetW / 2;
     const halfH = sheetH / 2;
 
@@ -419,7 +360,7 @@ export async function bookletPdfPages(doc: PDFDocument): Promise<PDFDocument> {
   // Ordering: for sheet i (0 to numSheets - 1):
   // Front: paddedTotal - 2*i, 2*i + 1
   // Back:  2*i + 2, paddedTotal - 2*i - 1
-  const [sheetW, sheetH] = STANDARD_PAGE_SIZES['a4-landscape']!;
+  const { width: sheetW, height: sheetH } = PDF_PAGE_SIZES['a4-landscape']!;
   const halfW = sheetW / 2;
   const numSheets = paddedTotal / 4;
 
@@ -533,4 +474,253 @@ export async function extractEmbeddedImages(
   }
 
   return results;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Bookmarks (the document outline)                                          */
+/* -------------------------------------------------------------------------- */
+
+/** One bookmark: a title, its destination page (1-based) and nested children. */
+export interface BookmarkNode {
+  title: string;
+  /** 1-based destination page in this document, or null when it has none. */
+  page: number | null;
+  children: BookmarkNode[];
+}
+
+/** Hard ceilings so a hostile or broken outline cannot hang the tab. */
+const MAX_BOOKMARKS = 2000;
+const MAX_BOOKMARK_DEPTH = 8;
+
+function bookmarkText(value: PDFObject | undefined): string {
+  return value instanceof PDFString || value instanceof PDFHexString ? value.decodeText() : '';
+}
+
+/** Look a named destination up in `/Dests` or the `/Names` name tree. */
+function namedDestination(doc: PDFDocument, name: string): PDFObject | undefined {
+  const dests = doc.catalog.lookup(PDFName.of('Dests'));
+  if (dests instanceof PDFDict) {
+    const direct = dests.get(PDFName.of(name));
+    if (direct) return doc.context.lookup(direct);
+  }
+  const names = doc.catalog.lookup(PDFName.of('Names'));
+  if (names instanceof PDFDict) {
+    return nameTreeLookup(doc, names.lookup(PDFName.of('Dests')), name, 0);
+  }
+  return undefined;
+}
+
+function nameTreeLookup(
+  doc: PDFDocument,
+  tree: PDFObject | undefined,
+  name: string,
+  depth: number,
+): PDFObject | undefined {
+  if (!(tree instanceof PDFDict) || depth > MAX_BOOKMARK_DEPTH) return undefined;
+  const entries = tree.lookup(PDFName.of('Names'));
+  if (entries instanceof PDFArray) {
+    for (let i = 0; i + 1 < entries.size(); i += 2) {
+      if (bookmarkText(doc.context.lookup(entries.get(i))) === name) {
+        return doc.context.lookup(entries.get(i + 1));
+      }
+    }
+  }
+  const kids = tree.lookup(PDFName.of('Kids'));
+  if (kids instanceof PDFArray) {
+    for (let i = 0; i < kids.size(); i++) {
+      const hit = nameTreeLookup(doc, doc.context.lookup(kids.get(i)), name, depth + 1);
+      if (hit) return hit;
+    }
+  }
+  return undefined;
+}
+
+/** The 1-based page a `/Dest` or `/A` action points at, or null. */
+function destinationPage(
+  doc: PDFDocument,
+  value: PDFObject | undefined,
+  pageIndex: Map<string, number>,
+): number | null {
+  let dest = value instanceof PDFRef ? doc.context.lookup(value) : value;
+  if (dest instanceof PDFName) dest = namedDestination(doc, dest.decodeText());
+  if (dest instanceof PDFString || dest instanceof PDFHexString) {
+    dest = namedDestination(doc, dest.decodeText());
+  }
+  if (dest instanceof PDFRef) dest = doc.context.lookup(dest);
+  if (dest instanceof PDFArray) {
+    // The first element is the destination page — an indirect reference, which
+    // must not be resolved here because the map is keyed by its tag.
+    const target = dest.get(0);
+    if (target instanceof PDFRef) {
+      const index = pageIndex.get(target.tag);
+      return index === undefined ? null : index + 1;
+    }
+  }
+  return null;
+}
+
+/**
+ * Read the document outline as a tree of `{ title, page, children }` nodes.
+ * Returns an empty array when the PDF has no outline.
+ */
+export function readBookmarks(doc: PDFDocument): BookmarkNode[] {
+  const outlines = doc.catalog.lookup(PDFName.of('Outlines'));
+  if (!(outlines instanceof PDFDict)) return [];
+
+  const pageIndex = new Map<string, number>();
+  doc.getPages().forEach((page, index) => pageIndex.set(page.ref.tag, index));
+  const seen = new Set<string>();
+  let count = 0;
+
+  const readLevel = (first: PDFObject | undefined, depth: number): BookmarkNode[] => {
+    const nodes: BookmarkNode[] = [];
+    let ref = first instanceof PDFRef ? first : undefined;
+    while (ref && count < MAX_BOOKMARKS && !seen.has(ref.tag)) {
+      seen.add(ref.tag);
+      count += 1;
+      const item = doc.context.lookup(ref);
+      if (!(item instanceof PDFDict)) break;
+      const action = item.lookup(PDFName.of('A'));
+      const dest =
+        item.lookup(PDFName.of('Dest')) ??
+        (action instanceof PDFDict ? action.lookup(PDFName.of('D')) : undefined);
+      const children =
+        depth < MAX_BOOKMARK_DEPTH ? readLevel(item.get(PDFName.of('First')), depth + 1) : [];
+      const title = bookmarkText(item.lookup(PDFName.of('Title'))).trim();
+      if (title) nodes.push({ title, page: destinationPage(doc, dest, pageIndex), children });
+      const next = item.get(PDFName.of('Next'));
+      ref = next instanceof PDFRef ? next : undefined;
+    }
+    return nodes;
+  };
+
+  return readLevel(outlines.get(PDFName.of('First')), 0);
+}
+
+/**
+ * Coerce arbitrary JSON into a bookmark tree: blank titles are dropped and a
+ * page outside the document becomes "no destination".
+ */
+export function sanitizeBookmarks(nodes: unknown, pageCount: number): BookmarkNode[] {
+  if (!Array.isArray(nodes)) return [];
+  const out: BookmarkNode[] = [];
+  for (const raw of nodes.slice(0, MAX_BOOKMARKS)) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const entry = raw as Record<string, unknown>;
+    const title = String(entry.title ?? '')
+      .trim()
+      .slice(0, 500);
+    if (!title) continue;
+    const page = entry.page === null || entry.page === undefined ? null : Number(entry.page);
+    out.push({
+      title,
+      page: page !== null && Number.isInteger(page) && page >= 1 && page <= pageCount ? page : null,
+      children: sanitizeBookmarks(entry.children, pageCount),
+    });
+  }
+  return out;
+}
+
+/** Rewrite every destination page through `map` (1-based source → 1-based output). */
+export function remapBookmarks(nodes: BookmarkNode[], map: Map<number, number>): BookmarkNode[] {
+  return nodes.map((node) => ({
+    title: node.title,
+    page: node.page === null ? null : (map.get(node.page) ?? null),
+    children: remapBookmarks(node.children, map),
+  }));
+}
+
+/**
+ * The 1-based output page of every source page kept by an organise plan
+ * (first document only — the plan may only address file 0).
+ */
+export function planPageMap(plan: StudioPageEntry[]): Map<number, number> {
+  const map = new Map<number, number>();
+  plan.forEach((entry, index) => {
+    if (entry.blank || entry.source === undefined) return;
+    if ((entry.fileIndex ?? 0) !== 0) return;
+    if (!map.has(entry.source)) map.set(entry.source, index + 1);
+  });
+  return map;
+}
+
+function offsetBookmarks(nodes: BookmarkNode[], offset: number): BookmarkNode[] {
+  return nodes.map((node) => ({
+    title: node.title,
+    page: node.page === null ? null : node.page + offset,
+    children: offsetBookmarks(node.children, offset),
+  }));
+}
+
+/**
+ * One outline for a merged document: a top-level entry per source file, with
+ * that file's own bookmarks nested underneath and their pages offset.
+ */
+export function mergeBookmarks(docs: PDFDocument[], titles: string[]): BookmarkNode[] {
+  const nodes: BookmarkNode[] = [];
+  let offset = 0;
+  docs.forEach((doc, index) => {
+    const title = (titles[index] ?? '').trim() || `Document ${index + 1}`;
+    const children = offsetBookmarks(readBookmarks(doc), offset);
+    nodes.push({ title, page: offset + 1, children });
+    offset += doc.getPageCount();
+  });
+  return nodes;
+}
+
+/** Link one level of items under `parentDict`; returns the number of descendants. */
+function writeBookmarkLevel(
+  doc: PDFDocument,
+  parentRef: PDFRef,
+  parentDict: PDFDict,
+  nodes: BookmarkNode[],
+  pages: PDFPage[],
+): number {
+  const context = doc.context;
+  const items = nodes.map((node) => {
+    const dict = context.obj({
+      Parent: parentRef,
+      Title: PDFHexString.fromText(node.title),
+    }) as PDFDict;
+    return { node, dict, ref: context.register(dict) };
+  });
+
+  let total = 0;
+  items.forEach((item, index) => {
+    if (index > 0) item.dict.set(PDFName.of('Prev'), items[index - 1]!.ref);
+    if (index < items.length - 1) item.dict.set(PDFName.of('Next'), items[index + 1]!.ref);
+    const page = item.node.page;
+    if (page !== null && page >= 1 && page <= pages.length) {
+      item.dict.set(PDFName.of('Dest'), context.obj([pages[page - 1]!.ref, PDFName.of('Fit')]));
+    }
+    if (item.node.children.length) {
+      const descendants = writeBookmarkLevel(doc, item.ref, item.dict, item.node.children, pages);
+      // A positive Count means the branch is open when the file is opened.
+      item.dict.set(PDFName.of('Count'), PDFNumber.of(descendants));
+      total += descendants;
+    }
+    total += 1;
+  });
+
+  parentDict.set(PDFName.of('First'), items[0]!.ref);
+  parentDict.set(PDFName.of('Last'), items[items.length - 1]!.ref);
+  return total;
+}
+
+/**
+ * Replace the document outline with `nodes` (built as a real `/Outlines`
+ * dictionary; pdf-lib exposes no outline API). An empty tree removes it.
+ */
+export function writeBookmarks(doc: PDFDocument, nodes: unknown): void {
+  const catalog = doc.catalog;
+  catalog.delete(PDFName.of('Outlines'));
+  const tree = sanitizeBookmarks(nodes, doc.getPageCount());
+  if (!tree.length) return;
+
+  const outlines = doc.context.obj({ Type: 'Outlines' }) as PDFDict;
+  const outlinesRef = doc.context.register(outlines);
+  catalog.set(PDFName.of('Outlines'), outlinesRef);
+  catalog.set(PDFName.of('PageMode'), PDFName.of('UseOutlines'));
+  const count = writeBookmarkLevel(doc, outlinesRef, outlines, tree, doc.getPages());
+  outlines.set(PDFName.of('Count'), PDFNumber.of(count));
 }

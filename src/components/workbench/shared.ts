@@ -1,6 +1,16 @@
 /** DOM helpers shared by the text + file workbenches. */
-import type { OptionValues, TextRunResult } from '@/lib/types';
-import { escapeHtml } from '@/lib/format';
+import type { FileRunResult, OptionValues, OutputFile, TextRunResult } from '@/lib/types';
+import { escapeHtml, formatBytes } from '@/lib/format';
+import { downloadBlob } from '@/lib/files';
+
+/** `MediaRecorder.isTypeSupported`, guarded for browsers without the API. */
+export function isTypeSupported(type: string): boolean {
+  try {
+    return typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(type);
+  } catch {
+    return false;
+  }
+}
 
 export function readOptions(root: ParentNode): OptionValues {
   const values: OptionValues = {};
@@ -366,4 +376,293 @@ function readableOn(bg: string): string {
   };
   const L = 0.2126 * lin(m[1]) + 0.7152 * lin(m[2]) + 0.0722 * lin(m[3]);
   return L > 0.4 ? '#000' : '#fff';
+}
+
+/* -------------------------------------------------------------------------- */
+/*  File results                                                               */
+/* -------------------------------------------------------------------------- */
+
+export interface RenderFileOutputsOptions {
+  /** List element that receives one row per output file. */
+  host: Element | null;
+  /** List element that receives warnings + notes. */
+  notes?: Element | null;
+  /**
+   * Row shape: `preview` (large image), `thumb` (40 px thumbnail),
+   * `plain` (filename only) or `row` (compact, non-list row).
+   */
+  layout?: 'preview' | 'thumb' | 'plain' | 'row';
+  /** Object URLs created for previews, so the caller can revoke them later. */
+  urls?: Set<string>;
+  /** Thumbnail source; defaults to an object URL of the blob. */
+  thumbUrl?: (output: OutputFile) => string | undefined;
+  /** Extra classes for the thumbnail. */
+  thumbClass?: string;
+  /** `muted` renders every note (warnings included) in the muted style. */
+  notesStyle?: 'standard' | 'muted' | 'plain';
+  /** Set false to drop `result.warnings` (recorder panels). */
+  showWarnings?: boolean;
+  /** Keep only these filename extensions, in this order. */
+  order?: string[];
+  /** Render `result.report` here with `renderTextResult` (hidden when absent). */
+  report?: HTMLElement | null;
+  /** Render `result.report.output` as plain text here. */
+  reportText?: HTMLElement | null;
+}
+
+/** The outputs to show, optionally filtered/ordered by filename extension. */
+function outputRows(result: FileRunResult, order?: string[]): OutputFile[] {
+  if (!order) return result.outputs;
+  return order
+    .map((ext) => result.outputs.find((o) => o.filename.toLowerCase().endsWith(`.${ext}`)))
+    .filter((o): o is OutputFile => o !== undefined);
+}
+
+/** One result row; `Save` downloads the blob. */
+function outputRow(
+  output: OutputFile,
+  layout: NonNullable<RenderFileOutputsOptions['layout']>,
+  opts: RenderFileOutputsOptions,
+): HTMLElement {
+  const row = document.createElement(layout === 'row' ? 'div' : 'li');
+  const name = document.createElement('span');
+  name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.textContent = 'Save';
+  save.addEventListener('click', () => downloadBlob(output.blob, output.filename));
+
+  if (layout === 'preview') {
+    row.className = 'flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-2';
+    const preview = document.createElement('img');
+    const url = URL.createObjectURL(output.blob);
+    opts.urls?.add(url);
+    preview.src = url;
+    preview.alt = `Preview of ${output.filename}`;
+    preview.className = 'max-h-64 w-auto rounded border';
+    name.className = 'min-w-0 flex-1 truncate text-sm';
+    save.className = 'btn btn-subtle btn-sm shrink-0';
+    row.append(preview, name, save);
+    return row;
+  }
+
+  if (layout === 'thumb') {
+    row.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
+    const left = document.createElement('div');
+    left.className = 'flex min-w-0 items-center gap-3';
+    const src = opts.thumbUrl ? opts.thumbUrl(output) : URL.createObjectURL(output.blob);
+    if (src) {
+      if (src.startsWith('blob:')) opts.urls?.add(src);
+      const thumb = document.createElement('img');
+      thumb.src = src;
+      thumb.alt = '';
+      thumb.className = opts.thumbClass ?? 'h-10 w-10 rounded object-cover';
+      left.append(thumb);
+    }
+    name.className = 'truncate text-sm';
+    save.className = 'btn btn-subtle btn-sm shrink-0';
+    left.append(name);
+    row.append(left, save);
+    return row;
+  }
+
+  if (layout === 'row') {
+    row.className = 'flex items-center gap-2';
+    name.className = 'min-w-0 flex-1 truncate text-sm';
+    save.className = 'btn btn-subtle btn-sm';
+    row.append(name, save);
+    return row;
+  }
+
+  row.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
+  name.className = 'truncate text-sm';
+  save.className = 'btn btn-subtle btn-sm shrink-0';
+  row.append(name, save);
+  return row;
+}
+
+/** Render a file tool's outputs, warnings, notes and inline report. */
+export function renderFileOutputs(result: FileRunResult, opts: RenderFileOutputsOptions): void {
+  if (opts.report) {
+    if (result.report) {
+      renderTextResult(opts.report, {
+        output: result.report.output,
+        render: result.report.render,
+        language: result.report.language,
+      });
+      opts.report.hidden = false;
+    } else {
+      opts.report.hidden = true;
+      opts.report.innerHTML = '';
+    }
+  }
+  if (opts.reportText) opts.reportText.textContent = result.report?.output ?? '';
+
+  if (opts.host) {
+    opts.host.innerHTML = '';
+    const layout = opts.layout ?? 'plain';
+    for (const output of outputRows(result, opts.order)) {
+      opts.host.append(outputRow(output, layout, opts));
+    }
+  }
+
+  if (opts.notes) {
+    opts.notes.innerHTML = '';
+    const style = opts.notesStyle ?? 'standard';
+    const warnings = opts.showWarnings === false ? [] : (result.warnings ?? []);
+    for (const warning of warnings) {
+      const li = document.createElement('li');
+      if (style === 'standard') li.style.color = 'rgb(var(--warning))';
+      else if (style === 'muted') li.className = 'text-[rgb(var(--text-muted))]';
+      li.textContent = style === 'plain' ? warning : `⚠ ${warning}`;
+      opts.notes.append(li);
+    }
+    for (const note of result.notes ?? []) {
+      const li = document.createElement('li');
+      if (style !== 'plain') li.className = 'text-[rgb(var(--text-muted))]';
+      li.textContent = note;
+      opts.notes.append(li);
+    }
+  }
+}
+
+/** Render a result's stats as `<span>` pairs (textContent, never HTML). */
+export function renderStats(host: Element | null, stats?: Record<string, string | number>): void {
+  if (!host) return;
+  host.innerHTML = '';
+  for (const [key, value] of Object.entries(stats ?? {})) {
+    const span = document.createElement('span');
+    const label = document.createElement('span');
+    label.className = 'font-medium text-[rgb(var(--text))]';
+    label.textContent = `${key}:`;
+    span.append(label, ` ${value}`);
+    host.append(span);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Run lifecycle                                                              */
+/* -------------------------------------------------------------------------- */
+
+export interface RunUi {
+  runBtn?: HTMLButtonElement | null;
+  cancelBtn?: HTMLButtonElement | null;
+  progressWrap?: HTMLElement | null;
+  progressBar?: HTMLElement | null;
+  progressMsg?: HTMLElement | null;
+  errorBox?: HTMLElement | null;
+  resultWrap?: HTMLElement | null;
+}
+
+export interface RunConfig<T> {
+  ui: RunUi;
+  /** The work: receives the abort signal and a progress reporter. */
+  task: (
+    signal: AbortSignal,
+    onProgress: (fraction: number, message?: string) => void,
+  ) => Promise<T>;
+  onResult: (result: T) => void;
+  /** Fallback error message when the thrown error carries none. */
+  failureMessage: string;
+  /** Text shown in the progress region while running. Default `Working…`. */
+  workingMessage?: string;
+  /** Set `aria-busy` on the run button while running. */
+  busy?: boolean;
+  /** Custom progress painter. Default: bar width + `message — pct%`. */
+  onProgress?: (fraction: number, message: string | undefined) => void;
+  /** Runs after the UI is reset and before the task starts. */
+  onStart?: () => void;
+  /** Restore the run button's own disabled state after the run. */
+  onDone?: () => void;
+  /** AbortError branch. Default: write `Cancelled` into the progress message. */
+  onAbort?: () => void;
+  /** Any other error, before the default `showError`. */
+  onError?: (error: Error & { hint?: string }) => void;
+}
+
+export interface RunHandle {
+  /** Start a run, aborting any in-flight one. */
+  run(): Promise<void>;
+  /** Abort the in-flight run. */
+  abort(): void;
+  /** Abort and invalidate, so a late reply can never publish a result. */
+  invalidate(): void;
+}
+
+/**
+ * The shared panel run lifecycle: one generation counter, one AbortController,
+ * busy/disabled state, progress painting and the AbortError branch.
+ */
+export function createRun<T>(config: RunConfig<T>): RunHandle {
+  const { ui } = config;
+  let controller: AbortController | null = null;
+  let generation = 0;
+
+  async function run(): Promise<void> {
+    controller?.abort();
+    const current = ++generation;
+    controller = new AbortController();
+
+    if (ui.errorBox) clearError(ui.errorBox);
+    if (ui.runBtn) {
+      ui.runBtn.disabled = true;
+      if (config.busy) ui.runBtn.setAttribute('aria-busy', 'true');
+    }
+    if (ui.cancelBtn) ui.cancelBtn.hidden = false;
+    if (ui.progressWrap) ui.progressWrap.hidden = false;
+    if (ui.progressBar) ui.progressBar.style.width = '0%';
+    if (ui.progressMsg) ui.progressMsg.textContent = config.workingMessage ?? 'Working…';
+    if (ui.resultWrap) ui.resultWrap.hidden = true;
+    config.onStart?.();
+
+    try {
+      const result = await config.task(controller.signal, (fraction, message) => {
+        // A cancelled run must not paint progress over the "Cancelled" message.
+        if (current !== generation || controller?.signal.aborted) return;
+        if (config.onProgress) {
+          config.onProgress(fraction, message);
+          return;
+        }
+        const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
+        if (ui.progressBar) ui.progressBar.style.width = `${pct}%`;
+        if (ui.progressMsg)
+          ui.progressMsg.textContent = message ? `${message} — ${pct}%` : `${pct}%`;
+      });
+      if (current !== generation) return;
+      if (ui.progressBar) ui.progressBar.style.width = '100%';
+      if (ui.progressMsg) ui.progressMsg.textContent = 'Done';
+      config.onResult(result);
+    } catch (error) {
+      if (current !== generation) return;
+      const err = error as Error & { hint?: string };
+      if (err.name === 'AbortError') {
+        if (config.onAbort) config.onAbort();
+        else if (ui.progressMsg) ui.progressMsg.textContent = 'Cancelled';
+      } else if (config.onError) {
+        config.onError(err);
+      } else if (ui.errorBox) {
+        showError(ui.errorBox, err.message || config.failureMessage, err.hint);
+      }
+    } finally {
+      if (current === generation) {
+        if (ui.runBtn) {
+          ui.runBtn.disabled = false;
+          ui.runBtn.removeAttribute('aria-busy');
+        }
+        if (ui.cancelBtn) ui.cancelBtn.hidden = true;
+        controller = null;
+        config.onDone?.();
+      }
+    }
+  }
+
+  return {
+    run,
+    abort: () => controller?.abort(),
+    invalidate: () => {
+      generation += 1;
+      controller?.abort();
+      controller = null;
+    },
+  };
 }

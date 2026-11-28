@@ -97,7 +97,7 @@ export const meta: ToolMeta = {
       options: { outputName: 'public-copy.pdf' },
     },
   ],
-  related: ['pdf-extract-text', 'pdf-watermark', 'pdf-compress', 'pdf-to-images'],
+  related: ['pdf-extract-text', 'pdf-watermark', 'pdf-compress', 'pdf-image-convert'],
   credits: [pdfCredit, pdfjsCredit],
   status: 'beta',
   updated: '2026-10-24',

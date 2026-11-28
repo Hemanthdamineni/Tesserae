@@ -1,36 +1,38 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Paste your JSON data or upload a .json file.',
-  'Choose flatten options for nested objects and arrays.',
-  'Select column sorting and delimiter preferences (comma, tab, semicolon).',
-  'Download your clean CSV file or copy it directly to your clipboard.',
+  'Open the JSON to CSV workbench.',
+  'Paste a JSON array of objects (or of arrays) into the input.',
+  'Choose whether to flatten nested objects and which delimiter to write.',
+  'Download the CSV or copy the table text.',
 ];
 
 const faqs = [
   {
     q: 'How does it handle nested objects and arrays?',
-    a: 'Nested objects are flattened into dotted column headers (e.g., profile.name), and array items are joined cleanly with configurable delimiters.',
+    a: 'With flattening on, nested objects become dotted column headers (profile.name). Arrays are written as JSON text inside their cell.',
   },
   {
     q: 'What if some objects have missing keys?',
-    a: 'The converter performs a full union across all objects to produce unified columns, padding missing fields with empty values.',
+    a: 'Columns are the union of every key across the rows, and missing fields are left empty.',
   },
   {
     q: 'Can this convert large JSON payloads?',
-    a: 'Yes. In-memory streaming handles multi-megabyte payloads in fractions of a second on-device.',
+    a: 'Parsing runs in your browser; very large payloads are bounded by your device’s memory.',
   },
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Convert JSON to CSV Online — Flatten & Export Tabular Data"
   heading="Convert JSON arrays and objects to clean CSV"
-  description="Transform complex JSON objects into flat CSV tables with automatic schema union, nested key flattening, and RFC 4180 quoting. 100% private."
-  mode="json-to-csv"
+  description="Turn a JSON array into a CSV table with schema union, optional nested-key flattening and RFC 4180 quoting. Everything stays in your browser."
   path="/json-to-csv"
+  ctaHref="/tools/json-to-csv"
+  ctaLabel="Open JSON to CSV"
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['json-to-csv', 'csv-to-json', 'spreadsheet-viewer', 'json-format']}
+  relatedHeading="Related data tools"
 />

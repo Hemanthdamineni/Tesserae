@@ -2,7 +2,7 @@ export const content = {
   faq: [
     {
       q: 'Can I edit the converted Word DOCX file in Microsoft Office or Google Docs?',
-      a: 'Yes. The generated .docx archive contains standard Office Open XML document markup that opens natively in Microsoft Word, LibreOffice Writer, Google Docs, and Apple Pages.',
+      a: 'Yes. The generated .docx archive contains standard Office Open XML document markup that opens natively in Microsoft Word, Google Docs, and Apple Pages.',
     },
     {
       q: 'How are tables detected when converting PDF to Excel?',

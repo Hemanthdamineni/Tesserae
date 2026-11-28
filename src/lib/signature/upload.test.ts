@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MAX_SIGNATURE_EDGE, readUploadedSignature } from './upload';
-import { decodeDataUrl, readPngInfo } from './pixels';
+import { decodeDataUrl } from '@/lib/base64';
+import { readPngInfo } from './pixels';
 import {
   encodePng,
   installCanvasMock,

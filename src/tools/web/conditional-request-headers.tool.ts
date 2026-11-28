@@ -2,6 +2,7 @@ import type { OptionValues, TextRunInput, TextRunResult, TextToolModule } from '
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
 import { meta } from './conditional-request-headers.meta';
+import { parseHeaderBlock } from './common';
 
 /**
  * Unified conditional-request header tool. It replaces the seven separate
@@ -346,21 +347,6 @@ function buildHeaders(target: Target, options: OptionValues): { lines: string[];
 /*  Analyze                                                                   */
 /* -------------------------------------------------------------------------- */
 
-function parseBlock(text: string): { name: string; value: string }[] {
-  const entries: { name: string; value: string }[] = [];
-  for (const raw of text.split(/\r\n|\r|\n/)) {
-    const line = raw.trim();
-    if (!line) continue;
-    const colon = line.indexOf(':');
-    if (colon < 1) continue;
-    entries.push({
-      name: line.slice(0, colon).trim().toLowerCase(),
-      value: line.slice(colon + 1).trim(),
-    });
-  }
-  return entries;
-}
-
 function emptyResult(target: Target): TextRunResult {
   const note =
     target === 'all'
@@ -542,7 +528,7 @@ function analyze(text: string, target: Target): TextRunResult {
   if (!trimmed) return emptyResult(target);
 
   const known = new Set(HEADERS.map((header) => CANONICAL[header].toLowerCase()));
-  const recognised = parseBlock(text).filter((entry) => known.has(entry.name));
+  const recognised = parseHeaderBlock(text).filter((entry) => known.has(entry.name));
   if (recognised.length) return analyzeBlock(recognised);
 
   const resolved: HeaderId = target === 'all' ? guessHeader(trimmed) : target;

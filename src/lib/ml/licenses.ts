@@ -39,8 +39,28 @@ export const PERMISSIVE_LICENSES: readonly string[] = [
   'isc',
   'mpl-2.0',
   'cc0-1.0',
+  'cc-by-4.0',
   'unlicense',
 ];
+
+/**
+ * Directed Opus-MT pairs published for transformers.js. All twelve directions
+ * between English, Spanish, French and German exist; other pairs do not.
+ */
+const OPUS_MT_PAIRS = [
+  'en-es',
+  'en-fr',
+  'en-de',
+  'es-en',
+  'es-fr',
+  'es-de',
+  'fr-en',
+  'fr-es',
+  'fr-de',
+  'de-en',
+  'de-es',
+  'de-fr',
+] as const;
 
 /**
  * Curated allow-list. Every entry was verified against the live Hugging Face
@@ -72,6 +92,22 @@ export const MODEL_ALLOWLIST: readonly ModelLicenseEntry[] = [
     url: 'https://huggingface.co/Xenova/all-MiniLM-L6-v2',
     note: 'Sentence embeddings — semantic search / clustering.',
   },
+  {
+    id: 'onnx-community/Kokoro-82M-v1.0-ONNX',
+    license: 'apache-2.0',
+    url: 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX',
+    note: 'Kokoro-82M neural TTS (ONNX build of hexgrad/Kokoro-82M), verified 2026-11-28.',
+  },
+  // Opus-MT translation (document translator). The Xenova repos are ONNX
+  // conversions of Helsinki-NLP models and declare no licence of their own, so
+  // the licence recorded here is the base model's, verified 2026-11-27:
+  // en→de is CC-BY-4.0; the other eleven pairs are Apache-2.0.
+  ...OPUS_MT_PAIRS.map((pair) => ({
+    id: `Xenova/opus-mt-${pair}`,
+    license: pair === 'en-de' ? 'cc-by-4.0' : 'apache-2.0',
+    url: `https://huggingface.co/Xenova/opus-mt-${pair}`,
+    note: `Opus-MT ${pair} translation; base model Helsinki-NLP/opus-mt-${pair}.`,
+  })),
 ];
 
 /**

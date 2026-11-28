@@ -88,7 +88,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   network: {
     id: 'network',
     name: 'Network',
-    blurb: 'IP and CIDR maths, subnet planning, user-agent parsing, DNS helpers.',
+    blurb: 'HTTP header analysis and builders, URL parsing and data URIs.',
     icon: 'network',
     order: 13,
   },

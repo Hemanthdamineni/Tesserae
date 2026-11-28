@@ -2,14 +2,8 @@ import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
 import { meta } from './audio-merge.meta';
-import {
-  clampChannels,
-  dbToGain,
-  decodeFile,
-  remixChannels,
-  resampleChannel,
-  toWavBlob,
-} from './lib';
+import { clampChannels, dbToGain, decodeFile, remixChannels, resampleChannel } from './lib';
+import { wavBlob } from '@/lib/audio';
 
 function rms(channels: Float32Array[]): number {
   let sum = 0;
@@ -101,7 +95,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
 
   onProgress?.(1, 'Done');
   return {
-    outputs: [{ filename: 'merged.wav', blob: toWavBlob(channels, sampleRate) }],
+    outputs: [{ filename: 'merged.wav', blob: wavBlob(channels, sampleRate) }],
     stats: {
       files: files.length,
       mode,

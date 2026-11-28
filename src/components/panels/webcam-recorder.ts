@@ -13,8 +13,6 @@
  */
 import { ToolError } from '@/lib/types';
 import type { FileRunResult } from '@/lib/types';
-import { downloadBlob } from '@/lib/files';
-import { formatBytes } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
 import {
   bitrateForQuality,
@@ -33,7 +31,7 @@ import {
   type RecorderFactory,
   type RecordingSession,
 } from '@/tools/video/webcam-recorder-core';
-import { clearError, showError } from '../workbench/shared';
+import { clearError, isTypeSupported, renderFileOutputs, showError } from '../workbench/shared';
 
 /** How often the elapsed time is refreshed, in milliseconds. */
 const TICK_MS = 200;
@@ -213,7 +211,7 @@ export function mountWebcamRecorderWorkbench(root: HTMLElement): void {
     return {
       isTypeSupported:
         typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function'
-          ? (type: string) => MediaRecorder.isTypeSupported(type)
+          ? isTypeSupported
           : null,
       create: (stream2, options) => new MediaRecorder(stream2, options),
     };
@@ -342,28 +340,13 @@ export function mountWebcamRecorderWorkbench(root: HTMLElement): void {
   }
 
   function renderOutputs(result: FileRunResult): void {
-    outputsEl.replaceChildren();
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-      const name = document.createElement('span');
-      name.className = 'truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const save = document.createElement('button');
-      save.type = 'button';
-      save.className = 'btn btn-subtle btn-sm shrink-0';
-      save.textContent = 'Save';
-      save.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      li.append(name, save);
-      outputsEl.append(li);
-    }
-    notesEl.replaceChildren();
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.append(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'plain',
+      notesStyle: 'muted',
+      showWarnings: false,
+    });
   }
 
   /* ---------------------------------------------------------------------- */

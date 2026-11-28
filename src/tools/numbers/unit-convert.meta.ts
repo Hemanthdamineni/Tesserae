@@ -65,6 +65,6 @@ export const meta: ToolMeta = {
       options: { category: 'pressure', from: 'atm', to: 'Pa' },
     },
   ],
-  related: ['css-units', 'data-size', 'significant-figures'],
+  related: [],
   status: 'stable',
 };

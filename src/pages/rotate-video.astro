@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your sideways or upside-down video into the workspace.',
@@ -24,7 +24,11 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ts,.ogv"
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
   title="Rotate Video Online — Fix Sideways Videos Free"
   heading="Rotate and flip video online"
   description="Rotate sideways phone videos 90, 180, or 270 degrees and mirror selfie takes directly in your browser. 100% private."

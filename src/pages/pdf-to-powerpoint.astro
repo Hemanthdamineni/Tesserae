@@ -1,5 +1,5 @@
 ---
-import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your presentation PDF or slide deck into the workspace.',
@@ -23,7 +23,10 @@ const faqs = [
 ];
 ---
 
-<OfficeLandingPage
+<LandingPage
+  shellTitle="Document Converter Workspace"
+  shellDescription="Drop your office documents below to convert them entirely on-device."
+  relatedHeading="Related document tools"
   title="PDF to PowerPoint Converter — Free Online PDF to PPTX"
   heading="Convert PDF slides into editable PowerPoint PPTX"
   description="Turn PDF presentations into customizable, editable PowerPoint decks directly in your browser. Fast, free, and completely on-device."

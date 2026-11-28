@@ -8,7 +8,6 @@
  */
 
 import { ToolError } from '@/lib/types';
-import { encodeWavPCM16 } from '@/lib/audio';
 
 /** Decoded audio + its original byte size / MIME. */
 export interface DecodedAudio {
@@ -146,16 +145,6 @@ export function clampChannels(channels: Float32Array[]): boolean {
     }
   }
   return clipped;
-}
-
-/** Common finaliser: encode channels to a WAV file Blob. */
-export function toWavBlob(channels: Float32Array[], sampleRate: number): Blob {
-  const bytes = encodeWavPCM16(channels, sampleRate);
-  const buffer = bytes.buffer.slice(
-    bytes.byteOffset,
-    bytes.byteOffset + bytes.byteLength,
-  ) as ArrayBuffer;
-  return new Blob([buffer], { type: 'audio/wav' });
 }
 
 /** Human-friendly "m:ss" (or "h:mm:ss") duration from seconds. */

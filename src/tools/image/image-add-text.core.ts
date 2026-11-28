@@ -8,6 +8,7 @@
  * (`image-add-text-panel.ts`) — the preview and the exported file therefore use
  * the exact same code path, only the canvas differs.
  */
+import { clamp as clampRange } from '@/lib/format';
 import { ToolError } from '@/lib/types';
 
 /* -------------------------------------------------------------------------- */
@@ -281,9 +282,9 @@ export interface BlockBox {
   height: number;
 }
 
+/** Clamp into a range; a non-finite value (an empty number field) becomes `min`. */
 export function clamp(value: number, min: number, max: number): number {
-  if (!Number.isFinite(value)) return min;
-  return value < min ? min : value > max ? max : value;
+  return Number.isFinite(value) ? clampRange(value, min, max) : min;
 }
 
 /** Where a block of `width` × `height` sits when anchored at `x`/`y`. */

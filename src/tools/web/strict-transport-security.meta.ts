@@ -50,6 +50,6 @@ export const meta: ToolMeta = {
     },
     { title: 'Analyze a short max-age', input: 'max-age=3600' },
   ],
-  related: ['security-headers', 'http-header-analyzer'],
+  related: ['http-header-analyzer'],
   status: 'stable',
 };

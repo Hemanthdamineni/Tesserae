@@ -2,19 +2,74 @@ import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { zipSync } from 'fflate';
 import * as pdfjsLib from 'pdfjs-dist';
-import { abort, configurePdfWorker, output, resolve } from './shared';
+import { abort, configurePdfWorker, output, parsePageRange, resolve } from './shared';
 import {
   convertImagesToPdf,
   getDpiScale,
-  parseRange,
   type ImageInputItem,
   type ImagesToPdfOptions,
 } from './pdf-image-convert.core';
 import { meta } from './pdf-image-convert.meta';
+import { decodeHeic, detectContainer } from '@/tools/image/heic-codec';
+import { context2d, createCanvas, encodeCanvas } from '@/lib/image';
 
 configurePdfWorker(pdfjsLib);
 
-async function convertImageFileToBuffer(file: File): Promise<ImageInputItem> {
+const HEIC_TYPES = new Set([
+  'image/heic',
+  'image/heif',
+  'image/heic-sequence',
+  'image/heif-sequence',
+]);
+const TIFF_TYPES = new Set(['image/tiff', 'image/tif']);
+
+/** True when the file claims to be HEIC/HEIF by type or extension. */
+function looksHeic(file: File): boolean {
+  return HEIC_TYPES.has(file.type) || /\.(heic|heif)$/i.test(file.name);
+}
+
+/** True when the file claims to be TIFF by type or extension. */
+function looksTiff(file: File): boolean {
+  return TIFF_TYPES.has(file.type) || /\.tiff?$/i.test(file.name);
+}
+
+/**
+ * Decode a HEIC/HEIF file into a PNG buffer (via the shared libheif decoder),
+ * so `pdf-lib` can embed it. The browser's own `createImageBitmap` cannot open
+ * HEIC outside Safari, so this path must come first.
+ */
+async function heicToPng(file: File, signal?: AbortSignal): Promise<ImageInputItem> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const image = await decodeHeic(bytes, signal);
+  const canvas = createCanvas(image.width, image.height, 'image');
+  const ctx = context2d(canvas);
+  const imageData = ctx.createImageData(image.width, image.height);
+  imageData.data.set(image.data);
+  ctx.putImageData(imageData, 0, 0);
+  const blob = await encodeCanvas(canvas, 'image/png');
+  return {
+    name: file.name,
+    bytes: new Uint8Array(await blob.arrayBuffer()),
+    type: 'image/png',
+  };
+}
+
+async function convertImageFileToBuffer(file: File, signal?: AbortSignal): Promise<ImageInputItem> {
+  if (looksTiff(file)) {
+    throw new ToolError(
+      `“${file.name}” is a TIFF image, which this converter cannot decode yet.`,
+      'Export it as PNG or JPEG and try again.',
+    );
+  }
+
+  if (looksHeic(file)) {
+    // A .heic name is not proof: only send real HEIF containers to libheif.
+    const head = new Uint8Array(await file.slice(0, 4096).arrayBuffer());
+    if (detectContainer(head) !== 'unknown') {
+      return heicToPng(file, signal);
+    }
+  }
+
   const isJpg = file.type === 'image/jpeg' || /\.jpe?g$/i.test(file.name);
   const isPng = file.type === 'image/png' || /\.png$/i.test(file.name);
 
@@ -56,6 +111,28 @@ async function convertImageFileToBuffer(file: File): Promise<ImageInputItem> {
   };
 }
 
+/**
+ * The page list arrives either as a range ("all", "1-3, 5") or, when the page
+ * organiser panel is mounted, as its plan JSON — take the source pages in the
+ * planned order so reordering the panel reorders the exported images.
+ */
+export function selectedPages(value: string, total: number): number[] {
+  const trimmed = value.trim();
+  if (trimmed.startsWith('[')) {
+    try {
+      const plan = JSON.parse(trimmed) as Array<{ source?: number; blank?: boolean }>;
+      const sources = plan
+        .filter((entry) => entry && !entry.blank && Number.isInteger(entry.source))
+        .map((entry) => entry.source!)
+        .filter((source) => source >= 1 && source <= total);
+      if (sources.length) return sources;
+    } catch {
+      // Not a plan; fall back to the range syntax below.
+    }
+  }
+  return parsePageRange(value, total);
+}
+
 async function run(input: FileRunInput): Promise<FileRunResult> {
   const o = resolve(input, meta);
   const files = input.files ?? [];
@@ -67,8 +144,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
   const first = files[0]!;
   const isPdf = first.type === 'application/pdf' || /\.pdf$/i.test(first.name);
 
-  const isPdfToImages =
-    directionOpt === 'pdf-to-images' || (directionOpt === 'auto' && isPdf);
+  const isPdfToImages = directionOpt === 'pdf-to-images' || (directionOpt === 'auto' && isPdf);
 
   if (isPdfToImages) {
     // PDF -> Images conversion
@@ -87,7 +163,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     }
 
     abort(input);
-    const pages = parseRange(String(o.pages || 'all'), pdf.numPages);
+    const pages = selectedPages(String(o.pages ?? 'all'), pdf.numPages);
     if (!pages.length) {
       throw new ToolError('No matching pages selected for image conversion.');
     }
@@ -105,6 +181,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     const quality = Math.max(1, Math.min(100, Number(o.quality) || 90)) / 100;
 
     const entries: Record<string, Uint8Array> = {};
+    const ext = format === 'jpeg' ? 'jpg' : format;
 
     for (let i = 0; i < pages.length; i++) {
       abort(input);
@@ -123,7 +200,6 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
       }).promise;
 
       const blob = await canvas.convertToBlob({ type: mime, quality });
-      const ext = format === 'jpeg' ? 'jpg' : format;
       const fileName = `page-${String(pageNum).padStart(3, '0')}.${ext}`;
       entries[fileName] = new Uint8Array(await blob.arrayBuffer());
     }
@@ -135,13 +211,25 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     if (entryKeys.length === 1) {
       const singleKey = entryKeys[0]!;
       const singleBytes = entries[singleKey]!;
-      const res = output(String(o.outputName || singleKey), singleBytes, mime);
+      const singleName = String(o.outputName || '').trim();
+      // The page organiser panel hands us a PDF name; only honour a name that
+      // already carries this image extension, otherwise keep the page name.
+      const res = output(
+        new RegExp(`\\.${ext}$`, 'i').test(singleName) ? singleName : singleKey,
+        singleBytes,
+        mime,
+      );
       res.stats = { pages: 1, dpi, format };
       return res;
     }
 
     const zipBytes = zipSync(entries);
-    const res = output(String(o.outputName || 'pdf-pages.zip'), zipBytes, 'application/zip');
+    const zipName = String(o.outputName || '').trim();
+    const res = output(
+      /\.zip$/i.test(zipName) ? zipName : 'pdf-pages.zip',
+      zipBytes,
+      'application/zip',
+    );
     res.stats = { pages: entryKeys.length, dpi, format, totalBytes: zipBytes.length };
     return res;
   } else {
@@ -153,7 +241,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
       abort(input);
       const file = files[i]!;
       input.onProgress?.(0.05 + (0.4 * i) / files.length, `Loading ${file.name}`);
-      const item = await convertImageFileToBuffer(file);
+      const item = await convertImageFileToBuffer(file, input.signal);
       imageItems.push(item);
     }
 

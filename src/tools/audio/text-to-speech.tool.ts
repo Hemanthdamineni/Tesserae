@@ -4,7 +4,7 @@
  * The panel owns the browser APIs — `speechSynthesis` plays through the
  * speaker and cannot run inside the pure `run()` function. So this module
  * validates the text and settings and returns the exact speech plan the panel
- * (or any caller) will speak: the trimmed text, the requested voice and the
+ * (or any caller) will speak: the guarded text, the requested voice and the
  * clamped rate / pitch / volume. The pure helpers live in the panel module
  * and are shared, so the panel and `run()` build identical plans.
  */

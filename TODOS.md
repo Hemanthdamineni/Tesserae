@@ -99,7 +99,7 @@ pdf to jpg 3.4M · word to pdf 2.5M · merge pdf 1.7M · compress pdf 1.6M · im
       Landing pages: qr-code-generator, qr-code-scanner, barcode-generator, upi-qr-code.
 - [x] **metadata-scrubber**: Show then remove hidden metadata from images (EXIF incl. GPS, camera serial), PDFs (author,
       producer, XMP), Office files (docProps core/app/custom, comment authors), and audio/video tags, with a
-      "what was found" report. Landing pages: remove-exif, remove-pdf-metadata.
+      "what was found" report. Landing pages: remove-pdf-metadata.
 
 ## Round 3 — Office conversion (top-5 demand, hardest engineering)
 
@@ -141,7 +141,7 @@ Use **ffmpeg.wasm** (multithreaded core) only as a fallback for codecs/filters W
 - [x] **audio-studio**: Waveform editor with zoom: trim, cut, fade, join tracks, change volume, normalise loudness
       (-14 / -16 LUFS), change speed, change pitch, equaliser, reverse, **noise removal** (RNNoise WASM), voice recorder,
       ringtone maker (≤30 s export, M4R for iPhone). Landing pages: mp3-cutter, audio-joiner, voice-recorder,
-      remove-background-noise, change-pitch, ringtone-maker.
+      remove-background-noise, ringtone-maker.
 
 ## Round 5 — On-device AI & image editing (run in a worker; WebGPU first, WASM fallback; cache weights)
 

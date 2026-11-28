@@ -9,10 +9,10 @@
  * the chosen logo once.
  */
 import type { FileRunResult, OptionValues } from '@/lib/types';
-import { createDropZone, downloadBlob, readAsDataURL, validateFileSelection } from '@/lib/files';
+import { createDropZone, readAsDataURL, validateFileSelection } from '@/lib/files';
 import { formatBytes } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
-import { clearError, showError } from '@/components/workbench/shared';
+import { clearError, createRun, renderFileOutputs, showError } from '@/components/workbench/shared';
 import {
   computeLayout,
   drawWatermark,
@@ -130,8 +130,6 @@ export function mountWatermarkPanel(root: HTMLElement): void {
   let logoData: string | null = null;
   /** The same logo as an element, for drawing the preview. */
   let logoImage: HTMLImageElement | null = null;
-  let controller: AbortController | null = null;
-  let runGeneration = 0;
   let previewFrame = 0;
   const outputUrls = new Set<string>();
 
@@ -424,49 +422,27 @@ export function mountWatermarkPanel(root: HTMLElement): void {
 
   function renderOutputs(result: FileRunResult): void {
     resultWrap.hidden = false;
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const item = document.createElement('li');
-      item.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-
-      const left = document.createElement('div');
-      left.className = 'flex min-w-0 items-center gap-3';
-
-      const url = URL.createObjectURL(output.blob);
-      outputUrls.add(url);
-      const thumb = document.createElement('img');
-      thumb.src = url;
-      thumb.alt = '';
-      thumb.className = 'h-10 w-10 shrink-0 rounded border object-cover';
-
-      const label = document.createElement('span');
-      label.className = 'truncate text-sm';
-      label.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      left.append(thumb, label);
-
-      const save = document.createElement('button');
-      save.type = 'button';
-      save.className = 'btn btn-subtle btn-sm shrink-0';
-      save.textContent = 'Save';
-      save.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-
-      item.append(left, save);
-      outputsEl.append(item);
-    }
-
-    notesEl.innerHTML = '';
-    for (const note of [
-      ...(result.warnings ?? []).map((warning) => `⚠ ${warning}`),
-      ...(result.notes ?? []),
-    ]) {
-      const item = document.createElement('li');
-      item.className = 'text-[rgb(var(--text-muted))]';
-      item.textContent = note;
-      notesEl.append(item);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'thumb',
+      urls: outputUrls,
+      thumbClass: 'h-10 w-10 shrink-0 rounded border object-cover',
+      notesStyle: 'muted',
+    });
   }
 
-  async function run(): Promise<void> {
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    onStart: revokeOutputUrls,
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(toolId, { files, options: readValues() }, { signal, onProgress }),
+    onResult: renderOutputs,
+    failureMessage: 'Watermarking failed',
+    onDone: syncRunState,
+  });
+
+  function run(): void {
     if (files.length === 0) return;
     const values = readValues();
     try {
@@ -476,52 +452,7 @@ export function mountWatermarkPanel(root: HTMLElement): void {
       showError(errorBox, failure.message, failure.hint);
       return;
     }
-
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    runBtn.disabled = true;
-    cancelBtn.hidden = false;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Working…';
-    resultWrap.hidden = true;
-    revokeOutputUrls();
-
-    try {
-      const result = await runToolById<FileRunResult>(
-        toolId,
-        { files, options: values },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const percent = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${percent}%`;
-            progressMsg.textContent = message ? `${message} — ${percent}%` : `${percent}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      progressBar.style.width = '100%';
-      progressMsg.textContent = 'Done';
-      renderOutputs(result);
-    } catch (error) {
-      if (generation !== runGeneration) return;
-      const failure = error as Error & { hint?: string };
-      if (failure.name !== 'AbortError') {
-        showError(errorBox, failure.message || 'Watermarking failed', failure.hint);
-      } else {
-        progressMsg.textContent = 'Cancelled';
-      }
-    } finally {
-      if (generation === runGeneration) {
-        cancelBtn.hidden = true;
-        controller = null;
-        syncRunState();
-      }
-    }
+    void runner.run();
   }
 
   /* ---------------------------------------------------------------------- */
@@ -540,14 +471,12 @@ export function mountWatermarkPanel(root: HTMLElement): void {
     });
   });
 
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', () => runner.abort());
   resetBtn.addEventListener('click', () => {
     // Invalidate any in-flight run so a late worker reply cannot re-publish a
     // result the user just cleared.
-    runGeneration += 1;
-    controller?.abort();
-    controller = null;
+    runner.invalidate();
     files = [];
     logoName = null;
     logoData = null;
@@ -572,8 +501,7 @@ export function mountWatermarkPanel(root: HTMLElement): void {
   window.addEventListener(
     'beforeunload',
     () => {
-      controller?.abort();
-      runGeneration += 1;
+      runner.invalidate();
       revokeOutputUrls();
       if (previewImageUrl) URL.revokeObjectURL(previewImageUrl);
       imageDrop.destroy();

@@ -1,6 +1,7 @@
 import type { FileToolModule, FileRunInput, FileRunResult, OutputFile } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
 import { checkFiles, stem } from './common';
+import { ToolError } from '@/lib/types';
 import {
   assertCanvasBudget,
   context2d,
@@ -8,7 +9,8 @@ import {
   decodeOriented,
   encodeCanvas,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
+import { decodeHeic, detectContainer } from './heic-codec';
 import {
   calculateCropBox,
   calculatePrintSheetGrid,
@@ -16,6 +18,57 @@ import {
   searchQualityForRange,
 } from './exam-photo-resizer.core';
 import { meta } from './exam-photo-resizer.meta';
+
+type Drawable = {
+  width: number;
+  height: number;
+  draw(
+    ctx: OffscreenCanvasRenderingContext2D,
+    sx: number,
+    sy: number,
+    sw: number,
+    sh: number,
+    dx: number,
+    dy: number,
+    dw: number,
+    dh: number,
+  ): void;
+  close(): void;
+};
+
+async function decodePhoto(file: File): Promise<Drawable> {
+  const isHeic =
+    /\.hei[cf]$/i.test(file.name) || file.type === 'image/heic' || file.type === 'image/heif';
+  if (!isHeic) {
+    const bitmap = await decodeOriented(file);
+    return {
+      width: bitmap.width,
+      height: bitmap.height,
+      draw: (ctx, sx, sy, sw, sh, dx, dy, dw, dh) =>
+        ctx.drawImage(bitmap, sx, sy, sw, sh, dx, dy, dw, dh),
+      close: () => bitmap.close(),
+    };
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const container = detectContainer(bytes);
+  if (container !== 'heic' && container !== 'heif') {
+    throw new ToolError(`${file.name} is not a valid HEIC/HEIF file.`);
+  }
+  const decoded = await decodeHeic(bytes);
+  return {
+    width: decoded.width,
+    height: decoded.height,
+    draw: (ctx, sx, sy, sw, sh, dx, dy, dw, dh) => {
+      const temp = createCanvas(decoded.width, decoded.height);
+      const tempCtx = context2d(temp);
+      const image = tempCtx.createImageData(decoded.width, decoded.height);
+      image.data.set(decoded.data);
+      tempCtx.putImageData(image, 0, 0);
+      ctx.drawImage(temp, sx, sy, sw, sh, dx, dy, dw, dh);
+    },
+    close: () => {},
+  };
+}
 
 async function run(input: FileRunInput): Promise<FileRunResult> {
   const o = resolveOptions(meta, input.options);
@@ -40,7 +93,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
 
   await runBatch(input.files, input, 'Resizing', async (file) => {
     originalBytes += file.size;
-    const bitmap = await decodeOriented(file);
+    const bitmap = await decodePhoto(file);
 
     try {
       assertCanvasBudget(bitmap.width, bitmap.height, 'source image');
@@ -54,17 +107,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
         photoCtx.fillRect(0, 0, targetW, targetH);
       }
 
-      photoCtx.drawImage(
-        bitmap,
-        crop.x,
-        crop.y,
-        crop.width,
-        crop.height,
-        0,
-        0,
-        targetW,
-        targetH,
-      );
+      bitmap.draw(photoCtx, crop.x, crop.y, crop.width, crop.height, 0, 0, targetW, targetH);
 
       // Search quality to fit within [minKb, maxKb]
       const rangeResult = await searchQualityForRange(
@@ -107,7 +150,12 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
           if (typeof sheetCtx.strokeRect === 'function') {
             sheetCtx.strokeStyle = '#cccccc';
             sheetCtx.lineWidth = 1;
-            sheetCtx.strokeRect(placement.x - 1, placement.y - 1, placement.width + 2, placement.height + 2);
+            sheetCtx.strokeRect(
+              placement.x - 1,
+              placement.y - 1,
+              placement.width + 2,
+              placement.height + 2,
+            );
           }
 
           // Draw the photo

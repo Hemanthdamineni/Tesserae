@@ -60,7 +60,10 @@ export function loadLab(storage: { getItem(k: string): string | null } = localSt
   }
 }
 
-export function saveLab(choice: LabChoice, storage: { setItem(k: string, v: string): void } = localStorage): void {
+export function saveLab(
+  choice: LabChoice,
+  storage: { setItem(k: string, v: string): void } = localStorage,
+): void {
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(choice));
   } catch {
@@ -99,7 +102,11 @@ export function contrast(a: [number, number, number], b: [number, number, number
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-function mix([r, g, b]: [number, number, number], withRgb: [number, number, number], amount: number): [number, number, number] {
+function mix(
+  [r, g, b]: [number, number, number],
+  withRgb: [number, number, number],
+  amount: number,
+): [number, number, number] {
   return [
     Math.round(r + (withRgb[0] - r) * amount),
     Math.round(g + (withRgb[1] - g) * amount),

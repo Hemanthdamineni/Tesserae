@@ -18,13 +18,7 @@ import {
   sniffImageFormat,
   supportsSimd,
 } from './ocr-image';
-import {
-  context2d,
-  createCanvas,
-  decodeOriented,
-  encodeCanvas,
-  throwIfAborted,
-} from './image-batch';
+import { context2d, createCanvas, decodeOriented, encodeCanvas, throwIfAborted } from '@/lib/image';
 
 /**
  * The Tesseract engine, the language models and the worker script are all

@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload your image containing a timestamp, camera stamp, or watermark.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Remove Watermark from Image Online — Free On-Device Cleanup"
   heading="Conceal and remove watermarks from pictures"
   description="Remove timestamps, logo watermarks, and camera stamps on-device. Private, fast, and free."
@@ -32,5 +37,5 @@ const faqs = [
   path="/remove-watermark-from-image"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-blur-redact', 'image-watermark', 'image-upscale', 'image-compress']}
+  relatedToolIds={['image-blur-redact', 'image-watermark', 'image-upscale', 'image-studio-batch']}
 />

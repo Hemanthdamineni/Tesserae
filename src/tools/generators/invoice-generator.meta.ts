@@ -6,9 +6,9 @@ export const meta: ToolMeta = {
   category: 'generators',
   primary: true,
   summary:
-    'Build a clean, printable PDF invoice with line items, tax and totals, and save drafts locally.',
+    'Build a printable PDF invoice with line items, tax, an optional GST split and a UPI payment QR.',
   description:
-    'Fill in the sender and recipient, add line items with quantity, unit price and tax rate, and download a tidy A4 PDF invoice. Totals are computed in integer cents so they never drift, and your draft is kept in your browser only.',
+    'Fill in the sender and recipient, add line items with quantity, unit price and tax rate, and download a tidy A4 PDF invoice. Add GSTIN, HSN/SAC codes and the place of supply to split the tax into CGST + SGST or charge IGST, and add a UPI ID for a payment QR. Totals are computed in integer cents so they never drift, and your draft is kept in your browser only.',
   keywords: [
     'invoice',
     'invoice generator',
@@ -21,6 +21,15 @@ export const meta: ToolMeta = {
     'vat',
     'subtotal',
     'grand total',
+    'gst invoice',
+    'gstin',
+    'hsn',
+    'sac',
+    'cgst',
+    'sgst',
+    'igst',
+    'upi',
+    'payment qr',
   ],
   privacy: { processing: 'on-device', network: 'none', offline: true },
   input: 'text',
@@ -131,6 +140,56 @@ export const meta: ToolMeta = {
       },
     },
     {
+      title: 'GST invoice with UPI QR',
+      options: {
+        model: JSON.stringify({
+          version: 1,
+          from: {
+            name: 'Pune Design Works',
+            line1: '14 FC Road',
+            line2: '',
+            city: 'Pune',
+            postal: '411004',
+            country: 'India',
+            email: 'accounts@punedesign.example',
+            phone: '',
+          },
+          to: {
+            name: 'Deccan Traders',
+            line1: '5 MG Road',
+            line2: '',
+            city: 'Pune',
+            postal: '411001',
+            country: 'India',
+            email: 'buyer@deccan.example',
+            phone: '',
+          },
+          invoiceNumber: 'GST-2026-07',
+          issueDate: '2026-07-12',
+          dueDate: '2026-07-27',
+          currency: 'INR',
+          lines: [
+            {
+              description: 'Design consulting',
+              quantity: 4,
+              unitPrice: 2500,
+              taxRate: 18,
+              hsnSac: '998314',
+            },
+          ],
+          discountPercent: 0,
+          notes: '',
+          terms: 'Payment due within 15 days.',
+          logoDataUrl: '',
+          gstin: '27AABCU9603R1ZM',
+          supplierState: 'Maharashtra',
+          placeOfSupply: 'Maharashtra',
+          upiId: 'punedesign@upi',
+        }),
+        outputName: 'GST-2026-07.pdf',
+      },
+    },
+    {
       title: 'Simple no-tax invoice',
       options: {
         model: JSON.stringify({
@@ -169,7 +228,7 @@ export const meta: ToolMeta = {
       },
     },
   ],
-  related: ['vcard', 'lorem-ipsum', 'nanoid'],
+  related: [],
   credits: [{ name: 'pdf-lib', url: 'https://github.com/Hopding/pdf-lib', license: 'MIT' }],
   status: 'stable',
 };

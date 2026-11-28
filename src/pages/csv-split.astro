@@ -1,0 +1,32 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+---
+
+<LandingPage
+  title="Split a CSV Online — By Rows or Column"
+  heading="Split one CSV into many files"
+  description="Break a large CSV into parts by row count or one file per value in a column, with headers repeated in every part, on your device."
+  path="/csv-split"
+  accept=".csv,text/csv"
+  mode="csv-split"
+  shellTitle="CSV splitter"
+  shellDescription="Drop a CSV to split it into a ZIP of parts."
+  howToSteps={[
+    'Drop the CSV you want to split.',
+    'Choose rows per part, or split by a column value.',
+    'Each part repeats the header row and is named after its range or value.',
+    'Download every part as a single ZIP.',
+  ]}
+  faqs={[
+    {
+      q: 'How many parts can it produce?',
+      a: 'Up to 200 parts; beyond that the tool asks for a larger part size.',
+    },
+    {
+      q: 'Does it handle quoted fields and delimiters?',
+      a: 'Yes — RFC 4180 quoting is respected, and the delimiter is detected or can be set explicitly.',
+    },
+  ]}
+  relatedToolIds={['csv-to-json', 'csv-diff', 'spreadsheet-viewer']}
+  relatedHeading="Related CSV tools"
+/>

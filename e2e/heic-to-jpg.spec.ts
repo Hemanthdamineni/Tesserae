@@ -83,14 +83,14 @@ async function pixelAt(
 }
 
 test('converts a HEIC photo to JPG in the browser', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
   await page.setInputFiles('input[type=file]', fixture('sample.heic'));
   await page.locator('[data-run]').click();
 
   await expect(page.locator('[data-result-wrap]')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-error]')).toBeHidden();
   await expect(page.locator('[data-outputs] li')).toHaveCount(1);
-  await expect(page.locator('[data-outputs] li').first()).toContainText('sample.jpg');
+  await expect(page.locator('[data-outputs] li').first()).toContainText('sample-optimized.jpg');
 
   const bytes = await saveFirstOutput(page);
   // A real JPEG: SOI marker, then a frame header with the decoded size.
@@ -112,7 +112,7 @@ test('serves the decoder from this origin and never contacts a third party', asy
     else local.push(url);
   });
 
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
   await page.setInputFiles('input[type=file]', fixture('sample.heic'));
   await page.locator('[data-run]').click();
   await expect(page.locator('[data-result-wrap]')).toBeVisible({ timeout: 30_000 });
@@ -123,13 +123,14 @@ test('serves the decoder from this origin and never contacts a third party', asy
 });
 
 test('converts a HEIC photo to PNG', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
-  await page.selectOption('[data-opt-key="to"]', 'png');
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
+  await page.selectOption('[data-opt-key="mode"]', 'convert');
+  await page.selectOption('[data-opt-key="format"]', 'png');
   await page.setInputFiles('input[type=file]', fixture('sample.heic'));
   await page.locator('[data-run]').click();
 
   await expect(page.locator('[data-result-wrap]')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator('[data-outputs] li').first()).toContainText('sample.png');
+  await expect(page.locator('[data-outputs] li').first()).toContainText('sample-optimized.png');
 
   const bytes = await saveFirstOutput(page);
   expect(bytes.subarray(0, 8)).toEqual(
@@ -139,7 +140,7 @@ test('converts a HEIC photo to PNG', async ({ page, baseURL }) => {
 });
 
 test('converts a batch of files, one output per file', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
   await page.setInputFiles('input[type=file]', [
     { name: 'first.heic', mimeType: 'image/heic', buffer: fs.readFileSync(fixture('sample.heic')) },
     {
@@ -152,12 +153,12 @@ test('converts a batch of files, one output per file', async ({ page, baseURL })
 
   await expect(page.locator('[data-result-wrap]')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-outputs] li')).toHaveCount(2);
-  await expect(page.locator('[data-outputs] li').first()).toContainText('first.jpg');
-  await expect(page.locator('[data-outputs] li').nth(1)).toContainText('second.jpg');
+  await expect(page.locator('[data-outputs] li').first()).toContainText('first-optimized.jpg');
+  await expect(page.locator('[data-outputs] li').nth(1)).toContainText('second-optimized.jpg');
 });
 
 test('explains that a file which is not HEIC cannot be converted', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
   await page.setInputFiles('input[type=file]', {
     name: 'not-a-photo.heic',
     mimeType: 'image/heic',
@@ -167,7 +168,7 @@ test('explains that a file which is not HEIC cannot be converted', async ({ page
 
   const error = page.locator('[data-error]');
   await expect(error).toBeVisible();
-  await expect(error).toContainText(/not a HEIC or HEIF image/i);
+  await expect(error).toContainText(/not a valid HEIC\/HEIF file/i);
   await expect(page.locator('[data-result-wrap]')).toBeHidden();
 });
 
@@ -180,7 +181,7 @@ test('explains that a corrupt HEIC cannot be decoded', async ({ page, baseURL })
   header.write('heic', 8, 'ascii');
   header.writeUInt32BE(0x2000, 12);
 
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
   await page.setInputFiles('input[type=file]', {
     name: 'corrupt.heic',
     mimeType: 'image/heic',
@@ -195,22 +196,21 @@ test('explains that a corrupt HEIC cannot be decoded', async ({ page, baseURL })
 });
 
 test('applies the rotation stored in the file', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
-  await page.selectOption('[data-opt-key="to"]', 'png');
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
+  await page.selectOption('[data-opt-key="mode"]', 'convert');
+  await page.selectOption('[data-opt-key="format"]', 'png');
   await page.setInputFiles('input[type=file]', fixture('rotated.heic'));
   await page.locator('[data-run]').click();
 
   await expect(page.locator('[data-result-wrap]')).toBeVisible({ timeout: 30_000 });
-  // The report lists the decoded size, which is the rotated one.
-  await expect(page.locator('[data-report]')).toContainText('24×40');
-
   const bytes = await saveFirstOutput(page);
   expect(pngSize(bytes)).toEqual({ width: 24, height: 40 });
 });
 
 test('keeps the alpha channel when the output format supports it', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
-  await page.selectOption('[data-opt-key="to"]', 'png');
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
+  await page.selectOption('[data-opt-key="mode"]', 'convert');
+  await page.selectOption('[data-opt-key="format"]', 'png');
   await page.setInputFiles('input[type=file]', fixture('alpha.heic'));
   await page.locator('[data-run]').click();
 
@@ -229,30 +229,11 @@ test('keeps the alpha channel when the output format supports it', async ({ page
   expect(opaque[1]).toBeLessThan(60);
 });
 
-test('flattens transparency onto the chosen background for JPEG', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
-  await page.fill('[data-opt-key="background"]', '#000000');
-  await page.setInputFiles('input[type=file]', fixture('alpha.heic'));
-  await page.locator('[data-run]').click();
-
-  await expect(page.locator('[data-result-wrap]')).toBeVisible({ timeout: 30_000 });
-  const bytes = await saveFirstOutput(page);
-
-  // The transparent half is now the background colour, the other half red.
-  const background = await pixelAt(page, 'image/jpeg', bytes, 2, 12);
-  expect(background[0]).toBeLessThan(30);
-  expect(background[1]).toBeLessThan(30);
-  expect(background[2]).toBeLessThan(30);
-  const opaque = await pixelAt(page, 'image/jpeg', bytes, 20, 12);
-  expect(opaque[0]).toBeGreaterThan(180);
-  expect(opaque[1]).toBeLessThan(80);
-});
-
 test('runs the decoder in a Web Worker so the page stays responsive', async ({ page, baseURL }) => {
   const workers: string[] = [];
   page.on('worker', (worker) => workers.push(worker.url()));
 
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
   await page.setInputFiles('input[type=file]', fixture('sample.heic'));
   await page.locator('[data-run]').click();
   await expect(page.locator('[data-result-wrap]')).toBeVisible({ timeout: 30_000 });
@@ -262,23 +243,8 @@ test('runs the decoder in a Web Worker so the page stays responsive', async ({ p
 });
 
 test('keeps the progress and error areas hidden until a run starts', async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
+  await page.goto(`${baseURL}/tools/image-studio-batch`);
   await expect(page.locator('[data-progress-wrap]')).toBeHidden();
   await expect(page.locator('[data-error]')).toBeHidden();
   await expect(page.locator('[data-result-wrap]')).toBeHidden();
-});
-
-test('only offers the JPEG background while the output format is JPEG', async ({
-  page,
-  baseURL,
-}) => {
-  await page.goto(`${baseURL}/tools/heic-to-jpg`);
-  const background = page.locator('[data-option-wrap="background"]');
-  await expect(background).toBeVisible();
-  await page.selectOption('[data-opt-key="to"]', 'png');
-  await expect(background).toBeHidden();
-  await page.selectOption('[data-opt-key="to"]', 'webp');
-  await expect(background).toBeHidden();
-  await page.selectOption('[data-opt-key="to"]', 'jpeg');
-  await expect(background).toBeVisible();
 });

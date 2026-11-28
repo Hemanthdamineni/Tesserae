@@ -19,10 +19,29 @@
 import type { OptionValues, TextRunResult } from '@/lib/types';
 import { capabilities } from '@/lib/capabilities';
 import { clamp } from '@/lib/format';
+import { downloadBlob } from '@/lib/files';
+import {
+  extractReadableText,
+  sentenceIndexAt,
+  splitSentences,
+  splitSpeechChunks,
+  type SentenceSpan,
+  type SpeechChunk,
+} from '@/tools/audio/read-aloud';
+import {
+  encodeSpeechMp3,
+  encodeSpeechWav,
+  loadNeuralTts,
+  synthesizeLongText,
+} from '@/tools/audio/neural-tts';
 import { bindRangeOutputs, clearError, readOptions, showError } from '../workbench/shared';
 
-/** The longest text the panel will hand to the speech engine in one go. */
-export const MAX_TEXT_LENGTH = 5000;
+/**
+ * Overall cap on the text the panel accepts. Text is spoken in sentence-sized
+ * chunks well below browser limits; this only stops an accidental paste of a
+ * whole book from freezing the tab, and is reported rather than silently cut.
+ */
+export const MAX_TEXT_LENGTH = 100_000;
 
 /** The runtime shape of a `SpeechSynthesisVoice`. */
 export interface VoiceLike {
@@ -61,10 +80,12 @@ export interface UtteranceConfig {
   volume: number;
   /** Whether the text was cut short by the length guard. */
   truncated: boolean;
-  /** Character count of the (possibly truncated) text. */
+  /** Character count of the text. */
   characters: number;
-  /** Word count of the (possibly truncated) text. */
+  /** Word count of the text. */
   words: number;
+  /** How many sentence-sized chunks the text will be spoken in. */
+  chunks: number;
 }
 
 const DEFAULT_SETTINGS: TtsSettings = { voiceId: '', rate: 1, pitch: 1, volume: 1 };
@@ -175,21 +196,23 @@ export function buildUtteranceConfig(
   voice?: VoiceLike,
 ): UtteranceConfig {
   const guarded = guardTextLength(text ?? '');
+  const speech = guarded.text;
   // A resolved voice wins; otherwise the requested voice id itself is the
   // voice URI (that is what the meta `voice` option holds — the panel fills
   // it from `getVoices()`, and the pure tool `run()` has no voice list to
   // resolve against). Blank means the browser default.
   const voiceURI = voice?.voiceURI ?? (settings.voiceId.trim() || null);
   return {
-    text: guarded.text,
+    text: speech,
     voiceURI,
     lang: voice?.lang ? voice.lang : null,
     rate: settings.rate,
     pitch: settings.pitch,
     volume: settings.volume,
     truncated: guarded.truncated,
-    characters: [...guarded.text].length,
-    words: countWords(guarded.text),
+    characters: [...speech].length,
+    words: countWords(speech),
+    chunks: speech.trim() ? splitSpeechChunks(speech).length : 0,
   };
 }
 
@@ -206,9 +229,14 @@ export function planToResult(config: UtteranceConfig): TextRunResult {
   notes.push(
     `Rate ${config.rate.toFixed(1)} · pitch ${config.pitch.toFixed(1)} · volume ${config.volume.toFixed(1)}.`,
   );
+  if (config.chunks > 1) {
+    notes.push(
+      `Long text is read in ${config.chunks.toLocaleString()} sentence-sized chunks, so nothing is cut off.`,
+    );
+  }
   if (config.truncated) {
     warnings.push(
-      `The text was cut to ${MAX_TEXT_LENGTH.toLocaleString()} characters so it can be spoken reliably.`,
+      `The text was cut to ${MAX_TEXT_LENGTH.toLocaleString()} characters — the panel’s overall limit.`,
     );
   }
 
@@ -222,6 +250,7 @@ export function planToResult(config: UtteranceConfig): TextRunResult {
         volume: config.volume,
         characters: config.characters,
         words: config.words,
+        chunks: config.chunks,
         truncated: config.truncated,
       },
       null,
@@ -256,7 +285,14 @@ export function mountTextToSpeechPanel(panel: HTMLElement): void {
   const playBtn = panel.querySelector<HTMLButtonElement>('[data-tts-play]')!;
   const pauseBtn = panel.querySelector<HTMLButtonElement>('[data-tts-pause]')!;
   const stopBtn = panel.querySelector<HTMLButtonElement>('[data-tts-stop]')!;
-  const downloadBtn = panel.querySelector<HTMLButtonElement>('[data-tts-download]')!;
+  const generateBtn = panel.querySelector<HTMLButtonElement>('[data-tts-generate]');
+  const engineSelect = panel.querySelector<HTMLSelectElement>('[data-tts-engine]');
+  const formatSelect = panel.querySelector<HTMLSelectElement>('[data-tts-format]');
+  const fileInput = panel.querySelector<HTMLInputElement>('[data-tts-file]');
+  const highlight = panel.querySelector<HTMLElement>('[data-tts-highlight]');
+  const neuralWrap = panel.querySelector<HTMLElement>('[data-tts-neural-wrap]');
+  const neuralVoice = panel.querySelector<HTMLSelectElement>('[data-tts-neural-voice]');
+  const engineStatus = panel.querySelector<HTMLElement>('[data-tts-engine-status]');
   const status = panel.querySelector<HTMLElement>('[data-tts-status]')!;
   const errorBox = panel.querySelector<HTMLElement>('[data-tts-error]')!;
   const resultWrap = panel.querySelector<HTMLElement>('[data-tts-result]')!;
@@ -270,7 +306,6 @@ export function mountTextToSpeechPanel(panel: HTMLElement): void {
     playBtn.disabled = true;
     pauseBtn.disabled = true;
     stopBtn.disabled = true;
-    if (downloadBtn) downloadBtn.disabled = true;
     if (status) status.textContent = message;
     if (errorBox) showError(errorBox, message);
   };
@@ -350,34 +385,117 @@ export function mountTextToSpeechPanel(panel: HTMLElement): void {
     pre.className = 'overflow-x-auto rounded-lg border p-3 text-xs leading-relaxed';
     pre.textContent = JSON.stringify(config, null, 2);
     host.appendChild(pre);
+    if (config.truncated) {
+      const note = document.createElement('p');
+      note.className = 'mt-2 text-xs text-[rgb(var(--danger))]';
+      note.textContent = `Only the first ${MAX_TEXT_LENGTH.toLocaleString()} characters can be spoken — the overall limit.`;
+      host.appendChild(note);
+    }
     resultWrap.hidden = false;
   }
 
-  /** Build the real utterance the engine should speak. */
-  function makeUtterance(): SpeechSynthesisUtterance | null {
-    const text = textEl.value;
-    if (!text.trim()) {
-      if (status) status.textContent = 'Type some text to speak first.';
-      if (errorBox) showError(errorBox, 'Enter some text to speak.', 'It cannot be blank.');
-      return null;
-    }
-    clearError(errorBox);
-    const voice = findVoice(voices, voiceSelect.value);
-    const config = buildUtteranceConfig(text, settings(), voice);
-    const utterance = new SpeechSynthesisUtterance(config.text);
-    if (voice) utterance.voice = voice;
-    if (config.lang) utterance.lang = config.lang;
-    utterance.rate = config.rate;
-    utterance.pitch = config.pitch;
-    utterance.volume = config.volume;
-    if (status) {
-      status.textContent = config.truncated
-        ? 'The text was trimmed to the first 5,000 characters.'
-        : 'Speaking…';
-    }
-    return utterance;
+  function renderHighlight(text: string, index: number): void {
+    if (!highlight) return;
+    const spans = splitSentences(text);
+    highlight.replaceChildren();
+    spans.forEach((sentence, i) => {
+      const span = document.createElement('span');
+      span.textContent = `${sentence.text} `;
+      span.className = i === index ? 'rounded bg-[rgb(var(--accent-soft))]' : '';
+      highlight.appendChild(span);
+    });
+    highlight.hidden = spans.length === 0;
   }
 
+  async function generateNeuralAudio(): Promise<void> {
+    if (!generateBtn) return;
+    const text = textEl.value;
+    if (!text.trim()) {
+      showError(errorBox, 'Enter some text to generate.', 'It cannot be blank.');
+      return;
+    }
+    const guarded = guardTextLength(text);
+    const source = guarded.text;
+    renderResult();
+    generateBtn.disabled = true;
+    clearError(errorBox);
+    try {
+      const backend = await loadNeuralTts({
+        onProgress: (_, message) => {
+          if (engineStatus && message) engineStatus.textContent = message;
+        },
+      });
+      const result = await synthesizeLongText(source, {
+        backend,
+        voice: neuralVoice?.value || 'af_heart',
+        speed: settings().rate,
+        onProgress: (_, message) => {
+          if (engineStatus && message) engineStatus.textContent = message;
+        },
+      });
+      const format = formatSelect?.value === 'mp3' ? 'mp3' : 'wav';
+      const blob =
+        format === 'mp3' ? await encodeSpeechMp3(result.audio) : encodeSpeechWav(result.audio);
+      downloadBlob(blob, `tesserae-speech.${format}`);
+      if (result.chunks.length) renderHighlight(source, 0);
+      if (status) status.textContent = `Downloaded ${format.toUpperCase()} audio.`;
+      if (engineStatus) engineStatus.textContent = 'Audio ready.';
+    } catch (error) {
+      showError(errorBox, error instanceof Error ? error.message : 'Audio generation failed.');
+    } finally {
+      generateBtn.disabled = false;
+    }
+  }
+
+  function syncEngine(): void {
+    const neural = engineSelect?.value === 'neural';
+    if (neuralWrap) neuralWrap.hidden = !neural;
+    if (panel.querySelector<HTMLElement>('[data-tts-browser-voice]')) {
+      panel.querySelector<HTMLElement>('[data-tts-browser-voice]')!.hidden = neural;
+    }
+    playBtn.hidden = neural;
+    pauseBtn.hidden = neural;
+    stopBtn.hidden = neural;
+    if (generateBtn) generateBtn.hidden = !neural;
+  }
+
+  engineSelect?.addEventListener('change', syncEngine);
+  generateBtn?.addEventListener('click', () => void generateNeuralAudio());
+  fileInput?.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    clearError(errorBox);
+    if (status) status.textContent = `Reading ${file.name}…`;
+    void extractReadableText(file)
+      .then(({ text, warning }) => {
+        textEl.value = text;
+        renderHighlight(text, -1);
+        if (warning) {
+          showError(errorBox, warning);
+          if (status) status.textContent = `Loaded ${file.name} — no readable text.`;
+        } else {
+          clearError(errorBox);
+          if (status) status.textContent = `Loaded ${file.name}.`;
+        }
+      })
+      .catch((error) =>
+        showError(errorBox, error instanceof Error ? error.message : 'Could not read that file.'),
+      )
+      .finally(() => {
+        fileInput.value = '';
+      });
+  });
+  syncEngine();
+
+  /** The text currently being spoken, chunk by chunk. */
+  let playback: {
+    chunks: SpeechChunk[];
+    spans: SentenceSpan[];
+    index: number;
+    token: number;
+  } | null = null;
+  /** Bumped on every play/stop so stale utterance callbacks are ignored. */
+  let session = 0;
   /** Whether the engine is currently producing audio. */
   let speaking = false;
   /** Whether the engine is paused mid-sentence. */
@@ -390,36 +508,93 @@ export function mountTextToSpeechPanel(panel: HTMLElement): void {
     stopBtn.disabled = !speaking;
   }
 
-  playBtn.addEventListener('click', () => {
-    synth.cancel();
-    const utterance = makeUtterance();
-    if (!utterance) return;
+  function endPlayback(message: string): void {
+    playback = null;
+    speaking = false;
     paused = false;
-    speaking = true;
     syncButtons();
+    if (status) status.textContent = message;
+    renderHighlight(textEl.value, -1);
+  }
+
+  /**
+   * Speak the chunk at the current index. Browsers cut long utterances off
+   * and some engines stall on them, so each chunk is a separate utterance and
+   * the next one starts from `onend`; pause/resume act on the live utterance
+   * and stop cancels the queue.
+   */
+  function speakNext(): void {
+    if (!playback) return;
+    const current = playback;
+    const chunk = current.chunks[current.index];
+    if (!chunk) {
+      endPlayback('Finished.');
+      return;
+    }
+    const voice = findVoice(voices, voiceSelect.value);
+    const config = buildUtteranceConfig(chunk.text, settings(), voice);
+    const utterance = new SpeechSynthesisUtterance(chunk.text);
+    if (voice) utterance.voice = voice;
+    if (config.lang) utterance.lang = config.lang;
+    utterance.rate = config.rate;
+    utterance.pitch = config.pitch;
+    utterance.volume = config.volume;
+    const token = current.token;
+
     utterance.onstart = () => {
+      if (!playback || playback.token !== token) return;
       speaking = true;
       paused = false;
       syncButtons();
-      if (status) status.textContent = 'Speaking…';
-      renderResult();
+      if (status) {
+        status.textContent =
+          current.chunks.length > 1
+            ? `Speaking ${current.index + 1} of ${current.chunks.length}…`
+            : 'Speaking…';
+      }
+      renderHighlight(textEl.value, sentenceIndexAt(current.spans, chunk.start));
     };
     utterance.onend = () => {
-      speaking = false;
-      paused = false;
-      syncButtons();
-      if (status) status.textContent = 'Finished.';
+      if (!playback || playback.token !== token) return;
+      current.index++;
+      if (current.index < current.chunks.length) speakNext();
+      else endPlayback('Finished.');
     };
     utterance.onerror = () => {
-      speaking = false;
-      paused = false;
-      syncButtons();
-      if (status) status.textContent = 'Speech could not be started.';
+      if (!playback || playback.token !== token) return;
+      endPlayback('Speech could not be started.');
       if (errorBox) {
         showError(errorBox, 'Speech synthesis failed.', 'Try a shorter text or a different voice.');
       }
     };
     synth.speak(utterance);
+  }
+
+  playBtn.addEventListener('click', () => {
+    const text = textEl.value;
+    if (!text.trim()) {
+      if (status) status.textContent = 'Type some text to speak first.';
+      if (errorBox) showError(errorBox, 'Enter some text to speak.', 'It cannot be blank.');
+      return;
+    }
+    clearError(errorBox);
+    session++;
+    playback = null;
+    synth.cancel();
+    const config = buildUtteranceConfig(text, settings(), findVoice(voices, voiceSelect.value));
+    const chunks = splitSpeechChunks(config.text);
+    if (!chunks.length) return;
+    playback = {
+      chunks,
+      spans: splitSentences(config.text),
+      index: 0,
+      token: session,
+    };
+    paused = false;
+    speaking = true;
+    syncButtons();
+    renderResult();
+    speakNext();
   });
 
   pauseBtn.addEventListener('click', () => {
@@ -437,21 +612,14 @@ export function mountTextToSpeechPanel(panel: HTMLElement): void {
   });
 
   stopBtn.addEventListener('click', () => {
+    session++;
+    playback = null;
     synth.cancel();
     speaking = false;
     paused = false;
     syncButtons();
     if (status) status.textContent = 'Stopped.';
-  });
-
-  // The Web Speech API cannot route its output to a file, so there is no
-  // honest way to offer a download. State the limitation rather than ship a
-  // button that produces nothing.
-  downloadBtn?.addEventListener('click', () => {
-    if (status) {
-      status.textContent =
-        'Browsers cannot save speech to a file — speech synthesis plays through your speakers and offers no way to capture the audio.';
-    }
+    renderHighlight(textEl.value, -1);
   });
 
   const clearBtn = panel.querySelector<HTMLButtonElement>('[data-tts-clear]')!;

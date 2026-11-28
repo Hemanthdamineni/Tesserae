@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your JPEG, PNG, or WebP pictures into the Image Studio workspace.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Compress Image Online — Reduce Photo File Size Free"
   heading="Compress images locally in your browser"
   description="Shrink JPG, PNG, and WebP file sizes without quality loss or privacy concerns. 100% on-device processing."
@@ -32,5 +37,5 @@ const faqs = [
   path="/compress-image"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-compress', 'image-resize', 'image-convert', 'heic-to-jpg']}
+  relatedToolIds={['image-studio-batch', 'image-resize', 'image-convert']}
 />

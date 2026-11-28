@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select an image, camera capture, or screenshot from your device.',
@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'Does it work with low-resolution or skewed images?',
-    a: 'Yes. The pre-processing pipeline performs binarization and deskewing before running character classification.',
+    a: 'Only partly. The image is converted to PNG and turned upright using the orientation the camera stored, but the engine does not deskew it or boost contrast — a crooked or blurry photo will read worse than a straight, clean one.',
   },
   {
     q: 'Can I extract text without an internet connection?',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Extract Text From Image — Free Online Picture to Text OCR"
   heading="Extract editable text from any image"
   description="Accurate, on-device optical character recognition for photos, book scans, and graphics. Free and private."

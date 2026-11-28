@@ -60,7 +60,7 @@ export const meta: ToolMeta = {
       options: { pages: '[{"source":2},{"source":1}]', outputName: 'reversed.pdf' },
     },
   ],
-  related: ['pdf-merge', 'pdf-split', 'pdf-rotate', 'pdf-delete-pages'],
+  related: ['pdf-studio'],
   credits: [pdfCredit, pdfjsCredit],
   status: 'beta',
 };

@@ -11,7 +11,7 @@ import {
   flattenForJpeg,
   runBatch,
   throwIfAborted,
-} from './image-batch';
+} from '@/lib/image';
 import { meta } from './image-splitter.meta';
 
 /** One cell of the output grid, in source-image pixels. */

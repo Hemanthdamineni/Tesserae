@@ -77,6 +77,6 @@ export const meta: ToolMeta = {
       options: { fromZone: 'Asia/Tokyo', targets: 'europe' },
     },
   ],
-  related: ['timestamp', 'date-diff', 'week-number'],
+  related: ['timestamp', 'date-diff'],
   status: 'stable',
 };

@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select your PDF brochure, booklet, or manuscript.',
@@ -20,7 +20,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="PDF Booklet Creator — Foldable Saddle-Stitch Booklets"
   heading="Create printable, foldable PDF booklets"
   description="Impose PDF pages into saddle-stitch booklet order. Print double-sided and fold directly into a physical booklet."
@@ -28,5 +28,5 @@ const faqs = [
   path="/pdf-booklet"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['n-up-pdf', 'pdf-organize', 'pdf-merge']}
+  relatedToolIds={['n-up-pdf', 'pdf-organize', 'pdf-studio']}
 />

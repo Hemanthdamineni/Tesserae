@@ -15,7 +15,12 @@ async function extractDocumentContent(file: File): Promise<DocumentContent> {
   const lower = name.toLowerCase();
   const buffer = new Uint8Array(await file.arrayBuffer());
 
-  if (lower.endsWith('.txt') || lower.endsWith('.md') || lower.endsWith('.html') || lower.endsWith('.htm')) {
+  if (
+    lower.endsWith('.txt') ||
+    lower.endsWith('.md') ||
+    lower.endsWith('.html') ||
+    lower.endsWith('.htm')
+  ) {
     const text = new TextDecoder().decode(buffer);
     return parsePlainTextDocument(text, name);
   }
@@ -120,7 +125,9 @@ ${ex.text}
         output: reportMd,
         render: 'text',
       },
-      notes: [`Answer found with ${Math.round(answerResult.confidence * 100)}% confidence across ${doc.sections.length} sections.`],
+      notes: [
+        `Answer found with ${Math.round(answerResult.confidence * 100)}% confidence across ${doc.sections.length} sections.`,
+      ],
       stats: {
         confidence: answerResult.confidence,
         sections: doc.sections.length,
@@ -194,7 +201,9 @@ ${summary.sectionSummaries.map((ss) => `### ${ss.section} *(${ss.citation})*\n${
       output: summaryMd,
       render: 'text',
     },
-    notes: [`Generated summary with ${summary.keyPoints.length} key points from ${doc.totalWords} words across ${doc.sections.length} sections.`],
+    notes: [
+      `Generated summary with ${summary.keyPoints.length} key points from ${doc.totalWords} words across ${doc.sections.length} sections.`,
+    ],
     stats: {
       keyPoints: summary.keyPoints.length,
       sections: doc.sections.length,

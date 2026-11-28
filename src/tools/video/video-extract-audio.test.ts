@@ -556,9 +556,13 @@ describe('runVideoExtractAudio', () => {
   });
 
   it('rejects a file past the size ceiling before the engine is loaded', async () => {
-    await expect(
-      tool.run({ files: [file('huge.mp4', EXTRACT_MAX_SOURCE_BYTES + 1)], options: {} }),
-    ).rejects.toThrow(/larger than the .* limit/i);
+    // Report the size without allocating 2 GiB: the tool checks `file.size`
+    // before it reads any bytes.
+    const huge = new File([], 'huge.mp4', { type: 'video/mp4' });
+    Object.defineProperty(huge, 'size', { value: EXTRACT_MAX_SOURCE_BYTES + 1 });
+    await expect(tool.run({ files: [huge], options: {} })).rejects.toThrow(
+      /larger than the .* limit/i,
+    );
   });
 
   it('returns the WAV file, the notes and the summary table', async () => {

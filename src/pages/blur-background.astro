@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select an image or portrait from your computer.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Blur Image Background Online — DSLR Bokeh Portrait Effect"
   heading="Blur photo backgrounds for professional portrait bokeh"
   description="Add realistic depth of field and blur background clutter behind subjects and products. 100% private, free, and on-device."
@@ -32,5 +37,10 @@ const faqs = [
   path="/blur-background"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['background-remover', 'image-blur-redact', 'image-filters', 'image-compress']}
+  relatedToolIds={[
+    'background-remover',
+    'image-blur-redact',
+    'image-filters',
+    'image-studio-batch',
+  ]}
 />

@@ -17,7 +17,7 @@ import {
   type Alignment,
   type MeasureFn,
 } from './image-add-text.core';
-import { context2d, createCanvas } from './image-batch';
+import { context2d, createCanvas } from '@/lib/image';
 import { installImageMock, makeFile, type MockHandle } from './image-mock';
 
 let mock: MockHandle | undefined;

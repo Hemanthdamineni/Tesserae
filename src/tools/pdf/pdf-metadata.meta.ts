@@ -25,7 +25,7 @@ export const meta: ToolMeta = {
     { title: 'Set a title', options: { title: 'My document' } },
     { title: 'Strip all metadata', options: { clearAll: true } },
   ],
-  related: ['pdf-page-numbers', 'pdf-watermark', 'image-metadata'],
+  related: ['pdf-page-numbers', 'pdf-watermark'],
   credits: [pdfCredit],
   status: 'stable',
 };

@@ -17,9 +17,9 @@
  */
 
 import type { FileRunResult } from '@/lib/types';
-import { createDropZone, downloadBlob } from '@/lib/files';
+import { createDropZone } from '@/lib/files';
 import { escapeHtml, formatBytes } from '@/lib/format';
-import { clearError, renderTextResult, showError } from '@/components/workbench/shared';
+import { clearError, createRun, renderFileOutputs } from '@/components/workbench/shared';
 import { runToolById } from '@/lib/worker/client';
 import { formatTrimTime, parseTrimTime } from '@/tools/video/video-trim.core';
 
@@ -98,10 +98,6 @@ export function mountVideoTrimPanel(root: HTMLElement): void {
   let duration = 0;
   let start = 0;
   let end = 0;
-  let controller: AbortController | null = null;
-  // Bumped on every run and on reset, so a late worker reply from a cancelled
-  // run can never publish a stale result.
-  let runGeneration = 0;
 
   /* ---------------------------------------------------------------------- */
   /*  Small helpers                                                          */
@@ -372,69 +368,21 @@ export function mountVideoTrimPanel(root: HTMLElement): void {
 
   function renderOutputs(result: FileRunResult): void {
     resultWrap.hidden = false;
-
-    if (result.report) {
-      renderTextResult(reportEl, {
-        output: result.report.output,
-        render: result.report.render,
-        language: result.report.language,
-      });
-      reportEl.hidden = false;
-    } else {
-      reportEl.hidden = true;
-      reportEl.innerHTML = '';
-    }
-
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-      const name = document.createElement('span');
-      name.className = 'truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const download = document.createElement('button');
-      download.type = 'button';
-      download.className = 'btn btn-subtle btn-sm shrink-0';
-      download.textContent = 'Save';
-      download.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      li.append(name, download);
-      outputsEl.append(li);
-    }
-
-    notesEl.innerHTML = '';
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.append(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.append(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'plain',
+      report: reportEl,
+    });
   }
 
-  async function run(): Promise<void> {
-    if (!file || duration <= 0) return;
-
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    runBtn.disabled = true;
-    cancelBtn.hidden = false;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Working…';
-    resultWrap.hidden = true;
-
-    try {
-      const result = await runToolById<FileRunResult>(
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
         toolId,
         {
-          files: [file],
+          files: [file!],
           options: {
             start: formatTrimTime(start),
             end: formatTrimTime(end),
@@ -443,40 +391,21 @@ export function mountVideoTrimPanel(root: HTMLElement): void {
             keepAudio: audioChk.checked,
           },
         },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${pct}%`;
-            progressMsg.textContent = message ? `${message} — ${pct}%` : `${pct}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      progressBar.style.width = '100%';
-      progressMsg.textContent = 'Done';
-      renderOutputs(result);
-    } catch (error) {
-      if (generation !== runGeneration) return;
-      const err = error as Error & { hint?: string };
-      if (err.name !== 'AbortError') showError(errorBox, err.message || 'The cut failed', err.hint);
-      else progressMsg.textContent = 'Cancelled';
-    } finally {
-      if (generation === runGeneration) {
-        runBtn.disabled = false;
-        cancelBtn.hidden = true;
-        controller = null;
-      }
-    }
+        { signal, onProgress },
+      ),
+    onResult: renderOutputs,
+    failureMessage: 'The cut failed',
+  });
+
+  function run(): void {
+    if (!file || duration <= 0) return;
+    void runner.run();
   }
 
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', () => runner.abort());
   resetBtn.addEventListener('click', () => {
-    runGeneration += 1;
-    controller?.abort();
-    controller = null;
+    runner.invalidate();
     setFile(null);
     progressWrap.hidden = true;
     outputsEl.innerHTML = '';
@@ -490,8 +419,7 @@ export function mountVideoTrimPanel(root: HTMLElement): void {
   window.addEventListener(
     'beforeunload',
     () => {
-      controller?.abort();
-      runGeneration += 1;
+      runner.invalidate();
       releaseObjectUrl();
       dz.destroy();
     },

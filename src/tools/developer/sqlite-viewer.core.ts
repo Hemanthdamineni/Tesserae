@@ -15,6 +15,7 @@
  * transactions, and the PRAGMAs that write. `collectViewerResult` re-checks a
  * statement before running it, so the guarantee does not depend on the caller.
  */
+import { bytesToBase64 } from '@/lib/base64';
 import { formatBytes, formatNumber } from '@/lib/format';
 import { ToolError } from '@/lib/types';
 
@@ -398,23 +399,12 @@ export function quoteLiteral(value: string): string {
 /*  Serialisation                                                             */
 /* -------------------------------------------------------------------------- */
 
-const BASE64_CHUNK = 0x8000;
-
-/** Base64 for a BLOB column (btoa is available in every worker and in jsdom). */
-export function toBase64(bytes: Uint8Array): string {
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += BASE64_CHUNK) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + BASE64_CHUNK));
-  }
-  return btoa(binary);
-}
-
 /** How a value is written into a CSV or JSON file. */
 export function csvField(cell: SqlCell): string {
   if (cell === null) return '';
   if (typeof cell === 'string') return cell;
   if (typeof cell === 'number') return String(cell);
-  return toBase64(cell);
+  return bytesToBase64(cell);
 }
 
 /** How a value is shown in the preview table. */
@@ -449,7 +439,9 @@ export function toCsv(columns: string[], values: SqlCell[][]): string {
  */
 export function toJson(columns: string[], values: SqlCell[][]): string {
   const jsonValue = (cell: SqlCell): string | number | null =>
-    cell === null || typeof cell === 'string' || typeof cell === 'number' ? cell : toBase64(cell);
+    cell === null || typeof cell === 'string' || typeof cell === 'number'
+      ? cell
+      : bytesToBase64(cell);
 
   if (new Set(columns).size !== columns.length) {
     const rows = values.map((row) =>

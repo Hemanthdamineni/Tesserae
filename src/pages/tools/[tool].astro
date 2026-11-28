@@ -83,7 +83,10 @@ const targetUrl = target ? absoluteUrl(targetPath) : '';
         faqJsonLd(meta, content?.faq),
         howToJsonLd(meta, content?.article),
         breadcrumbJsonLd(meta),
-        relatedToolsJsonLd(meta, related.map((t) => ({ id: t.meta.id, name: t.meta.name }))),
+        relatedToolsJsonLd(
+          meta,
+          related.map((t) => ({ id: t.meta.id, name: t.meta.name })),
+        ),
       ]}
     >
       <ToolPage meta={meta} />

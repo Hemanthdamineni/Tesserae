@@ -2,11 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import { zipSync } from 'fflate';
 import tool from './metadata-scrubber.tool';
-import {
-  inspectOfficeXml,
-  scrubOfficeEntries,
-  scrubPdfBytes,
-} from './metadata-scrubber.core';
+import { inspectOfficeXml, scrubOfficeEntries, scrubPdfBytes } from './metadata-scrubber.core';
 
 describe('office metadata inspection and scrubbing', () => {
   it('detects and scrubs author, company, and comment authors from office XML', () => {
@@ -69,7 +65,9 @@ describe('pdf metadata scrubbing', () => {
 
     const { cleanBytes, findings } = await scrubPdfBytes(rawBytes, 'audit.pdf');
 
-    expect(findings.some((f) => f.field === 'Title' && f.value === 'Financial Audit 2026')).toBe(true);
+    expect(findings.some((f) => f.field === 'Title' && f.value === 'Financial Audit 2026')).toBe(
+      true,
+    );
     expect(findings.some((f) => f.field === 'Author' && f.value === 'John CFO')).toBe(true);
 
     const cleanedDoc = await PDFDocument.load(cleanBytes);

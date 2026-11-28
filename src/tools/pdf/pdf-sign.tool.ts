@@ -2,7 +2,8 @@ import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { formatBytes } from '@/lib/format';
 import { degrees } from 'pdf-lib';
-import { decodeDataUrl, readPngInfo } from '@/lib/signature/pixels';
+import { decodeDataUrl } from '@/lib/base64';
+import { readPngInfo } from '@/lib/signature/pixels';
 import { abort, firstFile, loadPdf, output, resolve } from './shared';
 import {
   aspectOf,

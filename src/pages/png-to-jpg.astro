@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your PNG images into the workspace.',
@@ -20,7 +20,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="PNG to JPG Converter Online — Fast & Private"
   heading="Convert PNG images to JPG"
   description="Convert high-resolution PNG graphics and screenshots to lightweight JPG pictures on-device."
@@ -28,5 +33,5 @@ const faqs = [
   path="/png-to-jpg"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-convert', 'image-compress', 'image-resize']}
+  relatedToolIds={['image-convert', 'image-studio-batch', 'image-resize']}
 />

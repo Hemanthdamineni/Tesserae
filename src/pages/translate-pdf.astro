@@ -1,12 +1,43 @@
 ---
-import ComingSoonPage from '@/components/ComingSoonPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
+
+const howToSteps = [
+  'Drop a PDF that has a text layer into the workspace. Scanned image-only PDFs have no text to translate.',
+  'This page is preset to English → Spanish. For French, German or any other direction, open the Document Translator and choose the languages there.',
+  'The first run downloads the Opus-MT model for that pair (about 120 MB) and caches it in your browser; later runs work offline.',
+  'Download the translated PDF. The extracted text is re-typeset into a clean new PDF — the original layout, columns and images are not preserved.',
+];
+
+const faqs = [
+  {
+    q: 'Is my PDF uploaded to a translation service?',
+    a: 'No. The document is translated on-device with WebAssembly. The only network request is downloading the Opus-MT model from huggingface.co on first use; the PDF itself never leaves your computer.',
+  },
+  {
+    q: 'Which languages can I translate a PDF between?',
+    a: 'English, Spanish, French and German in all 12 directions. This landing page starts with English → Spanish; the Document Translator page lets you pick any of the twelve pairs. Other languages have no model in this build.',
+  },
+  {
+    q: 'Does the translated PDF keep the original layout?',
+    a: 'No. PDF translation is best-effort: the tool extracts the text layer and re-typesets it into a new single-column PDF. Tables, columns, images and exact fonts are not carried over.',
+  },
+  {
+    q: 'Why did my scanned PDF produce almost no text?',
+    a: 'Scanned pages are images without a text layer, so there is nothing to extract or translate. Run OCR first, or use a PDF with selectable text.',
+  },
+];
 ---
 
-<ComingSoonPage
-  title="Translate PDF Online — Not Available Yet"
-  heading="PDF translation is not available yet"
-  description="Tesserae's translation tool is not functional. A previous version of this page advertised offline neural machine translation, but the shipped tool has never included a real translation model."
-  note="Rather than accept your PDF and return it unchanged, this page now says so plainly. Do not use the current translate-documents tool for real translation work."
-  relatedToolIds={['pdf-extract-text', 'local-doc-ai']}
+<LandingPage
+  title="Translate PDF Online — English, Spanish, French & German"
+  heading="Translate a PDF on your device"
+  description="Translate a PDF's text layer with Opus-MT in your browser. The first run downloads about 120 MB for the chosen language pair; after that it works offline. Output is a re-typeset PDF, not a layout-perfect copy."
+  mode="translate-documents"
   path="/translate-pdf"
+  accept=".pdf,application/pdf"
+  shellTitle="PDF Translation Workspace"
+  shellDescription="Drop a PDF with a text layer. This workspace starts with English → Spanish; the Document Translator page offers all twelve English, Spanish, French and German directions."
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-extract-text', 'local-doc-ai', 'translate-document']}
 />

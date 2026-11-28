@@ -42,6 +42,6 @@ export const meta: ToolMeta = {
       options: { requireTld: false },
     },
   ],
-  related: ['password-strength', 'url-parse', 'http-status', 'mime-lookup'],
+  related: ['password-strength', 'url-parse'],
   status: 'stable',
 };

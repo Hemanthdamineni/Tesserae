@@ -77,6 +77,6 @@ export const meta: ToolMeta = {
       options: { pattern: ',\\s*', mode: 'split' },
     },
   ],
-  related: ['find-replace', 'cron-parser', 'slugify', 'case-convert'],
+  related: ['find-replace', 'slugify', 'case-convert'],
   status: 'stable',
 };

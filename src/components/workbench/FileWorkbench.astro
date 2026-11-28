@@ -181,7 +181,7 @@ const p = meta.id;
 
 <script>
   import { runToolById } from '@/lib/worker/client';
-  import { createDropZone, downloadBlob, downloadZip, validateFileSelection } from '@/lib/files';
+  import { createDropZone, downloadZip, validateFileSelection } from '@/lib/files';
   import { escapeHtml, formatBytes } from '@/lib/format';
   import {
     readOptions,
@@ -189,25 +189,19 @@ const p = meta.id;
     bindRangeOutputs,
     showError,
     clearError,
-    renderTextResult,
+    createRun,
+    renderFileOutputs,
+    renderStats,
     setOptions,
     snapshotOptions,
     resetOptions,
     revealResult,
     notify,
   } from './shared';
-  import {
-    isRememberEnabled,
-    setRememberEnabled,
-    saveDraft,
-    loadDraft,
-    clearDraft,
-    encodeHash,
-    decodeHash,
-    isMeaningful,
-  } from './state';
+  import { wirePersistence } from './persist';
+  import type { WorkbenchState } from './state';
   import { onRunShortcutClick, isPasteShortcut } from '../keyboard';
-  import { copyText, readClipboardFiles } from '@/lib/clipboard';
+  import { readClipboardFiles } from '@/lib/clipboard';
   import type { FileRunResult, OptionValues } from '@/lib/types';
 
   document.querySelectorAll<HTMLElement>('[data-file-workbench]').forEach((root) => {
@@ -248,10 +242,6 @@ const p = meta.id;
     const skeleton = root.querySelector<HTMLElement>('[data-skeleton]');
 
     let files: File[] = [];
-    let controller: AbortController | null = null;
-    // Bumped on every run and on reset so a late worker reply from a cancelled
-    // run can never publish a stale result.
-    let runGeneration = 0;
     let outputs: { filename: string; blob: Blob }[] = [];
     const previewUrls = new Set<string>();
 
@@ -260,24 +250,21 @@ const p = meta.id;
       return { input: pastedText(), options: readOptions(optionsRoot) };
     }
 
-    function restore(snapshotState: { input: string; options: Record<string, unknown> }) {
+    function restore(snapshotState: WorkbenchState) {
       if (textEl) textEl.value = snapshotState.input;
       setOptions(optionsRoot, snapshotState.options);
       applyShowWhen(optionsRoot);
       syncRunState();
     }
 
-    function syncHash() {
-      const state = snapshot();
-      if (!isMeaningful(state)) return;
-      const hash = encodeHash(state);
-      if (!hash) return;
-      try {
-        history.replaceState(null, '', `${location.pathname}${location.search}#${hash}`);
-      } catch {
-        /* history unavailable — link still built on demand */
-      }
-    }
+    const persistence = wirePersistence({
+      toolId,
+      rememberBox,
+      copyLinkBtn,
+      snapshot,
+      restore,
+    });
+    const { schedulePersist } = persistence;
 
     // Ctrl/⌘+Enter runs the current tool.
     onRunShortcutClick(root, window);
@@ -371,28 +358,14 @@ const p = meta.id;
     optionsRoot.addEventListener('input', () => applyShowWhen(optionsRoot));
     optionsRoot.addEventListener('change', () => applyShowWhen(optionsRoot));
 
-    async function run() {
-      if (!files.length && !hasPastedText()) return;
-      const limit = validateFileSelection(files);
-      if (limit) {
-        showError(errorBox, limit);
-        return;
-      }
-      controller?.abort();
-      const generation = ++runGeneration;
-      controller = new AbortController();
-      const signal = controller.signal;
-      clearError(errorBox);
-      skeleton?.removeAttribute('hidden');
-      runBtn.disabled = true;
-      cancelBtn.hidden = false;
-      progressWrap.hidden = false;
-      progressBar.style.width = '0%';
-      progressMsg.textContent = 'Working…';
-      outputs = [];
-      revokePreviews();
-
-      try {
+    const runner = createRun<FileRunResult>({
+      ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox },
+      onStart: () => {
+        skeleton?.removeAttribute('hidden');
+        outputs = [];
+        revokePreviews();
+      },
+      task: async (signal, onProgress) => {
         // Only tools that opt in receive the typed text; every other file tool
         // gets exactly the payload it got before.
         const payload: { files: File[]; options: OptionValues; text?: string } = {
@@ -400,117 +373,56 @@ const p = meta.id;
           options: readOptions(optionsRoot),
         };
         if (acceptsText) payload.text = pastedText();
-        const result = await runToolById<FileRunResult>(toolId, payload, {
-          signal,
-          onProgress: (fraction, message) => {
-            // A cancelled run must not paint progress over the "Cancelled"
-            // message: engines such as Tesseract keep reporting through their
-            // logger while they shut down.
-            if (signal.aborted || generation !== runGeneration) return;
-            const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${pct}%`;
-            // The progress message region is aria-live="polite"; always include
-            // the percentage so screen readers announce progress + completion.
-            progressMsg.textContent = message ? `${message} — ${pct}%` : `${pct}%`;
-          },
-        });
-        if (signal.aborted || generation !== runGeneration) return;
-        progressBar.style.width = '100%';
-        progressMsg.textContent = 'Done';
+        return runToolById<FileRunResult>(toolId, payload, { signal, onProgress });
+      },
+      onResult: (result) => {
         skeleton?.setAttribute('hidden', '');
         outputs = result.outputs;
         renderOutputs(result);
-      } catch (err) {
-        if (generation !== runGeneration) return;
+      },
+      failureMessage: 'Processing failed',
+      onAbort: () => {
         skeleton?.setAttribute('hidden', '');
-        const e = err as Error & { hint?: string };
-        if (e.name !== 'AbortError') showError(errorBox, e.message || 'Processing failed', e.hint);
-        else progressMsg.textContent = 'Cancelled';
-      } finally {
-        if (generation === runGeneration) {
-          runBtn.disabled = false;
-          cancelBtn.hidden = true;
-          controller = null;
-        }
+        progressMsg.textContent = 'Cancelled';
+      },
+      onError: (error) => {
+        skeleton?.setAttribute('hidden', '');
+        showError(errorBox, error.message || 'Processing failed', error.hint);
+      },
+    });
+
+    function run() {
+      if (!files.length && !hasPastedText()) return;
+      const limit = validateFileSelection(files);
+      if (limit) {
+        showError(errorBox, limit);
+        return;
       }
+      void runner.run();
     }
 
     function renderOutputs(result: FileRunResult) {
       resultWrap.hidden = false;
       revealResult(resultWrap);
-      // Inline report (e.g. metadata tables) — shown above any downloadable outputs.
-      if (result.report) {
-        renderTextResult(reportEl, {
-          output: result.report.output,
-          render: result.report.render,
-          language: result.report.language,
-        });
-        reportEl.hidden = false;
-      } else {
-        reportEl.hidden = true;
-        reportEl.innerHTML = '';
-      }
-      statsEl.innerHTML = '';
-      const statsEntries = Object.entries(result.stats ?? {});
-      statsEl.hidden = statsEntries.length === 0;
-      for (const [key, value] of statsEntries) {
-        const span = document.createElement('span');
-        // Keys and values are tool output, so both are escaped before being
-        // turned into HTML — a hostile value can never inject elements.
-        span.innerHTML = `<span class="font-medium text-[rgb(var(--text))]">${escapeHtml(key)}:</span> ${escapeHtml(String(value))}`;
-        statsEl.appendChild(span);
-      }
-      outputsEl.innerHTML = '';
-      result.outputs.forEach((o, i) => {
-        const li = document.createElement('li');
-        li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-        const left = document.createElement('div');
-        left.className = 'flex min-w-0 items-center gap-3';
-        if (o.previewUrl) {
-          const img = document.createElement('img');
-          img.src = o.previewUrl;
-          img.alt = '';
-          img.className = 'h-10 w-10 rounded object-cover';
-          left.appendChild(img);
-          if (o.previewUrl.startsWith('blob:')) previewUrls.add(o.previewUrl);
-        }
-        const name = document.createElement('span');
-        name.className = 'truncate text-sm';
-        name.textContent = `${o.filename} · ${formatBytes(o.blob.size)}`;
-        left.appendChild(name);
-        const dl = document.createElement('button');
-        dl.type = 'button';
-        dl.className = 'btn btn-subtle btn-sm shrink-0';
-        dl.textContent = 'Save';
-        dl.addEventListener('click', () => downloadBlob(o.blob, o.filename));
-        li.append(left, dl);
-        outputsEl.appendChild(li);
-        void i;
+      renderFileOutputs(result, {
+        host: outputsEl,
+        notes: notesEl,
+        layout: 'thumb',
+        urls: previewUrls,
+        thumbUrl: (o) => o.previewUrl,
+        report: reportEl,
       });
+      renderStats(statsEl, result.stats);
+      statsEl.hidden = Object.keys(result.stats ?? {}).length === 0;
       downloadAllBtn.hidden = result.outputs.length < 2;
-      notesEl.innerHTML = '';
-      for (const w of result.warnings ?? []) {
-        const li = document.createElement('li');
-        li.style.color = 'rgb(var(--warning))';
-        li.textContent = `⚠ ${w}`;
-        notesEl.appendChild(li);
-      }
-      for (const n of result.notes ?? []) {
-        const li = document.createElement('li');
-        li.className = 'text-[rgb(var(--text-muted))]';
-        li.textContent = n;
-        notesEl.appendChild(li);
-      }
     }
 
     runBtn.addEventListener('click', run);
-    cancelBtn.addEventListener('click', () => controller?.abort());
+    cancelBtn.addEventListener('click', () => runner.abort());
     resetBtn.addEventListener('click', () => {
       // Invalidate any in-flight run so a late worker reply cannot re-publish a
       // result the user just cleared.
-      runGeneration += 1;
-      controller?.abort();
-      controller = null;
+      runner.invalidate();
       files = [];
       if (textEl) textEl.value = '';
       outputs = [];
@@ -532,14 +444,6 @@ const p = meta.id;
 
     // Typing in the textarea re-enables Run (for tools that accept text) and
     // hides the now-stale result.
-    let persistTimer: ReturnType<typeof setTimeout> | undefined;
-    function schedulePersist() {
-      clearTimeout(persistTimer);
-      persistTimer = setTimeout(() => {
-        if (rememberBox?.checked) saveDraft(toolId, snapshot());
-        syncHash();
-      }, 500);
-    }
     textEl?.addEventListener('input', () => {
       syncRunState();
       resultWrap.hidden = true;
@@ -555,30 +459,8 @@ const p = meta.id;
       schedulePersist();
     });
 
-    // Opt-in "remember my input" — off until the visitor ticks the box.
-    rememberBox?.addEventListener('change', () => {
-      setRememberEnabled(rememberBox.checked);
-      if (rememberBox.checked) saveDraft(toolId, snapshot());
-      else clearDraft(toolId);
-    });
-
-    // Copy a shareable link carrying the current pasted text + options.
-    copyLinkBtn?.addEventListener('click', async () => {
-      syncHash();
-      const url = `${location.origin}${location.pathname}${location.search}${location.hash}`;
-      const ok = await copyText(url);
-      notify(ok ? 'Link copied' : 'Copy failed');
-    });
-
     // Restore shared/remembered state on load (text + options only).
-    if (rememberBox) rememberBox.checked = isRememberEnabled();
-    const shared = decodeHash(location.hash);
-    if (isMeaningful(shared)) {
-      restore(shared);
-    } else if (rememberBox?.checked) {
-      const draft = loadDraft(toolId);
-      if (draft) restore(draft);
-    }
+    persistence.restoreInitial();
 
     // Example chips fill the textarea (and the options) and run straight away.
     root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((btn) => {
@@ -604,8 +486,7 @@ const p = meta.id;
     window.addEventListener(
       'beforeunload',
       () => {
-        controller?.abort();
-        runGeneration += 1;
+        runner.invalidate();
         revokePreviews();
         dz.destroy();
       },

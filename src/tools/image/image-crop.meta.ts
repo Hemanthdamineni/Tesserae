@@ -83,6 +83,18 @@ export const meta: ToolMeta = {
       showWhen: { key: 'mode', value: 'pixels' },
     },
     {
+      key: 'shape',
+      label: 'Crop shape',
+      type: 'select',
+      default: 'rect',
+      choices: [
+        { value: 'rect', label: 'Rectangle' },
+        { value: 'circle', label: 'Circle' },
+        { value: 'ellipse', label: 'Ellipse' },
+      ],
+      help: 'Circle and ellipse save as PNG with transparent corners.',
+    },
+    {
       key: 'format',
       label: 'Format',
       type: 'select',

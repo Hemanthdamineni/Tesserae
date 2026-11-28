@@ -22,10 +22,15 @@ const localOnly = privacy.network === 'none';
 >
   <Icon name="lock" size={18} class="mt-0.5 shrink-0 text-[rgb(var(--accent-strong))]" />
   <p class="min-w-0 text-sm font-medium leading-snug text-[rgb(var(--text))]">
-    {localOnly ? (
-      <>🔒 100% Client-Side &amp; Private — processed locally in your browser. Files never leave your device.</>
-    ) : (
-      <>🔒 Client-Side &amp; Private — processed in your browser on this device.</>
-    )}
+    {
+      localOnly ? (
+        <>
+          🔒 100% Client-Side &amp; Private — processed locally in your browser. Files never leave
+          your device.
+        </>
+      ) : (
+        <>🔒 Client-Side &amp; Private — processed in your browser on this device.</>
+      )
+    }
   </p>
 </div>

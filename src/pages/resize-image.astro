@@ -1,32 +1,39 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select and upload the images you wish to resize.',
-  'Choose whether to scale by percentage or enter maximum pixel dimensions.',
-  'Confirm the aspect-ratio preservation settings.',
-  'Download your resized images in high fidelity.',
+  'Each image is scaled to fit inside a 1920 × 1920 pixel box.',
+  'The original aspect ratio is preserved, so nothing is stretched.',
+  'Download the resized images as JPEG files.',
 ];
 
 const faqs = [
   {
     q: 'Does resizing change the aspect ratio?',
-    a: 'By default, aspect ratios are strictly preserved so your pictures will not be stretched or distorted.',
+    a: 'No. Images are scaled to fit the 1920 × 1920 box with the original aspect ratio preserved.',
   },
   {
-    q: 'Can I enlarge an image?',
-    a: 'Yes, you can scale images up, though scaling down produces the cleanest visual fidelity.',
+    q: 'Can I choose an exact width, height or percentage?',
+    a: 'Not on this page. Open the image resizer to set exact pixel dimensions, a percentage, or a maximum width or height.',
   },
 ];
 ---
 
-<ImageLandingPage
-  title="Resize Image Online — Change Dimensions Free"
-  heading="Resize images with exact pixel control"
-  description="Quickly adjust width, height, and scale percentage for photos and graphics without server uploads."
+<LandingPage
+  accept="image/*,.heic,.heif,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to resize them to fit 1920 × 1920."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
+  title="Resize Image Online — Fit Photos to 1920 px Free"
+  heading="Resize images to a 1920 px box"
+  description="Shrink photos and graphics to fit 1920 × 1920 pixels with the aspect ratio preserved, entirely on your device. For exact dimensions, use the full resizer."
   mode="resize"
   path="/resize-image"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-resize', 'image-compress', 'image-convert']}
+  ctaHref="/tools/image-resize"
+  ctaLabel="Set exact dimensions"
+  relatedToolIds={['image-resize', 'image-studio-batch', 'image-convert']}
 />

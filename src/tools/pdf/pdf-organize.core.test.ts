@@ -2,9 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PDFDocument, degrees } from 'pdf-lib';
 import { ToolError } from '@/lib/types';
 import {
-  DEFAULT_BLANK_SIZE,
   MAX_PLAN_PAGES,
-  PAGE_SIZES,
   assembleInto,
   normalizeRotation,
   parsePlan,
@@ -12,6 +10,7 @@ import {
   resolveBlankSize,
   type PlanEntry,
 } from './pdf-organize.core';
+import { BLANK_PAGE_SIZES, DEFAULT_BLANK_SIZE } from './shared';
 
 /** A source document whose pages have different sizes, so order is observable. */
 async function sourcePdf(pageCount = 3): Promise<PDFDocument> {
@@ -70,7 +69,7 @@ describe('normalizeRotation', () => {
 
 describe('resolveBlankSize', () => {
   it('resolves every known size', () => {
-    for (const id of Object.keys(PAGE_SIZES)) {
+    for (const id of Object.keys(BLANK_PAGE_SIZES)) {
       expect(resolveBlankSize(id).id).toBe(id);
     }
     expect(resolveBlankSize('A4').id).toBe('a4');

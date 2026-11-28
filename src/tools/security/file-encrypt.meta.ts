@@ -58,7 +58,7 @@ export const meta: ToolMeta = {
       options: { mode: 'encrypt', password: '' },
     },
   ],
-  related: ['text-encrypt', 'file-hash', 'checksum-validator'],
+  related: ['checksum-validator'],
   status: 'stable',
   updated: '2026-10-24',
 };

@@ -61,6 +61,6 @@ export const meta: ToolMeta = {
       options: { scientific: true, angleMode: 'degrees' },
     },
   ],
-  related: ['programmer-calculator', 'percentage-calculator', 'unit-convert'],
+  related: ['programmer-calculator', 'unit-convert', 'timestamp'],
   status: 'stable',
 };

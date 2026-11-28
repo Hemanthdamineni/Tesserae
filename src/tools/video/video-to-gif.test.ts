@@ -22,7 +22,6 @@ import {
   resolveGifSettings,
   resolveTimeRange,
   selectFrames,
-  toBase64,
   GIF_MAX_FRAMES,
   PALETTE_PRESETS,
   type GifSourceInfo,
@@ -1026,11 +1025,10 @@ describe('the encoded bytes', () => {
   });
 });
 
-describe('base64 helpers', () => {
-  it('encodes bytes into a data URL', () => {
-    expect(toBase64(new Uint8Array([104, 105]))).toBe('aGk=');
+describe('gif data URL', () => {
+  it('wraps the bytes in an image/gif data URL', () => {
     const url = gifDataUrl(new Uint8Array([71, 73, 70]));
-    expect(url.startsWith('data:image/gif;base64,')).toBe(true);
+    expect(url).toBe('data:image/gif;base64,R0lG');
   });
 });
 

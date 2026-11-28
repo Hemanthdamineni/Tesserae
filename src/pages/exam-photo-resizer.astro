@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select your exam preset (SSC, UPSC, IBPS, RRB, NEET/JEE).',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Exam Photo Resizer Online — SSC, UPSC, IBPS, NEET Photo & Signature"
   heading="Resize photos and signatures for exam forms"
   description="Automatically crop and resize photos to official specs for SSC, UPSC, IBPS, RRB, and NEET with guaranteed KB limits."
@@ -32,5 +37,5 @@ const faqs = [
   path="/exam-photo-resizer"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['exam-photo-resizer', 'image-compress', 'image-resize', 'image-convert']}
+  relatedToolIds={['exam-photo-resizer', 'image-studio-batch', 'image-resize', 'image-convert']}
 />

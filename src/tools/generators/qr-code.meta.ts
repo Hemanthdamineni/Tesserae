@@ -183,7 +183,7 @@ export const meta: ToolMeta = {
       options: { contentType: 'geo', ecc: 'H', cellSize: 8, margin: 2, dark: '#1a1a1a' },
     },
   ],
-  related: ['placeholder-svg', 'data-uri', 'vcard'],
+  related: ['base64'],
   credits: [
     {
       name: 'qrcode-generator',

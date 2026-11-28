@@ -64,7 +64,7 @@ export const meta: ToolMeta = {
       options: { mode: 'line', tidy: false },
     },
   ],
-  related: ['image-metadata', 'image-convert', 'image-compress', 'image-resize'],
+  related: ['image-convert', 'image-studio-batch', 'image-resize'],
   credits: [
     {
       name: 'tesseract.js',

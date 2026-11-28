@@ -10,7 +10,7 @@ import {
   encodeCanvas,
   flattenForJpeg,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
 import { meta } from './image-convert.meta';
 
 const FORMATS = ['png', 'jpeg', 'webp', 'avif', 'bmp'] as const;

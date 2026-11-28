@@ -1,5 +1,5 @@
 ---
-import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your PDF file into the workspace.',
@@ -23,7 +23,10 @@ const faqs = [
 ];
 ---
 
-<OfficeLandingPage
+<LandingPage
+  shellTitle="Document Converter Workspace"
+  shellDescription="Drop your office documents below to convert them entirely on-device."
+  relatedHeading="Related document tools"
   title="PDF to Text Converter — Free Online PDF to TXT"
   heading="Extract plain text from PDF documents"
   description="Strip formatting and extract clean, readable plain text from PDF files directly in your browser. Completely private and offline-capable."

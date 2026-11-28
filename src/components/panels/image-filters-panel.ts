@@ -13,14 +13,16 @@
  */
 import type { FileRunResult, OptionValues } from '@/lib/types';
 import { ToolError } from '@/lib/types';
-import { createDropZone, downloadBlob, validateFileSelection } from '@/lib/files';
+import { createDropZone, validateFileSelection } from '@/lib/files';
 import { escapeHtml, formatBytes } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
 import {
   applyShowWhen,
   bindRangeOutputs,
   clearError,
+  createRun,
   readOptions,
+  renderFileOutputs,
   showError,
 } from '@/components/workbench/shared';
 import {
@@ -29,7 +31,7 @@ import {
   parseParams,
   previewSize,
 } from '@/tools/image/image-filters.core';
-import { assertCanvasBudget } from '@/tools/image/image-batch';
+import { assertCanvasBudget } from '@/lib/image';
 
 /** Largest preview canvas, in pixels. Bigger images are previewed downscaled. */
 export const PREVIEW_MAX_PIXELS = 2_000_000;
@@ -56,7 +58,7 @@ function need<T extends Element>(parent: ParentNode, selector: string): T {
 
 /**
  * Decode a file into a bitmap for the preview, honouring EXIF orientation — the
- * same path the worker takes (`image-batch.ts: decodeOriented`).
+ * same path the worker takes (`lib/image.ts: decodeOriented`).
  */
 async function decodeForPreview(file: File): Promise<ImageBitmap> {
   try {
@@ -101,9 +103,7 @@ export function mountImageFiltersPanel(root: HTMLElement): void {
   /** The unfiltered preview pixels, kept so Compare and re-renders stay exact. */
   let original: ImageData | null = null;
   let showOriginal = false;
-  let controller: AbortController | null = null;
-  /** Bumped on every run / load / reset so a late reply cannot publish stale state. */
-  let runGeneration = 0;
+  /** Bumped on every load / reset so a late reply cannot publish stale state. */
   let loadGeneration = 0;
   let rafId = 0;
   const resultUrls = new Set<string>();
@@ -351,98 +351,42 @@ export function mountImageFiltersPanel(root: HTMLElement): void {
 
   function renderOutputs(result: FileRunResult): void {
     resultWrap.hidden = false;
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className =
-        'flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-2';
-      const preview = document.createElement('img');
-      const url = URL.createObjectURL(output.blob);
-      resultUrls.add(url);
-      preview.src = url;
-      preview.alt = `Preview of ${output.filename}`;
-      preview.className = 'max-h-64 w-auto rounded border';
-      const name = document.createElement('span');
-      name.className = 'min-w-0 flex-1 truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const download = document.createElement('button');
-      download.type = 'button';
-      download.className = 'btn btn-subtle btn-sm shrink-0';
-      download.textContent = 'Save';
-      download.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      li.append(preview, name, download);
-      outputsEl.append(li);
-    }
-    notesEl.innerHTML = '';
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.append(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.append(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'preview',
+      urls: resultUrls,
+    });
   }
 
-  async function run(): Promise<void> {
-    if (!file) return;
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    runBtn.disabled = true;
-    cancelBtn.hidden = false;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Working…';
-    resultWrap.hidden = true;
-    revokeResultUrls();
-
-    try {
-      const result = await runToolById<FileRunResult>(
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    onStart: revokeResultUrls,
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
         toolId,
-        { files: [file], options: readOptions(optionsRoot) },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const percent = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${percent}%`;
-            progressMsg.textContent = message ? `${message} — ${percent}%` : `${percent}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      progressBar.style.width = '100%';
-      progressMsg.textContent = 'Done';
-      renderOutputs(result);
-    } catch (error) {
-      if (generation !== runGeneration) return;
-      const err = error as Error & { hint?: string };
-      if (err.name === 'AbortError') progressMsg.textContent = 'Cancelled';
-      else showError(errorBox, err.message || 'Applying the filters failed', err.hint);
-    } finally {
-      if (generation === runGeneration) {
-        runBtn.disabled = !file;
-        cancelBtn.hidden = true;
-        controller = null;
-      }
-    }
+        { files: [file!], options: readOptions(optionsRoot) },
+        { signal, onProgress },
+      ),
+    onResult: renderOutputs,
+    failureMessage: 'Applying the filters failed',
+    onDone: () => {
+      runBtn.disabled = !file;
+    },
+  });
+
+  function run(): void {
+    if (!file) return;
+    void runner.run();
   }
 
   // Exposing `run` keeps the button's handler testable and idempotent.
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', () => runner.abort());
 
   resetBtn.addEventListener('click', () => {
-    runGeneration += 1;
+    runner.invalidate();
     loadGeneration += 1;
-    controller?.abort();
-    controller = null;
     void setFile(null);
     progressWrap.hidden = true;
     progressMsg.textContent = '';
@@ -456,8 +400,7 @@ export function mountImageFiltersPanel(root: HTMLElement): void {
   window.addEventListener(
     'beforeunload',
     () => {
-      controller?.abort();
-      runGeneration += 1;
+      runner.invalidate();
       loadGeneration += 1;
       if (rafId) cancelAnimationFrame(rafId);
       revokeResultUrls();

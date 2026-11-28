@@ -43,6 +43,6 @@ export const meta: ToolMeta = {
     { title: 'With accents', input: 'Crème brûlée & café' },
     { title: 'Underscores', input: 'Hello World', options: { separator: '_' } },
   ],
-  related: ['case-convert', 'unicode-normalize', 'remove-empty-lines'],
+  related: ['case-convert'],
   status: 'stable',
 };

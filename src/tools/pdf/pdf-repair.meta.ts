@@ -32,9 +32,7 @@ export const meta: ToolMeta = {
       default: 'repaired.pdf',
     },
   ],
-  examples: [
-    { title: 'Repair a corrupted PDF' },
-  ],
+  examples: [{ title: 'Repair a corrupted PDF' }],
   related: ['pdf-studio', 'pdf-protect', 'pdf-unlock', 'pdf-compress'],
   credits: [qpdfCredit],
   status: 'beta',

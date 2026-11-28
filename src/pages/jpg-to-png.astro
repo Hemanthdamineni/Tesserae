@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload your JPEG photos or graphics.',
@@ -16,7 +16,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="JPG to PNG Converter Online — Free & Lossless"
   heading="Convert JPG images to PNG"
   description="Convert compressed JPG files into lossless PNG images with full color fidelity completely on-device."
@@ -24,5 +29,5 @@ const faqs = [
   path="/jpg-to-png"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-convert', 'image-compress', 'image-resize']}
+  relatedToolIds={['image-convert', 'image-studio-batch', 'image-resize']}
 />

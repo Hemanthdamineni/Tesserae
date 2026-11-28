@@ -68,6 +68,6 @@ export const meta: ToolMeta = {
       options: { mode: 'verify' },
     },
   ],
-  related: ['otp-uri', 'password', 'hmac'],
+  related: ['password', 'hmac'],
   status: 'stable',
 };

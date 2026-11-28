@@ -12,10 +12,17 @@
  * on the workbench bar.
  */
 import type { FileRunResult, OptionValues } from '@/lib/types';
-import { createDropZone, downloadBlob } from '@/lib/files';
+import { createDropZone } from '@/lib/files';
 import { formatBytes, formatDuration } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
-import { applyShowWhen, clearError, readOptions, showError } from '../workbench/shared';
+import {
+  applyShowWhen,
+  clearError,
+  createRun,
+  readOptions,
+  renderFileOutputs,
+  showError,
+} from '../workbench/shared';
 import {
   describeMicError,
   pickRecorderMime,
@@ -223,7 +230,7 @@ export function checkDurationCap(
 /* -------------------------------------------------------------------------- */
 
 /** The three export files the tool always returns, in display order. */
-const OUTPUT_ORDER = ['txt', 'srt', 'vtt'] as const;
+const OUTPUT_ORDER: string[] = ['txt', 'srt', 'vtt'];
 
 /** Mount the speech-to-text panel into a `[data-file-workbench]` element. */
 export function mountSpeechToTextPanel(panel: HTMLElement): void {
@@ -268,8 +275,6 @@ export function mountSpeechToTextPanel(panel: HTMLElement): void {
   }
 
   let file: File | null = null;
-  let controller: AbortController | null = null;
-  let runGeneration = 0;
   let stream: MediaStream | null = null;
   let recorder: MediaRecorder | null = null;
   let micChunks: Blob[] = [];
@@ -492,78 +497,55 @@ export function mountSpeechToTextPanel(panel: HTMLElement): void {
 
   function renderOutputs(result: FileRunResult): void {
     resultWrap.hidden = false;
-    transcriptEl.textContent = result.report?.output ?? '';
-    outputsEl.innerHTML = '';
-    for (const format of OUTPUT_ORDER) {
-      const output = result.outputs.find((o) => o.filename.toLowerCase().endsWith(`.${format}`));
-      if (!output) continue;
-      const row = document.createElement('div');
-      row.className = 'flex items-center gap-2';
-      const name = document.createElement('span');
-      name.className = 'min-w-0 flex-1 truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const download = document.createElement('button');
-      download.type = 'button';
-      download.className = 'btn btn-subtle btn-sm';
-      download.textContent = 'Save';
-      download.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      row.append(name, download);
-      outputsEl.append(row);
-    }
-    notesEl.innerHTML = '';
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.textContent = note;
-      notesEl.append(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'row',
+      order: OUTPUT_ORDER,
+      notesStyle: 'plain',
+      reportText: transcriptEl,
+    });
   }
 
-  runBtn.addEventListener('click', () => {
-    if (!file) return;
-    const options = readOptions(panel);
-    controller?.abort();
-    controller = new AbortController();
-    const generation = ++runGeneration;
-    clearError(errorBox);
-    resultWrap.hidden = true;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Decoding the audio…';
-    setRunning(true);
-
-    runToolById<FileRunResult>(
-      toolId,
-      { files: [file], options },
-      {
-        signal: controller.signal,
-        onProgress: (fraction, message) => {
-          if (generation !== runGeneration) return;
-          const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-          progressBar.style.width = `${pct}%`;
-          if (message) progressMsg.textContent = message;
-        },
-      },
-    )
-      .then((result) => {
-        if (generation !== runGeneration) return;
-        progressWrap.hidden = true;
-        setRunning(false);
-        renderOutputs(result);
-      })
-      .catch((error: Error & { hint?: string }) => {
-        if (generation !== runGeneration) return;
-        progressWrap.hidden = true;
-        setRunning(false);
-        if (error.name === 'AbortError') return;
-        showError(errorBox, error.message || 'Transcription failed.', error.hint);
-      });
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    workingMessage: 'Decoding the audio…',
+    onStart: () => setRunning(true),
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
+        toolId,
+        { files: [file!], options: readOptions(panel) },
+        { signal, onProgress },
+      ),
+    onProgress: (fraction, message) => {
+      const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
+      progressBar.style.width = `${pct}%`;
+      if (message) progressMsg.textContent = message;
+    },
+    onResult: (result) => {
+      progressWrap.hidden = true;
+      renderOutputs(result);
+    },
+    onAbort: () => {
+      progressWrap.hidden = true;
+    },
+    onError: (error) => {
+      progressWrap.hidden = true;
+      showError(errorBox, error.message || 'Transcription failed.', error.hint);
+    },
+    failureMessage: 'Transcription failed.',
+    onDone: () => setRunning(false),
   });
 
+  function run(): void {
+    if (!file) return;
+    void runner.run();
+  }
+
+  runBtn.addEventListener('click', run);
+
   cancelBtn.addEventListener('click', () => {
-    controller?.abort();
-    controller = null;
-    progressWrap.hidden = true;
-    setRunning(false);
+    runner.abort();
   });
 
   updateRunState();

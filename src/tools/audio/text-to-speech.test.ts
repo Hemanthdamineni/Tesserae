@@ -16,6 +16,7 @@ const plan = (text: string, options: OptionValues = {}) =>
     characters: number;
     words: number;
     truncated: boolean;
+    chunks: number;
   };
 
 describe('text-to-speech', () => {
@@ -61,19 +62,28 @@ describe('text-to-speech', () => {
     expect(parsed.voice).toBe('com.apple.voice.compact.en-US.Samantha');
   });
 
-  it('trims very long text and warns about the trim', () => {
-    const long = 'a'.repeat(5001);
+  it('trims text past the overall limit and warns about the trim', () => {
+    const long = 'a'.repeat(100_001);
     const result = run(long);
     const parsed = JSON.parse(result.output) as { text: string; truncated: boolean };
     expect(parsed.truncated).toBe(true);
-    expect(parsed.text.length).toBe(5000);
-    expect(result.warnings?.join(' ')).toMatch(/cut to 5,000 characters/i);
+    expect(parsed.text.length).toBe(100_000);
+    expect(result.warnings?.join(' ')).toMatch(/cut to 100,000 characters/i);
   });
 
   it('does not warn for text at the limit', () => {
-    const result = run('a'.repeat(5000));
+    const result = run('a'.repeat(100_000));
     expect(result.warnings).toBeUndefined();
     expect(JSON.parse(result.output).truncated).toBe(false);
+  });
+
+  it('keeps long text intact and splits it into speakable chunks', () => {
+    const long = 'This is a sentence. '.repeat(300);
+    const parsed = plan(long);
+    expect(parsed.truncated).toBe(false);
+    expect(parsed.text.length).toBeGreaterThan(5000);
+    expect(parsed.text).toBe(long);
+    expect(parsed.chunks).toBeGreaterThan(1);
   });
 
   it('names the browser default when no voice is chosen', () => {

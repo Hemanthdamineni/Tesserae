@@ -23,7 +23,8 @@ export const meta: ToolMeta = {
   ],
   privacy: { processing: 'on-device', network: 'none', offline: true },
   input: 'file',
-  accept: '.epub,.txt,.md,.markdown,.html,.htm,application/epub+zip,text/plain,text/markdown,text/html',
+  accept:
+    '.epub,.txt,.md,.markdown,.html,.htm,application/epub+zip,text/plain,text/markdown,text/html',
   multiple: false,
   options: [
     {
@@ -62,6 +63,6 @@ export const meta: ToolMeta = {
       input: 'novel.epub',
     },
   ],
-  related: ['office-to-pdf', 'pdf-to-office', 'docx-to-markdown', 'pdf-editor'],
+  related: ['office-to-pdf', 'pdf-to-office', 'pdf-editor'],
   credits: [pdfLibCredit, fflateCredit],
 };

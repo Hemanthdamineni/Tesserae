@@ -1,6 +1,7 @@
 import type { TextToolModule, TextRunInput, TextRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
+import { bytesToDataUrl } from '@/lib/base64';
 import { clamp } from '@/lib/format';
 import { encodeDataMatrix, DATAMATRIX_MAX_BYTES } from './datamatrix';
 import { meta } from './barcode.meta';
@@ -769,10 +770,7 @@ export function renderMatrixSvg(encoded: MatrixBarcode, opts: RenderOptions): st
 
 /** Base64-encode an (ASCII) SVG string as an `image/svg+xml` data URI. */
 export function svgDataUri(svg: string): string {
-  const bytes = new TextEncoder().encode(svg);
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!);
-  return `data:image/svg+xml;base64,${btoa(binary)}`;
+  return bytesToDataUrl('image/svg+xml', new TextEncoder().encode(svg));
 }
 
 /* -------------------------------------------------------------------------- */

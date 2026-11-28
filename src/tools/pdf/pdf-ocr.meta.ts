@@ -85,7 +85,7 @@ export const meta: ToolMeta = {
     },
     { title: 'OCR only the first three pages', options: { language: 'eng', pages: '1-3' } },
   ],
-  related: ['pdf-extract-text', 'image-ocr', 'pdf-to-images', 'pdf-compress'],
+  related: ['pdf-extract-text', 'image-ocr', 'pdf-image-convert', 'pdf-compress'],
   credits: [pdfCredit, pdfjsCredit, tesseractCredit, tessdataCredit],
   status: 'beta',
   updated: '2026-10-24',

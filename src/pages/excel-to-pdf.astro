@@ -1,36 +1,39 @@
 ---
-import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Drop your Excel workbook (.xlsx, .xls, or .csv) into the workspace.',
+  'Drop your Excel workbook (.xlsx, .xls, .ods, .csv, or .tsv) into the workspace.',
   'Select your page orientation (portrait or landscape for wide spreadsheets).',
-  'Click Process to render spreadsheet sheets into high-quality PDF tables.',
+  'Click Process to render each sheet into a PDF table.',
   'Download your formatted PDF spreadsheet immediately.',
 ];
 
 const faqs = [
   {
     q: 'Does it support multi-sheet workbooks?',
-    a: 'Yes. All active worksheets within your workbook are rendered into consecutive pages with sheet titles.',
+    a: 'Yes. Every sheet in the workbook becomes a table under its own sheet-name heading, flowing across consecutive pages.',
   },
   {
     q: 'Is my financial and spreadsheet data safe?',
-    a: 'Completely safe. Conversion runs on-device via WebAssembly and pure JavaScript. No server upload occurs.',
+    a: 'Completely safe. Conversion runs on-device with SheetJS and pdf-lib inside your browser. No server upload occurs.',
   },
   {
     q: 'How are wide columns handled?',
-    a: 'Landscape mode is recommended for wide tables. Grid cell borders, header stylings, and column spacing are preserved.',
+    a: 'Columns are evenly sized and long cell text is truncated, so landscape mode is recommended for wide tables. The header row is shaded and alternate rows are tinted; original fonts and colors are not carried over.',
   },
 ];
 ---
 
-<OfficeLandingPage
+<LandingPage
+  shellTitle="Document Converter Workspace"
+  shellDescription="Drop your office documents below to convert them entirely on-device."
+  relatedHeading="Related document tools"
   title="Excel to PDF Converter — Free Online XLSX to PDF"
   heading="Convert Excel spreadsheets to PDF"
-  description="Turn Microsoft Excel workbooks and sheets into neat, publication-ready PDF tables. 100% private and on-device."
+  description="Turn Excel workbooks and sheets into readable PDF tables. Each sheet becomes a shaded-header table, 100% private and on-device."
   mode="excel-to-pdf"
   path="/excel-to-pdf"
-  accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
+  accept=".xlsx,.xls,.ods,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.oasis.opendocument.spreadsheet,text/csv,text/tab-separated-values"
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['office-to-pdf', 'pdf-studio', 'pdf-compress']}

@@ -12,6 +12,7 @@
  */
 
 import { ToolError } from '@/lib/types';
+import { bytesToDataUrl } from '@/lib/base64';
 
 /* -------------------------------------------------------------------------- */
 /*  Limits                                                                     */
@@ -937,20 +938,9 @@ export function encodeGif(
 /*  Bytes → data URL                                                           */
 /* -------------------------------------------------------------------------- */
 
-/** Base64-encode bytes without blowing the argument limit of `apply`. */
-export function toBase64(bytes: Uint8Array): string {
-  const CHUNK = 8192;
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += CHUNK) {
-    const slice = bytes.subarray(i, Math.min(i + CHUNK, bytes.length));
-    binary += String.fromCharCode(...slice);
-  }
-  return btoa(binary);
-}
-
 /** A `data:` URL for the encoded GIF — used for the inline preview. */
 export function gifDataUrl(bytes: Uint8Array): string {
-  return `data:image/gif;base64,${toBase64(bytes)}`;
+  return bytesToDataUrl('image/gif', bytes);
 }
 
 /* -------------------------------------------------------------------------- */

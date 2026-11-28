@@ -39,6 +39,6 @@ export const meta: ToolMeta = {
       input: 'https://ex.com/a%20b/c?tag=x&tag=y&q=one%2Btwo',
     },
   ],
-  related: ['querystring', 'basic-auth', 'utm-builder', 'punycode'],
+  related: [],
   status: 'stable',
 };

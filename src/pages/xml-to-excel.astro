@@ -1,36 +1,39 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Upload or drop your XML document into the converter.',
-  'The tool automatically identifies recurring record tags and extracts fields.',
-  'Review flattened attributes and nested elements as table columns.',
-  'Download your converted Microsoft Excel (.xlsx) workbook directly.',
+  'Open the XML to CSV workbench.',
+  'Paste your XML document into the input.',
+  'Let the tool find the repeated record element, or name it yourself (e.g. catalog.book).',
+  'Download the CSV table — attributes and nested elements become columns.',
+  'To get an XLSX file, open that CSV in the Data Studio and convert it there.',
 ];
 
 const faqs = [
   {
+    q: 'Does it write an Excel file directly?',
+    a: 'No. The XML tool writes CSV. To get XLSX, load the CSV in the Data Studio and convert it — both steps run on your device.',
+  },
+  {
     q: 'How does XML element flattening work?',
-    a: 'Repeating sibling elements become table rows, while attributes (prefixed with @) and inner tags become named spreadsheet columns.',
+    a: 'Repeating sibling elements become table rows, while attributes (prefixed with @) and nested tags become named columns.',
   },
   {
-    q: 'Can it convert complex XML schemas from ERPs or feeds?',
-    a: 'Yes. It robustly parses standard XML feeds, RSS, catalog exports, and invoice structures without server dependencies.',
-  },
-  {
-    q: 'Is my data secure?',
-    a: 'Completely. XML parsing and Excel generation occur solely inside your browser sandbox.',
+    q: 'Can it handle feeds with a nested record path?',
+    a: 'Yes. Auto-detection finds the repeated element, or you can name the path yourself for feeds, catalogues and invoice structures.',
   },
 ];
 ---
 
-<PdfLandingPage
-  title="Convert XML to Excel Online — Flatten XML Feeds to XLSX"
-  heading="Convert XML documents into Microsoft Excel spreadsheets"
-  description="Turn complex XML records and data feeds into organized Excel spreadsheets and CSV tables on-device. Zero upload, 100% private."
-  mode="xml-to-csv"
+<LandingPage
+  title="Convert XML to CSV for Excel — Flatten XML Records Privately"
+  heading="Turn XML records into a spreadsheet-ready table"
+  description="Flatten repeated XML elements into CSV, with attributes and nested values as columns. Open the CSV in the Data Studio to save it as XLSX. All on-device."
   path="/xml-to-excel"
+  ctaHref="/tools/xml-to-csv"
+  ctaLabel="Open XML to CSV"
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['xml-to-csv', 'spreadsheet-viewer', 'csv-to-excel', 'xml-json-convert']}
+  relatedHeading="Related data tools"
 />

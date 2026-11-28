@@ -1,36 +1,40 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Drop your Excel spreadsheet (.xlsx, .xls, .xlsm, .ods) into the tool.',
-  'Select the sheet you want to export or convert all sheets.',
-  'Choose your delimiter (comma, semicolon, tab) and quote escaping preferences.',
-  'Download your clean CSV file or copy the text to your clipboard.',
+  'Drop your Excel workbook (.xlsx, .xls, .xlsm or .ods) into the converter.',
+  'The first sheet of each workbook is parsed on-device.',
+  'Click Convert to turn that sheet into a CSV file.',
+  'Download the CSV — one file per workbook.',
 ];
 
 const faqs = [
   {
-    q: 'Can I export specific sheets from multi-sheet workbooks?',
-    a: 'Yes. Switch between tabs to preview and export individual sheets as separate CSV files.',
+    q: 'Can I export a different sheet from a multi-sheet workbook?',
+    a: 'This page converts the first sheet of each workbook. To choose another sheet, open the workbook in the Data Studio, pick its tab and convert it there.',
   },
   {
     q: 'Does it strip formulas and keep calculated values?',
-    a: 'Yes. Calculated cell outputs are accurately exported as text values.',
+    a: 'Cell values stored in the file — the cached results Excel saved — are exported as text. Formulas are not recalculated.',
   },
   {
     q: 'Are financial records kept confidential?',
-    a: 'Yes. All parsing happens in-browser with zero network calls.',
+    a: 'Yes. Parsing and conversion happen in a background worker in your browser, with zero network calls.',
   },
 ];
 ---
 
-<PdfLandingPage
-  title="Convert Excel to CSV Online — Extract Sheets to Clean CSV"
+<LandingPage
+  title="Convert Excel to CSV Online — Extract a Sheet to Clean CSV"
   heading="Convert Excel workbooks to clean CSV files"
-  description="Turn XLSX, XLS, and ODS spreadsheets into clean, standard CSV or TSV files on-device. Fast, accurate, and confidential."
+  description="Turn XLSX, XLS, XLSM and ODS spreadsheets into standard CSV files on-device. The first sheet is exported; pick another in the Data Studio. Nothing is uploaded."
   mode="spreadsheet-viewer"
   path="/excel-to-csv"
+  accept=".xlsx,.xlsm,.xlsb,.xls,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.oasis.opendocument.spreadsheet"
+  shellTitle="XLSX → CSV"
+  shellDescription="Drop Excel workbooks below to save each first sheet as CSV on-device."
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['spreadsheet-viewer', 'csv-to-json', 'csv-dedupe', 'csv-diff']}
+  relatedHeading="Related data tools"
 />

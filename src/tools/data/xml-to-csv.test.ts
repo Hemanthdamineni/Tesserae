@@ -1,69 +1,108 @@
-import { describe, expect, it } from 'vitest';
+import { describe, it, expect } from 'vitest';
+import { ToolError } from '@/lib/types';
 import tool from './xml-to-csv.tool';
 
-type Result = { output: string; language?: string; stats?: Record<string, number> };
 const run = async (text: string, options: Record<string, string | number | boolean> = {}) =>
-  (await tool.run({ text, options })) as Result;
+  (await tool.run({ text, options })) as {
+    output: string;
+    language?: string;
+    stats?: Record<string, string | number>;
+  };
 
-const CATALOG =
-  '<?xml version="1.0"?>\n<catalog>\n  <book id="1"><title>Dune</title><price>9.99</price></book>\n  <book id="2"><title>Neuromancer</title><price>12.50</price></book>\n</catalog>';
-
-describe('xml-to-csv', () => {
-  it('auto-detects repeated records and emits attributes as @ columns', async () => {
-    const r = await run(CATALOG);
-    expect(r.output).toBe(['@id,title,price', '1,Dune,9.99', '2,Neuromancer,12.50'].join('\n'));
-    expect(r.stats?.records).toBe(2);
-    expect(r.stats?.columns).toBe(3);
-    expect(r.language).toBe('csv');
+describe('xml-to-csv', async () => {
+  it('flattens the first repeated element into rows with attributes as columns', async () => {
+    expect(
+      (
+        await run(
+          '<catalog><item id="1"><name>Ada</name><role>dev</role></item><item id="2"><name>Linus</name><role>ops</role></item></catalog>',
+        )
+      ).output,
+    ).toBe('@id,name,role\n1,Ada,dev\n2,Linus,ops');
   });
 
-  it('follows a record path and flattens nested elements with dots', async () => {
+  it('drops attribute columns when includeAttributes is false', async () => {
+    expect(
+      (
+        await run(
+          '<catalog><item id="1"><name>Ada</name></item><item id="2"><name>Linus</name></item></catalog>',
+          {
+            includeAttributes: false,
+          },
+        )
+      ).output,
+    ).toBe('name\nAda\nLinus');
+  });
+
+  it('uses a custom rowElement instead of the auto-detected one', async () => {
     const xml =
-      '<feed><entry><author><name>Ada</name></author><title>Hello</title></entry><entry><author><name>Bob</name></author><title>World</title></entry></feed>';
-    const r = await run(xml, { recordPath: 'feed.entry' });
-    expect(r.output).toBe(['author.name,title', 'Ada,Hello', 'Bob,World'].join('\n'));
+      '<root><tag>a</tag><tag>b</tag><entry><t>1</t></entry><entry><t>2</t></entry></root>';
+    expect((await run(xml, { rowElement: 'entry' })).output).toBe('t\n1\n2');
+    expect((await run(xml)).output).toBe('tag\na\nb');
   });
 
-  it('names the text column after the record element', async () => {
-    const xml = '<catalog><book id="1">Dune</book><book id="2">It</book></catalog>';
-    const r = await run(xml);
-    expect(r.output).toBe(['@id,book', '1,Dune', '2,It'].join('\n'));
+  it('accepts a rowElement that occurs only once', async () => {
+    expect((await run('<root><item><a>1</a></item></root>', { rowElement: 'item' })).output).toBe(
+      'a\n1',
+    );
   });
 
-  it('can omit attributes and the header row', async () => {
-    const r = await run(CATALOG, { includeAttributes: false });
-    expect(r.output).toBe(['title,price', 'Dune,9.99', 'Neuromancer,12.50'].join('\n'));
-    const noHeader = await run(CATALOG, { header: false, delimiter: 'semicolon' });
-    expect(noHeader.output).toBe(['1;Dune;9.99', '2;Neuromancer;12.50'].join('\n'));
+  it('throws ToolError when nothing repeats and no rowElement is given', async () => {
+    await expect(run('<root><a>1</a><b>2</b></root>')).rejects.toThrow(ToolError);
   });
 
-  it('serializes repeated child elements as JSON in one cell', async () => {
-    const xml = '<root><item><tag>a</tag><tag>b</tag></item><item><tag>c</tag></item></root>';
-    const r = await run(xml);
-    expect(r.output).toBe(['tag', '"[""a"",""b""]"', 'c'].join('\n'));
+  it('throws ToolError when the rowElement matches nothing', async () => {
+    await expect(run('<root><a>1</a><a>2</a></root>', { rowElement: 'nope' })).rejects.toThrow(
+      ToolError,
+    );
   });
 
-  it('decodes entities and preserves CDATA payloads', async () => {
-    const xml = '<root><item><n>AT&amp;T</n></item><item><n><![CDATA[<raw>]]></n></item></root>';
-    const r = await run(xml);
-    expect(r.output).toBe(['n', 'AT&T', '<raw>'].join('\n'));
+  it('throws ToolError on malformed XML', async () => {
+    await expect(run('<root><a></root>')).rejects.toThrow(ToolError);
   });
 
-  it('quotes cells that contain the delimiter, quotes or newlines', async () => {
-    const xml = '<root><item><n>a,b</n></item><item><n>say "hi"</n></item></root>';
-    const r = await run(xml);
-    expect(r.output).toBe(['n', '"a,b"', '"say ""hi"""'].join('\n'));
+  it('returns empty output for empty or whitespace-only input', async () => {
+    expect((await run('')).output).toBe('');
+    expect((await run('   \n ')).output).toBe('');
   });
 
-  it('handles self-closing records and wide row padding', async () => {
-    const xml = '<root><item id="1"/><item id="2"><extra>yes</extra></item></root>';
-    const r = await run(xml);
-    expect(r.output).toBe(['@id,extra', '1,', '2,yes'].join('\n'));
+  it('supports semicolon and tab delimiters', async () => {
+    const xml = '<rows><row><a>1</a><b>2</b></row><row><a>3</a><b>4</b></row></rows>';
+    expect((await run(xml, { delimiter: 'semicolon' })).output).toBe('a;b\n1;2\n3;4');
+    expect((await run(xml, { delimiter: 'tab' })).output).toBe('a\tb\n1\t2\n3\t4');
   });
 
-  it('errors on empty input, tag-less input and unmatched paths', async () => {
-    await expect(run('   ')).rejects.toThrow(/xml/i);
-    await expect(run('just text')).rejects.toThrow(/no xml element/i);
-    await expect(run(CATALOG, { recordPath: 'catalog.missing' })).rejects.toThrow(/matched/i);
+  it('unions columns across rows and leaves missing cells empty', async () => {
+    expect((await run('<rows><row><a>1</a></row><row><b>2</b></row></rows>')).output).toBe(
+      'a,b\n1,\n,2',
+    );
+  });
+
+  it('joins repeated child elements with a bar', async () => {
+    expect(
+      (await run('<list><row><tag>a</tag><tag>b</tag></row><row><tag>c</tag></row></list>')).output,
+    ).toBe('tag\na | b\nc');
+  });
+
+  it('collapses whitespace inside values', async () => {
+    expect(
+      (await run('<rows><row><v>\n  hello\n  world\n</v></row><row><v>x</v></row></rows>')).output,
+    ).toBe('v\nhello world\nx');
+  });
+
+  it('quotes values containing the delimiter or quotes', async () => {
+    expect(
+      (await run('<rows><row><v>a,b</v><w>say "hi"</w></row><row><v>1</v><w>2</w></row></rows>'))
+        .output,
+    ).toBe('v,w\n"a,b","say ""hi"""\n1,2');
+  });
+
+  it('uses the row element name as the only column for bare text rows', async () => {
+    expect((await run('<tags><tag>a</tag><tag>b</tag></tags>')).output).toBe('tag\na\nb');
+  });
+
+  it('reports csv output with row and column stats', async () => {
+    const res = await run('<rows><row><a>1</a><b>2</b></row><row><a>3</a><b>4</b></row></rows>');
+    expect(res.language).toBe('csv');
+    expect(res.stats).toEqual({ rows: 2, columns: 2 });
   });
 });

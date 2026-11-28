@@ -7,38 +7,42 @@
 export const content = {
   article: [
     {
-      heading: 'How the records are chosen',
-      body: 'Row detection counts same-named children at every depth and takes the element name that occurs most often; with no repetition it falls back to the children of the document element, or to the document element itself. Naming a record path — book, catalog.book or /catalog/book — overrides detection and may be written from the root or relative to the document element.',
+      heading: 'How the rows are chosen',
+      body: 'The document is parsed as XML, then one element name becomes the row source. With the row element left empty, the tool walks the tree and takes the first name that appears two or more times among one parent’s children, so a list of item elements under a catalog is found even when it sits a few levels deep. Type a tag name to override that: every element with that name becomes a row, even a single one. If nothing repeats and the typed name matches nothing, the run stops with an error naming the problem rather than producing an empty table.',
     },
     {
-      heading: 'How one record becomes one row',
-      body: 'A record is flattened into column names and cells. Attributes become @id-style columns, nested elements join with a dot so author.name is one column, and an element holding both children and text keeps its text under its own column name. Values repeated inside one record are written as compact JSON, since a single CSV cell cannot carry the same column twice.',
+      heading: 'Columns, attributes and repeated children',
+      body: 'Columns are the union of everything found on the selected rows, in first-seen order, so a field missing from the first row still gets a column and its cell stays empty. Attributes are included by default and prefixed with @, which keeps an id attribute distinct from an id child element; turn the option off for element-only output. When a row holds the same child element twice, the values are joined with a vertical bar, and whitespace inside a value is collapsed to single spaces so pretty-printed XML does not leak newlines into cells. A list of bare-text elements gets a single column named after the row element.',
     },
     {
-      heading: 'Delimiters, headers and attributes',
-      body: 'delimiter switches between comma, semicolon, tab and pipe, and the chosen character is what triggers quoting. Turning header off removes the first line, and turning includeAttributes off discards every @-column before the header is built. Any cell holding a quote, the delimiter or a line break is quoted, with inner quotes doubled.',
+      heading: 'Delimiters and quoting',
+      body: 'Choose a comma, semicolon or tab as the field separator. Any value containing the delimiter, a double quote, or a line break is wrapped in double quotes and its inner quotes are doubled, so the result opens cleanly in Excel, Numbers, LibreOffice or a database import. The first line is always a header row built from the column names.',
     },
     {
-      heading: 'Caps, padding and privacy',
-      body: 'Each run accepts up to 2,000,000 characters and 50,000 records; empty input, a document with no tag, or a record path matching nothing is refused instead of emitting an empty file. The header is the union of all columns seen, in first-appearance order, and short rows are padded with empty cells. Comments and processing instructions are skipped rather than validated, so malformed nesting is read as written, and the document is never uploaded.',
+      heading: 'What it does not do',
+      body: 'Output is CSV text only — there is no spreadsheet file, and nothing is uploaded. Deeply nested structures are flattened one level: a child element that itself contains elements contributes its combined text, not extra columns. Namespaces are matched on the local tag name, so two different namespaces with the same element name are treated as one. Everything runs in the page, with no network call and no stored copy of the document.',
     },
   ],
   faq: [
     {
-      q: 'How are columns named?',
-      a: 'Attributes become @id, @type and so on. Nested elements join with a dot, so <author><name> is the column author.name. When an element holds both attributes and text, the text goes in a column named after the element itself.',
+      q: 'Which element becomes a row when I leave the field empty?',
+      a: 'The first element name that repeats among one parent’s children, found by walking the document depth-first. Typing a tag name overrides the detection.',
     },
     {
-      q: 'What happens when records have different shapes?',
-      a: 'The header is the union of every column seen, in first-appearance order. Rows that lack a column are padded with an empty cell.',
+      q: 'Why do some columns start with @?',
+      a: 'Those are attributes. The @ prefix keeps an attribute such as id separate from a child element of the same name. Turn off "Include attributes as columns" to drop them.',
     },
     {
-      q: 'How are repeated child elements handled?',
-      a: 'Values that appear several times inside one record are serialized as compact JSON in that cell, because a single CSV cell cannot repeat a column.',
+      q: 'What happens when a row has two children with the same name?',
+      a: 'Their text is joined with a vertical bar ( | ) in the single matching cell.',
     },
     {
-      q: 'Is the original XML uploaded anywhere?',
-      a: 'No. Parsing happens in your browser and no network request is made. Only local files or pasted text are read.',
+      q: 'Does it produce an Excel or XLSX file?',
+      a: 'No. The output is plain CSV text with a header row, which spreadsheet apps can open or import.',
+    },
+    {
+      q: 'Is the XML uploaded anywhere?',
+      a: 'No. Parsing and conversion happen in the browser, and no copy of the document leaves the device.',
     },
   ],
 } as const;

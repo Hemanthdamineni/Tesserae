@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload your PDF document into the drop zone.',
@@ -20,7 +20,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Split PDF Pages Online — Free & On-Device"
   heading="Split and extract PDF pages"
   description="Extract specific page ranges, split every N pages, or separate individual chapters from any PDF file locally."
@@ -28,5 +28,5 @@ const faqs = [
   path="/split-pdf"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['pdf-merge', 'pdf-organize', 'pdf-extract-pages']}
+  relatedToolIds={['pdf-studio', 'pdf-organize']}
 />

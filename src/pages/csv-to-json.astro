@@ -1,36 +1,38 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Paste your CSV text or upload a CSV/TSV file.',
-  'Choose output format: Array of Objects, Array of Arrays, or Key-Value Hash.',
-  'Toggle automatic type conversion for numbers and booleans.',
-  'Download the formatted JSON file or copy it to your clipboard.',
+  'Open the CSV to JSON workbench.',
+  'Paste your CSV or TSV text into the input.',
+  'Pick the delimiter (or leave it on auto-detect) and say whether the first row is a header.',
+  'Download the JSON array — each row becomes one object keyed by the header names.',
 ];
 
 const faqs = [
   {
-    q: 'Can it convert nested headers or dotted columns?',
-    a: 'Yes. Column names with dots (e.g. user.address.city) can be unflattened into deep JSON structures.',
+    q: 'Can it unflatten dotted column names into nested JSON?',
+    a: 'No. Header names are used verbatim as keys, so a column called user.address.city stays a single key. Each row becomes one flat object.',
   },
   {
     q: 'Does it support custom delimiters like pipes or tabs?',
-    a: 'Yes. Autodetect or manually select commas, tabs, semicolons, or pipe delimiters.',
+    a: 'Yes. Auto-detect or choose commas, tabs, semicolons or pipe delimiters, and quoted fields with escaped quotes are handled.',
   },
   {
-    q: 'Is there any telemetry or server transfer?',
-    a: 'None. All conversions run locally in client-side JavaScript.',
+    q: 'Are numbers and booleans inferred?',
+    a: 'Yes, by default numbers, booleans and null are inferred; you can turn that off to keep every value as a string.',
   },
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Convert CSV to JSON Online — Fast, Accurate & Free"
   heading="Convert CSV tables into structured JSON"
-  description="Turn delimiter-separated CSV files into structured JSON arrays and objects. Type detection, unflattening, and zero server upload."
-  mode="csv-to-json"
+  description="Turn delimiter-separated text into a JSON array of objects, with delimiter sniffing, header detection and type inference. Runs entirely in your browser."
   path="/csv-to-json"
+  ctaHref="/tools/csv-to-json"
+  ctaLabel="Open CSV to JSON"
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['csv-to-json', 'json-to-csv', 'spreadsheet-viewer', 'csv-dedupe']}
+  relatedHeading="Related data tools"
 />

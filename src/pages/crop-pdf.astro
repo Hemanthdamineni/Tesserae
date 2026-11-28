@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload the PDF requiring margin adjustments or page trimming.',
@@ -20,7 +20,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Crop PDF Pages Online — Trim PDF Margins Free"
   heading="Crop PDF page margins and trim borders"
   description="Trim wide white margins, remove scanner edges, and reframe PDF pages accurately on-device."
@@ -28,5 +28,5 @@ const faqs = [
   path="/crop-pdf"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['pdf-organize', 'pdf-rotate']}
+  relatedToolIds={['pdf-organize', 'pdf-studio']}
 />

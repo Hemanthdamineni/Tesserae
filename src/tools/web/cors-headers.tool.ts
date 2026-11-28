@@ -2,6 +2,7 @@ import type { OptionValues, TextRunInput, TextRunResult, TextToolModule } from '
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
 import { meta } from './cors-headers.meta';
+import { parseHeaderBlock } from './common';
 
 /**
  * Unified CORS response-header tool. It replaces the five separate
@@ -210,21 +211,6 @@ function buildHeaders(target: Target, options: OptionValues): { lines: string[];
   return { lines, notes };
 }
 
-function parseBlock(text: string): { name: string; value: string }[] {
-  const entries: { name: string; value: string }[] = [];
-  for (const raw of text.split(/\r\n|\r|\n/)) {
-    const line = raw.trim();
-    if (!line) continue;
-    const colon = line.indexOf(':');
-    if (colon < 1) continue;
-    entries.push({
-      name: line.slice(0, colon).trim().toLowerCase(),
-      value: line.slice(colon + 1).trim(),
-    });
-  }
-  return entries;
-}
-
 function assessOrigin(value: string, credentials: boolean): string[] {
   const { issues } = inspectOrigin(value, credentials);
   return issues;
@@ -240,7 +226,7 @@ function analyze(text: string): TextRunResult {
     };
   }
 
-  const entries = parseBlock(text);
+  const entries = parseHeaderBlock(text);
   const recognised = entries.filter((entry) => KNOWN_HEADERS.has(entry.name));
   const rows: string[][] = [];
   const issues: string[] = [];

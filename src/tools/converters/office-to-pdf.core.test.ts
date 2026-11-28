@@ -28,14 +28,16 @@ describe('office-to-pdf.core', () => {
   });
 
   it('converts HTML content to clean PDF', async () => {
-    const html = '<h1>HTML Heading</h1><p>Paragraph with <b>bold</b> text.</p><ul><li>First</li><li>Second</li></ul>';
+    const html =
+      '<h1>HTML Heading</h1><p>Paragraph with <b>bold</b> text.</p><ul><li>First</li><li>Second</li></ul>';
     const result = await convertHtmlToPdf(html);
     expect(result.pages).toBe(1);
     expect(result.pdfBytes.length).toBeGreaterThan(400);
   });
 
   it('converts RTF text to PDF', async () => {
-    const rtf = '{\\rtf1\\ansi\\deff0 {\\fonttbl{\\f0 Times New Roman;}}\\f0\\fs24 Hello RTF World!\\par Second line.}';
+    const rtf =
+      '{\\rtf1\\ansi\\deff0 {\\fonttbl{\\f0 Times New Roman;}}\\f0\\fs24 Hello RTF World!\\par Second line.}';
     const result = await convertRtfToPdf(rtf);
     expect(result.pages).toBe(1);
     expect(result.pdfBytes.length).toBeGreaterThan(400);
@@ -54,6 +56,23 @@ describe('office-to-pdf.core', () => {
     const result = await convertSpreadsheetToPdf(xlsxBuffer);
     expect(result.pages).toBe(1);
     expect(result.pdfBytes.length).toBeGreaterThan(800);
+  });
+
+  it('rejects legacy binary Office formats with the supported list', async () => {
+    const oleHeader = new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+    for (const name of ['contract.doc', 'deck.ppt', 'notes.pages']) {
+      await expect(convertOfficeToPdf(oleHeader, name)).rejects.toThrow(/Unsupported file type/);
+    }
+    await expect(convertOfficeToPdf(oleHeader, 'contract.doc')).rejects.toThrow(
+      /Supported: DOCX, XLSX, XLS, ODS, CSV, TSV, PPTX, ODT, RTF, Markdown, HTML/,
+    );
+  });
+
+  it('rejects an .odt file that is not an OpenDocument package', async () => {
+    const notAZip = new TextEncoder().encode('plain text, not a package');
+    await expect(convertOfficeToPdf(notAZip, 'notes.odt')).rejects.toThrow(
+      /not a valid OpenDocument package/i,
+    );
   });
 
   it('dispatches office files by extension via convertOfficeToPdf', async () => {

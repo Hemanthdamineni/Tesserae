@@ -1,12 +1,39 @@
 ---
-import ComingSoonPage from '@/components/ComingSoonPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
+
+const howToSteps = [
+  'Open the document scanner and add a photo of the page.',
+  'Drag the four corners onto the page edges.',
+  'Run the scan — the page is warped flat and written to a PDF.',
+  'Download the PDF, or add more pages and merge them in the PDF tools.',
+];
+
+const faqs = [
+  {
+    q: 'Does it detect the page automatically?',
+    a: 'No. You place the four corners yourself, which keeps the result predictable for receipts, books, and whiteboards.',
+  },
+  {
+    q: 'Are the photos uploaded?',
+    a: 'No. Corner detection is manual and the warp plus PDF writing happen in your browser.',
+  },
+  {
+    q: 'Can I scan several pages into one PDF?',
+    a: 'Yes. Each scan produces a one-page PDF; merge them in PDF Studio.',
+  },
+];
 ---
 
-<ComingSoonPage
-  title="Scan to PDF Online — Not Available Yet"
-  heading="Scan to PDF is not available yet"
-  description="Tesserae does not yet offer a camera-based document scanner with edge detection and shadow removal. Its image-to-PDF tool assembles existing photos into a PDF, but performs no scan enhancement."
-  note="Pages that advertised document scanning were previously live here. Rather than accept your files and silently return them unchanged, this page now says so plainly."
-  relatedToolIds={['pdf-image-convert', 'image-filters']}
+<LandingPage
+  accept="image/*"
+  badge="Your photos never leave this device"
+  title="Scan a Document to PDF Online — Manual Corner Deskew"
+  heading="Turn a phone photo into a flat PDF page"
+  description="Pick the four page corners, flatten the perspective, and download a PDF. Everything runs on-device."
+  ctaHref="/tools/document-scanner"
+  ctaLabel="Open the document scanner"
   path="/scan-to-pdf"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['pdf-studio', 'pdf-organize', 'image-crop']}
 />

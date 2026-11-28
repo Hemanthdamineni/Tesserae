@@ -6,7 +6,8 @@ export const meta: ToolMeta = {
   name: 'PDF Editor & Annotator',
   category: 'pdf',
   primary: true,
-  summary: 'Add text boxes, white-out corrections, shapes, signatures, AcroForm fields, and annotations.',
+  summary:
+    'Add text boxes, white-out corrections, shapes, signatures, AcroForm fields, and annotations.',
   description:
     'Full client-side PDF editor: insert text boxes, white-out existing text and retype fixes, add photos and signatures, draw shapes, highlight, create fillable form fields, and flatten output on export.',
   keywords: [
@@ -32,7 +33,7 @@ export const meta: ToolMeta = {
       label: 'Editor actions (JSON)',
       type: 'textarea',
       default: '[]',
-      help: 'Array of edit actions (text, whiteout, image, highlight, shape, field, sign, date).',
+      help: 'Array of edit actions (text, whiteout, image, highlight, shape, field, sign, date). Field types: text, checkbox, date, radio, dropdown — radio and dropdown need an "options" string array.',
     },
     {
       key: 'flatten',

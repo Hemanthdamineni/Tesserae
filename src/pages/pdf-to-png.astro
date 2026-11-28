@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select the PDF file you need to convert.',
@@ -20,7 +20,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="PDF to PNG Converter — Lossless PDF Page Rendering"
   heading="Convert PDF pages to lossless PNG images"
   description="Turn PDF pages into crystal-clear PNG images with exact typography and vector sharpness preserved."
@@ -28,5 +28,5 @@ const faqs = [
   path="/pdf-to-png"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['pdf-to-jpg', 'pdf-studio', 'images-to-pdf']}
+  relatedToolIds={['pdf-to-jpg', 'pdf-studio', 'pdf-image-convert']}
 />

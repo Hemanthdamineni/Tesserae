@@ -58,6 +58,6 @@ export const meta: ToolMeta = {
       input: 'curl -F name=holiday -F file=@photo.png https://upload.example.com',
     },
   ],
-  related: ['http-status', 'basic-auth', 'mime-lookup', 'url-parse'],
+  related: ['url-parse'],
   status: 'stable',
 };

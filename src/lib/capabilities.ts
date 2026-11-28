@@ -59,7 +59,9 @@ export const capabilities = {
     return has(() => 'gpu' in navigator && !!(navigator as unknown as { gpu?: unknown }).gpu);
   },
   get sharedArrayBuffer() {
-    return has(() => typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated === true);
+    return has(
+      () => typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated === true,
+    );
   },
   get crossOriginIsolated() {
     return has(() => window.crossOriginIsolated === true);

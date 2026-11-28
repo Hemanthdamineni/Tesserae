@@ -46,6 +46,76 @@ describe('pdf-editor core: applyEditorPlan', () => {
     expect(bytes.length).toBeGreaterThan(0);
   });
 
+  it('creates radio groups and dropdowns with their option lists', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage([600, 800]);
+
+    const plan: EditorPlan = {
+      actions: [
+        {
+          type: 'field',
+          fieldType: 'radio',
+          name: 'contact_method',
+          page: 1,
+          x: 100,
+          y: 300,
+          width: 240,
+          height: 24,
+          options: ['Email', 'Phone', 'SMS'],
+          defaultValue: 'Phone',
+        },
+        {
+          type: 'field',
+          fieldType: 'dropdown',
+          name: 'state',
+          page: 1,
+          x: 100,
+          y: 350,
+          width: 200,
+          height: 28,
+          // Duplicates and blanks are normalized away.
+          options: ['NSW', 'VIC', 'QLD', 'VIC', ' '],
+          defaultValue: 'VIC',
+        },
+      ],
+      flatten: false,
+    };
+
+    await applyEditorPlan(doc, plan);
+    const form = doc.getForm();
+    expect(form.getFields().length).toBe(2);
+
+    const radio = form.getRadioGroup('contact_method');
+    expect(radio.getOptions()).toEqual(['Email', 'Phone', 'SMS']);
+    expect(radio.getSelected()).toBe('Phone');
+
+    const dropdown = form.getDropdown('state');
+    expect(dropdown.getOptions()).toEqual(['NSW', 'VIC', 'QLD']);
+    expect(dropdown.getSelected()).toEqual(['VIC']);
+  });
+
+  it('rejects radio and dropdown fields that have no choices', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage([600, 800]);
+
+    const plan: EditorPlan = {
+      actions: [
+        {
+          type: 'field',
+          fieldType: 'radio',
+          name: 'orphan_radio',
+          page: 1,
+          x: 100,
+          y: 300,
+          width: 120,
+          height: 20,
+        },
+      ],
+    };
+
+    await expect(applyEditorPlan(doc, plan)).rejects.toThrow(/needs at least one choice/);
+  });
+
   it('adds fillable form text fields and flattens on demand', async () => {
     const doc = await PDFDocument.create();
     doc.addPage([600, 800]);

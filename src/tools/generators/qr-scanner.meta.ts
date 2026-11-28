@@ -57,7 +57,7 @@ export const meta: ToolMeta = {
     { title: 'QR codes only, for a busy image', options: { formats: 'qr' } },
     { title: 'Read a light-on-dark code', options: { invert: true } },
   ],
-  related: ['qr-code', 'barcode', 'vcard', 'otp-uri'],
+  related: ['qr-code', 'barcode'],
   credits: [{ name: 'jsQR', url: 'https://github.com/cozmo/jsQR', license: 'Apache-2.0' }],
   status: 'beta',
   updated: '2026-10-17',

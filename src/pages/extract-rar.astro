@@ -1,12 +1,48 @@
 ---
-import ComingSoonPage from '@/components/ComingSoonPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
+
+const howToSteps = [
+  'Drop a .rar file into the extraction workbench. ZIP, 7z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ and GZ files are accepted as well.',
+  'libarchive, compiled to WebAssembly, reads the archive in a worker on your device and lists every entry with its size.',
+  'Optionally type a path filter to extract only the entries whose names contain it.',
+  'Download the result. A single extracted file downloads as itself; several entries arrive bundled in one ZIP.',
+];
+
+const faqs = [
+  {
+    q: 'Does it open both RAR4 and RAR5 archives?',
+    a: 'Yes. libarchive reads RAR v4 and RAR v5 archives, so .rar files written by WinRAR 4 and 5 both open. Entries are decoded locally in the browser.',
+  },
+  {
+    q: 'Is WinRAR or any other app required?',
+    a: 'No. The decoder is a WebAssembly build of libarchive that runs in your browser tab, on your own device, with no upload and no install.',
+  },
+  {
+    q: 'Can it open a multi-volume RAR set (part1.rar, part2.rar)?',
+    a: 'No. Multi-volume sets have to be joined before extraction. Open them in a desktop archiver that understands volumes, or merge them first.',
+  },
+  {
+    q: 'Can it open a password-protected RAR?',
+    a: 'No. A password-protected RAR either reports itself as encrypted or fails to open, and both are refused with an error rather than producing unreadable files. Use password-aware software for those.',
+  },
+  {
+    q: 'What happens to archives with many files?',
+    a: 'Extraction stops after 200 matching entries per archive so the browser is not flooded with downloads. Use the path filter to narrow a large archive down.',
+  },
+];
 ---
 
-<ComingSoonPage
-  title="Extract RAR Online — Not Available Yet"
-  heading="RAR extraction is not available yet"
-  description="Tesserae cannot currently unpack RAR archives. RAR uses a proprietary compression algorithm that has not been ported to this project yet."
-  note="Pages that advertise a RAR extractor were previously live here. Rather than accept your files and silently return them unchanged, this page now says so plainly."
-  relatedToolIds={['zip-extract', 'zip-create', 'tar-extract']}
+<LandingPage
+  title="Extract RAR Online — Free RAR4 & RAR5 Opener"
+  heading="Extract RAR files without installing anything"
+  description="Open RAR v4 and v5 archives in your browser with libarchive compiled to WebAssembly. Every entry is decoded on your device and never uploaded."
+  shellTitle="RAR & Archive Extractor"
+  shellDescription="Drop a .rar archive below — ZIP, 7z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ and GZ also work."
+  accept=".rar,.zip,.7z,.tar,.tar.gz,.tgz,.tar.bz2,.tbz2,.tar.xz,.txz,.gz,application/x-rar-compressed,application/vnd.rar,application/zip,application/x-7z-compressed,application/x-tar,application/gzip,application/x-bzip2,application/x-xz"
+  mode="zip-extract"
   path="/extract-rar"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedHeading="Related archive tools"
+  relatedToolIds={['zip-extract', 'zip-create', 'zip-inspect']}
 />

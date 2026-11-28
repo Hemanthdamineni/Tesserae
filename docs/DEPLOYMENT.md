@@ -8,8 +8,8 @@ SITE_URL=https://your-domain.example BASE_PATH=/ npm run build   # writes dist/
 
 Two environment variables drive the build:
 
-| Variable    | Default                                                    | Meaning                                            |
-| ----------- | ---------------------------------------------------------- | -------------------------------------------------- |
+| Variable    | Default                                      | Meaning                                            |
+| ----------- | -------------------------------------------- | -------------------------------------------------- |
 | `SITE_URL`  | `https://hemanthdamineni.github.io/Tesserae` | Canonical origin. Sets Astro's `site`.             |
 | `BASE_PATH` | `/Tesserae`                                  | Path the site is served from. Sets Astro's `base`. |
 

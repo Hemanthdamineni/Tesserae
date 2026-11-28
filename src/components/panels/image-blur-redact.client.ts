@@ -8,7 +8,7 @@
  * Worker. Everything stays in this tab — no request ever leaves the site.
  */
 import type { FileRunResult } from '@/lib/types';
-import { createDropZone, downloadBlob, validateFileSelection } from '@/lib/files';
+import { createDropZone, validateFileSelection } from '@/lib/files';
 import { escapeHtml, formatBytes } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
 import {
@@ -29,8 +29,9 @@ import {
   applyShowWhen,
   bindRangeOutputs,
   clearError,
+  createRun,
   readOptions,
-  renderTextResult,
+  renderFileOutputs,
   showError,
 } from '../workbench/shared';
 
@@ -187,9 +188,6 @@ export function mountImageBlurRedactPanel(root: HTMLElement): void {
   let regions: Region[] = [];
   let selected = -1;
   let drag: Drag | null = null;
-  let controller: AbortController | null = null;
-  /** Bumped on every run and on reset, so a late reply cannot publish stale output. */
-  let runGeneration = 0;
   const outputUrls = new Set<string>();
 
   /* ---------------------------------------------------------------------- */
@@ -661,65 +659,34 @@ export function mountImageBlurRedactPanel(root: HTMLElement): void {
 
   function renderOutputs(result: FileRunResult): void {
     resultWrap.hidden = false;
-    if (result.report) {
-      renderTextResult(reportEl, {
-        output: result.report.output,
-        render: result.report.render,
-        language: result.report.language,
-      });
-      reportEl.hidden = false;
-    } else {
-      reportEl.hidden = true;
-      reportEl.innerHTML = '';
-    }
-
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-
-      const left = document.createElement('div');
-      left.className = 'flex min-w-0 items-center gap-3';
-      if (output.blob.type.startsWith('image/')) {
-        const thumb = document.createElement('img');
-        const url = URL.createObjectURL(output.blob);
-        outputUrls.add(url);
-        thumb.src = url;
-        thumb.alt = '';
-        thumb.className = 'h-10 w-10 rounded object-cover';
-        left.appendChild(thumb);
-      }
-      const name = document.createElement('span');
-      name.className = 'truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      left.appendChild(name);
-
-      const save = document.createElement('button');
-      save.type = 'button';
-      save.className = 'btn btn-subtle btn-sm shrink-0';
-      save.textContent = 'Save';
-      save.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-
-      li.append(left, save);
-      outputsEl.appendChild(li);
-    }
-
-    notesEl.innerHTML = '';
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.appendChild(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.appendChild(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'thumb',
+      urls: outputUrls,
+      thumbUrl: (o) => (o.blob.type.startsWith('image/') ? URL.createObjectURL(o.blob) : undefined),
+      report: reportEl,
+    });
   }
 
-  async function run(): Promise<void> {
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
+        toolId,
+        {
+          files: [file!],
+          // The JSON field is the single source of truth for `run()`, so a
+          // hand-edited list and the drawn rectangles can never disagree.
+          options: { ...readOptions(optionsRoot), regions: JSON.stringify(regions) },
+        },
+        { signal, onProgress },
+      ),
+    onResult: renderOutputs,
+    failureMessage: 'Redaction failed',
+  });
+
+  function run(): void {
     if (!file) {
       showError(errorBox, 'Choose an image file.');
       return;
@@ -740,62 +707,13 @@ export function mountImageBlurRedactPanel(root: HTMLElement): void {
       );
       return;
     }
-
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    runBtn.disabled = true;
-    cancelBtn.hidden = false;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Working…';
-    resultWrap.hidden = true;
-
-    try {
-      const result = await runToolById<FileRunResult>(
-        toolId,
-        {
-          files: [file],
-          // The JSON field is the single source of truth for `run()`, so a
-          // hand-edited list and the drawn rectangles can never disagree.
-          options: { ...readOptions(optionsRoot), regions: JSON.stringify(regions) },
-        },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const percent = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${percent}%`;
-            progressMsg.textContent = message ? `${message} — ${percent}%` : `${percent}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      progressBar.style.width = '100%';
-      progressMsg.textContent = 'Done';
-      renderOutputs(result);
-    } catch (error) {
-      if (generation !== runGeneration) return;
-      const err = error as Error & { hint?: string };
-      if (err.name !== 'AbortError')
-        showError(errorBox, err.message || 'Redaction failed', err.hint);
-      else progressMsg.textContent = 'Cancelled';
-    } finally {
-      if (generation === runGeneration) {
-        runBtn.disabled = false;
-        cancelBtn.hidden = true;
-        controller = null;
-      }
-    }
+    void runner.run();
   }
 
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', () => runner.abort());
   resetBtn.addEventListener('click', () => {
-    runGeneration += 1;
-    controller?.abort();
-    controller = null;
+    runner.invalidate();
     progressWrap.hidden = true;
     progressBar.style.width = '0%';
     progressMsg.textContent = '';
@@ -822,8 +740,7 @@ export function mountImageBlurRedactPanel(root: HTMLElement): void {
   window.addEventListener(
     'beforeunload',
     () => {
-      controller?.abort();
-      runGeneration += 1;
+      runner.invalidate();
       for (const url of outputUrls) URL.revokeObjectURL(url);
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       dz.destroy();

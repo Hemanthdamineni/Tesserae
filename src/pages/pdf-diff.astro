@@ -1,0 +1,32 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+---
+
+<LandingPage
+  title="Compare Two PDFs Online — Text Diff"
+  heading="See exactly what changed between two PDFs"
+  description="Drop two PDFs and get a page-by-page text diff with added and removed lines, entirely on your device."
+  path="/pdf-diff"
+  accept="application/pdf"
+  mode="pdf-diff"
+  shellTitle="PDF comparison"
+  shellDescription="Drop two PDFs to compare their text, page by page."
+  howToSteps={[
+    'Drop both PDFs into the queue at once.',
+    'The text layer is extracted and compared page by page.',
+    'Review the added and removed lines per page.',
+    'Download the unified diff as a text file.',
+  ]}
+  faqs={[
+    {
+      q: 'Does it compare layout or images?',
+      a: 'No. It compares the extracted text layer, so scans without OCR produce no text to compare.',
+    },
+    {
+      q: 'Can I ignore whitespace differences?',
+      a: 'Yes — whitespace is ignored by default, and you can switch to word-level comparison.',
+    },
+  ]}
+  relatedToolIds={['pdf-extract-text', 'diff-text', 'pdf-studio']}
+  relatedHeading="Related comparison tools"
+/>

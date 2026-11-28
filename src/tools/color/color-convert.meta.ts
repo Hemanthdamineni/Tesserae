@@ -27,6 +27,6 @@ export const meta: ToolMeta = {
     { title: 'rgb(239 68 68)', input: 'rgb(239 68 68)' },
     { title: 'hsl(160 84% 39%)', input: 'hsl(160 84% 39%)' },
   ],
-  related: ['color-contrast', 'color-palette', 'color-blend'],
+  related: ['color-contrast'],
   status: 'stable',
 };

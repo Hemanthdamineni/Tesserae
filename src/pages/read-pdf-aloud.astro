@@ -1,12 +1,116 @@
 ---
-import ComingSoonPage from '@/components/ComingSoonPage.astro';
+import Layout from '@/components/Layout.astro';
+import PanelWorkbench from '@/components/workbench/PanelWorkbench.astro';
+import ToolCard from '@/components/ToolCard.astro';
+import Icon from '@/components/Icon.astro';
+import { getTool } from '@/lib/registry';
+
+const tool = getTool('text-to-speech');
+if (!tool) throw new Error('read-pdf-aloud needs the text-to-speech tool');
+const meta = tool.meta;
+
+const relatedToolIds = ['text-to-speech', 'pdf-extract-text', 'pdf-ocr', 'speech-to-text'];
+const relatedTools = relatedToolIds
+  .map((id) => getTool(id))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t))
+  .map((t) => t.meta);
+
+const howToSteps = [
+  'Open a PDF, DOCX, Markdown or plain-text file with “Open document…”.',
+  'The PDF text layer is extracted in this tab; a scan without one says it needs OCR first.',
+  'Pick a browser voice or the on-device Kokoro voice, then press Play to hear the document.',
+  'Pause, resume or stop at any point. The neural voice can also save the speech as WAV or MP3.',
+];
+
+const faqs = [
+  {
+    q: 'Can it read a scanned PDF?',
+    a: 'No. Scanned pages are images with no text layer, so there is nothing to speak. Run the PDF OCR tool first, then open the searchable PDF here.',
+  },
+  {
+    q: 'Is my document uploaded anywhere?',
+    a: 'No. PDF and DOCX text extraction runs in this tab. Browser voices are supplied by your browser and operating system; the optional Kokoro voice downloads its model from Hugging Face once and then runs locally. The page never uploads your document text.',
+  },
+  {
+    q: 'Can I save the audio as an MP3?',
+    a: 'With the Kokoro neural voice, yes — it exports WAV or MP3. Browser voices play through your speakers but offer no way to capture their output, so they cannot be saved.',
+  },
+  {
+    q: 'How long a document can it read?',
+    a: 'Up to 100,000 characters, split into sentence-aligned chunks and spoken one after another. Longer text is cut at that limit with a visible note, never silently.',
+  },
+];
 ---
 
-<ComingSoonPage
-  title="Read PDF Aloud — Not Available Yet"
-  heading="PDF read-aloud is not available yet"
-  description="Tesserae's text-to-speech tool reads plain text and Markdown you paste or type — it does not yet extract and speak PDF documents."
-  note="Pages that advertised reading PDFs aloud were previously live here. Rather than accept your file and silently return it unchanged, this page now says so plainly."
-  relatedToolIds={['text-to-speech', 'pdf-extract-text']}
+<Layout
+  title="Read PDF Aloud Online — Private On-Device PDF Reader"
+  description="Open a PDF, DOCX or text file and hear it read aloud in your browser. Text extraction and speech stay on your device; export WAV or MP3 with the neural voice."
   path="/read-pdf-aloud"
-/>
+>
+  <div class="mb-6 space-y-3 border-b border-[rgb(var(--border))] pb-6">
+    <div class="flex items-center gap-2">
+      <span
+        class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+      >
+        <Icon name="shield-check" size={13} />
+        Your document never leaves this device
+      </span>
+    </div>
+
+    <h1 class="text-3xl font-bold tracking-tight text-[rgb(var(--text))] sm:text-4xl">
+      Read a PDF aloud, privately
+    </h1>
+
+    <p class="max-w-2xl text-[rgb(var(--text-muted))]">
+      Open a PDF, Word document, Markdown or text file and hear it spoken. Long documents are split
+      into sentence-sized chunks, and pause, resume and stop work across the whole file.
+    </p>
+  </div>
+
+  <PanelWorkbench meta={meta} />
+
+  <div class="mt-14 grid gap-10 lg:grid-cols-2">
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold text-[rgb(var(--text))]">How it works</h2>
+      <ol class="space-y-3">
+        {
+          howToSteps.map((step, idx) => (
+            <li class="flex items-start gap-3 text-sm text-[rgb(var(--text-muted))]">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[rgb(var(--border))] text-xs font-semibold text-[rgb(var(--text))]">
+                {idx + 1}
+              </span>
+              <span class="mt-0.5">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold text-[rgb(var(--text))]">Frequently asked questions</h2>
+      <div class="space-y-3">
+        {
+          faqs.map((faq) => (
+            <div class="rounded-lg border border-[rgb(var(--border))] p-4">
+              <h3 class="text-sm font-semibold text-[rgb(var(--text))]">{faq.q}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-[rgb(var(--text-muted))]">{faq.a}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  {
+    relatedTools.length > 0 && (
+      <section class="mt-12 border-t border-[rgb(var(--border))] pt-8">
+        <h2 class="text-lg font-semibold text-[rgb(var(--text))]">Related tools</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedTools.map((related) => (
+            <ToolCard meta={related} showCategory={false} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Layout>

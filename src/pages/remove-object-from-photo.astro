@@ -1,12 +1,39 @@
 ---
-import ComingSoonPage from '@/components/ComingSoonPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
+
+const howToSteps = [
+  'Open the object remover and drop a photo.',
+  'Mark the object with one or more rectangles.',
+  'Run the fill — marked pixels are rebuilt from their surroundings.',
+  'Download the cleaned image as PNG or JPEG.',
+];
+
+const faqs = [
+  {
+    q: 'How does the object removal work?',
+    a: 'It is a classical diffusion fill, not a generative AI model: marked pixels are iteratively blended from the surrounding area. It works best on backgrounds and simple textures.',
+  },
+  {
+    q: 'Can I mark several objects at once?',
+    a: 'Yes. Add as many rectangles as you need before running.',
+  },
+  {
+    q: 'Is my photo uploaded anywhere?',
+    a: 'No. The fill runs in your browser and the file never leaves your device.',
+  },
+];
 ---
 
-<ComingSoonPage
-  title="Remove Object from Photo Online — Not Available Yet"
-  heading="Object removal is not available yet"
-  description="Tesserae does not yet offer AI object removal or inpainting. Its image-blur tool can obscure faces and details, but it cannot erase objects and fill in the background."
-  note="Pages that advertised object removal were previously live here. Rather than accept your file and silently return it unchanged, this page now says so plainly."
-  relatedToolIds={['image-blur-redact', 'background-remover', 'image-crop']}
+<LandingPage
+  accept="image/*"
+  badge="Your photos never leave this device"
+  title="Remove an Object From a Photo Online — On-Device Fill"
+  heading="Erase an object with a local fill"
+  description="Mark an object and rebuild the area underneath from its surroundings. No upload, no account, no generative model."
+  ctaHref="/tools/object-removal"
+  ctaLabel="Open the object remover"
   path="/remove-object-from-photo"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['image-blur-redact', 'image-crop', 'image-filters']}
 />

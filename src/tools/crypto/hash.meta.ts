@@ -73,6 +73,6 @@ export const meta: ToolMeta = {
       options: { algorithm: 'sha-1', output: 'base64' },
     },
   ],
-  related: ['hmac', 'crc32', 'file-hash', 'base64'],
+  related: ['hmac', 'crc32', 'base64'],
   status: 'stable',
 };

@@ -7,9 +7,9 @@ export const meta: ToolMeta = {
   category: 'pdf',
   primary: true,
   summary:
-    'Convert Images (JPG, PNG, WebP, HEIC, TIFF, SVG) to PDF, or export PDF pages to crisp images at chosen DPI.',
+    'Convert Images (JPG, PNG, WebP, HEIC, SVG) to PDF, or export PDF pages to crisp images at chosen DPI.',
   description:
-    'Bidirectional PDF and image workspace. Pack JPG, PNG, WebP, HEIC and SVG files into standardized PDF pages with margins and layout controls, or render PDF pages into high-resolution JPG/PNG/WebP images with zip download.',
+    'Bidirectional PDF and image workspace. Pack JPG, PNG, WebP, HEIC and SVG files into standardized PDF pages with margins and layout controls, or render PDF pages into high-resolution JPG/PNG/WebP images with zip download. TIFF input is not supported yet and is rejected with an explanation rather than silently failing.',
   keywords: [
     'jpg to pdf',
     'image to pdf',
@@ -124,7 +124,7 @@ export const meta: ToolMeta = {
     { title: 'Render invoice PDF pages as 300 DPI PNG images' },
     { title: 'Convert smartphone receipts to single-page PDF' },
   ],
-  related: ['pdf-studio', 'images-to-pdf', 'pdf-to-images', 'image-studio-batch'],
+  related: ['pdf-studio', 'pdf-ocr', 'image-studio-batch'],
   credits: [pdfCredit, pdfjsCredit],
   status: 'stable',
 };

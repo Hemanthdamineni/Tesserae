@@ -1,4 +1,4 @@
-import { downloadZip } from '@/lib/files';
+import { downloadZip, zipBlob } from '@/lib/files';
 import { resolveModeRoute } from '@/lib/mode-routes';
 import { runToolById, type RunOptions } from '@/lib/worker/client';
 
@@ -141,6 +141,7 @@ export class PrimaryQueueManager {
       next.message = 'Starting...';
       const ac = new AbortController();
       next.abortController = ac;
+      let batch: PrimaryFileItem[] = [next];
       this.notify();
 
       try {
@@ -153,9 +154,19 @@ export class PrimaryQueueManager {
               `This page's tool (“${this.mode}”) is not wired up yet — use the tool's workbench page instead.`,
             );
           }
+          // Merge-style tools need every dropped file in one run; per-file runs
+          // would each produce a one-input result and silently ignore the rest.
+          batch = route.multiple
+            ? [next, ...this.items.filter((i) => i.status === 'queued')]
+            : [next];
+          for (const extra of batch.slice(1)) {
+            extra.status = 'processing';
+            extra.message = 'Combining...';
+            extra.abortController = ac;
+          }
           const result = await runToolById<{ outputs: { filename: string; blob: Blob }[] }>(
             route.toolId,
-            { files: [next.file], options: route.options ?? {} },
+            { files: batch.map((i) => i.file), options: route.options ?? {} },
             {
               signal: ac.signal,
               onProgress: (pct: number, msg?: string) => {
@@ -165,10 +176,22 @@ export class PrimaryQueueManager {
               },
             } satisfies RunOptions,
           );
-          const first = result.outputs?.[0];
-          if (!first) throw new Error('The tool produced no output file for this input.');
-          next.outputName = first.filename || `processed-${next.file.name}`;
-          next.outputBlob = first.blob;
+          const outputs = result.outputs ?? [];
+          if (!outputs.length) throw new Error('The tool produced no output file for this input.');
+          if (outputs.length === 1) {
+            next.outputName = outputs[0]!.filename || `processed-${next.file.name}`;
+            next.outputBlob = outputs[0]!.blob;
+          } else {
+            // Multi-file tools (archive extraction) must not drop entries.
+            const base = next.file.name.replace(
+              /(\.(zip|rar|7z|tar|gz|tgz|bz2|tbz2|xz|txz))+$/i,
+              '',
+            );
+            next.outputName = `${base || 'archive'}.zip`;
+            next.outputBlob = await zipBlob(outputs);
+          }
+          // One combined output: the merged-away rows have no result of their own.
+          for (const extra of batch.slice(1)) this.removeItem(extra.id);
         } else if (this.processor) {
           const res = await this.processor(next.file, ac.signal, (pct, msg) => {
             next.progress = pct;
@@ -192,6 +215,11 @@ export class PrimaryQueueManager {
           // Item was retried while aborted, preserve queued state
           return;
         }
+        for (const extra of batch.slice(1)) {
+          extra.status = ac.signal.aborted ? 'cancelled' : 'error';
+          extra.message = ac.signal.aborted ? 'Cancelled' : 'Failed: combined run failed';
+          extra.abortController = undefined;
+        }
         if (ac.signal.aborted) {
           next.status = 'cancelled';
           next.message = 'Cancelled';
@@ -205,7 +233,9 @@ export class PrimaryQueueManager {
             next.status = 'error';
             next.error = 'Out of memory';
             next.message = 'Failed: Out of memory';
-            this.onOOM?.('Device ran out of memory. Try processing fewer files at once or closing other tabs.');
+            this.onOOM?.(
+              'Device ran out of memory. Try processing fewer files at once or closing other tabs.',
+            );
           } else {
             next.status = 'error';
             next.error = error?.message || 'Processing failed';

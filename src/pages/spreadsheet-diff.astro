@@ -1,0 +1,32 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+---
+
+<LandingPage
+  title="Compare Two Spreadsheets Online — Cell Diff"
+  heading="Compare workbooks cell by cell"
+  description="Drop two XLSX, XLS, ODS or CSV files and see every changed, added and removed cell with before/after values, entirely on your device."
+  path="/spreadsheet-diff"
+  accept=".xlsx,.xls,.ods,.csv"
+  mode="spreadsheet-diff"
+  shellTitle="Spreadsheet comparison"
+  shellDescription="Drop two workbooks to compare their cells."
+  howToSteps={[
+    'Drop both workbooks into the queue at once.',
+    'Cells are compared at the same address on every sheet.',
+    'Review the table and the changed/added/removed counts.',
+    'Download the full diff as CSV or the summary as text.',
+  ]}
+  faqs={[
+    {
+      q: 'How are moved rows reported?',
+      a: 'Comparison is by cell address, so inserting a row reports every shifted cell as changed.',
+    },
+    {
+      q: 'Can I compare only one sheet?',
+      a: 'Yes — pick a sheet name, or leave it on all sheets.',
+    },
+  ]}
+  relatedToolIds={['csv-diff', 'spreadsheet-viewer', 'csv-split']}
+  relatedHeading="Related spreadsheet tools"
+/>

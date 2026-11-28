@@ -20,8 +20,6 @@
  * fetching this app's own lazily-loaded chunk.
  */
 import type { FileRunResult } from '@/lib/types';
-import { downloadBlob } from '@/lib/files';
-import { formatBytes } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
 import {
   describeCaptureError,
@@ -34,21 +32,18 @@ import {
   supportsWebm,
   type RecordingFormat,
 } from '@/tools/video/screen-recorder.core';
-import { clearError, renderTextResult, showError } from '@/components/workbench/shared';
+import {
+  clearError,
+  createRun,
+  isTypeSupported,
+  renderFileOutputs,
+  showError,
+} from '@/components/workbench/shared';
 
 /** How often the recorder hands over a chunk of the recording (ms). */
 const CHUNK_MS = 1000;
 /** How often the elapsed timer is refreshed (ms). */
 const TIMER_MS = 250;
-
-/** `MediaRecorder.isTypeSupported`, guarded for browsers without the API. */
-function isTypeSupported(type: string): boolean {
-  try {
-    return typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(type);
-  } catch {
-    return false;
-  }
-}
 
 /** Start a media element without letting a missing/denied playback throw. */
 function playQuietly(el: HTMLVideoElement): void {
@@ -109,8 +104,6 @@ export function mountScreenRecorderPanel(root: HTMLElement): void {
   let chunks: BlobPart[] = [];
   let startedAt = 0;
   let timerId: number | null = null;
-  let controller: AbortController | null = null;
-  let runGeneration = 0;
   let clipUrl: string | null = null;
   /** Whether the microphone was part of the recording that is running. */
   let micIncluded = false;
@@ -488,105 +481,47 @@ export function mountScreenRecorderPanel(root: HTMLElement): void {
   /*  Hand the recording to the tool                                          */
   /* ---------------------------------------------------------------------- */
 
+  /** The payload of the hand-off in flight, read by the shared run lifecycle. */
+  let pendingPayload: Record<string, unknown> | null = null;
+
+  const processing = createRun<FileRunResult>({
+    ui: { errorBox, progressWrap, progressBar, progressMsg },
+    failureMessage: 'The recording could not be processed.',
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(toolId, pendingPayload!, { signal, onProgress }),
+    onResult: renderResult,
+    onError: (err) => {
+      fail(err.message || 'The recording could not be processed.', err.hint);
+      announce('The recording could not be processed.');
+    },
+  });
+
   async function handToTool(
     file: File,
     durationSeconds: number,
     format: RecordingFormat,
   ): Promise<void> {
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    if (progressWrap) progressWrap.hidden = false;
-    if (progressBar) progressBar.style.width = '0%';
-    if (progressMsg) progressMsg.textContent = 'Working…';
-
-    try {
-      const result = await runToolById<FileRunResult>(
-        toolId,
-        {
-          files: [file],
-          options: {
-            format,
-            duration: Math.round(durationSeconds * 10) / 10,
-            microphone: micIncluded,
-            mimeType: file.type,
-            videoBitsPerSecond: selectedBitrate(),
-          },
-        },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            if (progressBar) progressBar.style.width = `${pct}%`;
-            if (progressMsg) progressMsg.textContent = message ? `${message} — ${pct}%` : `${pct}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      if (progressBar) progressBar.style.width = '100%';
-      if (progressMsg) progressMsg.textContent = 'Done';
-      renderResult(result);
-    } catch (err) {
-      if (generation !== runGeneration) return;
-      const e = err as Error & { hint?: string };
-      if (e.name !== 'AbortError') {
-        fail(e.message || 'The recording could not be processed.', e.hint);
-        announce('The recording could not be processed.');
-      } else if (progressMsg) {
-        progressMsg.textContent = 'Cancelled';
-      }
-    } finally {
-      if (generation === runGeneration) controller = null;
-    }
+    pendingPayload = {
+      files: [file],
+      options: {
+        format,
+        duration: Math.round(durationSeconds * 10) / 10,
+        microphone: micIncluded,
+        mimeType: file.type,
+        videoBitsPerSecond: selectedBitrate(),
+      },
+    };
+    await processing.run();
   }
 
   function renderResult(result: FileRunResult): void {
     if (resultWrap) resultWrap.hidden = false;
-    if (reportEl) {
-      if (result.report) {
-        renderTextResult(reportEl, {
-          output: result.report.output,
-          render: result.report.render,
-          language: result.report.language,
-        });
-        reportEl.hidden = false;
-      } else {
-        reportEl.hidden = true;
-        reportEl.innerHTML = '';
-      }
-    }
-
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-      const name = document.createElement('span');
-      name.className = 'truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const save = document.createElement('button');
-      save.type = 'button';
-      save.className = 'btn btn-subtle btn-sm shrink-0';
-      save.textContent = 'Save';
-      save.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      li.append(name, save);
-      outputsEl.append(li);
-    }
-
-    notesEl.innerHTML = '';
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.append(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.append(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'plain',
+      report: reportEl,
+    });
   }
 
   /* ---------------------------------------------------------------------- */
@@ -599,8 +534,7 @@ export function mountScreenRecorderPanel(root: HTMLElement): void {
   stopBtn.addEventListener('click', () => stopRecording());
 
   const cleanup = () => {
-    controller?.abort();
-    controller = null;
+    processing.abort();
     stopTimer();
     stopShare();
     micStream?.getTracks().forEach((track) => track.stop());

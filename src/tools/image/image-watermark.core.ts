@@ -12,6 +12,7 @@
 import type { OptionValues } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { parseHexColor } from './common';
+import { base64ToBytes } from '@/lib/base64';
 
 /** How a watermark is produced. */
 export type WatermarkMode = 'text' | 'logo';
@@ -409,22 +410,22 @@ export function dataUrlToBlob(dataUrl: string): Blob {
     throw new ToolError('The logo must be an image file.', 'Choose a PNG, JPEG or SVG file.');
   }
   const body = dataUrl.slice(comma + 1);
-  let text: string;
   if (parts.some((part) => part.toLowerCase() === 'base64')) {
     try {
-      text = atob(body);
+      const bytes = base64ToBytes(body);
+      return new Blob([bytes.buffer as ArrayBuffer], { type: mime });
     } catch {
       throw new ToolError(
         'The logo image could not be read.',
         'Try a different PNG, JPEG or SVG file.',
       );
     }
-  } else {
-    try {
-      text = decodeURIComponent(body);
-    } catch {
-      text = body;
-    }
+  }
+  let text: string;
+  try {
+    text = decodeURIComponent(body);
+  } catch {
+    text = body;
   }
   const bytes = new Uint8Array(text.length);
   for (let i = 0; i < text.length; i += 1) bytes[i] = text.charCodeAt(i) & 0xff;

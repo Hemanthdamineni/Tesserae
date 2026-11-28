@@ -11,6 +11,7 @@
  */
 
 import type { OptionValues } from '@/lib/types';
+import { base64ToBytes, bytesToBase64Url } from '@/lib/base64';
 
 /** localStorage key for the global "remember my input" opt-in. */
 export const REMEMBER_FLAG = 'tb-remember-input';
@@ -87,18 +88,11 @@ export function clearDraft(id: string): void {
 
 /** base64url (RFC 4648 §5) — web-safe, no `+ / =` padding. */
 export function base64UrlEncode(input: string): string {
-  const bytes = new TextEncoder().encode(input);
-  let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return bytesToBase64Url(new TextEncoder().encode(input));
 }
 
 export function base64UrlDecode(input: string): string {
-  const b64 = input.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
-  const bin = atob(padded);
-  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+  return new TextDecoder().decode(base64ToBytes(input));
 }
 
 /** Encode input+options into the `#i=…&o=…` hash fragment. */

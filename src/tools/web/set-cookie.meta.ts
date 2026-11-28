@@ -62,6 +62,6 @@ export const meta: ToolMeta = {
       input: 'id=1234; Path=/; Domain=.example.com',
     },
   ],
-  related: ['security-headers', 'url-encode', 'basic-auth'],
+  related: ['url-encode'],
   status: 'stable',
 };

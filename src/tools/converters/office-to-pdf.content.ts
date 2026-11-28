@@ -6,25 +6,25 @@ export const content = {
     },
     {
       q: 'Which file formats are supported for PDF conversion?',
-      a: 'You can convert Microsoft Word (DOCX), Excel spreadsheets (XLSX, XLS, CSV), PowerPoint slide decks (PPTX), OpenDocument files (ODT, ODS, ODP), Rich Text (RTF), Markdown, plain text, and HTML.',
+      a: 'DOCX, XLSX, XLS, ODS, CSV, TSV, PPTX, ODT, RTF, Markdown, HTML, and plain text. Legacy binary formats (.doc, .ppt) and OpenDocument presentations (.odp) are not supported — re-save .doc and .ppt as .docx and .pptx in your office suite first.',
     },
     {
-      q: 'Can I customize the page dimensions and margins of the exported PDF?',
-      a: 'Yes. You can choose standard A4, US Letter, or Legal page sizes, toggle between portrait and landscape orientations, and automatically add page numbers.',
+      q: 'Can I customize the exported PDF page size and orientation?',
+      a: 'Yes. You can choose A4, US Letter, or Legal page size, switch between portrait and landscape, and toggle page numbers. Margins are fixed and cannot be changed.',
     },
     {
       q: 'Does it work offline without an active internet connection?',
-      a: 'Yes. The conversion engines are cached locally by the service worker, allowing you to convert documents to PDF anytime without an internet connection.',
+      a: 'Yes. The app and its conversion libraries are cached by the service worker, so you can convert documents to PDF without an internet connection once the page has loaded.',
     },
   ],
   article: [
     {
       heading: 'Client-Side Office Document Conversion',
-      body: 'Converting office documents into standardized PDF files has historically required uploading confidential business files to cloud servers. Tesserae eliminates this privacy risk by executing the entire document parsing and rendering engine directly within your browser. Word documents, spreadsheets, presentations, and markdown files are transformed into high-fidelity PDF documents using client-side WebAssembly and pure TypeScript rendering engines.',
+      body: 'Converting office documents into PDF files has historically required uploading confidential business files to cloud servers. Tesserae eliminates that privacy risk by parsing the document and drawing the PDF directly in your browser with pure TypeScript and pdf-lib. DOCX, XLSX, PPTX, and ODT packages are unpacked in memory and their XML read structurally; nothing is rendered by a full office layout engine, so no desktop office software is involved.',
     },
     {
-      heading: 'High-Fidelity Document and Table Rendering',
-      body: 'Our converter intelligently parses the underlying document structure. For Word documents, it translates heading hierarchies, formatted paragraphs, bulleted lists, and complex data tables directly into vector PDF drawing commands. For spreadsheets, workbooks are converted into clean tabular layouts with automatic column width calculation, alternating row shading, and multi-page pagination. Presentations are converted with one landscape slide per page.',
+      heading: 'Structural Rendering, Not a Layout Copy',
+      body: 'The output is a clean, searchable text PDF built from the document structure. Word documents keep paragraph text, heading levels, bold runs, and tables. Each spreadsheet sheet becomes a table with a shaded header row and alternating row tint. Presentations produce one landscape page per slide with the slide title and its text as bullets. ODT files contribute paragraph text only, and RTF is reduced to plain text. Images, shapes, text boxes, multi-column layouts, embedded fonts, and exact spacing are not reproduced, so expect a readable document rather than a pixel-perfect copy of the original.',
     },
     {
       heading: 'Zero-Latency Private Document Processing',

@@ -1,9 +1,12 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
+import { OCR_LANGUAGES } from '@/tools/image/ocr-languages';
+
+const languageList = OCR_LANGUAGES.map((language) => language.label).join(', ');
 
 const howToSteps = [
   'Drop a photo, scan, receipt, or screenshot (PNG, JPG, WebP) into the workspace.',
-  'Select the document language (English, Hindi, and 100+ global languages).',
+  `Select the document language — ${languageList}.`,
   'Click Process to extract all readable characters on-device with Tesseract OCR.',
   'Copy the extracted text or download it as a formatted text file.',
 ];
@@ -15,16 +18,21 @@ const faqs = [
   },
   {
     q: 'Which languages are supported?',
-    a: 'Over 100 languages including English, Hindi, Spanish, French, German, Japanese, Chinese, and major Indian regional languages.',
+    a: `${OCR_LANGUAGES.length} languages: ${languageList}. Each one is a separate model file served from this site and downloaded the first time you choose that language.`,
   },
   {
     q: 'Can I extract text from screenshots and smartphone photos?',
-    a: 'Yes. The OCR engine automatically handles orientation correction, contrast normalisation, and text line alignment.',
+    a: 'Yes. A photo stored sideways is turned upright before the engine reads it. Low contrast, skew, small type and handwriting still reduce accuracy, so check the result before you rely on it.',
   },
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Image to Text Converter — Free On-Device OCR Online"
   heading="Extract text from photos and screenshots"
   description="Turn scanned images, receipts, and screenshots into editable text. 100% private, free, and runs entirely in your browser."
@@ -32,5 +40,5 @@ const faqs = [
   path="/image-to-text"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-ocr', 'pdf-ocr', 'pdf-extract-text', 'image-compress']}
+  relatedToolIds={['image-ocr', 'pdf-ocr', 'pdf-extract-text', 'image-studio-batch']}
 />

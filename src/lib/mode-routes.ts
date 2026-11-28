@@ -19,6 +19,8 @@ export interface ModeRoute {
   toolId: string;
   /** Option overrides passed to the tool (usually `{ mode: <value> }`). */
   options?: Record<string, string | number | boolean>;
+  /** True when the tool combines several dropped files into one result. */
+  multiple?: boolean;
 }
 
 /**
@@ -27,13 +29,14 @@ export interface ModeRoute {
  */
 export const MODE_ROUTES: Record<string, ModeRoute> = {
   /* ---------------------------------------------------------------- PDF studio */
-  merge: { toolId: 'pdf-studio', options: { mode: 'merge' } },
+  merge: { toolId: 'pdf-studio', options: { mode: 'merge' }, multiple: true },
   split: { toolId: 'pdf-studio', options: { mode: 'split' } },
   organize: { toolId: 'pdf-studio', options: { mode: 'organize' } },
   crop: { toolId: 'pdf-studio', options: { mode: 'crop' } },
-  resize: { toolId: 'pdf-studio', options: { mode: 'resize' } },
-  nup: { toolId: 'pdf-studio', options: { mode: 'nup' } },
-  booklet: { toolId: 'pdf-studio', options: { mode: 'booklet' } },
+  resize: { toolId: 'image-resize', options: { mode: 'fit', width: 1920, height: 1920 } },
+  rotate: { toolId: 'pdf-studio', options: { mode: 'organize', rotate: 90 } },
+  nup: { toolId: 'pdf-studio', options: { mode: 'nup' }, multiple: true },
+  booklet: { toolId: 'pdf-studio', options: { mode: 'booklet' }, multiple: true },
   'compress-pdf': { toolId: 'pdf-compress' },
   'pdf-protect': { toolId: 'pdf-protect' },
   'pdf-unlock': { toolId: 'pdf-unlock' },
@@ -47,7 +50,11 @@ export const MODE_ROUTES: Record<string, ModeRoute> = {
   'pdf-ocr': { toolId: 'pdf-ocr' },
   'pdf-image-convert': { toolId: 'pdf-image-convert' },
   'pdf-to-images': { toolId: 'pdf-image-convert', options: { direction: 'pdf-to-images' } },
-  'images-to-pdf': { toolId: 'pdf-image-convert', options: { direction: 'images-to-pdf' } },
+  'images-to-pdf': {
+    toolId: 'pdf-image-convert',
+    options: { direction: 'images-to-pdf' },
+    multiple: true,
+  },
   'remove-pdf-metadata': { toolId: 'pdf-metadata', options: { clearAll: true } },
   'pdf-to-text': { toolId: 'pdf-extract-text' },
   'pdf-to-word': { toolId: 'pdf-to-office', options: { targetFormat: 'docx' } },
@@ -77,15 +84,28 @@ export const MODE_ROUTES: Record<string, ModeRoute> = {
   'image-ocr': { toolId: 'image-ocr' },
   'exam-photo-resizer': { toolId: 'exam-photo-resizer' },
   'passport-photo-maker': { toolId: 'exam-photo-resizer' },
-  'heic-to-jpg': { toolId: 'heic-to-jpg' },
+  'heic-to-jpg': { toolId: 'image-studio-batch', options: { mode: 'convert', format: 'jpeg' } },
   'jpg-to-png': { toolId: 'image-convert', options: { to: 'png' } },
   'png-to-jpg': { toolId: 'image-convert', options: { to: 'jpeg' } },
   'webp-to-jpg': { toolId: 'image-convert', options: { to: 'jpeg' } },
   'image-to-webp': { toolId: 'image-convert', options: { to: 'webp' } },
   'svg-to-png': { toolId: 'svg-to-png' },
-  compress: { toolId: 'image-compress' },
-  'remove-exif': { toolId: 'image-strip-metadata' },
+  compress: { toolId: 'image-studio-batch', options: { mode: 'compress' } },
+  'resize-20kb': {
+    toolId: 'image-studio-batch',
+    options: { mode: 'compress', compressionMode: 'targetSize', targetSizeKb: 20 },
+  },
+  'resize-50kb': {
+    toolId: 'image-studio-batch',
+    options: { mode: 'compress', compressionMode: 'targetSize', targetSizeKb: 50 },
+  },
   'image-diff': { toolId: 'image-diff' },
+  'image-crop-circle': { toolId: 'image-crop', options: { shape: 'circle' } },
+  'pdf-diff': { toolId: 'pdf-diff', multiple: true },
+  'spreadsheet-diff': { toolId: 'spreadsheet-diff', multiple: true },
+  'csv-split': { toolId: 'csv-split' },
+  'docx-to-markdown': { toolId: 'docx-to-markdown' },
+  'face-blur': { toolId: 'face-blur' },
 
   /* ------------------------------------------------------------------ video */
   'video-trim': { toolId: 'video-trim' },
@@ -98,7 +118,7 @@ export const MODE_ROUTES: Record<string, ModeRoute> = {
   'rotate-video': { toolId: 'video-editor', options: { operation: 'rotate' } },
   'mute-video': { toolId: 'video-editor', options: { operation: 'mute' } },
   'crop-video': { toolId: 'video-editor', options: { operation: 'reframe' } },
-  'merge-videos': { toolId: 'video-editor' },
+  'merge-videos': { toolId: 'video-editor', multiple: true },
   'add-text-to-video': { toolId: 'video-editor' },
   'add-audio-to-video': { toolId: 'video-editor' },
   'add-subtitles-to-video': { toolId: 'video-editor' },
@@ -115,8 +135,7 @@ export const MODE_ROUTES: Record<string, ModeRoute> = {
 
   /* ------------------------------------------------------------------ audio */
   'audio-trim': { toolId: 'audio-trim' },
-  'audio-merge': { toolId: 'audio-merge' },
-  'audio-speed': { toolId: 'audio-speed' },
+  'audio-merge': { toolId: 'audio-merge', multiple: true },
   'noise-reduction': { toolId: 'noise-reduction' },
   'mp3-cutter': { toolId: 'audio-trim' },
   'm4a-to-mp3': { toolId: 'audio-convert', options: { format: 'mp3' } },
@@ -130,14 +149,15 @@ export const MODE_ROUTES: Record<string, ModeRoute> = {
   /* ----------------------------------------------------------- data & office */
   'csv-to-json': { toolId: 'csv-to-json' },
   'json-to-csv': { toolId: 'json-to-csv' },
-  'xml-to-csv': { toolId: 'xml-to-csv' },
   'csv-diff': { toolId: 'csv-diff' },
   'diff-text': { toolId: 'diff-text' },
   'local-doc-ai': { toolId: 'local-doc-ai' },
   'translate-documents': { toolId: 'translate-documents' },
   'spreadsheet-viewer': { toolId: 'spreadsheet-viewer' },
+  'csv-to-excel': { toolId: 'spreadsheet-viewer', options: { format: 'xlsx' } },
+  'excel-to-csv': { toolId: 'spreadsheet-viewer', options: { format: 'csv' } },
   'invoice-generator': { toolId: 'invoice-generator' },
-  'zip-create': { toolId: 'zip-create' },
+  'zip-create': { toolId: 'zip-create', multiple: true },
   'zip-extract': { toolId: 'zip-extract' },
   'file-encrypt': { toolId: 'file-encrypt' },
 };

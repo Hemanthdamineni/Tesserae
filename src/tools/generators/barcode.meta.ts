@@ -112,6 +112,6 @@ export const meta: ToolMeta = {
       options: { symbology: 'datamatrix' },
     },
   ],
-  related: ['qr-code', 'placeholder-svg', 'data-uri', 'vcard'],
+  related: ['qr-code', 'base64'],
   status: 'stable',
 };

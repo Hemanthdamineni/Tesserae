@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select the screen, window, or browser tab you wish to record.',
@@ -24,7 +24,11 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ts,.ogv"
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
   title="Free Screen Recorder Online — No Watermark & Private"
   heading="Record your screen online without watermarks"
   description="Capture your desktop screen, windows, browser tabs, and microphone audio directly in your browser. Free, unlimited, and 100% on-device."

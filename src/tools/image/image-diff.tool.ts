@@ -9,7 +9,7 @@ import {
   decodeOriented,
   encodeCanvas,
   throwIfAborted,
-} from './image-batch';
+} from '@/lib/image';
 import { meta } from './image-diff.meta';
 
 export interface PixelComparison {

@@ -1,12 +1,31 @@
 ---
-import ComingSoonPage from '@/components/ComingSoonPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 ---
 
-<ComingSoonPage
-  title="Document Scanner Online — Not Available Yet"
-  heading="Document scanning is not available yet"
-  description="Tesserae does not yet offer a camera-based document scanner with edge detection, perspective correction, or shadow removal. Its image-to-PDF tool assembles existing photos into a PDF without scan enhancement."
-  note="Pages that advertised document scanning were previously live here. Rather than accept your files and silently return them unchanged, this page now says so plainly."
-  relatedToolIds={['pdf-image-convert', 'image-filters']}
+<LandingPage
+  title="Document Scanner Online — Photos to Flat PDF"
+  heading="Turn phone photos into a scanned PDF"
+  description="Correct perspective, straighten and clean up photographed documents, then save them as a multi-page A4 PDF. Everything runs in your browser."
   path="/document-scanner"
+  accept="image/*"
+  ctaHref="/tools/document-scanner"
+  ctaLabel="Open the scanner"
+  howToSteps={[
+    'Open the scanner and add one photo per page.',
+    'Drag the four corners onto the document edges.',
+    'Choose grayscale, contrast and shadow cleanup.',
+    'Download the assembled A4 PDF.',
+  ]}
+  faqs={[
+    {
+      q: 'Does it detect the page edges automatically?',
+      a: 'No. You place the four corners yourself; the preview shows the corrected result before you export.',
+    },
+    {
+      q: 'Are the photos uploaded?',
+      a: 'No. Decoding, warping and PDF assembly happen on your device.',
+    },
+  ]}
+  relatedToolIds={['pdf-image-convert', 'image-filters', 'pdf-studio']}
+  relatedHeading="Related document tools"
 />

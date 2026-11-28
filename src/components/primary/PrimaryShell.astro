@@ -18,7 +18,11 @@ const {
 
 <div class="primary-shell mx-auto max-w-4xl" data-primary-shell data-default-mode={defaultMode}>
   <!-- Capability / OOM Alert Banner -->
-  <div id="ps-alert" hidden class="mb-4 rounded-lg border border-[rgb(var(--danger))] bg-[rgb(var(--bg-inset))] p-4 text-sm text-[rgb(var(--danger))]">
+  <div
+    id="ps-alert"
+    hidden
+    class="mb-4 rounded-lg border border-[rgb(var(--danger))] bg-[rgb(var(--bg-inset))] p-4 text-sm text-[rgb(var(--danger))]"
+  >
     <div class="flex items-center gap-2 font-medium">
       <Icon name="alert-circle" size={16} />
       <span id="ps-alert-text">Device ran out of memory.</span>
@@ -54,7 +58,9 @@ const {
       aria-label="Upload files"
     />
     <div class="pointer-events-none flex flex-col items-center">
-      <div class="rounded-full bg-[rgb(var(--bg))] p-3 shadow-sm border border-[rgb(var(--border))] text-[rgb(var(--accent))]">
+      <div
+        class="rounded-full bg-[rgb(var(--bg))] p-3 shadow-sm border border-[rgb(var(--border))] text-[rgb(var(--accent))]"
+      >
         <Icon name="upload" size={24} />
       </div>
       <p class="mt-3 text-sm font-semibold text-[rgb(var(--text))]">
@@ -67,7 +73,11 @@ const {
   </div>
 
   <!-- Batch Controls & Summary -->
-  <div id="ps-controls" hidden class="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[rgb(var(--border))] pb-4">
+  <div
+    id="ps-controls"
+    hidden
+    class="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[rgb(var(--border))] pb-4"
+  >
     <div class="flex items-center gap-2 text-sm text-[rgb(var(--text-muted))]">
       <span id="ps-queue-count" class="font-semibold text-[rgb(var(--text))]">0 files</span>
       <span>·</span>
@@ -75,14 +85,22 @@ const {
     </div>
     <div class="flex items-center gap-2">
       <button id="ps-clear-btn" type="button" class="btn btn-ghost text-xs">Clear all</button>
-      <button id="ps-zip-btn" type="button" class="btn btn-primary text-xs flex items-center gap-1.5" disabled>
+      <button
+        id="ps-zip-btn"
+        type="button"
+        class="btn btn-primary text-xs flex items-center gap-1.5"
+        disabled
+      >
         <Icon name="download" size={14} /> Download all (.zip)
       </button>
     </div>
   </div>
 
   <!-- File Queue List -->
-  <ul id="ps-queue-list" class="mt-4 divide-y divide-[rgb(var(--border))] overflow-hidden rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--bg))]">
+  <ul
+    id="ps-queue-list"
+    class="mt-4 divide-y divide-[rgb(var(--border))] overflow-hidden rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--bg))]"
+  >
     <!-- Rendered dynamically -->
   </ul>
 </div>
@@ -158,8 +176,8 @@ const {
                   item.status === 'error'
                     ? 'text-[rgb(var(--danger))]'
                     : item.status === 'done'
-                    ? 'text-[rgb(var(--success))]'
-                    : ''
+                      ? 'text-[rgb(var(--success))]'
+                      : ''
                 }">${item.message || item.status}</span>
               </div>
               ${

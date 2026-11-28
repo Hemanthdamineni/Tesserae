@@ -8,11 +8,11 @@ export const content = {
   article: [
     {
       heading: 'What the run produces',
-      body: 'Speaking cannot happen inside a pure function, so the tool validates the text and settings and returns the exact speech plan as JSON: the trimmed text, the chosen voice URI or null, the clamped rate, pitch and volume, plus character and word counts. The panel, or any caller, speaks that plan through the browser speech synthesis engine, so the report and the audio always agree.',
+      body: 'Speaking cannot happen inside a pure function, so the tool validates the text and settings and returns the exact speech plan as JSON: the guarded text, the chosen voice URI or null, the clamped rate, pitch and volume, character and word counts, and how many sentence-aligned chunks the panel will speak. The report and the audio always agree.',
     },
     {
       heading: 'When to use it',
-      body: 'Reach for this when you want hands-free or assistive reading: an article, a set of notes, anything you would rather hear than scan. Pick a voice from the list your browser reports, which can take a moment to populate, or leave the voice blank and let the engine choose its default.',
+      body: 'Reach for this when you want hands-free or assistive reading: an article, a set of notes, a report, or a whole PDF. Type or paste text, or open a .txt, .md, .docx or PDF file and its text is extracted in this tab. Pick a browser voice, or switch to the Kokoro neural voice when you need an audio file.',
     },
     {
       heading: 'What the three sliders change',
@@ -20,13 +20,13 @@ export const content = {
     },
     {
       heading: 'Limits and privacy',
-      body: 'Text is cut to 5,000 characters and the report warns you when that happens, so split very long documents into paragraphs and speak them one at a time. The engine plays through your speakers and cannot be captured into a file, so there is no download. The text stays in the tab: synthesis is on-device and the page works offline.',
+      body: 'Long text is split into sentence-sized chunks and spoken one after another, with pause and stop working across the whole document. The panel accepts up to 100,000 characters and shows a note when that overall limit cuts the text. Browser voices play through your speakers and cannot be captured into a file; the Kokoro neural voice runs on-device after a one-time model download and can export WAV or MP3. PDFs need a text layer — a scan without one needs OCR first. The page does not upload document text.',
     },
   ],
   faq: [
     {
       q: 'Can I download the spoken audio as a file?',
-      a: 'No, and the button is deliberately missing rather than broken. The Web Speech API plays its output through your speakers and offers no way to capture the audio as a file. Recording the tab’s audio with MediaRecorder cannot reliably capture the synthesized voice, so shipping a download would quietly produce nothing on most browsers. If you need an audio file, generate one on a machine that has command-line speech tools and upload the result here instead.',
+      a: 'With the Kokoro neural voice, yes — it exports WAV or MP3. Browser voices play their output through your speakers and offer no way to capture the audio as a file, so that path has no download rather than a button that quietly produces nothing.',
     },
     {
       q: 'Why is my preferred voice missing?',
@@ -34,11 +34,15 @@ export const content = {
     },
     {
       q: 'Is there a length limit?',
-      a: 'The text is trimmed to 5,000 characters before it is spoken, and a notice appears if that happens. That keeps very long documents from stalling the engine; split longer text into a few paragraphs and read them one at a time.',
+      a: 'Up to 100,000 characters. Long text is split into sentence-sized chunks and read without cutting the document short; only past 100,000 characters is the text cut, with a visible note. That keeps extremely large files from exhausting the tab.',
+    },
+    {
+      q: 'Can it read a scanned PDF?',
+      a: 'No. A scanned page is an image with no text layer, so there is nothing to speak; the panel says so. Run the PDF OCR tool first, then open the searchable PDF here.',
     },
     {
       q: 'Does the text leave my device?',
-      a: 'No. The speech is produced by the browser’s local voice engine in this tab. Nothing is recorded, stored or sent anywhere, and the page works fully offline once loaded.',
+      a: 'No. PDF and DOCX extraction runs in this tab, and browser voices are supplied by your browser and operating system. The optional Kokoro voice downloads its model from Hugging Face once, but the page never uploads the document text.',
     },
   ],
 } as const;

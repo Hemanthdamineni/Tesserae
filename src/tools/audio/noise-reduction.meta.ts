@@ -54,7 +54,7 @@ export const meta: ToolMeta = {
     { title: 'Half-strength blend', options: { strength: 0.5, passes: '1' } },
     { title: 'Aggressive', options: { strength: 1, passes: '3' } },
   ],
-  related: ['audio-normalize', 'audio-gain', 'audio-convert', 'audio-info'],
+  related: ['audio-convert'],
   credits: [
     {
       name: 'rnnoise-wasm (RNNoise compiled to WebAssembly)',

@@ -16,8 +16,8 @@
 
 | Concern        | Choice                                        | Why                                           |
 | -------------- | --------------------------------------------- | --------------------------------------------- |
-| Site generator | Astro 4, `output: 'static'`                   | Zero JS by default; islands only where needed |
-| Styling        | Tailwind CSS 3 + CSS custom properties        | Small, themeable (light/dark/system)          |
+| Site generator | Astro 7, `output: 'static'`                   | Zero JS by default; islands only where needed |
+| Styling        | Tailwind CSS 4 + CSS custom properties        | Small, themeable (light/dark/system)          |
 | Interactivity  | Hand-written TypeScript in `<script>` islands | No framework runtime shipped                  |
 | Heavy work     | Web Worker (`src/lib/worker/tool.worker.ts`)  | UI never blocks                               |
 | Tests          | Vitest (unit) + Playwright (e2e + privacy)    | —                                             |
@@ -52,7 +52,8 @@ src/
   pages/
     index / tools/index / tools/[tool] / categories/[category] / privacy / about
     sitemap.xml.ts / robots.txt.ts / manifest.webmanifest.ts / opensearch.xml.ts
-  tools/<category>/<id>.{meta,tool,test}.ts
+  tools/<category>/<id>.{meta,tool,content,test}.ts
+  components/primary/LandingPage.astro   One landing-page shell for every marketing page
 public/
   sw.js  favicon.*  icons/*  _headers  og.png
   vendor/onnxruntime/  same-origin ONNX WASM assets for ML tools
@@ -90,31 +91,32 @@ cross-origin request is made by a tool that declares `network: 'none'`.
 
 | Category   | Description         | Count |
 | ---------- | ------------------- | ----- |
-| encoding   | Encoding & Decoding | 10    |
-| crypto     | Hashing & Crypto    | 4     |
-| security   | Security & Privacy  | 4     |
-| text       | Text & Strings      | 17    |
-| data       | Data Formats        | 13    |
-| developer  | Developer Utilities | 14    |
-| web        | Web & CSS           | 16    |
-| color      | Colour              | 7     |
-| datetime   | Date & Time         | 7     |
-| numbers    | Numbers & Maths     | 2     |
-| converters | Converters          | 0     |
-| generators | Generators          | 11    |
-| network    | Network             | 0     |
-| image      | Image               | 0     |
-| pdf        | PDF                 | 0     |
-| archive    | Archives & Files    | 0     |
-| audio      | Audio               | 0     |
-| misc       | Everyday Tools      | 0     |
+| archive    | Archives & Files    | 3     |
+| audio      | Audio               | 7     |
+| color      | Colour              | 2     |
+| converters | Converters          | 7     |
+| crypto     | Hashing & Crypto    | 3     |
+| data       | Data Formats        | 11    |
+| datetime   | Date & Time         | 3     |
+| developer  | Developer Utilities | 6     |
+| encoding   | Encoding & Decoding | 6     |
+| generators | Generators          | 5     |
+| image      | Image               | 19    |
+| misc       | Everyday Tools      | 2     |
+| numbers    | Numbers & Maths     | 1     |
+| pdf        | PDF                 | 17    |
+| security   | Security & Privacy  | 7     |
+| text       | Text & Strings      | 6     |
+| video      | Video               | 9     |
+| web        | Web & CSS           | 8     |
 
-_Note: Categories with 0 tools are reserved for future expansion (E4+)._
+Counts are enforced by `src/lib/tool-budget.test.ts`: the visible catalogue is a
+fixed budget, and adding or removing a tool means updating
+`src/lib/tool-budget.json` plus a proposal in `docs/tool-proposals/`
+(see `docs/TOOL-POLICY.md`).
 
 ## Known follow-ups
 
-- Astro 4 has advisories fixed only in Astro 7 (all dev-server / SSR; none affect
-  the static output). Tracked in `SECURITY.md`; upgrade planned.
 - Worker + main thread each bundle a copy of a tool's module. Small today;
   revisit if the catalogue's worker tools get heavy.
 - True multi-GB streaming hashing/compression (needs an incremental-hash lib).

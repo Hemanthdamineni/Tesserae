@@ -5,7 +5,8 @@ export const meta: ToolMeta = {
   name: 'Image Studio',
   category: 'image',
   primary: true,
-  summary: 'Batch convert, compress, and resize images with exact target file sizes or quality levels.',
+  summary:
+    'Batch convert, compress, and resize images with exact target file sizes or quality levels.',
   description:
     'All-in-one on-device image workbench. Batch convert between JPG, PNG, WebP, AVIF, HEIC, and SVG; compress to exact KB limits (20KB, 50KB, 100KB); resize by dimensions or percentage; strip EXIF metadata; and rename files completely locally in your browser.',
   keywords: [
@@ -19,13 +20,12 @@ export const meta: ToolMeta = {
     'png to jpg',
     'webp to jpg',
     'jpg to png',
-    'svg to png',
     'image to webp',
     'remove exif',
   ],
   privacy: { processing: 'on-device', network: 'none', offline: true },
   input: 'file',
-  accept: 'image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff',
+  accept: 'image/*,.heic,.heif,.avif,.webp,.bmp,.tiff',
   multiple: true,
   options: [
     {

@@ -6,6 +6,8 @@
  * Used by the E4 audio tools and the `tone-generator` text tool.
  */
 
+import { bytesToDataUrl } from './base64';
+
 /** Convert float samples (-1..1) to interleaved 16-bit PCM bytes. */
 function interleave16(channels: Float32Array[], frames: number): Uint8Array {
   const numChannels = channels.length;
@@ -81,10 +83,18 @@ export function encodeWavPCM16(channels: Float32Array[], sampleRate: number): Ui
 
 /** Wrap WAV bytes in a `data:` URI so a text tool can return them directly. */
 export function wavDataUri(bytes: Uint8Array): string {
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return `data:audio/wav;base64,${btoa(binary)}`;
+  return bytesToDataUrl('audio/wav', bytes);
+}
+
+/**
+ * Encode planar channels as a WAV `Blob` (16-bit PCM). The one place the audio
+ * tools turn samples into a downloadable file.
+ */
+export function wavBlob(channels: Float32Array[], sampleRate: number): Blob {
+  const bytes = encodeWavPCM16(channels, sampleRate);
+  const buffer = bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength,
+  ) as ArrayBuffer;
+  return new Blob([buffer], { type: 'audio/wav' });
 }

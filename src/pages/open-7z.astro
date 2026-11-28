@@ -1,12 +1,48 @@
 ---
-import ComingSoonPage from '@/components/ComingSoonPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
+
+const howToSteps = [
+  'Drop a .7z file into the extraction workbench. ZIP, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ and GZ files are accepted as well.',
+  'libarchive, compiled to WebAssembly, reads the archive in a worker on your device and lists every entry with its size.',
+  'Optionally type a path filter to extract only the entries whose names contain it.',
+  'Download the result. A single extracted file downloads as itself; several entries arrive bundled in one ZIP.',
+];
+
+const faqs = [
+  {
+    q: 'Can I open a .7z file without installing 7-Zip?',
+    a: 'Yes. The page decodes 7z archives with libarchive compiled to WebAssembly, inside your browser tab. Nothing is installed and nothing is uploaded.',
+  },
+  {
+    q: 'Does it handle 7z archives with encrypted file names?',
+    a: 'No. An encrypted 7z either reports itself as encrypted or fails to open, and both are refused with an error instead of producing unreadable files. Use password-aware software for those.',
+  },
+  {
+    q: 'Are multi-volume .7z.001 sets supported?',
+    a: 'No. Split and multi-volume archives have to be joined before extraction. Open them in a desktop archiver that understands volumes, or merge them first.',
+  },
+  {
+    q: 'What happens to archives with many files?',
+    a: 'Extraction stops after 200 matching entries per archive so the browser is not flooded with downloads. Use the path filter to narrow a large archive down.',
+  },
+  {
+    q: 'Does it work on a Chromebook, phone or work laptop?',
+    a: 'Yes. Everything runs in the browser, so any device with a modern browser works — no plugins, no administrator rights, no software to install.',
+  },
+];
 ---
 
-<ComingSoonPage
-  title="Open 7z Files Online — Not Available Yet"
-  heading="7z extraction is not available yet"
-  description="Tesserae cannot currently unpack 7z archives. The 7z format uses LZMA/LZMA2 compression that has not been ported to this project yet."
-  note="Pages that advertised a 7z opener were previously live here. Rather than accept your files and silently return them unchanged, this page now says so plainly."
-  relatedToolIds={['zip-extract', 'zip-create', 'tar-extract']}
+<LandingPage
+  title="Open 7z Online — Free 7-Zip Archive Extractor"
+  heading="Open 7z archives in your browser"
+  description="Extract .7z archives on your device with libarchive compiled to WebAssembly. No install, no upload, and it works on any device with a browser."
+  shellTitle="7z & Archive Extractor"
+  shellDescription="Drop a .7z archive below — ZIP, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ and GZ also work."
+  accept=".7z,.zip,.rar,.tar,.tar.gz,.tgz,.tar.bz2,.tbz2,.tar.xz,.txz,.gz,application/x-7z-compressed,application/zip,application/x-rar-compressed,application/vnd.rar,application/x-tar,application/gzip,application/x-bzip2,application/x-xz"
+  mode="zip-extract"
   path="/open-7z"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedHeading="Related archive tools"
+  relatedToolIds={['zip-extract', 'zip-create', 'zip-inspect']}
 />

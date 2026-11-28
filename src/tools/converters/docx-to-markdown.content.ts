@@ -1,48 +1,41 @@
 /**
  * Editorial content for the docx-to-markdown tool page.
- *
- * Kept out of ``docx-to-markdown.meta.ts`` so the eager client registry never ships this
- * prose: pages and SEO endpoints import it at build time only.
  */
 export const content = {
   article: [
     {
-      heading: 'What a .docx actually holds',
-      body: 'A Word .docx is a ZIP package, so this tool unpacks it in the browser and reads the word/document.xml part directly instead of driving any Office software. Each input becomes one output named after the original, so report.docx becomes report.md. Paragraphs, heading levels taken from Word styles, bold, italic, strikethrough and super/subscript runs, hyperlinks, tabs, bullet and numbered lists, and tables are all carried across.',
+      heading: 'Word documents without the upload',
+      body: 'A .docx file is a ZIP archive of XML parts, so it can be read directly in the browser with no server involved. This tool unpacks the package in memory, walks the document body, and converts its headings, paragraphs, lists, tables, and basic emphasis into Markdown. Contracts, drafts, and internal notes never leave your device, and the page keeps working offline once it has loaded.',
     },
     {
-      heading: 'When a Word document needs converting',
-      body: 'Reach for it when moving a formatted report into a wiki, a README or a static site and you would rather not retype it. Drop in one file or several; with more than one you also get a summary table of words, paragraphs, tables, headings and images per document.',
+      heading: 'Structural conversion, not a layout copy',
+      body: 'The output follows the document structure: heading styles become Markdown headings, bullet and numbered lists become list items, tables become pipe tables, and bold and italic runs keep their markers. Images, text boxes, columns, footnotes, embedded fonts, and exact spacing are not reproduced, so expect a clean editable outline rather than a pixel-perfect copy of the original page.',
     },
     {
-      heading: 'Output, headings, tables and escaping',
-      body: 'The output option switches between Markdown and plain text. Making heading styles into Markdown headings and escaping special characters apply only to Markdown, so turning escaping off leaves asterisks and underscores literal. Tables can be suppressed for either output.',
+      heading: 'OpenDocument and HTML input',
+      body: 'OpenDocument text files (.odt) are also ZIP packages and are read the same way, with headings taken from the outline level and paragraphs and lists preserved. Plain HTML files are passed straight to the Markdown converter, which is useful when you exported a page or a newsletter and want editable text instead of markup.',
     },
     {
-      heading: 'Images and the practical limits',
-      body: 'Images are skipped by default; embed inlines them as data URIs, while extract and link writes a companion name.assets folder, so download the zip to keep the links intact. A file above 50 MB is refused, as are legacy .doc, RTF, .xlsx, .pptx and .odt inputs, each with a message naming what was detected.',
-    },
-    {
-      heading: 'Converted without leaving the tab',
-      body: 'Unpacking, parsing and rendering happen entirely in your browser, so the document is never uploaded and the tool keeps working with no connection.',
+      heading: 'Choosing Markdown options',
+      body: 'ATX headings (# Heading) are compact and work everywhere; Setext headings underline the first two levels and read well in plain text. The bullet marker only affects unordered lists, and the code block style only matters for preformatted blocks in HTML input. All three settings are applied locally and can be changed before downloading the .md file.',
     },
   ],
   faq: [
     {
       q: 'Is my document uploaded anywhere?',
-      a: 'No. The .docx is unpacked and converted entirely inside this browser tab; no bytes leave your device and the tool works offline.',
+      a: 'No. The file is read and converted entirely inside your browser tab. Nothing is sent to a server and the tool works offline after the page loads.',
     },
     {
-      q: 'Why does my old .doc file not work?',
-      a: 'The older binary .doc format is not a ZIP of XML and cannot be read in a browser. Open it in Word/LibreOffice and save as .docx (or PDF) first.',
+      q: 'Does it preserve the original formatting exactly?',
+      a: 'No. Headings, lists, tables, bold, and italic are preserved approximately as Markdown. Images, colours, fonts, columns, text boxes, and exact page spacing are not reproduced.',
     },
     {
-      q: 'What is preserved?',
-      a: 'Paragraphs, heading levels (from Word styles), bold, italic, strikethrough, super/subscript, hyperlinks, tabs and line breaks, bullet and numbered lists, and tables. Images can optionally be embedded or extracted.',
+      q: 'Can I convert old .doc files or .odt presentations?',
+      a: 'No. Only .docx, .odt, .html, and .htm are supported. Legacy binary .doc files must be re-saved as .docx in your office suite first.',
     },
     {
-      q: 'Are equations, charts and text boxes included?',
-      a: 'Text in a paragraph body is included. Complex objects such as equations, embedded charts, SmartArt, headers/footers, footnotes and comments are not converted.',
+      q: 'Are numbered lists kept as numbers?',
+      a: 'Yes. The numbering definitions inside the .docx are read, so ordered lists become 1. 2. 3. and bullet lists keep their marker. Nested list levels are flattened to a single level.',
     },
   ],
-} as const;
+};

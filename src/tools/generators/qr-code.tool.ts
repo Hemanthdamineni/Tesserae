@@ -3,6 +3,7 @@ import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
 import { meta } from './qr-code.meta';
 import qrcode from 'qrcode-generator';
+import { bytesToDataUrl } from '@/lib/base64';
 
 /** Build the raw QR payload for the chosen content type. */
 export function buildPayload(
@@ -149,7 +150,7 @@ function run(input: TextRunInput): TextRunResult {
     `${logoSvg}</svg>`;
 
   return {
-    output: `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`,
+    output: bytesToDataUrl('image/svg+xml', new TextEncoder().encode(svg)),
     render: 'image',
     filename: 'qr.svg',
     stats: { modules: `${count} × ${count}`, size: `${size} × ${size} px`, ecc },

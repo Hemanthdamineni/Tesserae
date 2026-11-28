@@ -7,9 +7,9 @@ export const meta: ToolMeta = {
   category: 'pdf',
   primary: true,
   summary:
-    'Organize, merge, split, rotate, crop, resize, impose booklets, and extract embedded images completely on-device.',
+    'Organize, merge, split, rotate, crop, resize, impose booklets, edit bookmarks and extract embedded images on-device.',
   description:
-    'All-in-one local PDF workbench. Arrange pages, merge multiple files, split by ranges, rotate orientation, crop margins, convert to 2-up/4-up sheets or foldable booklets, and extract embedded images completely on-device.',
+    'All-in-one local PDF workbench. Arrange pages, merge multiple files, split by ranges, rotate orientation, crop margins, convert to 2-up/4-up sheets or foldable booklets, read and rewrite the bookmark outline, and extract embedded images completely on-device.',
   keywords: [
     'pdf studio',
     'merge pdf',
@@ -19,6 +19,8 @@ export const meta: ToolMeta = {
     'crop pdf',
     'n-up pdf',
     'pdf booklet',
+    'pdf bookmarks',
+    'pdf outline',
     'halve pdf',
     'extract images',
   ],
@@ -45,6 +47,19 @@ export const meta: ToolMeta = {
         { value: 'halve', label: 'Halve Double-Page Spreads' },
         { value: 'extract-images', label: 'Extract Embedded Images' },
       ],
+    },
+    {
+      key: 'rotate',
+      label: 'Rotate all pages',
+      type: 'select',
+      default: '0',
+      choices: [
+        { value: '0', label: 'No rotation' },
+        { value: '90', label: '90° clockwise' },
+        { value: '180', label: '180°' },
+        { value: '270', label: '90° counter-clockwise' },
+      ],
+      help: 'Applies to every page in the organize plan. Use the workbench to rotate individual pages.',
     },
     {
       key: 'range',
@@ -98,6 +113,12 @@ export const meta: ToolMeta = {
       default: 'all',
     },
     {
+      key: 'bookmarks',
+      label: 'Bookmarks (JSON outline, or "all" to keep the source outline)',
+      type: 'textarea',
+      default: 'all',
+    },
+    {
       key: 'outputName',
       label: 'Output file name',
       type: 'text',
@@ -108,9 +129,9 @@ export const meta: ToolMeta = {
     { title: 'Merge 3 PDFs into a single report' },
     { title: 'Extract even pages from a scanned book' },
     { title: 'Create a 2-up foldable booklet' },
-    { title: 'Crop margins and resize to A4' },
+    { title: 'Reorder chapters and keep the bookmark outline' },
   ],
-  related: ['pdf-merge', 'pdf-split', 'pdf-compress', 'pdf-redact', 'pdf-sign'],
+  related: ['pdf-compress', 'pdf-redact', 'pdf-sign', 'pdf-editor'],
   credits: [pdfCredit, pdfjsCredit],
   status: 'stable',
 };

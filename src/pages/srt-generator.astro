@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select an audio or video file with spoken dialogue.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ts,.ogv"
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
+  relatedToolIds={['video-compress', 'video-trim', 'video-convert', 'video-to-gif']}
   title="SRT Subtitle Generator Online — Free Auto SRT Creator"
   heading="Create SRT subtitle files from audio & video"
   description="Generate SubRip .srt subtitle files with microsecond precision on-device. Free, fast, and 100% private."

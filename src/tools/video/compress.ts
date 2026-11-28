@@ -8,6 +8,7 @@
  * encoding) live in `video-compress.tool.ts`.
  */
 
+import { clamp } from '@/lib/format';
 import { ToolError } from '@/lib/types';
 
 /* -------------------------------------------------------------------------- */
@@ -275,10 +276,6 @@ function readNumber(value: unknown, fallback: number, label: string): number {
 /* -------------------------------------------------------------------------- */
 /*  Settings                                                                   */
 /* -------------------------------------------------------------------------- */
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(Math.max(value, min), max);
-}
 
 /** Round down to an even number — most encoders want even dimensions. */
 function toEven(value: number): number {

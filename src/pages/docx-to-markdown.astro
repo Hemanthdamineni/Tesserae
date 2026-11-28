@@ -1,0 +1,32 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+---
+
+<LandingPage
+  title="Convert Word to Markdown Online — DOCX and ODT"
+  heading="Turn Word documents into Markdown"
+  description="Convert DOCX, ODT or HTML files to clean Markdown — headings, lists, tables and links — without uploading anything."
+  path="/docx-to-markdown"
+  accept=".docx,.odt,.html,.htm"
+  mode="docx-to-markdown"
+  shellTitle="Word to Markdown"
+  shellDescription="Drop a DOCX, ODT or HTML file to convert it to Markdown."
+  howToSteps={[
+    'Drop a .docx, .odt or .html file.',
+    'Pick the heading style, bullet marker and code block style.',
+    'The document is converted to Markdown in the browser.',
+    'Copy or download the .md file.',
+  ]}
+  faqs={[
+    {
+      q: 'Are images carried over?',
+      a: 'No. Images are dropped; text, headings, lists, tables and links are preserved.',
+    },
+    {
+      q: 'Does it work with old .doc files?',
+      a: 'No — only the XML-based .docx and .odt formats, plus HTML.',
+    },
+  ]}
+  relatedToolIds={['office-to-pdf', 'markdown-preview', 'html-to-markdown']}
+  relatedHeading="Related document tools"
+/>

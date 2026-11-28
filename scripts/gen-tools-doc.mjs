@@ -23,6 +23,8 @@ const tools = [];
 for (const path of walk(join(root, 'src', 'tools'))) {
   const id = basename(path).replace(/\.meta\.ts$/, '');
   const src = readFileSync(path, 'utf8');
+  // Redirect aliases are not tools of their own; their URLs are 301s.
+  if (/redirectTo:/.test(src)) continue;
   const input = /input:\s*'(text|file)'/.exec(src)?.[1];
   tools.push({
     id,

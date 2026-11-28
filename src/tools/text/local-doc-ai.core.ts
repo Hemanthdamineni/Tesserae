@@ -46,17 +46,132 @@ export interface QuizQuestion {
 /* -------------------------------------------------------------------------- */
 
 const STOP_WORDS = new Set([
-  'a', 'about', 'above', 'after', 'again', 'against', 'all', 'am', 'an', 'and', 'any', 'are',
-  'aren', 'as', 'at', 'be', 'because', 'been', 'before', 'being', 'below', 'between', 'both',
-  'but', 'by', 'can', 'cannot', 'could', 'did', 'do', 'does', 'doing', 'down', 'during', 'each',
-  'few', 'for', 'from', 'further', 'had', 'has', 'have', 'having', 'he', 'her', 'here', 'hers',
-  'herself', 'him', 'himself', 'his', 'how', 'i', 'if', 'in', 'into', 'is', 'it', 'its', 'itself',
-  'me', 'more', 'most', 'my', 'myself', 'no', 'nor', 'not', 'of', 'off', 'on', 'once', 'only',
-  'or', 'other', 'ought', 'our', 'ours', 'ourselves', 'out', 'over', 'own', 'same', 'she', 'should',
-  'so', 'some', 'such', 'than', 'that', 'the', 'their', 'theirs', 'them', 'themselves', 'then',
-  'there', 'these', 'they', 'this', 'those', 'through', 'to', 'too', 'under', 'until', 'up', 'very',
-  'was', 'we', 'were', 'what', 'when', 'where', 'which', 'while', 'who', 'whom', 'why', 'with',
-  'would', 'you', 'your', 'yours', 'yourself', 'yourselves',
+  'a',
+  'about',
+  'above',
+  'after',
+  'again',
+  'against',
+  'all',
+  'am',
+  'an',
+  'and',
+  'any',
+  'are',
+  'aren',
+  'as',
+  'at',
+  'be',
+  'because',
+  'been',
+  'before',
+  'being',
+  'below',
+  'between',
+  'both',
+  'but',
+  'by',
+  'can',
+  'cannot',
+  'could',
+  'did',
+  'do',
+  'does',
+  'doing',
+  'down',
+  'during',
+  'each',
+  'few',
+  'for',
+  'from',
+  'further',
+  'had',
+  'has',
+  'have',
+  'having',
+  'he',
+  'her',
+  'here',
+  'hers',
+  'herself',
+  'him',
+  'himself',
+  'his',
+  'how',
+  'i',
+  'if',
+  'in',
+  'into',
+  'is',
+  'it',
+  'its',
+  'itself',
+  'me',
+  'more',
+  'most',
+  'my',
+  'myself',
+  'no',
+  'nor',
+  'not',
+  'of',
+  'off',
+  'on',
+  'once',
+  'only',
+  'or',
+  'other',
+  'ought',
+  'our',
+  'ours',
+  'ourselves',
+  'out',
+  'over',
+  'own',
+  'same',
+  'she',
+  'should',
+  'so',
+  'some',
+  'such',
+  'than',
+  'that',
+  'the',
+  'their',
+  'theirs',
+  'them',
+  'themselves',
+  'then',
+  'there',
+  'these',
+  'they',
+  'this',
+  'those',
+  'through',
+  'to',
+  'too',
+  'under',
+  'until',
+  'up',
+  'very',
+  'was',
+  'we',
+  'were',
+  'what',
+  'when',
+  'where',
+  'which',
+  'while',
+  'who',
+  'whom',
+  'why',
+  'with',
+  'would',
+  'you',
+  'your',
+  'yours',
+  'yourself',
+  'yourselves',
 ]);
 
 function tokenize(text: string): string[] {
@@ -96,7 +211,9 @@ export function parsePlainTextDocument(text: string, filename: string): Document
     const firstLine = trimmed.split('\n')[0] ?? '';
     const title = firstLine.startsWith('#')
       ? firstLine.replace(/^#+\s*/, '')
-      : firstLine.length < 50 ? firstLine : undefined;
+      : firstLine.length < 50
+        ? firstLine
+        : undefined;
 
     sections.push({
       pageNumber: idx + 1,
@@ -184,7 +301,10 @@ export function summarizeDocument(
     citation: `Page ${ts.page}`,
   }));
 
-  const executiveSummary = topSentences.slice(0, 3).map((s) => s.sentence).join(' ');
+  const executiveSummary = topSentences
+    .slice(0, 3)
+    .map((s) => s.sentence)
+    .join(' ');
 
   // Per-section summaries
   const sectionSummaries = doc.sections.map((sec) => {
@@ -296,7 +416,8 @@ export function generateDocumentQuiz(doc: DocumentContent, count = 4): QuizQuest
       if (questions.length >= count) break;
 
       // Identify definition or factual patterns: "X is Y", "X refers to Y", "X includes Y"
-      const match = /\b([A-Z][a-zA-Z0-9\s-]{2,30})\s+(is|are|refers to|represents|means)\s+([^.]+)/i.exec(s);
+      const match =
+        /\b([A-Z][a-zA-Z0-9\s-]{2,30})\s+(is|are|refers to|represents|means)\s+([^.]+)/i.exec(s);
       if (match && match[1] && match[3]) {
         const term = match[1].trim();
         const definition = match[3].trim();

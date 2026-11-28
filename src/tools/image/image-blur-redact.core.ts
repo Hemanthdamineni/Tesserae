@@ -12,6 +12,7 @@
  * region paints over an earlier one where they overlap (the same order the
  * panel draws them in, last on top).
  */
+import { clamp } from '@/lib/format';
 import { ToolError } from '@/lib/types';
 
 export type RedactEffect = 'blur' | 'pixelate' | 'black';
@@ -98,11 +99,6 @@ function numberOption(value: unknown, fallback: number, label: string): number {
   const n = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(n)) throw new ToolError(`The ${label} must be a number.`);
   return n;
-}
-
-/** Clamp into a range (inclusive). */
-function clamp(n: number, min: number, max: number): number {
-  return n < min ? min : n > max ? max : n;
 }
 
 /**

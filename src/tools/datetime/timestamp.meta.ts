@@ -60,6 +60,6 @@ export const meta: ToolMeta = {
     { title: 'A date', input: '2024-02-29T00:00:00Z' },
     { title: 'Now' },
   ],
-  related: ['timezone-convert', 'date-diff', 'duration-convert', 'cron-parser'],
+  related: ['timezone-convert', 'date-diff'],
   status: 'stable',
 };

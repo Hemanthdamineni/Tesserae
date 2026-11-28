@@ -1,5 +1,5 @@
 ---
-import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your OpenDocument Text (.odt) file into the workspace.',
@@ -11,11 +11,11 @@ const howToSteps = [
 const faqs = [
   {
     q: 'What is an ODT file?',
-    a: 'ODT (OpenDocument Text) is an open XML-based standard file format used by LibreOffice, Apache OpenOffice, and Google Docs.',
+    a: 'ODT (OpenDocument Text) is an open XML-based document format used by office suites such as OpenOffice and Google Docs.',
   },
   {
-    q: 'Does converting ODT require LibreOffice installed?',
-    a: 'No. Tesserae parses and transforms ODT XML structures natively in the browser without any desktop office software required.',
+    q: 'What does the ODT conversion preserve?',
+    a: 'Paragraph text is extracted from the document XML and laid out as a clean, searchable PDF. Tables, images, columns, and character styling are not carried over.',
   },
   {
     q: 'Is conversion private?',
@@ -24,10 +24,13 @@ const faqs = [
 ];
 ---
 
-<OfficeLandingPage
+<LandingPage
+  shellTitle="Document Converter Workspace"
+  shellDescription="Drop your office documents below to convert them entirely on-device."
+  relatedHeading="Related document tools"
   title="ODT to PDF Converter — Free Online OpenDocument to PDF"
   heading="Convert ODT OpenDocument files to PDF"
-  description="Convert LibreOffice and OpenOffice ODT text documents to portable PDF files directly on your computer."
+  description="Convert OpenDocument Text (ODT) files to portable PDFs directly in your browser. Paragraph text becomes a clean, searchable PDF."
   mode="odt-to-pdf"
   path="/odt-to-pdf"
   accept=".odt,application/vnd.oasis.opendocument.text"

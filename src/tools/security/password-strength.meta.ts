@@ -26,6 +26,6 @@ export const meta: ToolMeta = {
     { title: 'Weak example', input: 'password123' },
     { title: 'Strong example', input: 'qX7!mpl3-Kwy@4z' },
   ],
-  related: ['password', 'random-string', 'hash-identifier'],
+  related: ['password'],
   status: 'stable',
 };

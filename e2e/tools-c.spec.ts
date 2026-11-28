@@ -5,9 +5,9 @@ const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, im
 
 for (const [id, files] of [
   ['image-resize', ['tiny.png']],
-  ['audio-info', ['tone.wav']],
+  ['audio-convert', ['tone.wav']],
   ['pdf-metadata', ['one-page.pdf']],
-  ['docx-to-markdown', ['sample.docx']],
+  ['image-rotate', ['tiny.png']],
 ] as const) {
   test(`${id} processes a local fixture without network requests`, async ({ page, baseURL }) => {
     const externalRequests: string[] = [];

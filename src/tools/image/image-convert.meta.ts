@@ -45,7 +45,7 @@ export const meta: ToolMeta = {
     { title: 'PNG to JPEG on a white background', options: { to: 'jpeg', quality: 85 } },
     { title: 'Smaller AVIF copies', options: { to: 'avif', quality: 90 } },
   ],
-  related: ['image-compress', 'svg-to-png'],
+  related: ['image-studio-batch', 'svg-to-png'],
   status: 'stable',
   updated: '2026-10-16',
 };

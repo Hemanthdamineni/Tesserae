@@ -12,8 +12,10 @@
  */
 
 import { ToolError } from '@/lib/types';
+import { wavBlob } from '@/lib/audio';
+import { crc32 } from '@/tools/crypto/crc32.tool';
 import { decodeFile, remixChannels, resampleChannel } from './lib';
-import { encodeWav, FORMAT_MIME, Mp3ByteCounter, type ConvertFormat } from './audio-convert.core';
+import { FORMAT_MIME, Mp3ByteCounter, type ConvertFormat } from './audio-convert.core';
 
 /** Convert float32 samples (-1..1) to asymmetric-scaled Int16, like the WAV writer. */
 export function toInt16(input: Float32Array): Int16Array {
@@ -49,16 +51,6 @@ export function prepare(
   const targetRate = o.sampleRate || audio.sampleRate;
   channels = channels.map((ch) => resampleChannel(ch, audio.sampleRate, targetRate));
   return { channels, sampleRate: targetRate };
-}
-
-/** Encode WAV — header + samples come from the shared writer (see `encodeWav`). */
-export function toWav(channels: Float32Array[], sampleRate: number): Blob {
-  const bytes = encodeWav(channels, sampleRate);
-  const buffer = bytes.buffer.slice(
-    bytes.byteOffset,
-    bytes.byteOffset + bytes.byteLength,
-  ) as ArrayBuffer;
-  return new Blob([buffer], { type: FORMAT_MIME.wav });
 }
 
 let lamePromise: Promise<typeof import('@breezystack/lamejs')> | undefined;
@@ -111,18 +103,6 @@ export async function toMp3(
 /* ------------------------------------------------------------------ */
 /*  Opus / OGG — WebCodecs AudioEncoder + a minimal Ogg muxer          */
 /* ------------------------------------------------------------------ */
-
-/** CRC-32 (IEEE 802.3, reflected, polynomial 0xEDB88320) — Ogg page checksum. */
-export function crc32(bytes: Uint8Array): number {
-  let c = 0;
-  for (let i = 0; i < bytes.length; i++) {
-    c ^= bytes[i]!;
-    for (let b = 0; b < 8; b++) {
-      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    }
-  }
-  return c >>> 0;
-}
 
 /** The LEB128-style lacing values Ogg uses to size each packet in a page. */
 export function lacingFor(packet: Uint8Array): number[] {
@@ -177,7 +157,7 @@ export function oggPage(
     page.set(packet, o);
     o += packet.length;
   }
-  view.setUint32(22, crc32(page), true); // CRC over the page with checksum zeroed
+  view.setUint32(22, crc32(page, 0, 0), true); // Ogg CRC: init 0, no final XOR
   return page;
 }
 
@@ -342,7 +322,7 @@ export async function encodeFormat(
   onProgress: ((fraction: number, message?: string) => void) | undefined,
 ): Promise<{ blob: Blob; frames: number; bytes: number }> {
   if (format === 'wav') {
-    const blob = toWav(channels, sampleRate);
+    const blob = wavBlob(channels, sampleRate);
     onProgress?.(1, 'Writing WAV');
     return { blob, frames: 0, bytes: blob.size };
   }

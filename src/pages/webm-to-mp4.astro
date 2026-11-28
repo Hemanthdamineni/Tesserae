@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your WebM (.webm) video or browser recording into the workspace.',
@@ -23,7 +23,10 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
   title="WebM to MP4 Converter — Free Online WebM to MP4"
   heading="Convert WebM videos to MP4 format"
   description="Convert WebM recordings and web clips to standard MP4 with H.264 video. 100% private, client-side, and lightning-fast."

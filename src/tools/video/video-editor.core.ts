@@ -127,10 +127,7 @@ export function computeSpeedDuration(durationSeconds: number, speed: number): nu
 /**
  * Build a complete execution plan for the video editor.
  */
-export function buildEditorPlan(
-  source: VideoDimensions,
-  options?: EditorPlanOptions,
-): EditorPlan {
+export function buildEditorPlan(source: VideoDimensions, options?: EditorPlanOptions): EditorPlan {
   const operation = options?.operation || 'reframe';
   const rotation = options?.rotation ? parseInt(options.rotation, 10) : 0;
   const flipHorizontal = options?.flipHorizontal === true;
@@ -143,7 +140,11 @@ export function buildEditorPlan(
     dims = computeRotationDimensions(source.width, source.height, rotation);
   }
 
-  const bounds = computeReframeBounds(dims.width, dims.height, operation === 'reframe' ? ratio : 'original');
+  const bounds = computeReframeBounds(
+    dims.width,
+    dims.height,
+    operation === 'reframe' ? ratio : 'original',
+  );
 
   return {
     targetWidth: bounds.width,

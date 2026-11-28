@@ -1,5 +1,5 @@
 ---
-import OfficeLandingPage from '@/components/primary/OfficeLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your PDF document or research paper into the workspace.',
@@ -24,7 +24,10 @@ const faqs = [
 ];
 ---
 
-<OfficeLandingPage
+<LandingPage
+  shellTitle="Document Converter Workspace"
+  shellDescription="Drop your office documents below to convert them entirely on-device."
+  relatedHeading="Related document tools"
   title="PDF to Markdown Converter — Free Online PDF to MD"
   heading="Convert PDF files to clean Markdown"
   description="Convert PDF whitepapers, articles, and manuals into structured, beautifully formatted Markdown (.md) documents on-device."

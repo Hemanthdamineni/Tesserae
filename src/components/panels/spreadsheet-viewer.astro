@@ -1,14 +1,15 @@
 ---
 /**
- * The spreadsheet viewer panel: drop a workbook, switch sheets and scan a
- * capped preview, then convert the active sheet to CSV, JSON or XLSX.
+ * The data studio panel: drop a workbook or Parquet file, scan the rows, run
+ * SQL over one or two tables (SQLite via sql.js), chart the result, then export
+ * CSV, JSON or XLSX.
  *
  * The generic file workbench cannot express this flow — a live sheet tab bar
- * over a scrollable grid — so the tool opts into this panel via
- * `meta.panel = 'spreadsheet-viewer'`.
+ * over a scrollable grid plus a SQL editor — so the tool opts into this panel
+ * via `meta.panel = 'spreadsheet-viewer'`.
  *
- * The panel only collects the file and the sheet/format the user picked. The
- * conversion itself happens in the tool worker, through the tool's own `run()`.
+ * The panel only collects files and options. Parsing, queries and conversion
+ * happen in the tool worker, through the tool's own `run()`.
  */
 import type { ToolMeta } from '@/lib/types';
 import Icon from '@/components/Icon.astro';
@@ -28,30 +29,47 @@ const p = meta.id;
   data-accept={meta.accept ?? ''}
   aria-label={`${meta.name} workbench`}
 >
-  <h2 class="text-base font-semibold text-[rgb(var(--text))]">1 · Choose a spreadsheet</h2>
+  <h2 class="text-base font-semibold text-[rgb(var(--text))]">1 · Choose a file</h2>
   <div
     class="drop-zone mt-3 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors"
     data-drop
     role="button"
     tabindex="0"
-    aria-label="Choose a spreadsheet file or drop it here"
+    aria-label="Choose a spreadsheet or Parquet file or drop it here"
   >
     <Icon name="download" size={26} class="opacity-60" />
-    <p class="text-sm font-medium">Drop a spreadsheet here, or <span class="link">browse</span></p>
+    <p class="text-sm font-medium">
+      Drop a spreadsheet or Parquet file here, or <span class="link">browse</span>
+    </p>
     <p class="text-xs text-[rgb(var(--text-muted))]">
-      XLSX, XLS, ODS or CSV. The file stays on your device.
+      XLSX, XLS, ODS, CSV or Parquet. The file stays on your device.
     </p>
   </div>
   <ul class="mt-3 space-y-1.5 text-sm" data-file-list></ul>
 
-  <h2 class="mt-6 text-base font-semibold text-[rgb(var(--text))]">2 · Preview the sheets</h2>
+  <div class="mt-4">
+    <p class="text-xs font-medium text-[rgb(var(--text))]">Join a second file (optional)</p>
+    <div
+      class="drop-zone mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-4 text-center transition-colors"
+      data-join-drop
+      role="button"
+      tabindex="0"
+      aria-label="Choose a second file to join"
+    >
+      <Icon name="arrow-left-right" size={18} class="opacity-60" />
+      <p class="text-sm">Add a second table for SQL joins</p>
+    </div>
+    <ul class="mt-3 space-y-1.5 text-sm" data-join-list></ul>
+  </div>
+
+  <h2 class="mt-6 text-base font-semibold text-[rgb(var(--text))]">2 · Preview the rows</h2>
   <p
     class="mt-1 text-xs text-[rgb(var(--text-muted))]"
     data-status
     role="status"
     aria-live="polite"
   >
-    Choose a spreadsheet to see its sheets and grid.
+    Choose a spreadsheet or Parquet file to see its rows.
   </p>
 
   <div class="mt-3 flex flex-wrap items-center gap-2" data-tabs role="tablist" aria-label="Sheets">
@@ -62,14 +80,51 @@ const p = meta.id;
   </p>
   <div class="mt-3" data-grid></div>
 
-  <h2 class="mt-6 text-base font-semibold text-[rgb(var(--text))]">3 · Convert</h2>
+  <h2 class="mt-6 text-base font-semibold text-[rgb(var(--text))]">3 · Query with SQL</h2>
+  <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">
+    Tables: <span class="font-mono" data-table-names>none yet</span>. Load a second file to join it.
+    Queries run read-only with SQLite (sql.js) over the first 50,000 rows of each table.
+  </p>
+  <label class="sr-only" for={`${p}-sql`}>SQL query</label>
+  <textarea
+    class="field mt-2 w-full font-mono text-sm"
+    id={`${p}-sql`}
+    data-sql
+    rows="4"
+    spellcheck="false"
+    placeholder="SELECT * FROM my_table LIMIT 20;"></textarea>
+  <div class="mt-3 flex flex-wrap items-end gap-3">
+    <button type="button" class="btn btn-primary" data-query disabled>
+      <Icon name="zap" size={16} /> Run query
+    </button>
+    <div>
+      <label class="text-xs font-medium" for={`${p}-chart`}>Chart the result</label>
+      <select class="field mt-1" id={`${p}-chart`} data-chart>
+        <option value="">No chart</option>
+        <option value="bar">Bar</option>
+        <option value="line">Line</option>
+        <option value="pie">Pie</option>
+      </select>
+    </div>
+    <button type="button" class="btn btn-ghost" data-export-csv hidden>Save result CSV</button>
+    <button type="button" class="btn btn-ghost" data-export-json hidden>Save result JSON</button>
+  </div>
+  <p class="mt-2 text-xs text-[rgb(var(--text-muted))]">
+    Charts use the first result column as labels and the second column as numeric values — rows
+    where the second column is not a number are skipped. Exports save the rows shown.
+  </p>
+  <div class="mt-3" data-chart-host></div>
+  <div class="mt-3" data-query-result></div>
+  <p class="mt-2 text-xs text-[rgb(var(--text-muted))]" data-query-note hidden></p>
+
+  <h2 class="mt-6 text-base font-semibold text-[rgb(var(--text))]">4 · Convert</h2>
   <div class="mt-3 flex flex-wrap items-end gap-3">
     <div>
       <label class="text-xs font-medium" for={`${p}-format`}>Convert the active sheet to</label>
       <select class="field mt-1" id={`${p}-format`} data-format>
         <option value="csv">CSV</option>
         <option value="json">JSON</option>
-        <option value="xlsx">XLSX (whole workbook)</option>
+        <option value="xlsx">XLSX</option>
       </select>
     </div>
     <div>
@@ -137,7 +192,7 @@ const p = meta.id;
         const error = panel.querySelector<HTMLElement>('[data-error]');
         if (error) {
           error.hidden = false;
-          error.textContent = 'The spreadsheet viewer could not be loaded in this browser.';
+          error.textContent = 'The data studio could not be loaded in this browser.';
         }
       });
   });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bytesToDataUrl, decodeDataUrl, isPngBytes, readPngInfo, trimAlpha } from './pixels';
+import { bytesToDataUrl, decodeDataUrl } from '@/lib/base64';
+import { isPngBytes, readPngInfo, trimAlpha } from './pixels';
 import { encodePng } from '../../../test/signature-fakes';
 
 function pngBytes(width: number, height: number, colorType = 6): Uint8Array {

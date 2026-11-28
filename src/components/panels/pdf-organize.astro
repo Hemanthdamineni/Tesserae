@@ -8,6 +8,9 @@
  * The generic file workbench cannot express this flow (a thumbnail grid with
  * drag-and-drop, per-page controls and a live page plan), so the tool opts
  * into this panel via `meta.panel = 'pdf-organize'`.
+ *
+ * PDF Studio also uses this panel; for it a bookmark editor appears below the
+ * grid, and the edited outline is written into the saved PDF.
  */
 import type { ToolMeta } from '@/lib/types';
 import Icon from '@/components/Icon.astro';
@@ -79,6 +82,33 @@ const p = meta.id;
     aria-describedby={`${p}-grid-hint`}
   >
   </ul>
+
+  <div class="mt-6" hidden data-bookmarks-section>
+    <h2 class="text-base font-semibold text-[rgb(var(--text))]">3 · Bookmarks</h2>
+    <p
+      class="mt-1 text-xs text-[rgb(var(--text-muted))]"
+      id={`${p}-bookmarks-hint`}
+      data-bookmarks-hint
+    >
+      The outline written to the saved PDF. Page numbers refer to the new order above.
+    </p>
+    <p
+      class="mt-2 text-xs text-[rgb(var(--text-muted))]"
+      data-bookmarks-status
+      role="status"
+      aria-live="polite"
+    >
+    </p>
+    <ul class="mt-2 space-y-1.5" data-bookmarks aria-describedby={`${p}-bookmarks-hint`}></ul>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <button type="button" class="btn btn-subtle" data-add-bookmark disabled>
+        <Icon name="file-text" size={15} /> Add bookmark
+      </button>
+      <button type="button" class="btn btn-ghost" data-reset-bookmarks disabled>
+        Reset bookmarks
+      </button>
+    </div>
+  </div>
 
   <div class="mt-5 flex flex-wrap items-center gap-2.5">
     <button type="button" class="btn btn-primary" data-run disabled>

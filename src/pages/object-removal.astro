@@ -1,0 +1,31 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+---
+
+<LandingPage
+  title="Remove an Object from a Photo Online"
+  heading="Erase an object with a local fill"
+  description="Mark a region and fill it from the surrounding pixels, on your device. This is an approximate fill, not generative AI inpainting."
+  path="/object-removal"
+  accept="image/png,image/jpeg,image/webp"
+  ctaHref="/tools/object-removal"
+  ctaLabel="Open the removal tool"
+  howToSteps={[
+    'Open the tool and drop a PNG, JPEG or WebP image.',
+    'Mark one or more rectangles over the object.',
+    'Choose diffusion or patch fill and the feather width.',
+    'Download the PNG result.',
+  ]}
+  faqs={[
+    {
+      q: 'Is this AI inpainting?',
+      a: 'No. It fills the marked area from nearby pixels, which works best on simple backgrounds.',
+    },
+    {
+      q: 'Can I mark a free-form shape?',
+      a: 'Not yet — regions are rectangles given as percentages of the image.',
+    },
+  ]}
+  relatedToolIds={['image-blur-redact', 'face-blur', 'image-filters']}
+  relatedHeading="Related image tools"
+/>

@@ -21,7 +21,11 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     const rawPlan = typeof o.plan === 'string' ? JSON.parse(o.plan) : o.plan;
     if (Array.isArray(rawPlan)) {
       actions = rawPlan as EditAction[];
-    } else if (rawPlan && typeof rawPlan === 'object' && Array.isArray((rawPlan as { actions?: unknown }).actions)) {
+    } else if (
+      rawPlan &&
+      typeof rawPlan === 'object' &&
+      Array.isArray((rawPlan as { actions?: unknown }).actions)
+    ) {
       actions = (rawPlan as { actions: EditAction[] }).actions;
     }
   } catch {

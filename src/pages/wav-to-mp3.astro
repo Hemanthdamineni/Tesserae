@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your uncompressed WAV (.wav) audio file into the workspace.',
@@ -24,7 +24,10 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
   title="WAV to MP3 Converter — Free Online Audio Compressor"
   heading="Convert uncompressed WAV to compact MP3"
   description="Shrink massive WAV audio recordings into lightweight, studio-quality MP3 files in seconds. Completely private and offline-capable."

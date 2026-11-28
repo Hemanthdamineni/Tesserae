@@ -10,7 +10,7 @@ import {
   encodeCanvas,
   flattenForJpeg,
   throwIfAborted,
-} from './image-batch';
+} from '@/lib/image';
 import {
   OUTPUT_FORMATS,
   drawCaption,

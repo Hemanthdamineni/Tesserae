@@ -71,7 +71,7 @@ export const meta: ToolMeta = {
       options: { mode: 'fit', width: 1280, height: 720, format: 'jpeg', quality: 80 },
     },
   ],
-  related: ['image-compress', 'image-convert', 'image-crop'],
+  related: ['image-studio-batch', 'image-convert', 'image-crop'],
   status: 'stable',
   updated: '2026-10-16',
 };

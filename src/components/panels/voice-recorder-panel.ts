@@ -23,7 +23,7 @@ import type { FileRunResult } from '@/lib/types';
 import { downloadBlob } from '@/lib/files';
 import { formatBytes } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
-import { clearError, showError } from '@/components/workbench/shared';
+import { clearError, isTypeSupported, showError } from '@/components/workbench/shared';
 
 /* ======================================================================== */
 /*  Pure logic — no DOM, unit-tested directly                                 */
@@ -362,15 +362,6 @@ function levelWord(level: number): string {
   if (level < 0.4) return 'Good level';
   if (level < 0.8) return 'Hot';
   return 'Clipping';
-}
-
-/** `MediaRecorder.isTypeSupported`, guarded for browsers without the API. */
-function isTypeSupported(type: string): boolean {
-  try {
-    return typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(type);
-  } catch {
-    return false;
-  }
 }
 
 /** The `AudioContext` constructor, including the old WebKit prefix. */

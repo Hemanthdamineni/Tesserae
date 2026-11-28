@@ -22,7 +22,8 @@ export const meta: ToolMeta = {
   ],
   privacy: { processing: 'on-device', network: 'none', offline: true },
   input: 'file',
-  accept: '.pdf,.docx,.doc,.txt,.md,.markdown,.html,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,text/html',
+  accept:
+    '.pdf,.docx,.doc,.txt,.md,.markdown,.html,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,text/html',
   multiple: false,
   options: [
     {
@@ -70,5 +71,5 @@ export const meta: ToolMeta = {
       input: 'lecture-notes.txt',
     },
   ],
-  related: ['text-summarizer', 'pdf-extract-text', 'docx-to-markdown', 'pdf-editor'],
+  related: ['pdf-extract-text', 'pdf-editor'],
 };

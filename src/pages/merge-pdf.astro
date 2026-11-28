@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select or drag and drop two or more PDF documents into the upload area.',
@@ -24,7 +24,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Merge PDF Files Online — 100% Private & Free"
   heading="Merge PDF files into a single document"
   description="Combine multiple PDF documents into one cleanly formatted file. Fast, completely on-device, and private."
@@ -32,5 +32,5 @@ const faqs = [
   path="/merge-pdf"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['pdf-split', 'pdf-organize', 'pdf-compress', 'pdf-extract-pages']}
+  relatedToolIds={['pdf-studio', 'pdf-organize', 'pdf-compress']}
 />

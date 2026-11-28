@@ -35,6 +35,6 @@ export const meta: ToolMeta = {
       options: { second: '2024-03-01T17:45:00Z' },
     },
   ],
-  related: ['date-add', 'age-calculator', 'week-number'],
+  related: [],
   status: 'stable',
 };

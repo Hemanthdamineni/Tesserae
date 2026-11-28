@@ -1,9 +1,10 @@
 ---
 /**
  * The invoice workbench: fill in the sender and recipient, add line items with
- * quantity, unit price and tax rate, set a discount, drop in an optional logo,
- * and download a clean A4 PDF. The live totals refresh as you type, and
- * your draft is saved in your browser only.
+ * quantity, unit price, HSN/SAC and tax rate, set a discount, optionally add
+ * GSTIN / place of supply (for a CGST+SGST or IGST split) and a UPI ID for a
+ * payment QR, drop in an optional logo, and download a clean A4 PDF. The live
+ * totals refresh as you type, and your draft is saved in your browser only.
  *
  * The generic text workbench cannot express this form (repeated line items,
  * a logo upload, a live totals block), so the tool opts into this panel via
@@ -17,6 +18,46 @@ interface Props {
 }
 const { meta } = Astro.props;
 const p = meta.id;
+
+// Same list in both GST selects, so an intra-state invoice compares equal names.
+const indianStates = [
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+  'Andaman and Nicobar Islands',
+  'Chandigarh',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Delhi',
+  'Jammu and Kashmir',
+  'Ladakh',
+  'Lakshadweep',
+  'Puducherry',
+];
 ---
 
 <section
@@ -81,18 +122,62 @@ const p = meta.id;
             <option value="CAD">CAD — $</option>
             <option value="AUD">AUD — $</option>
             <option value="CHF">CHF</option>
-            <option value="INR">INR — ₹</option>
+            <option value="INR">INR — Rs</option>
             <option value="BRL">BRL — R$</option>
           </select>
         </div>
       </div>
 
-      <h2 class="text-base font-semibold text-[rgb(var(--text))]">3 · Line items</h2>
+      <h2 class="text-base font-semibold text-[rgb(var(--text))]">3 · GST (optional)</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <div>
+          <label class="text-xs font-medium" for={`${p}-gstin`}>GSTIN</label>
+          <input
+            class="field mt-1"
+            id={`${p}-gstin`}
+            data-gstin
+            placeholder="22AAAAA0000A1Z5"
+            autocomplete="off"
+          />
+        </div>
+        <div>
+          <label class="text-xs font-medium" for={`${p}-supplier-state`}>Supplier state</label>
+          <select class="field mt-1" id={`${p}-supplier-state`} data-supplier-state>
+            <option value="">Select state</option>
+            {indianStates.map((state) => <option value={state}>{state}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-medium" for={`${p}-place-of-supply`}>Place of supply</label>
+          <select class="field mt-1" id={`${p}-place-of-supply`} data-place-of-supply>
+            <option value="">Not a GST invoice</option>
+            {indianStates.map((state) => <option value={state}>{state}</option>)}
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-medium" for={`${p}-upi`}>UPI ID (optional)</label>
+        <input
+          class="field mt-1"
+          id={`${p}-upi`}
+          data-upi-id
+          placeholder="yourname@bank"
+          autocomplete="off"
+        />
+        <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">
+          Leave the GST fields empty for a plain invoice. Same supplier state and place of supply
+          split the tax into CGST + SGST; different states charge IGST. A UPI ID adds a payment QR
+          to the PDF (amount included for INR invoices).
+        </p>
+      </div>
+
+      <h2 class="text-base font-semibold text-[rgb(var(--text))]">4 · Line items</h2>
       <div class="space-y-2">
         <div
-          class="grid grid-cols-[1fr_64px_96px_64px_auto] gap-2 text-xs font-medium text-[rgb(var(--text-muted))]"
+          class="grid grid-cols-[1fr_72px_64px_96px_64px_auto] gap-2 text-xs font-medium text-[rgb(var(--text-muted))]"
         >
           <span>Description</span>
+          <span>HSN/SAC</span>
           <span class="text-right">Qty</span>
           <span class="text-right">Unit price</span>
           <span class="text-right">Tax %</span>

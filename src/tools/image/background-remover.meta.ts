@@ -101,7 +101,7 @@ export const meta: ToolMeta = {
       license: 'MIT',
     },
   ],
-  related: ['image-compress', 'image-convert', 'image-resize'],
+  related: ['image-studio-batch', 'image-convert', 'image-resize'],
   status: 'beta',
   updated: '2026-10-24',
 };

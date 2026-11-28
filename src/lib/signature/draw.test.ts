@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createSignaturePad } from './draw';
-import { decodeDataUrl, readPngInfo } from './pixels';
+import { decodeDataUrl } from '@/lib/base64';
+import { readPngInfo } from './pixels';
 import {
   FakeCanvas,
   installCanvasMock,

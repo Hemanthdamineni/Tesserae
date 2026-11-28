@@ -83,7 +83,7 @@ export const meta: ToolMeta = {
       options: { language: 'json' },
     },
   ],
-  related: ['code-beautify', 'css-minifier', 'json-format', 'html-validator'],
+  related: ['code-beautify', 'json-format'],
   credits: [
     { name: 'Terser', url: 'https://github.com/terser/terser', license: 'BSD-2-Clause' },
     { name: 'Sucrase', url: 'https://github.com/alangpierce/sucrase', license: 'MIT' },

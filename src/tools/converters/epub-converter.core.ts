@@ -108,7 +108,8 @@ export function parseEpub(bytes: Uint8Array): ParsedEpub {
 
   // Extract Manifest items: id -> href
   const manifest: Record<string, string> = {};
-  const itemRegex = /<item\s+[^>]*id\s*=\s*["']([^"']+)["'][^>]*href\s*=\s*["']([^"']+)["'][^>]*\/?>/gi;
+  const itemRegex =
+    /<item\s+[^>]*id\s*=\s*["']([^"']+)["'][^>]*href\s*=\s*["']([^"']+)["'][^>]*\/?>/gi;
   let itemMatch: RegExpExecArray | null;
   while ((itemMatch = itemRegex.exec(opfXml)) !== null) {
     if (itemMatch[1] && itemMatch[2]) {
@@ -117,7 +118,8 @@ export function parseEpub(bytes: Uint8Array): ParsedEpub {
   }
   // Try inverse attribute order if none found
   if (Object.keys(manifest).length === 0) {
-    const itemRegexAlt = /<item\s+[^>]*href\s*=\s*["']([^"']+)["'][^>]*id\s*=\s*["']([^"']+)["'][^>]*\/?>/gi;
+    const itemRegexAlt =
+      /<item\s+[^>]*href\s*=\s*["']([^"']+)["'][^>]*id\s*=\s*["']([^"']+)["'][^>]*\/?>/gi;
     while ((itemMatch = itemRegexAlt.exec(opfXml)) !== null) {
       if (itemMatch[1] && itemMatch[2]) {
         manifest[itemMatch[2]] = itemMatch[1];
@@ -336,7 +338,9 @@ export function createEpub(input: {
     const chId = `ch${idx + 1}`;
     const filename = `chapter_${idx + 1}.xhtml`;
 
-    manifestItems.push(`<item id="${chId}" href="${filename}" media-type="application/xhtml+xml"/>`);
+    manifestItems.push(
+      `<item id="${chId}" href="${filename}" media-type="application/xhtml+xml"/>`,
+    );
     spineItems.push(`<itemref idref="${chId}"/>`);
     navPoints.push(`
     <navPoint id="np_${idx + 1}" playOrder="${idx + 1}">

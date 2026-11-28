@@ -48,6 +48,6 @@ export const meta: ToolMeta = {
       options: { method: 'length', unique: true, trim: true },
     },
   ],
-  related: ['dedupe-lines', 'reverse-text', 'remove-empty-lines'],
+  related: ['dedupe-lines'],
   status: 'stable',
 };

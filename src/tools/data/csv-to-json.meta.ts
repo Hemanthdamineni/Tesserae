@@ -74,6 +74,6 @@ export const meta: ToolMeta = {
       options: { header: true },
     },
   ],
-  related: ['json-to-csv', 'yaml-to-json', 'json-to-yaml'],
+  related: ['json-to-csv'],
   status: 'stable',
 };

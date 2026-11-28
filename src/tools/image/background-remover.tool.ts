@@ -12,6 +12,7 @@
 import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
+import { bytesToDataUrl } from '@/lib/base64';
 import { loadModel, type LoadedModel, type LoadProgress } from '@/lib/ml';
 import { checkAbort, checkFiles, extension, parseHexColor, stem } from './common';
 import {
@@ -21,7 +22,7 @@ import {
   decodeOriented,
   encodeCanvas,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
 import { meta } from './background-remover.meta';
 
 /** Allow-listed MODNet export (Apache-2.0). RMBG-1.4 is non-commercial — not used. */
@@ -270,16 +271,6 @@ export function cutout(
 /*  Preview                                                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Base64-encode bytes without overflowing the argument limit of `apply`. */
-function toBase64(bytes: Uint8Array): string {
-  const CHUNK = 8192;
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += CHUNK) {
-    binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + CHUNK, bytes.length)));
-  }
-  return btoa(binary);
-}
-
 /**
  * Side-by-side "before / after" preview as a PNG data URL. Best-effort: a
  * preview that cannot be encoded must never fail the run.
@@ -299,7 +290,7 @@ async function beforeAfterDataUrl(
     ctx.drawImage(before, 0, 0, panelW, panelH);
     ctx.drawImage(after, panelW + PREVIEW_GAP, 0, panelW, panelH);
     const blob = await canvas.convertToBlob({ type: 'image/png' });
-    return `data:image/png;base64,${toBase64(new Uint8Array(await blob.arrayBuffer()))}`;
+    return bytesToDataUrl('image/png', new Uint8Array(await blob.arrayBuffer()));
   } catch {
     return undefined;
   }

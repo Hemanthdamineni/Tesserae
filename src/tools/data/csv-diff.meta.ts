@@ -68,6 +68,6 @@ export const meta: ToolMeta = {
       options: { second: 'sku;qty\nA1;4\nA2;5', keyColumn: 'sku', delimiter: ';' },
     },
   ],
-  related: ['csv-profiler', 'json-diff', 'csv-to-json', 'csv-sanitize', 'csv-to-markdown'],
+  related: ['json-diff', 'csv-to-json'],
   status: 'stable',
 };

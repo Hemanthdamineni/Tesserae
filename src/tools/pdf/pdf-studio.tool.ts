@@ -12,6 +12,11 @@ import {
   bookletPdfPages,
   halvePdfPages,
   extractEmbeddedImages,
+  readBookmarks,
+  writeBookmarks,
+  remapBookmarks,
+  planPageMap,
+  mergeBookmarks,
   type StudioPageEntry,
 } from './pdf-studio.core';
 import { meta } from './pdf-studio.meta';
@@ -68,6 +73,13 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
       const merged = await mergePdfDocuments(docs, (ratio) => {
         onProgress?.(0.2 + 0.7 * ratio, 'Merging pages');
       });
+      writeBookmarks(
+        merged,
+        mergeBookmarks(
+          docs,
+          files.map((file) => file.name.replace(/\.pdf$/i, '')),
+        ),
+      );
       resultBytes = await merged.save();
       defaultName = 'merged.pdf';
       break;
@@ -170,20 +182,58 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     default: {
       onProgress?.(0.2, 'Applying page organization plan');
       let plan: StudioPageEntry[];
-      const rawPlan = String(o.plan || 'all').trim();
-      if (rawPlan === 'all' || !rawPlan) {
-        plan = Array.from({ length: primaryDoc.getPageCount() }, (_, i) => ({
-          source: i + 1,
-          rotate: 0,
-        }));
+      const rawPlan = o.pages ?? o.plan;
+      if (Array.isArray(rawPlan)) {
+        plan = rawPlan as StudioPageEntry[];
       } else {
-        try {
-          plan = JSON.parse(rawPlan) as StudioPageEntry[];
-        } catch {
-          throw new ToolError('Invalid page plan JSON format.', 'Verify plan syntax.');
+        const text = String(rawPlan ?? 'all').trim();
+        if (text === 'all' || !text) {
+          plan = Array.from({ length: primaryDoc.getPageCount() }, (_, i) => ({
+            source: i + 1,
+            rotate: 0,
+          }));
+        } else {
+          try {
+            plan = JSON.parse(text) as StudioPageEntry[];
+          } catch {
+            throw new ToolError('Invalid page plan JSON format.', 'Verify plan syntax.');
+          }
         }
       }
+      const rotateBy = Number(o.rotate ?? 0) % 360;
+      if (rotateBy) {
+        plan = plan.map((entry) => ({
+          ...entry,
+          rotate: (((entry.rotate ?? 0) + rotateBy) % 360) as StudioPageEntry['rotate'],
+        }));
+      }
       const organized = await applyStudioPagePlan(docs, plan);
+
+      // The panel sends the edited outline as JSON; 'all' (or nothing) keeps the
+      // source outline, with destinations following the pages through the plan.
+      const rawBookmarks = o.bookmarks;
+      const keepOutline =
+        rawBookmarks === undefined ||
+        rawBookmarks === null ||
+        rawBookmarks === '' ||
+        rawBookmarks === 'all';
+      if (keepOutline) {
+        writeBookmarks(organized, remapBookmarks(readBookmarks(primaryDoc), planPageMap(plan)));
+      } else {
+        let parsed: unknown = rawBookmarks;
+        if (typeof rawBookmarks === 'string') {
+          try {
+            parsed = JSON.parse(rawBookmarks);
+          } catch {
+            throw new ToolError(
+              'Invalid bookmark outline JSON.',
+              'Use an array such as [{"title":"Intro","page":1}].',
+            );
+          }
+        }
+        writeBookmarks(organized, parsed);
+      }
+
       resultBytes = await organized.save();
       defaultName = 'organized.pdf';
       break;

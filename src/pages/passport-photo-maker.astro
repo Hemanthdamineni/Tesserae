@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select your passport or visa standard (India, US, Schengen, etc.).',
@@ -20,7 +20,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Passport Photo Maker Online — Free Printable 2x2 & 35x45mm Photos"
   heading="Create official passport and visa photos"
   description="Generate biometric passport photos with white background and printable 4x6 inch sheets completely on-device."
@@ -28,5 +33,5 @@ const faqs = [
   path="/passport-photo-maker"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['exam-photo-resizer', 'image-compress', 'image-resize']}
+  relatedToolIds={['exam-photo-resizer', 'image-studio-batch', 'image-resize']}
 />

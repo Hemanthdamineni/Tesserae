@@ -37,4 +37,3 @@ export const creditXlsx = xlsxCredit;
 export const creditPdfLib = pdfLibCredit;
 export const creditPdfJs = pdfjsCredit;
 export const creditFflate = fflateCredit;
-

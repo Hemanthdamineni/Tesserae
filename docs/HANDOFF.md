@@ -4,7 +4,7 @@ Everything a new maintainer needs to run, change, verify and ship Tesserae.
 
 ## What this is
 
-Tesserae is a static catalogue of **506 browser-side utilities** — encoders,
+Tesserae is a static catalogue of **122 browser-side utilities** — encoders,
 hashers, formatters, converters, inspectors, generators, image/PDF/audio tools.
 There is no backend and no upload path: every tool runs in the visitor's tab,
 often inside a Web Worker. The site is an Astro build deployed as static files.
@@ -29,8 +29,8 @@ npm run verify        # the full gate CI runs, locally
 
 `npm run build` writes `dist/`. Two build-time variables control URLs:
 
-| Variable    | Default                                                    | Purpose                          |
-| ----------- | ---------------------------------------------------------- | -------------------------------- |
+| Variable    | Default                                      | Purpose                          |
+| ----------- | -------------------------------------------- | -------------------------------- |
 | `SITE_URL`  | `https://hemanthdamineni.github.io/Tesserae` | Canonical origin, sitemap, OG    |
 | `BASE_PATH` | `/Tesserae`                                  | Sub-path the site is served from |
 

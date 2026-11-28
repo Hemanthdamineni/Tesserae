@@ -125,6 +125,21 @@ describe('image-crop run', () => {
     ).rejects.toThrow(/zero size|outside the image/i);
   });
 
+  it('clips a circle crop and saves it as PNG even when JPEG was requested', async () => {
+    mock = installImageMock({ width: 400, height: 200 });
+    const result = await tool.run({
+      files: [makeFile('a.png')],
+      options: { shape: 'circle', format: 'jpeg' },
+    });
+    expect(result.outputs[0]!.filename).toBe('a-crop.png');
+    expect(result.outputs[0]!.blob.type).toBe('image/png');
+    expect(mock.canvases[0]!.paths).toEqual([
+      { kind: 'ellipse', args: [100, 100, 100, 100, 0, 0, Math.PI * 2] },
+      { kind: 'clip', args: [] },
+    ]);
+    expect(mock.canvases[0]!.fills).toHaveLength(0);
+  });
+
   it('requests EXIF orientation while decoding', async () => {
     mock = installImageMock();
     await tool.run({ files: [makeFile('a.jpg', 'image/jpeg')], options: {} });

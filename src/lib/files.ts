@@ -96,10 +96,7 @@ export function sanitizeZipEntryNames(names: string[]): string[] {
 }
 
 /** Bundle multiple outputs into a .zip (fflate is loaded lazily). */
-export async function downloadZip(
-  files: { filename: string; blob: Blob }[],
-  zipName: string,
-): Promise<void> {
+export async function zipBlob(files: { filename: string; blob: Blob }[]): Promise<Blob> {
   const { zip } = await import('fflate');
   const names = sanitizeZipEntryNames(files.map((f) => f.filename));
   const entries: Record<string, Uint8Array> = {};
@@ -110,7 +107,14 @@ export async function downloadZip(
     zip(entries, { level: 6 }, (err, data) => (err ? reject(err) : resolve(data)));
   });
   const part = packed.slice() as unknown as BlobPart;
-  downloadBlob(new Blob([part], { type: 'application/zip' }), zipName);
+  return new Blob([part], { type: 'application/zip' });
+}
+
+export async function downloadZip(
+  files: { filename: string; blob: Blob }[],
+  zipName: string,
+): Promise<void> {
+  downloadBlob(await zipBlob(files), zipName);
 }
 
 export interface DropZoneHandle {

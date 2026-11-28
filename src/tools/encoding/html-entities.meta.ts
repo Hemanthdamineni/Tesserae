@@ -46,6 +46,6 @@ export const meta: ToolMeta = {
       options: { mode: 'encode', level: 'non-ascii' },
     },
   ],
-  related: ['url-encode', 'unicode-lookup', 'string-escape', 'html-to-text'],
+  related: ['url-encode', 'string-escape'],
   status: 'stable',
 };

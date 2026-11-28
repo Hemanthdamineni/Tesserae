@@ -45,49 +45,6 @@ export function readPngInfo(bytes: Uint8Array): PngInfo | null {
   return { width, height, bitDepth, colorType, hasAlpha: colorType === 4 || colorType === 6 };
 }
 
-export interface DecodedDataUrl {
-  /** Lower-cased MIME type, e.g. `image/png`. */
-  mime: string;
-  /** The decoded payload. */
-  bytes: Uint8Array;
-}
-
-/**
- * Decode a `data:` URL into its MIME type and bytes.
- *
- * Only base64 payloads are supported — that is what `canvas.toDataURL()` and
- * `FileReader.readAsDataURL()` produce, and it keeps binary data intact.
- */
-export function decodeDataUrl(dataUrl: string): DecodedDataUrl {
-  const match = /^data:([a-z0-9.+-]+\/[a-z0-9.+-]+)(;[^,]*)?,([\s\S]*)$/i.exec(
-    String(dataUrl ?? '').trim(),
-  );
-  if (!match) throw new Error('Not a data URL.');
-  const mime = match[1]!.toLowerCase();
-  const parameters = match[2] ?? '';
-  if (!/;base64/i.test(parameters)) throw new Error('Only base64 data URLs are supported.');
-  const payload = (match[3] ?? '').replace(/\s+/g, '');
-  let binary: string;
-  try {
-    binary = atob(payload);
-  } catch {
-    throw new Error('The data URL payload is not valid base64.');
-  }
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return { mime, bytes };
-}
-
-/** Encode bytes as a base64 `data:` URL. */
-export function bytesToDataUrl(mime: string, bytes: Uint8Array): string {
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return `data:${mime};base64,${btoa(binary)}`;
-}
-
 export interface PixelRect {
   x: number;
   y: number;

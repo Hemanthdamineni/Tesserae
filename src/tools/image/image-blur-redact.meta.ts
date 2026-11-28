@@ -105,7 +105,7 @@ export const meta: ToolMeta = {
       options: { effect: 'black', opacity: 100, format: 'jpeg', quality: 90 },
     },
   ],
-  related: ['image-crop', 'image-strip-metadata', 'image-metadata', 'image-convert'],
+  related: ['image-crop', 'image-convert'],
   status: 'beta',
   updated: '2026-10-24',
 };

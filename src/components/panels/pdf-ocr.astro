@@ -12,7 +12,7 @@
  */
 import type { ToolMeta } from '@/lib/types';
 import Icon from '@/components/Icon.astro';
-import { OCR_LANGUAGES, OCR_MODES } from '@/tools/image/ocr-languages';
+import { OCR_LANGUAGES, OCR_MODES, DEFAULT_OCR_LANGUAGE } from '@/tools/image/ocr-languages';
 
 interface Props {
   meta: ToolMeta;
@@ -55,7 +55,7 @@ const scaleDefault = scaleOption?.type === 'range' ? scaleOption.default : 2;
       <select class="field mt-1 !w-56" id={`${p}-language`} data-language>
         {
           OCR_LANGUAGES.map((language) => (
-            <option value={language.code} selected={language.code === 'eng'}>
+            <option value={language.code} selected={language.code === DEFAULT_OCR_LANGUAGE}>
               {language.label}
             </option>
           ))

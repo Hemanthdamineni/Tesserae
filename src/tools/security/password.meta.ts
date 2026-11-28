@@ -41,6 +41,6 @@ export const meta: ToolMeta = {
       options: { length: 8, uppercase: false, lowercase: false, symbols: false },
     },
   ],
-  related: ['passphrase', 'random-string', 'uuid'],
+  related: ['uuid'],
   status: 'stable',
 };

@@ -13,7 +13,7 @@ export const content = {
     },
     {
       heading: 'Broad format support and automatic bundling',
-      body: 'Input photographs across JPEG, PNG, WebP, AVIF, HEIC, TIFF, and SVG formats are smoothly normalized with proper aspect ratios and EXIF orientation corrections. When exporting multi-page PDF documents to individual image files, each rendered page is automatically bundled into a single ZIP archive for fast, one-click downloading.',
+      body: 'Input photographs across JPEG, PNG, WebP, AVIF, HEIC, and SVG formats are smoothly normalized with proper aspect ratios and EXIF orientation corrections — HEIC files are decoded on-device by a bundled libheif build, not uploaded anywhere. TIFF is not supported yet: those files are rejected with a clear explanation instead of being silently mis-converted. When exporting multi-page PDF documents to individual image files, each rendered page is automatically bundled into a single ZIP archive for fast, one-click downloading.',
     },
   ],
   faq: [

@@ -1,5 +1,5 @@
 ---
-import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Allow microphone access in your browser.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<AudioLandingPage
+<LandingPage
+  accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac"
+  shellTitle="Audio Studio Workspace"
+  shellDescription="Drop your audio tracks below to edit, join, trim, and enhance directly on your device."
+  relatedHeading="Related audio tools"
+  relatedToolIds={['audio-trim', 'audio-merge', 'noise-reduction', 'voice-recorder']}
   title="Online Voice Recorder — Free Microphone Audio Recorder"
   heading="Record your voice online"
   description="Record high-clarity voice takes, interviews, and notes from your microphone. Clean level meters, zero upload, 100% on-device."

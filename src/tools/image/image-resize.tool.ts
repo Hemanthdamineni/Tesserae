@@ -10,7 +10,7 @@ import {
   encodeCanvas,
   flattenForJpeg,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
 import { meta } from './image-resize.meta';
 
 export function computeTargetSize(srcW: number, srcH: number, opts: Record<string, unknown>) {

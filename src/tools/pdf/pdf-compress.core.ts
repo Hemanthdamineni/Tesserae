@@ -265,7 +265,8 @@ export function planImage(
     height: image.height,
   });
   const needsColorTransform = Boolean(options?.grayscale || options?.invertColors);
-  if (!preset.reencode && !needsColorTransform) return skip('the selected preset keeps images untouched');
+  if (!preset.reencode && !needsColorTransform)
+    return skip('the selected preset keeps images untouched');
   if (image.imageMask) return skip('image mask (used for clipping, not a picture)');
   if (image.hasSoftMask || image.hasMask)
     return skip('image has transparency, which JPEG cannot keep');

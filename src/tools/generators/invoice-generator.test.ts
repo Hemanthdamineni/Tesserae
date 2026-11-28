@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import tool from './invoice-generator.tool';
+import { meta } from './invoice-generator.meta';
 import { emptyModel } from '@/components/panels/invoice-generator-panel';
 import type { TextRunInput } from '@/lib/types';
 
@@ -45,5 +46,17 @@ describe('invoice-generator.tool', () => {
   it('throws a friendly error for an invalid model', async () => {
     const bad = { ...VALID, invoiceNumber: '' };
     await expect(runPayload(bad)).rejects.toThrow(/invoice number/);
+  });
+
+  it('renders the GST example with the split and a UPI QR', async () => {
+    const example = meta.examples?.find((e) => e.title === 'GST invoice with UPI QR');
+    if (!example?.options) throw new Error('GST invoice example is missing');
+    const result = await tool.run({ text: '', options: example.options });
+    expect(result.filename).toBe('GST-2026-07.pdf');
+    // 4 × 2,500 = 10,000 subtotal; 18% tax = 1,800.
+    expect(result.notes?.[0]).toContain('1,800.00');
+    const base64 = result.output.slice('data:application/pdf;base64,'.length);
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    expect((await PDFDocument.load(bytes)).getPageCount()).toBe(1);
   });
 });

@@ -8,9 +8,18 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Frame-Options", "value": "DENY" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://huggingface.co https://hf.co https://*.hf.co blob:; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; manifest-src 'self'"
@@ -19,11 +28,2208 @@
     },
     {
       "source": "/_astro/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/sw.js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/tools/accept-ch",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/accept-language",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/accept-patch",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/accept-post",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/access-control-allow-credentials",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/access-control-allow-methods-headers",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/access-control-allow-origin",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/access-control-expose-headers",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/access-control-max-age",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/access-control-request-headers",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/access-log-analyzer",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/age-calculator",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/age-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/aiff-inspector",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/allow-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/alt-svc",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/alt-used",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ansi-sequences",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/asar-inspector",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ascii-table",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ascii85",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/asn1-inspector",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/aspect-ratio",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-channels",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-compress",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-fade",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-gain",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-info",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-reverse",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-speed",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-to-wav",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/authentication-info",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/avi-inspector",
+      "destination": "/tools/video-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/avro-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/axml-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/backslash-escape",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/barcode-validator",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/base32",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/base58",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/base64-file",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/basic-auth",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bcrypt",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/binary-file-signature",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bmi-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bmp-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/border-radius",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/box-shadow",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bpm-detector",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bson-decoder",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cache-control",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cache-status",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cbor-decoder",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cdn-cache-control",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/char-frequency",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/chmod-calculator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/class-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/clear-site-data",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/code-to-image",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/codeowners-validator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/color-blend",
+      "destination": "/tools/color-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/color-blindness",
+      "destination": "/tools/color-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/color-name",
+      "destination": "/tools/color-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/color-palette",
+      "destination": "/tools/color-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/color-random",
+      "destination": "/tools/color-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/compound-interest-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/compressed-file-inspector",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/connection-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/content-digest",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/content-disposition",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/content-language",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/content-length-app",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/content-location",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/content-md5",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/content-type",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/conventional-commit",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cookie-request",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/countdown-timer",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cpio-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/crc-calculator",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/credit-card-validator",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/critical-ch",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cron-parser",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/crontab-generator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cross-origin-embedder-policy",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cross-origin-opener-policy",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cross-origin-resource-policy",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/crx-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csr-decoder",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-grid",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-minifier",
+      "destination": "/tools/code-minify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-specificity-calculator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-to-js",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-transform-inspector",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-units",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-variables-extractor",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-profiler",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-sanitize",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-to-html",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-to-ics",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-to-markdown",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-to-yaml",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-transpose",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cubic-bezier",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/curl-to-fetch",
+      "destination": "/tools/curl-to-code",
+      "permanent": true
+    },
+    {
+      "source": "/tools/data-size",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/datauri-to-image",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/date-add",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/date-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dds-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dead-pixel-test",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/delta-e",
+      "destination": "/tools/color-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dex-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dicom-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/docker-compose",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dockerfile-generator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dockerignore-generator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/document-policy",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dotenv",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/duplicate-line-finder",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/duration-convert",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/early-data",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/editorconfig",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/elf-binary-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/email-header-analyzer",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/eml-inspector",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/etag",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/expect-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/expires-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/exr-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/fancy-text",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/favicon-generator",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/feed-inspector",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/file-hash",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/file-join",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/file-metadata",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/file-signature",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/file-split",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/flac-inspector",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/flatbuffers-inspector",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/fluid-clamp",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/font-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/forwarded-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/fraction-simplify",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/geojson-validator",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gif-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gif-maker",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gitignore",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gitmodules-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glob-tester",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gpa-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gpx-track-stats",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gradient-css",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gst-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/har-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/hash-identifier",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-entity",
+      "destination": "/tools/html-entities",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-playground",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-prettifier",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-to-csv",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-to-jsx",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-to-markdown",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-to-pug",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-to-text",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-validator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/http-encoding",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/http-range",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/http-request-builder",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/http-status",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ical-event",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/icc-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/icns-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ico-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ics-validator",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/id3-tag-reader",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ieee754-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/if-match",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/if-modified-since",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/if-none-match",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/if-range",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/if-unmodified-since",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/iif-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-metadata",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-palette",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-spritesheet",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-strip-metadata",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-to-datauri",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/indent-text",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ini-convert",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ip-address-inspector",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/iptables-ruleset-auditor",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ipv4-to-int",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ipv6-expander",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jpeg-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/js-to-css",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jsdoc-generator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-escape",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-flatten",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-patch",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-schema-check",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-schema-to-typescript",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-csharp",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-env",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-go-struct",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-graphql",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-html-table",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-java",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-jsonschema",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-mongodb",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-python",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-sql",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-swift",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-typescript",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-yaml",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-to-zod",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jsonpath",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jwk-inspector",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/keyboard-tester",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/keypair-generator",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/kml-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/known-hosts-inspector",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/last-modified",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/latlon-inspector",
+      "destination": "/tools/office-to-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ldif-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/license-generator",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/line-numbers",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/link-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/loan-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/lorem-ipsum",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/loudness-meter",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/luhn-validator",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/m3u-playlist-inspector",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mac-address",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mach-o-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-link-checker",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-preview",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-table",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-table-format",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-table-sort",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-to-html",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-toc",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/matrix-calculator",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mbox-archive-analyzer",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/media-query-builder",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mermaid-renderer",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/meta-tags",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/metronome-click",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mic-test",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/midi-inspector",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mime-lookup",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/morse-code",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mp4-box-inspector",
+      "destination": "/tools/video-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mpegts-inspector",
+      "destination": "/tools/video-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/msgpack-decoder",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/nanoid",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/nato-alphabet",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/nato-phonetic",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ndjson",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/netpbm-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/netrc-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/network-error-logging",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/nginx-config-auditor",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/npmrc-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/nth-child-evaluator",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/number-base",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/objectid",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ogg-inspector",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/online-notepad",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/origin-agent-cluster",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/origin-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/otp-uri",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/packages-lock-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/passphrase",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pbkdf2-key-derivation",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pcap-inspector",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pcapng-inspector",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-structure-inspector",
+      "destination": "/tools/pdf-metadata",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pe-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/permissions-policy",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pgp-tool",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pgpass-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/placeholder-svg",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/plist-decoder",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/png-chunk-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pomodoro-timer",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/port-lookup",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/prefer-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/prime-factorization",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/priority-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/procfile-validator",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/properties-convert",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/protobuf-decoder",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/proxy-authenticate",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/proxy-authorization",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/proxy-status",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/psd-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/punycode",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/qoi-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/querystring",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/quoted-printable",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/random-data",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/random-picker",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/random-string",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/readability-score",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/recurrence-dates",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/referrer-policy",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/regex-explainer",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/remove-empty-lines",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/reporting-endpoints",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/repr-digest",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/request-id",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/retry-after",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/reverse-text",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/robots-txt",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/roman-numeral",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/rot13",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/rrule-builder",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/rsa-encrypt-decrypt",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sec-fetch-inspector",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/secret-scanner",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/security-headers",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/semver",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/server-timing",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/signature-input",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/signature-maker",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/significant-figures",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sip-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sitemap-validator",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/snowflake",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/speaker-test",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/spectrogram",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/speculation-rules",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sql-format",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sqlite-structure-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sqlite-viewer",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/srcset-inspector",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sri-hash-generator",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sri-validator",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/srt-inspector",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ssh-config-auditor",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ssh-key-fingerprint",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/statistics-calculator",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/stl-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/stopwatch",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/strftime",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sudoers-auditor",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sunset-deprecation",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/surrogate-control",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/svg-optimizer",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/svg-sanitizer",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/svg-to-jsx",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/systemd-unit-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tar-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tcx-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-encrypt",
+      "destination": "/tools/password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-repeat",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-similarity",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-stats",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-summarizer",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-to-binary",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-to-slug",
+      "destination": "/tools/slugify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tga-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tiff-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/timing-allow-origin",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tip-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/toml-convert",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tone-generator",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/torrent-file-inspector",
+      "destination": "/tools/office-to-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/traceparent",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tracestate",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/trailer-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tuner",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/typing-test",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ua-parser",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ulid",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unicode-escape",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unicode-lookup",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unicode-normalize",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unicode-styles",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/upgrade-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/utm-builder",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/uuid-namespace",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/vary-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/vcard",
+      "destination": "/tools/uuid",
+      "permanent": true
+    },
+    {
+      "source": "/tools/vcf-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/via-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/video-frames",
+      "destination": "/tools/video-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/vin-validator",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/vtt-inspector",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/warc-archive-inspector",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/tools/warning-header",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/wasm-inspector",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/wav-inspector",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/web-manifest",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/webcam-test",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/webm-inspector",
+      "destination": "/tools/video-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/webp-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/week-number",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/whitespace-visualizer",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/whois-inspector",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/word-frequency",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/words-to-number",
+      "destination": "/tools/unit-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/workday-calculator",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/world-clock",
+      "destination": "/tools/timestamp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/wrap-text",
+      "destination": "/tools/case-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/www-authenticate",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/x-content-type-options",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/x-frame-options",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/x-robots-tag",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/x12-inspector",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/x509-certificate-inspector",
+      "destination": "/tools/hash",
+      "permanent": true
+    },
+    {
+      "source": "/tools/xcf-inspector",
+      "destination": "/tools/image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/xml-json-convert",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/yaml-lint",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/yaml-to-json",
+      "destination": "/tools/json-format",
+      "permanent": true
+    },
+    {
+      "source": "/tools/zip-inspect",
+      "destination": "/tools/zip-extract",
+      "permanent": true
+    },
+    {
+      "source": "/change-pitch",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/remove-exif",
+      "destination": "/tools/image-studio-batch",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-merge",
+      "destination": "/tools/pdf-studio",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-split",
+      "destination": "/tools/pdf-studio",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-rotate",
+      "destination": "/tools/pdf-studio",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-delete-pages",
+      "destination": "/tools/pdf-studio",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-extract-pages",
+      "destination": "/tools/pdf-studio",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-images",
+      "destination": "/tools/pdf-image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/images-to-pdf",
+      "destination": "/tools/pdf-image-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/heic-to-jpg",
+      "destination": "/tools/image-studio-batch",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-compress",
+      "destination": "/tools/image-studio-batch",
+      "permanent": true
+    },
+    {
+      "source": "/tools/yaml-format",
+      "destination": "/tools/code-beautify",
+      "permanent": true
+    },
+    {
+      "source": "/tools/data-uri",
+      "destination": "/tools/base64",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-to-sql",
+      "destination": "/tools/csv-to-json",
+      "permanent": true
+    },
+    {
+      "source": "/tools/percentage-calculator",
+      "destination": "/tools/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/number-to-words",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cidr-calculator",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/user-agent",
+      "destination": "/tools/http-header-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/audio-normalize",
+      "destination": "/tools/audio-convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tar-create",
+      "destination": "/tools/zip-create",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tar-extract",
+      "destination": "/tools/zip-extract",
+      "permanent": true
     }
   ]
 }

@@ -7,15 +7,13 @@ describe('featured-home', () => {
   it('identifies primary flagship tools in the registry', () => {
     const qr = getTool('qr-code');
     const resize = getTool('image-resize');
-    const merge = getTool('pdf-merge');
-    const split = getTool('pdf-split');
+    const studio = getTool('pdf-studio');
     const b64 = getTool('base64');
     const json = getTool('json-format');
 
     expect(qr?.meta.primary).toBe(true);
     expect(resize?.meta.primary).toBe(true);
-    expect(merge?.meta.primary).toBe(true);
-    expect(split?.meta.primary).toBe(true);
+    expect(studio?.meta.primary).toBe(true);
     expect(b64?.meta.primary).toBe(true);
     expect(json?.meta.primary).toBe(true);
   });

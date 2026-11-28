@@ -41,7 +41,10 @@ You do not stop to ask me unless a rule below says to.
 
 - **Check the registry before building.** If an existing tool already does part of an item, extend it and mark it
   `primary: true`. Never create a duplicate tool or slug. List reused tools in the report.
-- **Never delete or break existing tools.** All 526+ existing tools must still pass their smoke tests after every merge.
+- **The catalogue is a budget.** 122 visible tools, enforced by
+  `src/lib/tool-budget.test.ts`. Never add a tool without a
+  `docs/tool-proposals/<id>.md` and a budget update (see `docs/TOOL-POLICY.md`). Removing a tool is allowed and must
+  ship a 301 in `public/_redirects` plus `vercel.json`.
 - **No server, ever.** No API calls, no analytics, no telemetry, no CDN loading of user-facing libraries at runtime.
   Libraries and model weights are bundled or served from our own origin and cached for offline use.
 - **Licences.** Before adding any dependency or model, check its licence. Allowed: MIT, BSD, Apache-2.0, ISC, MPL-2.0,
@@ -60,6 +63,7 @@ You do not stop to ask me unless a rule below says to.
 ## 4. Definition of done (per item)
 
 An item is ticked `[x]` only when ALL of these are true:
+
 1. Every acceptance criterion and every listed landing page in the item works.
 2. The item meets every bullet in TODOS.md "Rules for every item".
 3. Unit tests (Vitest), a Playwright smoke test, and an audit fixture exist for it and pass.

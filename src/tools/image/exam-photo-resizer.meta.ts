@@ -8,7 +8,8 @@ export const meta: ToolMeta = {
   name: 'Exam Photo & Signature Resizer',
   category: 'image',
   primary: true,
-  summary: 'Resize photos and signatures to exact government exam and passport specifications with guaranteed KB size limits.',
+  summary:
+    'Resize photos and signatures to exact government exam and passport specifications with guaranteed KB size limits.',
   description:
     'Tailored for SSC, UPSC, IBPS, RRB, NEET, JEE, and passport/visa requirements. Automatically centers portraits, adjusts to exact dimensions (pixels, cm, mm), optimizes JPEG file size within required min-max KB ranges, and generates printable 4x6" and A4 photo sheets.',
   keywords: [

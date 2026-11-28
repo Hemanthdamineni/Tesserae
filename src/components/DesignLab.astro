@@ -15,7 +15,9 @@ import { ACCENT_CANDIDATES, STOCK_ACCENT } from '@/lib/design-lab';
   aria-controls="lab-panel"
   title="Design Lab (dev)"
 >
-  <span class="lab-toggle-tiles" aria-hidden="true">{Array.from({ length: 9 }).map(() => <span />)}</span>
+  <span class="lab-toggle-tiles" aria-hidden="true"
+    >{Array.from({ length: 9 }).map(() => <span />)}</span
+  >
 </button>
 
 <aside id="lab-panel" class="lab-panel" hidden aria-label="Design Lab">
@@ -44,7 +46,13 @@ import { ACCENT_CANDIDATES, STOCK_ACCENT } from '@/lib/design-lab';
       </label>
     </div>
     <div class="lab-row">
-      <input id="lab-hex" class="lab-input" spellcheck="false" placeholder="#aabbcc" aria-label="Accent as hex" />
+      <input
+        id="lab-hex"
+        class="lab-input"
+        spellcheck="false"
+        placeholder="#aabbcc"
+        aria-label="Accent as hex"
+      />
       <button id="lab-reset" type="button" class="lab-quiet">Reset to umber</button>
     </div>
     <dl class="lab-contrast">

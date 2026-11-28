@@ -1,6 +1,7 @@
 import type { TextToolModule, TextRunInput, TextRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
+import { base64ToBytes, bytesToBase64Url } from '@/lib/base64';
 import { meta } from './jwt-sign.meta';
 
 /** JWT `alg` → Web Crypto hash name. Only the HMAC (HS*) family is supported. */
@@ -12,38 +13,19 @@ const ALGS: Record<string, string> = {
 
 const encoder = new TextEncoder();
 
-function bytesToB64url(bytes: Uint8Array): string {
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!);
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
 function utf8ToB64url(text: string): string {
-  return bytesToB64url(encoder.encode(text));
+  return bytesToBase64Url(encoder.encode(text));
 }
 
 function b64urlToBytes(segment: string): Uint8Array {
-  const b64 = segment.replace(/-/g, '+').replace(/_/g, '/');
-  const remainder = b64.length % 4;
-  if (remainder === 1) {
-    throw new ToolError(
-      'A token segment is not valid base64url.',
-      'Check that the whole token was pasted.',
-    );
-  }
-  const padded = remainder ? b64 + '='.repeat(4 - remainder) : b64;
-  let binary: string;
   try {
-    binary = atob(padded);
+    return base64ToBytes(segment);
   } catch {
     throw new ToolError(
       'A token segment is not valid base64url.',
       'Check that the whole token was pasted.',
     );
   }
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return bytes;
 }
 
 function b64urlToJson(segment: string, label: string): unknown {
@@ -157,7 +139,7 @@ async function sign(
   const headerB64 = utf8ToB64url(JSON.stringify(header));
   const payloadB64 = utf8ToB64url(JSON.stringify(body));
   const signingInput = `${headerB64}.${payloadB64}`;
-  const signature = bytesToB64url(await hmac(alg, secret, signingInput));
+  const signature = bytesToBase64Url(await hmac(alg, secret, signingInput));
   const token = `${signingInput}.${signature}`;
 
   const stats: Record<string, string | number> = {
@@ -207,7 +189,7 @@ async function verify(
     );
   }
 
-  const expected = bytesToB64url(await hmac(alg, secret, `${headerB64}.${payloadB64}`));
+  const expected = bytesToBase64Url(await hmac(alg, secret, `${headerB64}.${payloadB64}`));
   const valid = safeEqual(expected, signature.replace(/=+$/, ''));
 
   const notes: string[] = [];

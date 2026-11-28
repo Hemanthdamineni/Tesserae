@@ -17,7 +17,7 @@ export const meta: ToolMeta = {
     { title: 'Copy clauses out of a contract' },
     { title: 'Pull a report into a text editor' },
   ],
-  related: ['pdf-to-images', 'pdf-metadata', 'pdf-extract-pages'],
+  related: ['pdf-image-convert', 'pdf-metadata', 'pdf-studio'],
   credits: [pdfjsCredit],
   status: 'stable',
 };

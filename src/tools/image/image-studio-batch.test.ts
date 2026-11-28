@@ -48,9 +48,10 @@ describe('calculateDimensions', () => {
       height: 250,
     });
     // Both maxWidth and maxHeight
-    expect(
-      calculateDimensions(1000, 500, { mode: 'fit', maxWidth: 400, maxHeight: 100 }),
-    ).toEqual({ width: 200, height: 100 });
+    expect(calculateDimensions(1000, 500, { mode: 'fit', maxWidth: 400, maxHeight: 100 })).toEqual({
+      width: 200,
+      height: 100,
+    });
   });
 
   it('throws on invalid source dimensions', () => {

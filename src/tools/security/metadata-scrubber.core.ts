@@ -1,6 +1,6 @@
 import { PDFDocument, PDFName, PDFRef } from 'pdf-lib';
 import { unzipSync, zipSync } from 'fflate';
-import { sniffFormat, stripImage } from '../image/image-strip-metadata.tool';
+import { sniffFormat, stripImage } from '../image/strip-metadata.core';
 
 export interface MetadataProperty {
   file: string;
@@ -24,13 +24,26 @@ export function inspectOfficeXml(
   if (coreBytes) {
     const xml = textDecoder.decode(coreBytes);
     const creator = /<dc:creator>([^<]+)<\/dc:creator>/i.exec(xml)?.[1];
-    if (creator) findings.push({ file: filename, category: 'office', field: 'Author / Creator', value: creator });
+    if (creator)
+      findings.push({
+        file: filename,
+        category: 'office',
+        field: 'Author / Creator',
+        value: creator,
+      });
 
     const modifier = /<cp:lastModifiedBy>([^<]+)<\/cp:lastModifiedBy>/i.exec(xml)?.[1];
-    if (modifier) findings.push({ file: filename, category: 'office', field: 'Last Modified By', value: modifier });
+    if (modifier)
+      findings.push({
+        file: filename,
+        category: 'office',
+        field: 'Last Modified By',
+        value: modifier,
+      });
 
     const title = /<dc:title>([^<]+)<\/dc:title>/i.exec(xml)?.[1];
-    if (title) findings.push({ file: filename, category: 'office', field: 'Document Title', value: title });
+    if (title)
+      findings.push({ file: filename, category: 'office', field: 'Document Title', value: title });
   }
 
   // Inspect docProps/app.xml
@@ -38,22 +51,42 @@ export function inspectOfficeXml(
   if (appBytes) {
     const xml = textDecoder.decode(appBytes);
     const company = /<Company>([^<]+)<\/Company>/i.exec(xml)?.[1];
-    if (company) findings.push({ file: filename, category: 'office', field: 'Company / Organization', value: company });
+    if (company)
+      findings.push({
+        file: filename,
+        category: 'office',
+        field: 'Company / Organization',
+        value: company,
+      });
 
     const manager = /<Manager>([^<]+)<\/Manager>/i.exec(xml)?.[1];
-    if (manager) findings.push({ file: filename, category: 'office', field: 'Manager', value: manager });
+    if (manager)
+      findings.push({ file: filename, category: 'office', field: 'Manager', value: manager });
 
     const app = /<Application>([^<]+)<\/Application>/i.exec(xml)?.[1];
-    if (app) findings.push({ file: filename, category: 'office', field: 'Application / Software', value: app });
+    if (app)
+      findings.push({
+        file: filename,
+        category: 'office',
+        field: 'Application / Software',
+        value: app,
+      });
   }
 
   // Inspect comments for author names
   for (const [path, bytes] of Object.entries(entries)) {
     if (path.includes('comment') && path.endsWith('.xml')) {
       const xml = textDecoder.decode(bytes);
-      const authors = [...xml.matchAll(/author="([^"]+)"/g)].map((m) => m[1]).filter((a): a is string => Boolean(a));
+      const authors = [...xml.matchAll(/author="([^"]+)"/g)]
+        .map((m) => m[1])
+        .filter((a): a is string => Boolean(a));
       for (const author of new Set(authors)) {
-        findings.push({ file: filename, category: 'office', field: 'Comment Author', value: author });
+        findings.push({
+          file: filename,
+          category: 'office',
+          field: 'Comment Author',
+          value: author,
+        });
       }
     }
   }
@@ -64,7 +97,9 @@ export function inspectOfficeXml(
 /**
  * Remove all identifying metadata and author names from Office zip entries.
  */
-export function scrubOfficeEntries(entries: Record<string, Uint8Array>): Record<string, Uint8Array> {
+export function scrubOfficeEntries(
+  entries: Record<string, Uint8Array>,
+): Record<string, Uint8Array> {
   const cleaned: Record<string, Uint8Array> = { ...entries };
   const textDecoder = new TextDecoder();
   const textEncoder = new TextEncoder();
@@ -72,11 +107,17 @@ export function scrubOfficeEntries(entries: Record<string, Uint8Array>): Record<
   if (cleaned['docProps/core.xml']) {
     let xml = textDecoder.decode(cleaned['docProps/core.xml']);
     xml = xml.replace(/<dc:creator>[^<]*<\/dc:creator>/gi, '<dc:creator></dc:creator>');
-    xml = xml.replace(/<cp:lastModifiedBy>[^<]*<\/cp:lastModifiedBy>/gi, '<cp:lastModifiedBy></cp:lastModifiedBy>');
+    xml = xml.replace(
+      /<cp:lastModifiedBy>[^<]*<\/cp:lastModifiedBy>/gi,
+      '<cp:lastModifiedBy></cp:lastModifiedBy>',
+    );
     xml = xml.replace(/<dc:title>[^<]*<\/dc:title>/gi, '<dc:title></dc:title>');
     xml = xml.replace(/<dc:subject>[^<]*<\/dc:subject>/gi, '<dc:subject></dc:subject>');
     xml = xml.replace(/<cp:keywords>[^<]*<\/cp:keywords>/gi, '<cp:keywords></cp:keywords>');
-    xml = xml.replace(/<dc:description>[^<]*<\/dc:description>/gi, '<dc:description></dc:description>');
+    xml = xml.replace(
+      /<dc:description>[^<]*<\/dc:description>/gi,
+      '<dc:description></dc:description>',
+    );
     cleaned['docProps/core.xml'] = textEncoder.encode(xml);
   }
 
@@ -100,7 +141,10 @@ export function scrubOfficeEntries(entries: Record<string, Uint8Array>): Record<
   return cleaned;
 }
 
-export function scrubOfficeBytes(bytes: Uint8Array, filename: string): { cleanBytes: Uint8Array; findings: MetadataProperty[] } {
+export function scrubOfficeBytes(
+  bytes: Uint8Array,
+  filename: string,
+): { cleanBytes: Uint8Array; findings: MetadataProperty[] } {
   const entries = unzipSync(bytes);
   const findings = inspectOfficeXml(entries, filename);
   const cleanedEntries = scrubOfficeEntries(entries);
@@ -128,16 +172,25 @@ export async function scrubPdfBytes(
   if (subject) findings.push({ file: filename, category: 'pdf', field: 'Subject', value: subject });
 
   const keywords = doc.getKeywords();
-  if (keywords) findings.push({ file: filename, category: 'pdf', field: 'Keywords', value: keywords });
+  if (keywords)
+    findings.push({ file: filename, category: 'pdf', field: 'Keywords', value: keywords });
 
   const creator = doc.getCreator();
-  if (creator) findings.push({ file: filename, category: 'pdf', field: 'Creator Tool', value: creator });
+  if (creator)
+    findings.push({ file: filename, category: 'pdf', field: 'Creator Tool', value: creator });
 
   const producer = doc.getProducer();
-  if (producer) findings.push({ file: filename, category: 'pdf', field: 'PDF Producer', value: producer });
+  if (producer)
+    findings.push({ file: filename, category: 'pdf', field: 'PDF Producer', value: producer });
 
   const creationDate = doc.getCreationDate();
-  if (creationDate) findings.push({ file: filename, category: 'pdf', field: 'Creation Date', value: creationDate.toISOString() });
+  if (creationDate)
+    findings.push({
+      file: filename,
+      category: 'pdf',
+      field: 'Creation Date',
+      value: creationDate.toISOString(),
+    });
 
   // Clear metadata
   doc.setTitle('');

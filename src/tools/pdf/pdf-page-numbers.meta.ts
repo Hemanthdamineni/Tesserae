@@ -54,7 +54,7 @@ export const meta: ToolMeta = {
       options: { startAt: 5, skipFirst: true, position: 'bottom-right' },
     },
   ],
-  related: ['pdf-watermark', 'pdf-metadata', 'pdf-rotate'],
+  related: ['pdf-watermark', 'pdf-metadata', 'pdf-studio'],
   credits: [pdfCredit],
   status: 'stable',
 };

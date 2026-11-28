@@ -19,7 +19,7 @@ import {
   decodeOriented,
   encodeCanvas,
   throwIfAborted,
-} from './image-batch';
+} from '@/lib/image';
 import {
   readUpscaleOptions,
   renderUpscale,

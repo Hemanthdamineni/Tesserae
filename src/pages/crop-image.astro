@@ -1,17 +1,17 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Select an image from your computer or phone.',
   'Choose a preset aspect ratio (1:1 square, 16:9 widescreen, 4:5 portrait, or custom).',
-  'Drag the selection box to frame your subject perfectly.',
+  'Choose the anchor — center, corner, or edge — that frames your subject.',
   'Download your cropped image instantly without quality loss.',
 ];
 
 const faqs = [
   {
     q: 'Can I crop to exact pixel dimensions?',
-    a: 'Yes. You can specify exact pixel width and height or freeform crop bounds.',
+    a: 'Yes. Pixel mode takes an exact X, Y, width, and height rectangle.',
   },
   {
     q: 'Does cropping reduce picture quality?',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Crop Image Online — Free Picture Cropper with Aspect Presets"
   heading="Crop photos to exact ratios on-device"
   description="Crop JPG, PNG, and WebP images to square, portrait, or landscape presets. Fast, free, and 100% private."

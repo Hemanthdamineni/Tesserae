@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload your video or audio clip into the subtitling suite.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ts,.ogv"
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
+  relatedToolIds={['video-compress', 'video-trim', 'video-convert', 'video-to-gif']}
   title="Generate Subtitles Online — Free Auto Subtitle Generator"
   heading="Generate subtitles and captions automatically"
   description="Create perfectly timed SRT and VTT subtitles from video and audio. 100% private, free, and on-device."

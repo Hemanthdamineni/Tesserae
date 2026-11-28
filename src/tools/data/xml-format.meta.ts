@@ -61,6 +61,6 @@ export const meta: ToolMeta = {
       options: { operation: 'pretty', indent: '4' },
     },
   ],
-  related: ['json-format', 'html-entities', 'json-to-typescript'],
+  related: ['json-format', 'html-entities'],
   status: 'stable',
 };

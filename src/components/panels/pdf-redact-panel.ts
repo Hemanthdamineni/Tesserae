@@ -14,14 +14,16 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
-import { createDropZone, downloadBlob, validateFileSelection } from '@/lib/files';
-import { escapeHtml, formatBytes } from '@/lib/format';
+import { createDropZone, validateFileSelection } from '@/lib/files';
+import { clamp, escapeHtml, formatBytes } from '@/lib/format';
 import { runToolById } from '@/lib/worker/client';
 import {
   applyShowWhen,
   bindRangeOutputs,
   clearError,
+  createRun,
   readOptions,
+  renderFileOutputs,
   showError,
 } from '../workbench/shared';
 import { looksLikePdfBytes } from '@/tools/pdf/pdf-sign.core';
@@ -63,10 +65,6 @@ export interface RedactionPlan {
   keep: number[];
   /** The entries in the order the panel drew them, one per redacted page. */
   entries: PagePlanEntry[];
-}
-
-function clamp(n: number, min: number, max: number): number {
-  return n < min ? min : n > max ? max : n;
 }
 
 /** Round to two decimals so percentages survive a JSON round-trip unchanged. */
@@ -542,8 +540,6 @@ export function mountPdfRedactPanel(root: HTMLElement): void {
   const regionsByPage = new Map<number, PageRegion[]>();
   let selected = -1;
   let drag: Drag | null = null;
-  let controller: AbortController | null = null;
-  let runGeneration = 0;
   const outputUrls = new Set<string>();
 
   /* ---------------------------------------------------------------------- */
@@ -1054,37 +1050,33 @@ export function mountPdfRedactPanel(root: HTMLElement): void {
 
   function renderOutputs(result: FileRunResult): void {
     resultWrap.hidden = false;
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-      const name = document.createElement('span');
-      name.className = 'truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const download = document.createElement('button');
-      download.type = 'button';
-      download.className = 'btn btn-subtle btn-sm shrink-0';
-      download.textContent = 'Save';
-      download.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      li.append(name, download);
-      outputsEl.append(li);
-    }
-    notesEl.innerHTML = '';
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.append(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.append(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'plain',
+    });
   }
 
-  async function run(): Promise<void> {
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
+        toolId,
+        {
+          files: [file!],
+          options: {
+            ...readOptions(optionsRoot),
+            plan: planField.value,
+            outputName: outputNameFor(file!.name),
+          },
+        },
+        { signal, onProgress },
+      ),
+    onResult: renderOutputs,
+    failureMessage: 'Redaction failed',
+  });
+
+  function run(): void {
     if (!file || !fileUsable) {
       showError(errorBox, 'Choose a PDF to redact.');
       return;
@@ -1106,63 +1098,13 @@ export function mountPdfRedactPanel(root: HTMLElement): void {
       );
       return;
     }
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    runBtn.disabled = true;
-    cancelBtn.hidden = false;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Working…';
-    resultWrap.hidden = true;
-
-    try {
-      const result = await runToolById<FileRunResult>(
-        toolId,
-        {
-          files: [file],
-          options: {
-            ...readOptions(optionsRoot),
-            plan: planField.value,
-            outputName: outputNameFor(file.name),
-          },
-        },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const percent = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${percent}%`;
-            progressMsg.textContent = message ? `${message} — ${percent}%` : `${percent}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      progressBar.style.width = '100%';
-      progressMsg.textContent = 'Done';
-      renderOutputs(result);
-    } catch (error) {
-      if (generation !== runGeneration) return;
-      const err = error as Error & { hint?: string };
-      if (err.name !== 'AbortError')
-        showError(errorBox, err.message || 'Redaction failed', err.hint);
-      else progressMsg.textContent = 'Cancelled';
-    } finally {
-      if (generation === runGeneration) {
-        runBtn.disabled = false;
-        cancelBtn.hidden = true;
-        controller = null;
-      }
-    }
+    void runner.run();
   }
 
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', () => runner.abort());
   resetBtn.addEventListener('click', () => {
-    runGeneration += 1;
-    controller?.abort();
-    controller = null;
+    runner.invalidate();
     progressWrap.hidden = true;
     progressBar.style.width = '0%';
     progressMsg.textContent = '';
@@ -1187,8 +1129,7 @@ export function mountPdfRedactPanel(root: HTMLElement): void {
   window.addEventListener(
     'beforeunload',
     () => {
-      controller?.abort();
-      runGeneration += 1;
+      runner.invalidate();
       for (const url of outputUrls) URL.revokeObjectURL(url);
       dz.destroy();
       void pdfDoc?.destroy().catch(() => undefined);

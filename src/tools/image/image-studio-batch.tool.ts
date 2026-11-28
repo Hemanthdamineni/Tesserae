@@ -10,7 +10,7 @@ import {
   encodeCanvas,
   flattenForJpeg,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
 import {
   applyRenamePattern,
   calculateDimensions,
@@ -30,9 +30,7 @@ interface DecodedSource {
 
 async function decodeSourceImage(file: File): Promise<DecodedSource> {
   const isHeic =
-    /\.hei[cf]$/i.test(file.name) ||
-    file.type === 'image/heic' ||
-    file.type === 'image/heif';
+    /\.hei[cf]$/i.test(file.name) || file.type === 'image/heic' || file.type === 'image/heif';
 
   if (isHeic) {
     const buffer = await file.arrayBuffer();

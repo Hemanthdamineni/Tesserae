@@ -1,0 +1,32 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+---
+
+<LandingPage
+  title="Blur Faces in a Photo Online — On-Device Detection"
+  heading="Blur every detected face"
+  description="Detect faces with an on-device model and blur or pixelate them before you share a photo. No upload, no network request."
+  path="/face-blur"
+  accept="image/png,image/jpeg,image/webp"
+  mode="face-blur"
+  shellTitle="Face blur"
+  shellDescription="Drop a photo to detect and blur faces."
+  howToSteps={[
+    'Drop a PNG, JPEG or WebP photo.',
+    'Faces are detected locally by the bundled model.',
+    'Choose blur or pixelate and the strength.',
+    'Download the redacted image.',
+  ]}
+  faqs={[
+    {
+      q: 'What if a face is missed?',
+      a: 'Detection is automatic and can miss profile or partly hidden faces. Use the redaction tool to draw boxes over anything it misses.',
+    },
+    {
+      q: 'Is the photo uploaded for detection?',
+      a: 'No. The detector model runs in your browser from this site.',
+    },
+  ]}
+  relatedToolIds={['image-blur-redact', 'object-removal', 'image-filters']}
+  relatedHeading="Related privacy tools"
+/>

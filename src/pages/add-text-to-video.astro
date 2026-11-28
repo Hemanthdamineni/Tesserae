@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your video clip into the workspace.',
@@ -24,7 +24,11 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ts,.ogv"
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
   title="Add Text to Video Online — Free Video Caption & Title Tool"
   heading="Add text and titles to video online"
   description="Burn text, titles, lower thirds, and captions onto your videos in your browser. 100% private, free, and on-device."

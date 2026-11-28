@@ -53,6 +53,6 @@ export const meta: ToolMeta = {
     { title: 'Decode', input: 'aGVsbG8gd29ybGQ=', options: { mode: 'decode' } },
     { title: 'Emoji round-trips', input: 'I ❤ Tesserae', options: { mode: 'encode' } },
   ],
-  related: ['base32', 'url-encode', 'hex', 'jwt-decode'],
+  related: ['url-encode', 'hex', 'jwt-decode'],
   status: 'stable',
 };

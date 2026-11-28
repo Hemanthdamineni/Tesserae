@@ -1,10 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { ToolError } from '@/lib/types';
-import { encodeWavPCM16 } from '@/lib/audio';
-import { getTool, redirectTarget } from '@/lib/registry';
+import { getTool } from '@/lib/registry';
 import { getContent } from '@/lib/content';
 import {
-  encodeWav,
   FORMAT_EXT,
   FORMAT_MIME,
   mp3FrameCount,
@@ -36,34 +34,6 @@ vi.mock('./lib', async (importOriginal) => {
 
 import tool from './audio-convert.tool';
 import { meta } from './audio-convert.meta';
-
-describe('audio-convert core — WAV bytes', () => {
-  it('reuses the shared writer byte-for-byte', () => {
-    const channels = [Float32Array.of(0, 0.5), Float32Array.of(0.5, -1)];
-    const ours = encodeWav(channels, 44100);
-    const reference = encodeWavPCM16(channels, 44100);
-    expect(Array.from(ours)).toEqual(Array.from(reference));
-  });
-
-  it('writes the canonical 44-byte header for a 1-sample mono file', () => {
-    const bytes = encodeWav([Float32Array.of(0.5)], 8000);
-    expect(bytes.length).toBe(46); // 44 header + 2 data
-    expect(String.fromCharCode(...bytes.subarray(0, 4))).toBe('RIFF');
-    expect(String.fromCharCode(...bytes.subarray(8, 12))).toBe('WAVE');
-    expect(String.fromCharCode(...bytes.subarray(36, 40))).toBe('data');
-    expect(bytes[4]).toBe(38); // RIFF size
-    expect(bytes[16]).toBe(16); // fmt chunk size
-    expect(bytes[20]).toBe(1); // PCM
-    expect(bytes[22]).toBe(1); // mono
-    const dv = new DataView(bytes.buffer);
-    expect(dv.getUint32(24, true)).toBe(8000); // sample rate
-    expect(dv.getUint32(28, true)).toBe(16000); // byte rate
-    expect(dv.getUint16(32, true)).toBe(2); // block align
-    expect(dv.getUint16(34, true)).toBe(16); // bits per sample
-    expect(dv.getUint32(40, true)).toBe(2); // data size
-    expect(dv.getInt16(44, true)).toBe(0x4000); // 0.5 → 16384
-  });
-});
 
 describe('audio-convert core — format selection', () => {
   it('accepts the three supported formats', () => {
@@ -226,21 +196,5 @@ describe('audio-convert metadata contract', () => {
     for (const rel of meta.related ?? []) {
       expect(getTool(rel)?.meta.hidden, `${rel} should be visible`).not.toBe(true);
     }
-  });
-});
-
-describe('audio-to-wav alias', () => {
-  it('redirects to audio-convert', () => {
-    const alias = getTool('audio-to-wav');
-    expect(alias, 'audio-to-wav should still resolve').toBeTruthy();
-    expect(alias!.meta.hidden).toBe(true);
-    expect(alias!.meta.redirectTo).toBe('audio-convert');
-    expect(redirectTarget(alias!.meta)?.meta.id).toBe('audio-convert');
-  });
-
-  it('points at a real, visible, non-alias replacement', () => {
-    const target = getTool('audio-convert');
-    expect(target?.meta.hidden).not.toBe(true);
-    expect(target?.meta.redirectTo).toBeUndefined();
   });
 });

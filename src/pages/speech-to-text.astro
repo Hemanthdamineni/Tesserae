@@ -1,5 +1,5 @@
 ---
-import AudioLandingPage from '@/components/primary/AudioLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop an audio or video recording, or record speech live from your microphone.',
@@ -24,7 +24,11 @@ const faqs = [
 ];
 ---
 
-<AudioLandingPage
+<LandingPage
+  accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac"
+  shellTitle="Audio Studio Workspace"
+  shellDescription="Drop your audio tracks below to edit, join, trim, and enhance directly on your device."
+  relatedHeading="Related audio tools"
   title="Speech to Text Online — Free On-Device Whisper Transcription"
   heading="Transcribe speech to text with on-device Whisper AI"
   description="Convert voice recordings and spoken audio into accurate text and subtitles. 100% private, free, and runs entirely in your browser."

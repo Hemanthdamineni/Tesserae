@@ -1,21 +1,17 @@
 /**
  * Pure, worker-safe document to PDF conversion engine.
  *
- * Converts Microsoft Office documents (DOCX, XLSX, PPTX), OpenDocument formats
- * (ODT, ODS, ODP), RTF, Markdown, plain text, and HTML into standardized PDF files
- * completely in-memory using pdf-lib, SheetJS, marked, and OOXML XML parsing.
+ * Structural conversion of DOCX, XLSX/XLS/ODS, PPTX, ODT, RTF, Markdown, plain
+ * text, and HTML into plain PDF text and tables, completely in-memory using
+ * pdf-lib, SheetJS, marked, and OOXML XML parsing. Layout, images, and styling
+ * of the original document are not reproduced.
  */
 
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import { marked } from 'marked';
 import * as XLSX from 'xlsx';
-import {
-  descendants,
-  elementText,
-  looksLikeZip,
-  parseXml,
-  unzipPackage,
-} from './ooxml';
+import { PDF_PAGE_SIZES } from '@/tools/pdf/shared';
+import { descendants, elementText, looksLikeZip, parseXml, unzipPackage } from './ooxml';
 
 export interface OfficeToPdfOptions {
   pageSize?: 'a4' | 'letter' | 'legal';
@@ -24,17 +20,11 @@ export interface OfficeToPdfOptions {
   margin?: number;
 }
 
-const PAGE_SIZES: Record<string, [number, number]> = {
-  a4: [595.28, 841.89],
-  letter: [612.0, 792.0],
-  legal: [612.0, 1008.0],
-};
-
 function getPageDimensions(options?: OfficeToPdfOptions): [number, number] {
-  const sizeKey = options?.pageSize || 'a4';
-  const size = PAGE_SIZES[sizeKey] || PAGE_SIZES['a4'] || [595.28, 841.89];
-  const [w, h] = size;
-  return options?.orientation === 'landscape' ? [h, w] : [w, h];
+  const size = PDF_PAGE_SIZES[options?.pageSize || 'a4'] ?? PDF_PAGE_SIZES.a4!;
+  return options?.orientation === 'landscape'
+    ? [size.height, size.width]
+    : [size.width, size.height];
 }
 
 class PdfBuilder {
@@ -260,7 +250,10 @@ export async function convertSpreadsheetToPdf(
   options?: OfficeToPdfOptions,
 ): Promise<{ pdfBytes: Uint8Array; pages: number }> {
   const workbook = XLSX.read(buffer, { type: 'array' });
-  const builder = await PdfBuilder.init({ ...options, orientation: options?.orientation ?? 'landscape' });
+  const builder = await PdfBuilder.init({
+    ...options,
+    orientation: options?.orientation ?? 'landscape',
+  });
 
   for (const sheetName of workbook.SheetNames) {
     const worksheet = workbook.Sheets[sheetName];
@@ -488,29 +481,25 @@ export async function convertOfficeToPdf(
     return convertTxtToPdf(text, options);
   }
   if (ext === 'odt') {
-    // OpenDocument Text extraction
-    if (looksLikeZip(fileBuffer)) {
-      const pkg = unzipPackage(fileBuffer);
-      const contentXml = pkg['content.xml'];
-      if (contentXml) {
-        const text = new TextDecoder('utf-8').decode(contentXml);
-        const root = parseXml(text);
-        const builder = await PdfBuilder.init(options);
-        const paragraphs = descendants(root, 'p');
-        for (const p of paragraphs) {
-          const pText = elementText(p).trim();
-          if (pText) builder.wrapAndDraw(pText, 10.5, builder.regularFont);
-        }
-        return builder.build();
-      }
+    if (!looksLikeZip(fileBuffer)) {
+      throw new Error('Invalid ODT document: File is not a valid OpenDocument package.');
     }
+    const contentXml = unzipPackage(fileBuffer)['content.xml'];
+    if (!contentXml) {
+      throw new Error('Invalid ODT document: Missing content.xml part.');
+    }
+    const text = new TextDecoder('utf-8').decode(contentXml);
+    const root = parseXml(text);
+    const builder = await PdfBuilder.init(options);
+    const paragraphs = descendants(root, 'p');
+    for (const p of paragraphs) {
+      const pText = elementText(p).trim();
+      if (pText) builder.wrapAndDraw(pText, 10.5, builder.regularFont);
+    }
+    return builder.build();
   }
 
-  // Fallback as plain text
-  try {
-    const text = new TextDecoder('utf-8').decode(fileBuffer);
-    return convertTxtToPdf(text, options);
-  } catch {
-    throw new Error(`Unsupported document format .${ext}`);
-  }
+  throw new Error(
+    `Unsupported file type${ext ? ` ".${ext}"` : ''}. Supported: DOCX, XLSX, XLS, ODS, CSV, TSV, PPTX, ODT, RTF, Markdown, HTML, and plain text.`,
+  );
 }

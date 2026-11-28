@@ -120,7 +120,7 @@ export const meta: ToolMeta = {
     { title: 'Strong compression', options: { preset: 'strong' } },
     { title: 'Custom limits', options: { preset: 'custom', maxEdge: 1200, quality: 80 } },
   ],
-  related: ['pdf-to-images', 'pdf-merge', 'image-compress'],
+  related: ['pdf-image-convert', 'pdf-studio', 'image-studio-batch'],
   credits: [pdfCredit, fflateCredit],
   status: 'beta',
 };

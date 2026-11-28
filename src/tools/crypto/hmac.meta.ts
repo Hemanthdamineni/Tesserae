@@ -68,6 +68,6 @@ export const meta: ToolMeta = {
       options: { key: 'topsecret', output: 'base64' },
     },
   ],
-  related: ['hash', 'crc32', 'file-hash', 'base64'],
+  related: ['hash', 'crc32', 'base64'],
   status: 'stable',
 };

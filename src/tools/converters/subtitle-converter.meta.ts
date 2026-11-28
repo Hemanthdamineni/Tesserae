@@ -63,6 +63,6 @@ export const meta: ToolMeta = {
       options: {},
     },
   ],
-  related: ['markdown-to-html', 'csv-to-markdown', 'docx-to-markdown', 'html-to-text'],
+  related: [],
   status: 'stable',
 };

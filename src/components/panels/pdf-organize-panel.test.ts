@@ -1,14 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  buildBookmarks,
   buildPlan,
   describeOrder,
   describePage,
   insertBlankPage,
+  moveBookmark,
   movePage,
   mountPdfOrganizePanel,
   outputNameFor,
   removePage,
   rotatePage,
+  setBookmarkLevel,
+  type BookmarkRow,
   type OrganizerPage,
 } from './pdf-organize-panel';
 import { runToolById } from '@/lib/worker/client';
@@ -33,6 +37,17 @@ const { fakePdf } = vi.hoisted(() => ({
       cleanup: () => undefined,
     }),
     destroy: async () => undefined,
+    // A two-level outline: page 1 with a child on page 2, then page 3.
+    getOutline: async () => [
+      {
+        title: 'Chapter 1',
+        dest: [{ num: 0, gen: 0 }],
+        items: [{ title: 'Section 1.1', dest: [{ num: 1, gen: 0 }], items: [] }],
+      },
+      { title: 'Chapter 2', dest: [{ num: 2, gen: 0 }], items: [] },
+    ],
+    getDestination: async () => null,
+    getPageIndex: async (ref: { num: number }) => ref.num,
   },
 }));
 
@@ -76,6 +91,23 @@ function fixture(): HTMLElement {
     <div data-result-wrap hidden><ul data-outputs></ul><ul data-notes></ul></div>
   `;
   document.body.append(root);
+  return root;
+}
+
+/** The same markup opened as PDF Studio, with the bookmark editor present. */
+function studioFixture(): HTMLElement {
+  const root = fixture();
+  root.dataset.toolId = 'pdf-studio';
+  const section = document.createElement('div');
+  section.hidden = true;
+  section.dataset.bookmarksSection = '';
+  section.innerHTML = `
+    <p data-bookmarks-status role="status" aria-live="polite"></p>
+    <ul data-bookmarks></ul>
+    <button type="button" data-add-bookmark disabled>Add bookmark</button>
+    <button type="button" data-reset-bookmarks disabled>Reset bookmarks</button>
+  `;
+  root.append(section);
   return root;
 }
 
@@ -439,5 +471,120 @@ describe('mountPdfOrganizePanel', () => {
     });
     expect(root.querySelector<HTMLButtonElement>('[data-run]')!.disabled).toBe(true);
     expect(root.querySelector<HTMLElement>('[data-error]')!.hidden).toBe(true);
+  });
+});
+
+describe('bookmark rows', () => {
+  const pages: OrganizerPage[] = [
+    { id: 1, source: 1, rotate: 0, blank: false },
+    { id: 2, source: 2, rotate: 0, blank: false },
+    { id: 3, source: 3, rotate: 0, blank: false },
+  ];
+  const rows: BookmarkRow[] = [
+    { id: 1, title: 'A', level: 1, pageId: 1 },
+    { id: 2, title: 'A.1', level: 2, pageId: 2 },
+    { id: 3, title: 'B', level: 1, pageId: 3 },
+  ];
+
+  it('moves a bookmark with its children', () => {
+    expect(moveBookmark(rows, 0, 1).map((row) => row.id)).toEqual([3, 1, 2]);
+    expect(moveBookmark(rows, 2, -1).map((row) => row.id)).toEqual([3, 1, 2]);
+    expect(moveBookmark(rows, 0, -1)).toBe(rows);
+    expect(moveBookmark(rows, 2, 1)).toBe(rows);
+    // A child cannot move past its parent's next sibling.
+    expect(moveBookmark(rows, 1, 1)).toBe(rows);
+  });
+
+  it('indents and outdents only within the allowed depth', () => {
+    expect(setBookmarkLevel(rows, 2, 1)[2]!.level).toBe(2);
+    expect(setBookmarkLevel(rows, 1, -1)[1]!.level).toBe(1);
+    expect(setBookmarkLevel(rows, 0, 1)).toBe(rows);
+    expect(setBookmarkLevel(rows, 1, 1)).toBe(rows);
+  });
+
+  it('builds nested JSON and drops blank titles', () => {
+    const built = buildBookmarks(
+      [
+        { id: 1, title: 'A', level: 1, pageId: 2 },
+        { id: 2, title: 'A.1', level: 2, pageId: 1 },
+        { id: 3, title: '   ', level: 1, pageId: null },
+        { id: 4, title: 'B', level: 1, pageId: null },
+      ],
+      pages,
+    );
+    expect(JSON.parse(built)).toEqual([
+      { title: 'A', page: 2, children: [{ title: 'A.1', page: 1, children: [] }] },
+      { title: 'B', page: null, children: [] },
+    ]);
+  });
+});
+
+describe('PDF Studio bookmark editor', () => {
+  it('shows the outline read from the PDF, and only for PDF Studio', async () => {
+    const organiser = fixture();
+    mountPdfOrganizePanel(organiser);
+    expect(organiser.querySelector('[data-bookmarks-section]')).toBeNull();
+
+    const root = studioFixture();
+    mountPdfOrganizePanel(root);
+    expect(root.querySelector<HTMLElement>('[data-bookmarks-section]')!.hidden).toBe(false);
+    await chooseFile(root, pdfFile());
+
+    const rows = root.querySelectorAll<HTMLElement>('[data-bookmarks] > li');
+    expect(rows).toHaveLength(3);
+    expect(rows[0]!.querySelector<HTMLInputElement>('[data-bookmark-title]')!.value).toBe(
+      'Chapter 1',
+    );
+    expect(rows[0]!.style.marginLeft).toBe('0px');
+    expect(rows[1]!.style.marginLeft).toBe('20px');
+    expect(rows[1]!.querySelector<HTMLSelectElement>('[data-bookmark-page]')!.value).toBe('2');
+    expect(rows[2]!.querySelector<HTMLSelectElement>('[data-bookmark-page]')!.value).toBe('3');
+    expect(root.querySelector<HTMLElement>('[data-bookmarks-status]')!.textContent).toMatch(
+      /3 bookmarks/,
+    );
+  });
+
+  it('sends the edited outline as JSON when saving', async () => {
+    const root = studioFixture();
+    mountPdfOrganizePanel(root);
+    await chooseFile(root, pdfFile());
+
+    const first = root.querySelector<HTMLInputElement>('[data-bookmark-title]')!;
+    first.value = 'Renamed';
+    first.dispatchEvent(new Event('input', { bubbles: true }));
+
+    root.querySelector<HTMLButtonElement>('[data-add-bookmark]')!.click();
+    const last = root.querySelectorAll<HTMLElement>('[data-bookmarks] > li')[3]!;
+    last.querySelector<HTMLButtonElement>('[data-bookmark-action="indent"]')!.click();
+    expect(root.querySelectorAll<HTMLElement>('[data-bookmarks] > li')[3]!.style.marginLeft).toBe(
+      '20px',
+    );
+
+    root.querySelector<HTMLButtonElement>('[data-run]')!.click();
+    await vi.waitFor(() => expect(runToolByIdMock).toHaveBeenCalledTimes(1));
+
+    const [toolId, payload] = runToolByIdMock.mock.calls[0]!;
+    expect(toolId).toBe('pdf-studio');
+    const options = payload.options as Record<string, string>;
+    expect(JSON.parse(options.bookmarks!)).toEqual([
+      { title: 'Renamed', page: 1, children: [{ title: 'Section 1.1', page: 2, children: [] }] },
+      {
+        title: 'Chapter 2',
+        page: 3,
+        children: [{ title: 'New bookmark', page: 1, children: [] }],
+      },
+    ]);
+  });
+
+  it('sends no bookmark option from the organiser panel', async () => {
+    const root = fixture();
+    mountPdfOrganizePanel(root);
+    await chooseFile(root, pdfFile());
+
+    root.querySelector<HTMLButtonElement>('[data-run]')!.click();
+    await vi.waitFor(() => expect(runToolByIdMock).toHaveBeenCalledTimes(1));
+
+    const options = runToolByIdMock.mock.calls[0]![1].options as Record<string, string>;
+    expect(options.bookmarks).toBeUndefined();
   });
 });

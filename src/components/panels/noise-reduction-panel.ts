@@ -29,8 +29,9 @@ import type { FileRunResult } from '@/lib/types';
 import { runToolById } from '@/lib/worker/client';
 import {
   clearError,
+  createRun,
   readOptions,
-  renderTextResult,
+  renderFileOutputs,
   showError,
 } from '@/components/workbench/shared';
 
@@ -301,7 +302,6 @@ export function mountNoiseReductionPanel(panel: HTMLElement): void {
   }
 
   let file: File | undefined;
-  let controller: AbortController | undefined;
   let previewUrl: string | undefined;
 
   /** Show a fraction (0..1) with a message, or hide the bar with `null`. */
@@ -338,18 +338,7 @@ export function mountNoiseReductionPanel(panel: HTMLElement): void {
   const renderResult = (result: FileRunResult): void => {
     clearPreview();
     resultWrap.hidden = false;
-
-    reportEl.replaceChildren();
-    if (result.report) {
-      renderTextResult(reportEl, {
-        output: result.report.output,
-        render: result.report.render,
-        language: result.report.language,
-      });
-      reportEl.hidden = false;
-    } else {
-      reportEl.hidden = true;
-    }
+    renderFileOutputs(result, { host: null, report: reportEl, notes: notesEl });
 
     outputsEl.replaceChildren();
     for (const output of result.outputs) {
@@ -381,54 +370,46 @@ export function mountNoiseReductionPanel(panel: HTMLElement): void {
       li.appendChild(row);
       outputsEl.appendChild(li);
     }
-
-    notesEl.replaceChildren();
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.appendChild(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.appendChild(li);
-    }
   };
 
-  const run = async (): Promise<void> => {
-    if (!file || controller) return;
-    clearError(errorBox);
-    runBtn.disabled = true;
-    if (cancelBtn) cancelBtn.hidden = false;
-    setProgress(0, 'Starting');
-    controller = new AbortController();
-    try {
-      const result = await runToolById<FileRunResult>(
+  /** Guards against a second click while a run is in flight. */
+  let running = false;
+
+  const lifecycle = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, errorBox, progressWrap, progressBar, progressMsg, resultWrap },
+    workingMessage: 'Starting',
+    failureMessage: 'The audio could not be denoised.',
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
         'noise-reduction',
-        { files: [file], options: readOptions(optionsRoot) },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => setProgress(fraction, message ?? 'Working'),
-        },
-      );
+        { files: [file!], options: readOptions(optionsRoot) },
+        { signal, onProgress },
+      ),
+    onProgress: (fraction, message) => setProgress(fraction, message ?? 'Working'),
+    onStart: () => {
+      running = true;
+    },
+    onResult: (result) => {
       renderResult(result);
-      setProgress(1, 'Done');
       window.setTimeout(() => setProgress(null), 900);
-    } catch (error) {
-      const err = error as Error & { hint?: string };
+    },
+    onAbort: () => {
       setProgress(null);
-      if (err.name === 'AbortError') {
-        showError(errorBox, 'Processing was cancelled.');
-      } else {
-        showError(errorBox, err.message || 'The audio could not be denoised.', err.hint);
-      }
-    } finally {
-      controller = undefined;
+      showError(errorBox, 'Processing was cancelled.');
+    },
+    onError: (err) => {
+      setProgress(null);
+      showError(errorBox, err.message || 'The audio could not be denoised.', err.hint);
+    },
+    onDone: () => {
+      running = false;
       runBtn.disabled = !file;
-      if (cancelBtn) cancelBtn.hidden = true;
-    }
+    },
+  });
+
+  const run = (): void => {
+    if (!file || running) return;
+    void lifecycle.run();
   };
 
   const dropZone = createDropZone(drop, {
@@ -436,8 +417,8 @@ export function mountNoiseReductionPanel(panel: HTMLElement): void {
     onFiles: accept,
   });
 
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn?.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn?.addEventListener('click', () => lifecycle.abort());
   resetBtn?.addEventListener('click', () => {
     accept([]);
     runBtn.disabled = true;

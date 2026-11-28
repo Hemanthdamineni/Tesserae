@@ -10,7 +10,7 @@ import {
   encodeCanvas,
   flattenForJpeg,
   runBatch,
-} from './image-batch';
+} from '@/lib/image';
 import { meta } from './image-crop.meta';
 
 export function cropRect(srcW: number, srcH: number, opts: Record<string, unknown>) {
@@ -53,10 +53,17 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     try {
       assertCanvasBudget(bitmap.width, bitmap.height, 'source image');
       const rect = cropRect(bitmap.width, bitmap.height, o);
-      const mime = outputMime(o.format, file.type);
+      const shape = String(o.shape ?? 'rect');
+      const mime = shape === 'rect' ? outputMime(o.format, file.type) : 'image/png';
       const canvas = createCanvas(rect.w, rect.h);
       const ctx = context2d(canvas);
       flattenForJpeg(ctx, mime, rect.w, rect.h);
+      if (shape !== 'rect') {
+        ctx.beginPath();
+        ctx.ellipse(rect.w / 2, rect.h / 2, rect.w / 2, rect.h / 2, 0, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+      }
       ctx.drawImage(bitmap, rect.x, rect.y, rect.w, rect.h, 0, 0, rect.w, rect.h);
       const blob = await encodeCanvas(canvas, mime);
       outputBytes += blob.size;

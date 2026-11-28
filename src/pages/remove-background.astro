@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload your photo (JPG, PNG, or WebP) into the workspace.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Remove Background Online — 100% Free AI Background Remover"
   heading="Remove image background automatically in seconds"
   description="Isolate subjects, portraits, and product photos with on-device AI matting. 100% private, free, and runs entirely in your browser."
@@ -32,5 +37,5 @@ const faqs = [
   path="/remove-background"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['background-remover', 'image-compress', 'image-resize', 'image-blur-redact']}
+  relatedToolIds={['background-remover', 'image-studio-batch', 'image-resize', 'image-blur-redact']}
 />

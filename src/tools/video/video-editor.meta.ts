@@ -5,7 +5,8 @@ export const meta: ToolMeta = {
   name: 'Video Editor',
   category: 'video',
   primary: true,
-  summary: 'Edit video in your browser: crop, rotate, flip, resize, adjust speed, mute, and add overlays on-device.',
+  summary:
+    'Edit video in your browser: crop, rotate, flip, resize, adjust speed, mute, and add overlays on-device.',
   description: `Edit video clips entirely inside your browser using WebCodecs and canvas transformation pipelines.
 
 Supports cropping, rotating (90°/180°/270°), horizontal/vertical flipping, resolution scaling, playback speed adjustment, audio muting, and social media reframing (9:16 vertical, 1:1 square, 4:5 portrait) with zero server uploads.`,

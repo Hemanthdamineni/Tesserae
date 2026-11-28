@@ -193,9 +193,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     )
   }
 
-  <section class="mt-14 rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--bg-inset))] p-6 text-center" aria-label="Request a tool">
+  <section
+    class="mt-14 rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--bg-inset))] p-6 text-center"
+    aria-label="Request a tool"
+  >
     <h3 class="text-base font-semibold text-[rgb(var(--text))]">Can't find the tool you need?</h3>
-    <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">Let us know what file or text utility you'd like to see next in Tesserae.</p>
+    <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">
+      Let us know what file or text utility you'd like to see next in Tesserae.
+    </p>
     <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
       <a
         href={`https://github.com/hemanthdamineni/Tesserae/issues/new?title=${encodeURIComponent(`Tool request: suggestion related to ${meta.name}`)}`}

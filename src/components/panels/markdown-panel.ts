@@ -41,7 +41,7 @@ import {
   extractCodeFences,
   extractTitle,
   type PreviewTheme,
-} from '@/tools/developer/markdown-preview.tool';
+} from '@/tools/developer/markdown-preview.core';
 import {
   loadHighlighter,
   normalizeLanguage,

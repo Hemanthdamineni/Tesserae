@@ -36,6 +36,6 @@ export const meta: ToolMeta = {
       options: { second: '#000080' },
     },
   ],
-  related: ['color-convert', 'color-palette', 'color-name'],
+  related: ['color-convert'],
   status: 'stable',
 };

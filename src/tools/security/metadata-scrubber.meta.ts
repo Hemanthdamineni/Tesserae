@@ -5,7 +5,8 @@ export const meta: ToolMeta = {
   name: 'Metadata Scrubber & Inspector',
   category: 'security',
   primary: true,
-  summary: 'Inspect and permanently scrub hidden EXIF, GPS, author, and revision metadata from photos, PDFs, and Office files.',
+  summary:
+    'Inspect and permanently scrub hidden EXIF, GPS, author, and revision metadata from photos, PDFs, and Office files.',
   description:
     'All-in-one local metadata privacy cleaner. View a comprehensive audit report of all hidden tags, then strip EXIF/GPS from photos, author/producer/XMP streams from PDFs, and company/author/comment history from Office documents (DOCX, XLSX, PPTX) completely on-device.',
   keywords: [

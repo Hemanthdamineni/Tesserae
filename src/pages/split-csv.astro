@@ -1,36 +1,38 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Drop your large CSV or TSV file into the splitter.',
-  'Choose split strategy: by number of rows per file or by unique values in a chosen column.',
-  'Verify chunk boundaries and header row preservation.',
-  'Download your split CSV parts individually or as a single packaged ZIP archive.',
+  'Open the Data Studio and drop your CSV or TSV file.',
+  'Run a read-only SQL query that keeps the rows you want — a WHERE condition, a LIMIT/OFFSET window, or an ORDER BY.',
+  'Check the result table.',
+  'Save the result as a new CSV file.',
 ];
 
 const faqs = [
   {
-    q: 'Does each split file retain the original header row?',
-    a: 'Yes. Every generated file automatically includes the exact column headers from the original file.',
+    q: 'Does each extracted file keep the original header row?',
+    a: 'Yes. A query result keeps the column names, so the CSV you save starts with the same header row.',
   },
   {
-    q: 'Can I split by unique values in a specific column (e.g. Country or Department)?',
-    a: 'Yes. Grouping by a category column creates separate clean CSVs for each distinct value.',
+    q: 'Can I split by a column value, such as Country or Department?',
+    a: 'Yes — add WHERE country = ’…’ to the query and save that result. Repeat for each value; there is no batch splitter that writes one file per group.',
   },
   {
     q: 'Is there a row count limit?',
-    a: 'No. Large files with hundreds of thousands of lines are split efficiently in chunks in your browser.',
+    a: 'Queries run over the first 50,000 rows of each table. The grid previews up to 1,000 rows.',
   },
 ];
 ---
 
-<PdfLandingPage
-  title="Split CSV Online — Divide Large CSV Files by Rows or Column"
-  heading="Split big CSV files into smaller parts on-device"
-  description="Break giant CSV tables into manageable chunks by row count or group by unique column values. Fast, private, and free."
-  mode="spreadsheet-viewer"
+<LandingPage
+  title="Extract Rows from a CSV Online — Save a Subset as CSV"
+  heading="Pull the rows you need out of a large CSV"
+  description="Open the CSV in the Data Studio, select rows with SQL, and save the result as a new CSV. Everything runs on-device — no upload, no account."
   path="/split-csv"
+  ctaHref="/tools/spreadsheet-viewer"
+  ctaLabel="Open the Data Studio"
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['spreadsheet-viewer', 'csv-dedupe', 'csv-to-json', 'csv-diff']}
+  relatedHeading="Related data tools"
 />

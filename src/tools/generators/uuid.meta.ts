@@ -39,6 +39,6 @@ export const meta: ToolMeta = {
       options: { version: 'v7', count: 5, hyphens: false },
     },
   ],
-  related: ['nanoid', 'ulid', 'random-string', 'password'],
+  related: ['password'],
   status: 'stable',
 };

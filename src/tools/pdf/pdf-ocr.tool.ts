@@ -17,7 +17,7 @@ import {
 } from '@/components/panels/pdf-ocr-panel';
 import { ocrLanguageLabel, ocrTextStats, resolveOcrMode } from '@/tools/image/ocr-languages';
 import { supportsSimd } from '@/tools/image/ocr-image';
-import { context2d, createCanvas, encodeCanvas, throwIfAborted } from '@/tools/image/image-batch';
+import { context2d, createCanvas, encodeCanvas, throwIfAborted } from '@/lib/image';
 
 configurePdfWorker(pdfjsLib);
 

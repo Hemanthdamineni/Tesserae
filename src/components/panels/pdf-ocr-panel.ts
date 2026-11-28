@@ -23,7 +23,7 @@ import type { PDFFont, PDFPage } from 'pdf-lib';
 import { TextRenderingMode, setTextRenderingMode } from 'pdf-lib';
 import type { FileRunResult, OptionValues } from '@/lib/types';
 import { escapeHtml, formatBytes } from '@/lib/format';
-import { clearError, showError } from '../workbench/shared';
+import { clearError, createRun, renderFileOutputs, showError } from '../workbench/shared';
 import { ocrLanguageLabel, resolveOcrLanguage, resolveOcrMode } from '@/tools/image/ocr-languages';
 import { parsePages } from '@/tools/pdf/shared';
 import { looksLikePdfBytes } from '@/tools/pdf/pdf-sign.core';
@@ -381,8 +381,10 @@ async function looksLikePdf(file: File): Promise<boolean> {
  * tool's own chunk — the opposite of what those helpers are for.
  */
 export async function mountPdfOcrPanel(root: HTMLElement): Promise<void> {
-  const [{ createDropZone, downloadBlob, validateFileSelection }, { runToolById }] =
-    await Promise.all([import('@/lib/files'), import('@/lib/worker/client')]);
+  const [{ createDropZone, validateFileSelection }, { runToolById }] = await Promise.all([
+    import('@/lib/files'),
+    import('@/lib/worker/client'),
+  ]);
 
   const dropEl = root.querySelector<HTMLElement>('[data-drop]')!;
   const listEl = root.querySelector<HTMLUListElement>('[data-file-list]')!;
@@ -408,8 +410,6 @@ export async function mountPdfOcrPanel(root: HTMLElement): Promise<void> {
   let file: File | null = null;
   let pdfDoc: PDFDocumentProxy | null = null;
   let totalPages = 0;
-  let controller: AbortController | null = null;
-  let runGeneration = 0;
 
   /** The options the panel hands to the tool. */
   function readOptions(): OptionValues {
@@ -529,7 +529,22 @@ export async function mountPdfOcrPanel(root: HTMLElement): Promise<void> {
   }
   pagesEl.addEventListener('input', updatePlan);
 
-  async function run(): Promise<void> {
+  const runner = createRun<FileRunResult>({
+    ui: { runBtn, cancelBtn, progressWrap, progressBar, progressMsg, errorBox, resultWrap },
+    task: (signal, onProgress) =>
+      runToolById<FileRunResult>(
+        toolId,
+        { files: [file!], options: readOptions() },
+        { signal, onProgress },
+      ),
+    onResult: renderResult,
+    failureMessage: 'Making the PDF failed',
+    onDone: () => {
+      runBtn.disabled = !totalPages;
+    },
+  });
+
+  function run(): void {
     if (!file || !totalPages) return;
     try {
       buildOcrPlan(readOptions(), totalPages);
@@ -538,80 +553,16 @@ export async function mountPdfOcrPanel(root: HTMLElement): Promise<void> {
       showError(errorBox, err.message || 'Those options cannot be used.', err.hint);
       return;
     }
-    controller?.abort();
-    const generation = ++runGeneration;
-    controller = new AbortController();
-    clearError(errorBox);
-    runBtn.disabled = true;
-    cancelBtn.hidden = false;
-    progressWrap.hidden = false;
-    progressBar.style.width = '0%';
-    progressMsg.textContent = 'Working…';
-    resultWrap.hidden = true;
-
-    try {
-      const result = await runToolById<FileRunResult>(
-        toolId,
-        { files: [file], options: readOptions() },
-        {
-          signal: controller.signal,
-          onProgress: (fraction, message) => {
-            if (generation !== runGeneration) return;
-            const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-            progressBar.style.width = `${pct}%`;
-            progressMsg.textContent = message ? `${message} — ${pct}%` : `${pct}%`;
-          },
-        },
-      );
-      if (generation !== runGeneration) return;
-      progressBar.style.width = '100%';
-      progressMsg.textContent = 'Done';
-      renderResult(result);
-    } catch (error) {
-      if (generation !== runGeneration) return;
-      const err = error as Error & { hint?: string };
-      if (err.name !== 'AbortError')
-        showError(errorBox, err.message || 'Making the PDF failed', err.hint);
-      else progressMsg.textContent = 'Cancelled';
-    } finally {
-      if (generation === runGeneration) {
-        runBtn.disabled = !totalPages;
-        cancelBtn.hidden = true;
-        controller = null;
-      }
-    }
+    void runner.run();
   }
 
   function renderResult(result: FileRunResult): void {
     resultWrap.hidden = false;
-    outputsEl.innerHTML = '';
-    for (const output of result.outputs) {
-      const li = document.createElement('li');
-      li.className = 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2';
-      const name = document.createElement('span');
-      name.className = 'truncate text-sm';
-      name.textContent = `${output.filename} · ${formatBytes(output.blob.size)}`;
-      const download = document.createElement('button');
-      download.type = 'button';
-      download.className = 'btn btn-subtle btn-sm shrink-0';
-      download.textContent = 'Save';
-      download.addEventListener('click', () => downloadBlob(output.blob, output.filename));
-      li.append(name, download);
-      outputsEl.append(li);
-    }
-    notesEl.innerHTML = '';
-    for (const warning of result.warnings ?? []) {
-      const li = document.createElement('li');
-      li.style.color = 'rgb(var(--warning))';
-      li.textContent = `⚠ ${warning}`;
-      notesEl.append(li);
-    }
-    for (const note of result.notes ?? []) {
-      const li = document.createElement('li');
-      li.className = 'text-[rgb(var(--text-muted))]';
-      li.textContent = note;
-      notesEl.append(li);
-    }
+    renderFileOutputs(result, {
+      host: outputsEl,
+      notes: notesEl,
+      layout: 'plain',
+    });
     statsEl.innerHTML = '';
     for (const [key, value] of Object.entries(result.stats ?? {})) {
       const li = document.createElement('li');
@@ -621,12 +572,10 @@ export async function mountPdfOcrPanel(root: HTMLElement): Promise<void> {
     }
   }
 
-  runBtn.addEventListener('click', () => void run());
-  cancelBtn.addEventListener('click', () => controller?.abort());
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', () => runner.abort());
   resetBtn.addEventListener('click', () => {
-    runGeneration += 1;
-    controller?.abort();
-    controller = null;
+    runner.invalidate();
     void setFile(null);
     progressWrap.hidden = true;
     outputsEl.innerHTML = '';
@@ -639,8 +588,7 @@ export async function mountPdfOcrPanel(root: HTMLElement): Promise<void> {
   window.addEventListener(
     'beforeunload',
     () => {
-      controller?.abort();
-      runGeneration += 1;
+      runner.invalidate();
       dropZone.destroy();
       void pdfDoc?.destroy().catch(() => undefined);
     },

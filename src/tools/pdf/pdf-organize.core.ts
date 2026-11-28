@@ -22,6 +22,7 @@
  */
 import type { PDFDocument, Rotation } from 'pdf-lib';
 import { ToolError } from '@/lib/types';
+import { BLANK_PAGE_SIZES, DEFAULT_BLANK_SIZE, type PdfPageSize } from './shared';
 
 /** One planned output page. */
 export interface PlanEntry {
@@ -31,36 +32,9 @@ export interface PlanEntry {
   rotate: number;
   /** True for an inserted blank page. */
   blank: boolean;
-  /** Page size id for blank pages (see `PAGE_SIZES`). */
+  /** Page size id for blank pages (see `BLANK_PAGE_SIZES`). */
   size?: string;
 }
-
-export interface PageSize {
-  /** Canonical id (`a4`, `letter`, …). */
-  id: string;
-  /** Width in PDF points. */
-  width: number;
-  /** Height in PDF points. */
-  height: number;
-  /** Human-readable label. */
-  label: string;
-}
-
-/** The page sizes a blank page can use (points, 1 pt = 1/72 in). */
-export const PAGE_SIZES: Record<string, PageSize> = {
-  a4: { id: 'a4', width: 595.28, height: 841.89, label: 'A4 portrait' },
-  'a4-landscape': { id: 'a4-landscape', width: 841.89, height: 595.28, label: 'A4 landscape' },
-  letter: { id: 'letter', width: 612, height: 792, label: 'Letter portrait' },
-  'letter-landscape': {
-    id: 'letter-landscape',
-    width: 792,
-    height: 612,
-    label: 'Letter landscape',
-  },
-};
-
-/** The size used when nothing else is specified. */
-export const DEFAULT_BLANK_SIZE = 'a4';
 
 /** Hard ceiling for the number of pages in one plan. */
 export const MAX_PLAN_PAGES = 5000;
@@ -89,14 +63,16 @@ export function normalizeRotation(value: unknown, position?: number): number {
  * Look up a blank page size. `null`/unknown ids are a user-facing error: a
  * blank page without a size cannot be drawn.
  */
-export function resolveBlankSize(id: unknown, position?: number): PageSize {
+export function resolveBlankSize(id: unknown, position?: number): PdfPageSize {
   const key = typeof id === 'string' ? id.trim().toLowerCase() : '';
-  const size = Object.prototype.hasOwnProperty.call(PAGE_SIZES, key) ? PAGE_SIZES[key] : undefined;
+  const size = Object.prototype.hasOwnProperty.call(BLANK_PAGE_SIZES, key)
+    ? BLANK_PAGE_SIZES[key]
+    : undefined;
   if (!size) {
     const where = position ? `Blank page ${position}` : 'A blank page';
     throw new ToolError(
       `${where} has no page size.`,
-      `Choose one of: ${Object.keys(PAGE_SIZES).join(', ')}.`,
+      `Choose one of: ${Object.keys(BLANK_PAGE_SIZES).join(', ')}.`,
     );
   }
   return size;

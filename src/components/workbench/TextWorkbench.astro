@@ -175,17 +175,10 @@ const p = meta.id;
     resetOptions,
     revealResult,
     notify,
+    renderStats,
   } from './shared';
-  import {
-    isRememberEnabled,
-    setRememberEnabled,
-    saveDraft,
-    loadDraft,
-    clearDraft,
-    encodeHash,
-    decodeHash,
-    isMeaningful,
-  } from './state';
+  import { wirePersistence } from './persist';
+  import { saveDraft, type WorkbenchState } from './state';
   import { onRunShortcutClick, isCopyShortcut } from '../keyboard';
   import type { TextRunResult } from '@/lib/types';
 
@@ -214,7 +207,6 @@ const p = meta.id;
 
     let last: TextRunResult | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let persistTimer: ReturnType<typeof setTimeout> | undefined;
     let controller: AbortController | null = null;
     let runSeq = 0;
 
@@ -230,7 +222,7 @@ const p = meta.id;
     }
 
     /** Push a snapshot back into the form (input, options, range read-outs). */
-    function restore(snapshotState: { input: string; options: Record<string, unknown> }) {
+    function restore(snapshotState: WorkbenchState) {
       if (input) input.value = snapshotState.input;
       setOptions(optionsRoot, snapshotState.options);
       applyShowWhen(optionsRoot);
@@ -238,25 +230,14 @@ const p = meta.id;
     }
 
     // Keep the URL hash and (when opted in) the local draft in step with edits.
-    function schedulePersist() {
-      clearTimeout(persistTimer);
-      persistTimer = setTimeout(() => {
-        if (rememberBox?.checked) saveDraft(toolId, snapshot());
-        syncHash();
-      }, 500);
-    }
-
-    function syncHash() {
-      const state = snapshot();
-      if (!isMeaningful(state)) return;
-      const hash = encodeHash(state);
-      if (!hash) return;
-      try {
-        history.replaceState(null, '', `${location.pathname}${location.search}#${hash}`);
-      } catch {
-        /* history is unavailable — the link is still built on demand */
-      }
-    }
+    const persistence = wirePersistence({
+      toolId,
+      rememberBox,
+      copyLinkBtn,
+      snapshot,
+      restore,
+    });
+    const { schedulePersist } = persistence;
 
     function updateInputStats() {
       if (!inputStats || !input) return;
@@ -300,12 +281,7 @@ const p = meta.id;
         revealResult(outputHost);
         if (rememberBox?.checked) saveDraft(toolId, snapshot());
 
-        statsHost.innerHTML = '';
-        for (const [k, v] of Object.entries(result.stats ?? {})) {
-          const s = document.createElement('span');
-          s.innerHTML = `<span class="font-medium text-[rgb(var(--text))]">${k}:</span> ${v}`;
-          statsHost.appendChild(s);
-        }
+        renderStats(statsHost, result.stats);
         notesHost.innerHTML = '';
         for (const w of result.warnings ?? []) {
           const li = document.createElement('li');
@@ -372,21 +348,6 @@ const p = meta.id;
 
     // Ctrl/⌘+Enter runs the current tool.
     onRunShortcutClick(root, window);
-
-    // Opt-in "remember my input" — off until the visitor ticks the box.
-    rememberBox?.addEventListener('change', () => {
-      setRememberEnabled(rememberBox.checked);
-      if (rememberBox.checked) saveDraft(toolId, snapshot());
-      else clearDraft?.(toolId);
-    });
-
-    // Copy a shareable link carrying the current input + options.
-    copyLinkBtn?.addEventListener('click', async () => {
-      syncHash();
-      const url = `${location.origin}${location.pathname}${location.search}${location.hash}`;
-      const ok = await copyText(url);
-      notify(ok ? 'Link copied' : 'Copy failed');
-    });
 
     root.querySelector('[data-clear]')?.addEventListener('click', () => {
       if (input) {
@@ -474,22 +435,7 @@ const p = meta.id;
 
     // E7-T7 — restore a shared state from the URL hash when present, then
     // E7-T6 — fall back to the remembered draft when the visitor opted in.
-    let restoredAny = false;
-    const shared = decodeHash(location.hash);
-    if (isMeaningful(shared)) {
-      restore(shared);
-      restoredAny = true;
-    }
-    if (rememberBox) rememberBox.checked = isRememberEnabled();
-    if (!restoredAny && rememberBox?.checked) {
-      const draft = loadDraft(toolId);
-      if (draft) {
-        restore(draft);
-        restoredAny = true;
-      }
-    }
-
-    if (restoredAny) {
+    if (persistence.restoreInitial()) {
       run();
     } else if (
       !input?.value &&

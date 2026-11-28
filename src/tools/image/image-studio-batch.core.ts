@@ -44,8 +44,14 @@ export function calculateDimensions(
   }
 
   if (mode === 'exact') {
-    const w = options.exactWidth !== undefined && options.exactWidth > 0 ? Math.round(options.exactWidth) : srcW;
-    const h = options.exactHeight !== undefined && options.exactHeight > 0 ? Math.round(options.exactHeight) : srcH;
+    const w =
+      options.exactWidth !== undefined && options.exactWidth > 0
+        ? Math.round(options.exactWidth)
+        : srcW;
+    const h =
+      options.exactHeight !== undefined && options.exactHeight > 0
+        ? Math.round(options.exactHeight)
+        : srcH;
     return { width: Math.max(1, w), height: Math.max(1, h) };
   }
 

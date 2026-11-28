@@ -82,7 +82,7 @@ export const meta: ToolMeta = {
       options: { sepia: true, sharpen: 40, saturation: -20 },
     },
   ],
-  related: ['image-convert', 'image-resize', 'image-palette', 'image-compress'],
+  related: ['image-convert', 'image-resize', 'image-studio-batch'],
   status: 'stable',
   updated: '2026-10-24',
 };

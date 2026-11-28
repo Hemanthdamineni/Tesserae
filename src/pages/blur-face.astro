@@ -1,5 +1,5 @@
 ---
-import ImageLandingPage from '@/components/primary/ImageLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Upload a photo or crowd snapshot into the privacy redaction tool.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<ImageLandingPage
+<LandingPage
+  accept="image/*,.heic,.heif,.svg,.avif,.webp,.bmp,.tiff"
+  shellTitle="Image Studio Workspace"
+  shellDescription="Drop your pictures below to compress, resize, or convert in batch."
+  relatedHeading="Related image tools"
+  badge="Your photos never leave this device"
   title="Blur Face Online — Free Photo Face Blur & Privacy Redaction"
   heading="Blur and pixelate faces in photos on-device"
   description="Protect privacy by blurring, pixelating, or redacting faces, license plates, and IDs. 100% private, free, and permanent."
@@ -32,5 +37,5 @@ const faqs = [
   path="/blur-face"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['image-blur-redact', 'metadata-scrubber', 'image-crop', 'image-compress']}
+  relatedToolIds={['image-blur-redact', 'metadata-scrubber', 'image-crop', 'image-studio-batch']}
 />

@@ -1,5 +1,5 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drag and drop multiple files, photos, or documents into the archiver.',
@@ -24,7 +24,7 @@ const faqs = [
 ];
 ---
 
-<PdfLandingPage
+<LandingPage
   title="Create ZIP Online — Free On-Device File Archiver & Compressor"
   heading="Create ZIP files and compress folders online"
   description="Bundle multiple documents, images, and folders into standard ZIP archives on-device. 100% private and free."
@@ -32,5 +32,5 @@ const faqs = [
   path="/create-zip"
   howToSteps={howToSteps}
   faqs={faqs}
-  relatedToolIds={['zip-create', 'zip-extract', 'tar-create', 'gzip']}
+  relatedToolIds={['zip-create', 'zip-extract', 'gzip']}
 />

@@ -1,36 +1,38 @@
 ---
-import PdfLandingPage from '@/components/primary/PdfLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
-  'Select or drop your CSV or TSV file into the viewer.',
-  'Browse the data with virtualized scrolling, instant sorting, and column filtering.',
-  'Search across records or execute SQL queries right in your browser.',
-  'Export filtered results to CSV, Excel (XLSX), or JSON on demand.',
+  'Open the Data Studio and drop your CSV or TSV file.',
+  'Browse the rows in the grid and switch files or sheets without re-uploading.',
+  'Run a read-only SQL query to filter, sort or reshape the rows.',
+  'Save the query result as CSV or JSON, or convert the sheet to XLSX.',
 ];
 
 const faqs = [
   {
-    q: 'Can this open large CSV files without crashing?',
-    a: 'Yes. The viewer uses streaming on-device parsing and virtualized rendering to handle files with hundreds of thousands of rows smoothly.',
+    q: 'Can this open large CSV files?',
+    a: 'The grid previews up to 1,000 rows at a time, and SQL queries run over the first 50,000 rows of the file. Parsing happens in a background worker so the page stays responsive.',
   },
   {
     q: 'Are my CSV records uploaded to an external server?',
-    a: 'No. All parsing, filtering, and table rendering occur 100% locally in your browser. Zero data is uploaded.',
+    a: 'No. Parsing, querying and conversion all run locally in your browser. No data is uploaded.',
   },
   {
-    q: 'Can I export the viewed data to Microsoft Excel?',
-    a: 'Yes. You can convert and export your viewed and filtered records directly to an XLSX spreadsheet.',
+    q: 'Can I export the rows I filtered?',
+    a: 'Yes. A query result can be saved as CSV or JSON, and the whole sheet can be converted to CSV, JSON or XLSX.',
   },
 ];
 ---
 
-<PdfLandingPage
-  title="Free CSV Viewer Online — Open & Inspect Large CSVs Privately"
-  heading="Open, inspect, filter, and search CSV files on-device"
-  description="High-performance, private CSV and TSV viewer with virtualized tables, column sorting, filtering, and instant search. 100% on-device."
-  mode="spreadsheet-viewer"
+<LandingPage
+  title="CSV Viewer Online — Open, Inspect & Query CSVs Privately"
+  heading="Open and inspect CSV files on-device"
+  description="Load a CSV or TSV file, browse the rows, run SQL over it and export what you need. Everything runs in your browser — nothing is uploaded."
   path="/csv-viewer"
+  ctaHref="/tools/spreadsheet-viewer"
+  ctaLabel="Open the Data Studio"
   howToSteps={howToSteps}
   faqs={faqs}
   relatedToolIds={['spreadsheet-viewer', 'csv-to-json', 'csv-dedupe', 'csv-diff']}
+  relatedHeading="Related data tools"
 />

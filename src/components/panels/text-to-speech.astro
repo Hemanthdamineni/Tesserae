@@ -30,8 +30,10 @@ const id = meta.id;
 const headingId = `${id}-heading`;
 const options = meta.options ?? [];
 const examples = meta.examples ?? [];
-// The voice picker is rendered below as a live select, not by OptionsFields.
-const gridOptions = options.filter((option) => option.key !== 'voice');
+// The voice picker and the engine / format controls are rendered below as live
+// selects, not by OptionsFields.
+const CUSTOM_KEYS = new Set(['voice', 'engine', 'neuralVoice', 'format']);
+const gridOptions = options.filter((option) => !CUSTOM_KEYS.has(option.key));
 ---
 
 <section
@@ -50,8 +52,9 @@ const gridOptions = options.filter((option) => option.key !== 'voice');
     <span class="chip">On-device</span>
   </div>
   <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-[rgb(var(--text-muted))]">
-    Type or paste text and hear it spoken with your browser’s installed voices. The text never
-    leaves this tab, and there is no download — browsers cannot save speech synthesis to a file.
+    Type, paste or open a document and hear it spoken. Browser voices speak instantly on your
+    device. The downloadable neural voice (Kokoro) runs fully offline after a one-time model
+    download and can export the result as WAV or MP3. The page never uploads the text.
   </p>
 
   <div class="mb-4 mt-4 flex flex-wrap items-center gap-2">
@@ -78,7 +81,17 @@ const gridOptions = options.filter((option) => option.key !== 'voice');
       <label for={`${id}-input`} class="text-sm font-medium text-[rgb(var(--text))]">
         Text to speak
       </label>
-      <div class="flex gap-1.5">
+      <div class="flex flex-wrap gap-1.5">
+        <label class="btn btn-subtle btn-sm cursor-pointer" for={`${id}-file`}>
+          Open document…
+        </label>
+        <input
+          id={`${id}-file`}
+          type="file"
+          class="sr-only"
+          accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          data-tts-file
+        />
         <button type="button" class="btn btn-subtle btn-sm" data-tts-paste>Paste</button>
         <button type="button" class="btn btn-subtle btn-sm" data-tts-clear>Clear</button>
       </div>
@@ -90,11 +103,59 @@ const gridOptions = options.filter((option) => option.key !== 'voice');
       data-tts-text
       placeholder="Type or paste the text you want to hear…"></textarea>
     <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">
-      Longer text is trimmed to 5,000 characters before speaking.
+      Long text is split into sentence-sized chunks and read one at a time, up to 100,000
+      characters. PDF, DOCX and TXT files can be opened directly.
     </p>
+    <div
+      class="mt-2 max-h-40 overflow-y-auto rounded-lg border p-3 text-sm leading-relaxed text-[rgb(var(--text-muted))]"
+      data-tts-highlight
+      hidden
+    >
+    </div>
   </div>
 
-  <div class="mb-4">
+  <div class="mb-4 grid gap-3 sm:grid-cols-2">
+    <div>
+      <label for={`${id}-engine`} class="text-sm font-medium text-[rgb(var(--text))]">Engine</label>
+      <select id={`${id}-engine`} class="field mt-1.5" data-tts-engine data-opt-key="engine">
+        <option value="browser">Browser voices — instant, no download</option>
+        <option value="neural">Neural voice (Kokoro) — offline, exports audio</option>
+      </select>
+      <p class="mt-1 text-xs text-[rgb(var(--text-muted))]" data-tts-engine-status role="status">
+        Browser voices speak immediately. The neural voice downloads an 80 MB model once, then runs
+        offline and can save WAV or MP3.
+      </p>
+    </div>
+    <div data-tts-neural-wrap hidden>
+      <label for={`${id}-neural-voice`} class="text-sm font-medium text-[rgb(var(--text))]">
+        Neural voice
+      </label>
+      <select
+        id={`${id}-neural-voice`}
+        class="field mt-1.5"
+        data-tts-neural-voice
+        data-opt-key="neuralVoice"
+      >
+        <option value="af_heart">Heart — US English, female</option>
+        <option value="af_bella">Bella — US English, female</option>
+        <option value="af_nicole">Nicole — US English, female</option>
+        <option value="af_sarah">Sarah — US English, female</option>
+        <option value="af_sky">Sky — US English, female</option>
+        <option value="am_adam">Adam — US English, male</option>
+        <option value="am_michael">Michael — US English, male</option>
+        <option value="am_onyx">Onyx — US English, male</option>
+        <option value="bf_emma">Emma — British English, female</option>
+        <option value="bf_isabella">Isabella — British English, female</option>
+        <option value="bm_george">George — British English, male</option>
+        <option value="bm_lewis">Lewis — British English, male</option>
+      </select>
+      <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">
+        Kokoro-82M (Apache-2.0). The model is fetched once and cached by your browser.
+      </p>
+    </div>
+  </div>
+
+  <div class="mb-4" data-tts-browser-voice>
     <label for={`${id}-voice`} class="text-sm font-medium text-[rgb(var(--text))]">Voice</label>
     <select id={`${id}-voice`} class="field mt-1.5" data-tts-voice data-opt-key="voice">
       <option value="">Browser default</option>
@@ -121,9 +182,18 @@ const gridOptions = options.filter((option) => option.key !== 'voice');
     <button type="button" class="btn btn-ghost" data-tts-stop disabled>
       <Icon name="stop" size={16} /> Stop
     </button>
-    <button type="button" class="btn btn-subtle btn-sm" data-tts-download>
-      <Icon name="download" size={14} /> Why no download?
+    <button type="button" class="btn btn-subtle btn-sm" data-tts-generate>
+      <Icon name="download" size={14} /> Generate audio file
     </button>
+    <select
+      class="field w-auto py-1.5 text-xs"
+      data-tts-format
+      data-opt-key="format"
+      aria-label="Audio file format"
+    >
+      <option value="wav">WAV</option>
+      <option value="mp3">MP3</option>
+    </select>
     <span
       class="ml-auto text-xs tabular-nums text-[rgb(var(--text-muted))]"
       data-tts-status

@@ -24,17 +24,8 @@ import {
   parseDraft,
   validateModel,
 } from '@/components/panels/invoice-generator-panel';
+import { bytesToDataUrl } from '@/lib/base64';
 import { meta } from './invoice-generator.meta';
-
-/** Encode bytes as base64 without overflowing the call stack on big PDFs. */
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
-}
 
 async function run(input: TextRunInput): Promise<TextRunResult> {
   const o = resolveOptions(meta, input.options);
@@ -52,7 +43,7 @@ async function run(input: TextRunInput): Promise<TextRunResult> {
   const outputName =
     String(o.outputName ?? '').trim() || `${model.invoiceNumber.trim() || 'invoice'}.pdf`;
   const bytes = await buildPdfBytes(model, totals);
-  const dataUrl = `data:application/pdf;base64,${bytesToBase64(bytes)}`;
+  const dataUrl = bytesToDataUrl('application/pdf', bytes);
 
   return {
     output: dataUrl,

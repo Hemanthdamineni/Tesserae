@@ -21,6 +21,15 @@ export default defineConfig({
       reporter: ['text', 'html', 'json-summary'],
       include: ['src/tools/**/*.tool.ts', 'src/lib/**/*.ts'],
       exclude: ['src/lib/worker/**', '**/*.d.ts'],
+      // Floors ~3–5 points under the measured baseline (2026-11-28: 81.9 stmts,
+      // 73.7 branches, 83.0 functions, 83.7 lines) so ordinary churn passes but a
+      // large untested addition fails the gate.
+      thresholds: {
+        statements: 78,
+        branches: 68,
+        functions: 78,
+        lines: 79,
+      },
     },
   },
 });

@@ -61,6 +61,6 @@ export const meta: ToolMeta = {
       options: { mode: 'decode', plusSpace: true },
     },
   ],
-  related: ['base64', 'html-entities', 'querystring', 'url-parse'],
+  related: ['base64', 'html-entities', 'url-parse'],
   status: 'stable',
 };

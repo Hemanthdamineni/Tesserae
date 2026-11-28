@@ -139,7 +139,7 @@ describe('planToResult', () => {
     const result = planToResult(
       buildUtteranceConfig('a'.repeat(MAX_TEXT_LENGTH + 1), normalizeSettings({})),
     );
-    expect(result.warnings?.join(' ')).toMatch(/cut to 5,000 characters/i);
+    expect(result.warnings?.join(' ')).toMatch(/cut to 100,000 characters/i);
   });
 });
 
@@ -167,7 +167,6 @@ function fixture(): HTMLElement {
     <button type="button" data-tts-play>Play</button>
     <button type="button" data-tts-pause disabled>Pause</button>
     <button type="button" data-tts-stop disabled>Stop</button>
-    <button type="button" data-tts-download>Download</button>
     <button type="button" data-tts-paste>Paste</button>
     <button type="button" data-tts-clear>Clear</button>
     <p data-tts-status></p>
@@ -185,6 +184,7 @@ interface UtteranceLike {
   volume: number;
   voiceURI: string;
   lang: string;
+  onend: (() => void) | null;
 }
 
 /** A stand-in engine that records what the panel asked it to do. */
@@ -297,6 +297,32 @@ describe('mountTextToSpeechPanel', () => {
     expect(root.querySelector<HTMLButtonElement>('[data-tts-play]')!.disabled).toBe(false);
   });
 
+  it('speaks a long document chunk by chunk and finishes after the last one', () => {
+    setSpeech(true);
+    const root = fixture();
+    mountTextToSpeechPanel(root);
+    const text = Array.from(
+      { length: 60 },
+      (_, i) => `Sentence number ${i + 1} belongs to this document. `,
+    ).join('');
+    root.querySelector<HTMLTextAreaElement>('[data-tts-text]')!.value = text;
+
+    root.querySelector<HTMLButtonElement>('[data-tts-play]')!.click();
+    expect(synth.speak).toHaveBeenCalledTimes(1);
+    const first = synth.lastUtterance!;
+    expect(first.text.length).toBeLessThan(text.length);
+
+    first.onend?.();
+    expect(synth.speak).toHaveBeenCalledTimes(2);
+    expect(synth.lastUtterance?.text).not.toBe(first.text);
+
+    const play = root.querySelector<HTMLButtonElement>('[data-tts-play]')!;
+    for (let i = 0; i < 10 && play.disabled; i++) synth.lastUtterance!.onend?.();
+    expect(play.disabled).toBe(false);
+    expect(synth.speak.mock.calls.length).toBeGreaterThan(2);
+    expect(root.querySelector('[data-tts-status]')?.textContent).toMatch(/Finished/);
+  });
+
   it('refuses to speak empty text and shows a friendly error', () => {
     setSpeech(true);
     const root = fixture();
@@ -306,13 +332,5 @@ describe('mountTextToSpeechPanel', () => {
     const error = root.querySelector<HTMLElement>('[data-tts-error]');
     expect(error?.hidden).toBe(false);
     expect(error?.textContent).toMatch(/Enter some text/i);
-  });
-
-  it('explains why there is no download instead of producing a broken file', () => {
-    setSpeech(true);
-    const root = fixture();
-    mountTextToSpeechPanel(root);
-    root.querySelector<HTMLButtonElement>('[data-tts-download]')!.click();
-    expect(root.querySelector('[data-tts-status]')?.textContent).toMatch(/cannot save speech/i);
   });
 });

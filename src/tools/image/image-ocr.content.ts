@@ -4,6 +4,11 @@
  * Kept out of ``image-ocr.meta.ts`` so the eager client registry never ships this
  * prose: pages and SEO endpoints import it at build time only.
  */
+import { OCR_LANGUAGES } from './ocr-languages';
+
+/** The vendored language names, so the prose cannot drift from the picker. */
+const LANGUAGE_LIST = OCR_LANGUAGES.map((language) => language.label).join(', ');
+
 export const content = {
   article: [
     {
@@ -16,7 +21,7 @@ export const content = {
     },
     {
       heading: 'The three options',
-      body: 'Language tells the engine which model to load — English, German, French, Italian, Spanish, Portuguese, Dutch, Russian, Hindi and Chinese (Simplified) — and each model is downloaded on first use. Text layout describes how the text sits in the picture, with Automatic suiting most images and single-line, block and sparse modes for the rest. Tidy up the spacing removes trailing spaces and stray blank lines.',
+      body: `Language tells the engine which model to load — ${LANGUAGE_LIST} — and each model is downloaded from this site on first use. Text layout describes how the text sits in the picture, with Automatic suiting most images and single-line, block and sparse modes for the rest. Tidy up the spacing removes trailing spaces and stray blank lines.`,
     },
     {
       heading: 'Accuracy, size and caveats',
@@ -34,7 +39,7 @@ export const content = {
     },
     {
       q: 'Which languages can it read?',
-      a: 'English, German, French, Italian, Spanish, Portuguese, Dutch and Russian. Each language model is a separate file that is only downloaded the first time you use that language.',
+      a: `${OCR_LANGUAGES.length} languages: ${LANGUAGE_LIST}. Each language model is a separate file that is only downloaded the first time you use that language.`,
     },
     {
       q: 'How accurate is it?',

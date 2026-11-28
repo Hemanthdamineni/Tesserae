@@ -1,5 +1,5 @@
 ---
-import VideoLandingPage from '@/components/primary/VideoLandingPage.astro';
+import LandingPage from '@/components/primary/LandingPage.astro';
 
 const howToSteps = [
   'Drop your video file into the workspace.',
@@ -24,7 +24,12 @@ const faqs = [
 ];
 ---
 
-<VideoLandingPage
+<LandingPage
+  accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ts,.ogv"
+  shellTitle="Video Compressor Workspace"
+  shellDescription="Drop your video below to compress it entirely on your computer using WebCodecs."
+  relatedHeading="Related video tools"
+  relatedToolIds={['video-compress', 'video-trim', 'video-convert', 'video-to-gif']}
   title="Trim Video Online — Free & Fast Video Trimmer"
   heading="Trim video clips losslessly in your browser"
   description="Cut and shorten MP4, WebM, and MOV videos with millisecond precision. Zero quality loss, hardware-accelerated, and 100% on-device."

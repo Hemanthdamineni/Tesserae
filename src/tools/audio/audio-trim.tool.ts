@@ -2,7 +2,8 @@ import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { resolveOptions } from '@/lib/options';
 import { meta } from './audio-trim.meta';
-import { decodeFile, parseTime, toWavBlob } from './lib';
+import { decodeFile, parseTime } from './lib';
+import { wavBlob } from '@/lib/audio';
 
 function applyEdgeFade(channels: Float32Array[], fadeIn: number, fadeOut: number): void {
   const length = channels[0]?.length ?? 0;
@@ -54,7 +55,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     outputs: [
       {
         filename: `${file.name.replace(/\.[^.]*$/, '') || 'audio'}-trimmed.wav`,
-        blob: toWavBlob(channels, audio.sampleRate),
+        blob: wavBlob(channels, audio.sampleRate),
       },
     ],
     stats: { duration: (frameCount / audio.sampleRate).toFixed(3), sampleRate: audio.sampleRate },

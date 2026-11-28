@@ -18,11 +18,41 @@ async function createSamplePdf(): Promise<Uint8Array> {
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
 
   const page = doc.addPage([600, 800]);
-  page.drawText('Quarterly Business Report', { x: 50, y: 720, size: 24, font: bold, color: rgb(0, 0, 0) });
-  page.drawText('Executive Summary', { x: 50, y: 670, size: 16, font: bold, color: rgb(0.2, 0.2, 0.2) });
-  page.drawText('Revenue increased by 18% during the recent fiscal quarter.', { x: 50, y: 640, size: 11, font, color: rgb(0.1, 0.1, 0.1) });
-  page.drawText('Region       Sales       Profit', { x: 50, y: 600, size: 11, font, color: rgb(0.1, 0.1, 0.1) });
-  page.drawText('North        120000      35000', { x: 50, y: 580, size: 11, font, color: rgb(0.1, 0.1, 0.1) });
+  page.drawText('Quarterly Business Report', {
+    x: 50,
+    y: 720,
+    size: 24,
+    font: bold,
+    color: rgb(0, 0, 0),
+  });
+  page.drawText('Executive Summary', {
+    x: 50,
+    y: 670,
+    size: 16,
+    font: bold,
+    color: rgb(0.2, 0.2, 0.2),
+  });
+  page.drawText('Revenue increased by 18% during the recent fiscal quarter.', {
+    x: 50,
+    y: 640,
+    size: 11,
+    font,
+    color: rgb(0.1, 0.1, 0.1),
+  });
+  page.drawText('Region       Sales       Profit', {
+    x: 50,
+    y: 600,
+    size: 11,
+    font,
+    color: rgb(0.1, 0.1, 0.1),
+  });
+  page.drawText('North        120000      35000', {
+    x: 50,
+    y: 580,
+    size: 11,
+    font,
+    color: rgb(0.1, 0.1, 0.1),
+  });
 
   return doc.save();
 }
@@ -33,7 +63,9 @@ describe('pdf-to-office core engine', () => {
     const result = await convertPdfToOffice(pdfBytes, 'report.pdf', { targetFormat: 'docx' });
 
     expect(result.filename).toBe('report.docx');
-    expect(result.mimeType).toBe('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    expect(result.mimeType).toBe(
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    );
     expect(result.bytes.byteLength).toBeGreaterThan(1000);
 
     const unzipped = unzipSync(result.bytes);
@@ -47,7 +79,9 @@ describe('pdf-to-office core engine', () => {
     const result = await convertPdfToOffice(pdfBytes, 'financials.pdf', { targetFormat: 'xlsx' });
 
     expect(result.filename).toBe('financials.xlsx');
-    expect(result.mimeType).toBe('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    expect(result.mimeType).toBe(
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    );
     expect(result.bytes.byteLength).toBeGreaterThan(1000);
 
     const wb = XLSX.read(result.bytes, { type: 'array' });
@@ -59,7 +93,9 @@ describe('pdf-to-office core engine', () => {
     const result = await convertPdfToOffice(pdfBytes, 'slides.pdf', { targetFormat: 'pptx' });
 
     expect(result.filename).toBe('slides.pptx');
-    expect(result.mimeType).toBe('application/vnd.openxmlformats-officedocument.presentationml.presentation');
+    expect(result.mimeType).toBe(
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    );
     expect(result.bytes.byteLength).toBeGreaterThan(1000);
 
     const unzipped = unzipSync(result.bytes);
@@ -107,7 +143,13 @@ describe('pdf-to-office core engine', () => {
         blocks: [
           { type: 'heading', level: 1, text: 'Title Alpha' },
           { type: 'paragraph', text: 'Paragraph content.' },
-          { type: 'table', table: [['Header 1', 'Header 2'], ['Val 1', 'Val 2']] },
+          {
+            type: 'table',
+            table: [
+              ['Header 1', 'Header 2'],
+              ['Val 1', 'Val 2'],
+            ],
+          },
         ],
         rawText: 'Title Alpha\nParagraph content.',
       },

@@ -261,6 +261,17 @@ export class MockContext2D {
     this.style = String(value);
   }
 
+  beginPath(): void {}
+  closePath(): void {}
+
+  ellipse(x: number, y: number, rx: number, ry: number, ...rest: number[]): void {
+    this.canvas.paths.push({ kind: 'ellipse', args: [x, y, rx, ry, ...rest] });
+  }
+
+  clip(): void {
+    this.canvas.paths.push({ kind: 'clip', args: [] });
+  }
+
   fillRect(x: number, y: number, w: number, h: number): void {
     this.canvas.fills.push({ x, y, w, h, style: this.style });
     const color = parseColor(this.style);
@@ -391,6 +402,8 @@ export class MockCanvas {
   fills: MockFillCall[] = [];
   /** Every recorded `fillText` / `strokeText` call, in order. */
   texts: MockTextCall[] = [];
+  /** Every recorded `ellipse` / `clip` call, in order. */
+  paths: { kind: 'ellipse' | 'clip'; args: number[] }[] = [];
   encodes: MockEncodeCall[] = [];
   encodeType: string | null;
   encodeSize: number;

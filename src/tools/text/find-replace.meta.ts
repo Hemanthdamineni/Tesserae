@@ -77,6 +77,6 @@ export const meta: ToolMeta = {
       options: { find: '(\\w+) (\\w+)', replace: '$2, $1', mode: 'regex', flags: 'g' },
     },
   ],
-  related: ['remove-empty-lines', 'line-numbers', 'case-convert', 'slugify'],
+  related: ['case-convert', 'slugify'],
   status: 'stable',
 };

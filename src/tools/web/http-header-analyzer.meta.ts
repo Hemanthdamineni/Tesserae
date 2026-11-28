@@ -105,12 +105,6 @@ export const meta: ToolMeta = {
       input: 'Q2hlY2sgSW50ZWdyaXR5IQ==',
     },
   ],
-  related: [
-    'http-request-builder',
-    'security-headers',
-    'cache-headers',
-    'cors-headers',
-    'conditional-request-headers',
-  ],
+  related: ['cache-headers', 'cors-headers', 'conditional-request-headers'],
   status: 'beta',
 };

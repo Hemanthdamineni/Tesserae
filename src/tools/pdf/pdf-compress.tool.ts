@@ -4,7 +4,15 @@ import { formatBytes, formatPercent } from '@/lib/format';
 import { unzlibSync } from 'fflate';
 import { PDFDict, PDFName, PDFNumber, PDFRawStream, type PDFRef } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
-import { abort, configurePdfWorker, firstFile, loadPdfBytes, output, PDFDocument, resolve } from './shared';
+import {
+  abort,
+  configurePdfWorker,
+  firstFile,
+  loadPdfBytes,
+  output,
+  PDFDocument,
+  resolve,
+} from './shared';
 import { meta } from './pdf-compress.meta';
 import {
   assertSizeWithinLimit,
@@ -212,7 +220,14 @@ async function optimizeImages(
       0.1 + 0.7 * (i / targets.length),
       `Re-encoding image ${i + 1} of ${targets.length}`,
     );
-    const result = await recodeImage(stream, image, decision.width, decision.height, preset, options);
+    const result = await recodeImage(
+      stream,
+      image,
+      decision.width,
+      decision.height,
+      preset,
+      options,
+    );
     if (!result) {
       stats.skipped++;
       if (!stats.reasons.includes('re-encoding would not make it smaller')) {
@@ -429,7 +444,10 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     for (const tier of TARGET_TIERS) {
       if (outputBytes.length <= targetBytes) break;
       abort(input);
-      input.onProgress?.(0.5, `Compressing to hit target size under ${formatBytes(targetBytes)}...`);
+      input.onProgress?.(
+        0.5,
+        `Compressing to hit target size under ${formatBytes(targetBytes)}...`,
+      );
       const tierDoc = await loadPdfBytes(bytes, { ignoreEncryption: false, updateMetadata: false });
       if (o.stripMetadata) stripDocumentMetadata(tierDoc);
       if (o.flatten) {
@@ -440,7 +458,8 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
         }
       }
       const tierStats = await optimizeImages(tierDoc, tier, input, {
-        grayscale: Boolean(o.grayscale) || tier.id === 'target-minimal' || tier.id === 'target-compact',
+        grayscale:
+          Boolean(o.grayscale) || tier.id === 'target-minimal' || tier.id === 'target-compact',
         invertColors: Boolean(o.invertColors),
       });
       pruneUnreachableObjects(tierDoc.context);
