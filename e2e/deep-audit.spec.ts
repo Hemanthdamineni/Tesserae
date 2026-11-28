@@ -36,6 +36,7 @@ type AuditOutcome = { out: 'pass' | 'fail' | 'skip'; detail: string };
  */
 const ALLOWLIST: Record<string, string> = {
   'pdf-protect': 'needs a password',
+  'file-encrypt': 'needs a password',
   'pdf-unlock': 'needs a password',
   'image-diff': 'needs 2 files',
   'pdf-diff': 'needs exactly 2 files',
@@ -55,6 +56,7 @@ const ALLOWLIST: Record<string, string> = {
   'background-remover': 'model download exceeds the wait budget',
   'pdf-sign': 'needs a signature drawn',
   'pdf-ocr': 'benign Tesseract "Estimating resolution" console message during OCR',
+  'face-blur': 'benign TFLite "XNNPACK delegate" console message during model init',
   stopwatch: 'live-UI panel; example click skipped',
   'html-playground': 'live-UI panel; example click skipped',
 };
@@ -93,6 +95,8 @@ const FIXTURE_BY_TOOL: Record<string, string> = {
   'mp4-box-inspector': 'sample.mp4',
   'mpegts-inspector': 'sample.m2ts',
   'netpbm-inspector': 'tiny.pgm',
+  // A 3×3 grid needs more than the 2×2 generic PNG.
+  'image-splitter': 'ocr-sample.png',
   'ogg-inspector': 'sample.ogg',
   'pcapng-inspector': 'tiny.pcapng',
   'psd-inspector': 'tiny.psd',
@@ -118,7 +122,13 @@ function fixtureForAccept(accept: string | null): string | null {
   if (a.includes('.psd') || a.includes('.psb') || a.includes('photoshop')) return 'tiny.psd';
   if (/video|webm/.test(a)) return 'clip.webm';
   if (/audio|wav|mpeg|aac/.test(a)) return 'tone.wav';
+  if (/image\/|\.png|\.jpe?g|\.webp|\.gif|\.bmp/.test(a)) return 'tiny.png';
+  if (/svg/.test(a)) return 'sample.svg';
+  if (/csv|tab-separated/.test(a)) return 'sample.csv';
+  if (/epub/.test(a)) return 'sample.epub';
+  if (/zip|gzip|x-tar|rar|7z/.test(a)) return 'sample.zip';
   if (/\.icc|\.icm|iccprofile/.test(a)) return 'sample.icc';
+  if (/\.txt|\.md|text\//.test(a) || a.trim() === '') return 'sample.txt';
   return null;
 }
 

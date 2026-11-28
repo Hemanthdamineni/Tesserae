@@ -487,6 +487,7 @@ export function mountScreenRecorderPanel(root: HTMLElement): void {
   const processing = createRun<FileRunResult>({
     ui: { errorBox, progressWrap, progressBar, progressMsg },
     failureMessage: 'The recording could not be processed.',
+    workingMessage: 'Processing the recording…',
     task: (signal, onProgress) =>
       runToolById<FileRunResult>(toolId, pendingPayload!, { signal, onProgress }),
     onResult: renderResult,

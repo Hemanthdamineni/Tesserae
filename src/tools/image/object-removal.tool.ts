@@ -127,11 +127,15 @@ export function regionToPixels(region: Region, width: number, height: number): P
   const top = Math.round((region.y / 100) * height);
   const right = Math.round(((region.x + region.w) / 100) * width);
   const bottom = Math.round(((region.y + region.h) / 100) * height);
-  const x = clamp(left, 0, width);
-  const y = clamp(top, 0, height);
-  const w = clamp(right, 0, width) - x;
-  const h = clamp(bottom, 0, height) - y;
-  return w > 0 && h > 0 ? { x, y, w, h } : null;
+  if (![left, top, right, bottom].every(Number.isFinite)) return null;
+  // A region that starts past the far edge, or is thinner than half a pixel,
+  // has no overlap. One that merely rounds to zero pixels on a tiny image is
+  // clamped to a single pixel so the defaults still work on a 2×2 source.
+  if (left >= width || top >= height) return null;
+  if ((region.w / 100) * width < 0.5 || (region.h / 100) * height < 0.5) return null;
+  const x = clamp(left, 0, width - 1);
+  const y = clamp(top, 0, height - 1);
+  return { x, y, w: clamp(right, x + 1, width) - x, h: clamp(bottom, y + 1, height) - y };
 }
 
 /**

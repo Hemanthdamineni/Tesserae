@@ -1,7 +1,8 @@
 import type { ToolMeta } from '@/lib/types';
 
-// Retired 2026-11-27: the catalogue keeps one BibTeX surface (validator) only
-// via this redirect; see docs/tool-retention-2026-11-27.md.
+// Retired 2026-11-27: no kept tool validates BibTeX, so this alias only keeps
+// the old URL alive and lands on a generic formatter. The file could not be
+// unlinked on this NTFS mount; see docs/tool-retention-2026-11-27.md.
 export const meta: ToolMeta = {
   id: 'bibtex-validator',
   name: 'BibTeX Validator',

@@ -189,6 +189,11 @@ describe('buildMask', () => {
     expect(mask.reduce((sum, v) => sum + v, 0)).toBe(12);
   });
 
+  it('clamps a region to one pixel on a tiny image', () => {
+    const mask = buildMask([region(30, 30, 40, 40)], 2, 2);
+    expect(mask.reduce((sum, v) => sum + v, 0)).toBe(1);
+  });
+
   it('throws when there are no regions', () => {
     expect(() => buildMask([], 4, 4)).toThrow(ToolError);
     expect(() => buildMask([], 4, 4)).toThrow(NO_REGIONS);
