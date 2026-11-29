@@ -20,7 +20,7 @@ import {
   type DisplayRect,
 } from '@/tools/pdf/pdf-sign.core';
 import { runToolById } from '@/lib/worker/client';
-import { clearError, createRun, renderFileOutputs, showError } from './shared';
+import { clearError, createRun, renderFileOutputs, revealResult, showError } from './shared';
 
 type PdfJsModule = typeof import('pdfjs-dist');
 type PdfDocument = Awaited<ReturnType<PdfJsModule['getDocument']>['promise']>;
@@ -406,6 +406,7 @@ export function mountSignatureWorkbench(root: HTMLElement): void {
 
   function renderOutputs(result: FileRunResult): void {
     resultWrap.hidden = false;
+    revealResult(resultWrap, 'Result ready: signed PDF');
     renderFileOutputs(result, {
       host: outputsEl,
       notes: notesEl,

@@ -23,7 +23,7 @@ id,name,category,input,status,summary
 "hash","Text Hash Generator","crypto","text","stable","Hash text with MD5, SHA-1, SHA-256, SHA-384 or SHA-512 and output hex, Base64 or base64url."
 "csv-diff","CSV Diff","data","text","stable","Compare two CSV files keyed by a column: added, removed and changed cells."
 "csv-dedupe","CSV Duplicate Remover","data","text","stable","Remove duplicate rows from a CSV on-device, respecting quotes and embedded delimiters."
-"csv-split","CSV Splitter","data","file","beta",""
+"csv-split","CSV Splitter","data","file","beta","Split a CSV or TSV into a ZIP of parts by row count or by a column's distinct values."
 "csv-to-json","CSV to JSON","data","text","stable","Parse CSV (RFC 4180) into a JSON array, with delimiter sniffing and type inference."
 "spreadsheet-viewer","Data Studio","data","file","stable","Open spreadsheets and Parquet on-device — browse rows, run SQL joins, chart results, convert to CSV, JSON or XLSX."
 "json-diff","JSON Diff","data","text","stable","Structural diff of two JSON documents, showing added, removed and changed values by path."

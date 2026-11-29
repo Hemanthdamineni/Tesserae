@@ -12,7 +12,7 @@
 import type { OptionValues, TextRunResult } from '@/lib/types';
 import { runToolById } from '@/lib/worker/client';
 import { FUNCTIONS } from '@/tools/misc/calculator.core';
-import { clearError, renderTextResult, showError } from '../workbench/shared';
+import { announce, clearError, renderTextResult, showError } from '../workbench/shared';
 
 /* ------------------------------------------------------------------------ */
 /*  Keypad model                                                            */
@@ -221,6 +221,7 @@ export function mountCalculatorPanel(panel: HTMLElement): void {
   const resultWrap = panel.querySelector<HTMLElement>('[data-result-wrap]')!;
   const resultHost = panel.querySelector<HTMLElement>('[data-output]')!;
   const notesHost = panel.querySelector<HTMLUListElement>('[data-notes]')!;
+  const resultStatus = panel.querySelector<HTMLElement>('[data-result-status]');
 
   if (
     !input ||
@@ -257,6 +258,7 @@ export function mountCalculatorPanel(panel: HTMLElement): void {
         if (gen !== generation) return;
         resultWrap.hidden = false;
         renderTextResult(resultHost, result);
+        announce(resultStatus, result.output ? `Result: ${result.output}` : 'Result ready');
         notesHost.textContent = '';
         for (const note of result.notes ?? []) {
           const li = document.createElement('li');

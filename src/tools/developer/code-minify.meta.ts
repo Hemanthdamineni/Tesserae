@@ -25,6 +25,7 @@ export const meta: ToolMeta = {
   ],
   privacy: { processing: 'on-device', network: 'none', offline: true },
   input: 'text',
+  worker: true,
   options: [
     {
       key: 'language',

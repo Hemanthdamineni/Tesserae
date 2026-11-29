@@ -13,6 +13,7 @@
  */
 import type { CachedFileMeta, CacheVerifyMode, CorruptEntryReport } from './types';
 import { contentLength, readBodyWithProgress } from './body';
+import { bytesToHex } from '../base64';
 
 /** Subset of the Web Cache API this module relies on. */
 export interface CacheLike {
@@ -65,13 +66,6 @@ function hasSubtle(): boolean {
   }
 }
 
-function toHex(buffer: ArrayBuffer): string {
-  const bytes = new Uint8Array(buffer);
-  let out = '';
-  for (let i = 0; i < bytes.length; i++) out += (bytes[i] as number).toString(16).padStart(2, '0');
-  return out;
-}
-
 /** Extract a lower-case SHA-256 hex digest from an `ETag`/`x-linked-etag` value. */
 export function extractSha256(etag: string | null | undefined): string | undefined {
   if (!etag) return undefined;
@@ -98,7 +92,7 @@ export async function digestBlob(blob: Blob): Promise<string | undefined> {
   if (!hasSubtle()) return undefined;
   try {
     const buffer = await blob.arrayBuffer();
-    return toHex(await crypto.subtle.digest('SHA-256', buffer));
+    return bytesToHex(new Uint8Array(await crypto.subtle.digest('SHA-256', buffer)));
   } catch {
     return undefined;
   }

@@ -167,35 +167,3 @@ const fav48 = draw(48, {});
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 writeFileSync(join(PUBLIC, 'favicon.ico'), ico(fav48, 48));
 console.log('wrote favicon.ico 48x48');
-
-// og.png — 1200×630 social card: ink field, tile-grid badge, accent bar.
-function drawOg() {
-  const W = 1200;
-  const H = 630;
-  const buf = Buffer.alloc(W * H * 4);
-  const put = (x, y, [r, g, b, a]) => {
-    const i = (y * W + x) * 4;
-    buf[i] = r;
-    buf[i + 1] = g;
-    buf[i + 2] = b;
-    buf[i + 3] = a;
-  };
-  const badge = 300;
-  const bx = 120;
-  const by = (H - badge) / 2;
-  const rad = badge * 0.22;
-
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      let c = BG;
-      if (y > H - 12) c = ACCENT;
-      if (inRoundedRect(x, y, bx, by, badge, rad)) {
-        c = tileAt(x, y, bx, by, badge) ?? BG;
-      }
-      put(x, y, c);
-    }
-  }
-  return encodePng(W, H, buf);
-}
-writeFileSync(join(PUBLIC, 'og.png'), drawOg());
-console.log('wrote og.png 1200x630');

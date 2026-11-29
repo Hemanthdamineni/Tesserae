@@ -3,14 +3,14 @@
  *
  * Converts PDF documents into editable Word (.docx), Excel (.xlsx),
  * PowerPoint (.pptx), Markdown (.md), HTML (.html), and plain text (.txt).
- * Uses pdfjs-dist / pdf-lib for spatial layout analysis and fflate + SheetJS
+ * Uses pdfjs-dist for spatial layout analysis and fflate + SheetJS
  * for generating native Open XML and office packages completely on-device.
  */
 
 import { zipSync, strToU8 } from 'fflate';
 import * as XLSX from 'xlsx';
-import { PDFDocument } from 'pdf-lib';
 import { ToolError } from '@/lib/types';
+import { configurePdfWorker } from '@/tools/pdf/pdf-worker';
 
 export interface PdfToOfficeOptions {
   targetFormat?: 'docx' | 'xlsx' | 'pptx' | 'md' | 'html' | 'txt';
@@ -44,13 +44,17 @@ export interface PdfToOfficeResult {
 
 type PdfJsType = typeof import('pdfjs-dist');
 async function getPdfJs(): Promise<PdfJsType> {
-  if (
+  // The browser app is served the modern ESM build; Node (vitest/jsdom) and
+  // Web Workers need the legacy build, which runs without a module worker.
+  const pdfjs = (
     typeof window === 'undefined' ||
     (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test')
-  ) {
-    return import('pdfjs-dist/legacy/build/pdf.mjs') as unknown as Promise<PdfJsType>;
-  }
-  return import('pdfjs-dist');
+      ? import('pdfjs-dist/legacy/build/pdf.mjs')
+      : import('pdfjs-dist')
+  ) as Promise<PdfJsType>;
+  const lib = await pdfjs;
+  configurePdfWorker(lib);
+  return lib;
 }
 
 /**
@@ -182,30 +186,24 @@ export async function extractPdfLayout(buffer: Uint8Array): Promise<ExtractedPag
         rawText,
       });
     }
-  } catch (_err) {
-    // Fallback using pdf-lib if pdfjs-dist fails in limited environments
-    const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
-    const count = doc.getPageCount();
-    for (let p = 1; p <= count; p++) {
-      const page = doc.getPage(p - 1);
-      const { width, height } = page.getSize();
-      pages.push({
-        pageNumber: p,
-        width,
-        height,
-        blocks: [
-          { type: 'heading', level: 1, text: `Page ${p}` },
-          { type: 'paragraph', text: `Document content extracted from PDF Page ${p}.` },
-        ],
-        rawText: `Page ${p}\nDocument content extracted from PDF Page ${p}.`,
-      });
-    }
+  } catch {
+    throw new ToolError(
+      'Could not extract text from this PDF.',
+      'It may be scanned or use an unsupported encoding.',
+    );
   }
 
   if (pages.length === 0) {
     throw new ToolError(
       'Unable to extract content from PDF.',
       'Please verify the PDF is valid and not encrypted.',
+    );
+  }
+
+  if (!pages.some((page) => page.rawText.trim())) {
+    throw new ToolError(
+      'This PDF has no text layer.',
+      'It may be a scan — run OCR first, then convert the searchable PDF.',
     );
   }
 

@@ -6,8 +6,6 @@
  * Used by the E4 audio tools and the `tone-generator` text tool.
  */
 
-import { bytesToDataUrl } from './base64';
-
 /** Convert float samples (-1..1) to interleaved 16-bit PCM bytes. */
 function interleave16(channels: Float32Array[], frames: number): Uint8Array {
   const numChannels = channels.length;
@@ -79,11 +77,6 @@ export function encodeWavPCM16(channels: Float32Array[], sampleRate: number): Ui
 
   out.set(interleave16(channels, frames), o);
   return out;
-}
-
-/** Wrap WAV bytes in a `data:` URI so a text tool can return them directly. */
-export function wavDataUri(bytes: Uint8Array): string {
-  return bytesToDataUrl('audio/wav', bytes);
 }
 
 /**

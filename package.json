@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/vendor-heif-wasm.mjs --check && node scripts/vendor-tesseract.mjs --check && node scripts/vendor-onnx-runtime.mjs --check && node scripts/vendor-libarchive.mjs --check && node scripts/vendor-mediapipe.mjs --check && astro build",
+    "build": "node scripts/vendor-heif-wasm.mjs --check && node scripts/vendor-tesseract.mjs --check && node scripts/vendor-onnx-runtime.mjs --check && node scripts/vendor-libarchive.mjs --check && node scripts/vendor-mediapipe.mjs --check && astro build && node scripts/gen-og.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",

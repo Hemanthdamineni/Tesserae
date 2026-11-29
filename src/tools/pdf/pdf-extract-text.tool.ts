@@ -1,6 +1,7 @@
 import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
-import { abort, configurePdfWorker, firstFile, resolve } from './shared';
+import { abort, firstFile, resolve } from './shared';
+import { configurePdfWorker } from './pdf-worker';
 import { meta } from './pdf-extract-text.meta';
 
 // pdfjs-dist ships both a modern ESM build and a legacy build. Bundlers (the

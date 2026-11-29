@@ -105,9 +105,7 @@ const guide = getGuide('/guides/which-hash');
       <strong>Argon2id</strong> is the modern recommendation, with <strong>scrypt</strong>,{' '}
       <strong>bcrypt</strong> and <strong>PBKDF2</strong> as widely deployed alternatives. They mix in
       a random <em>salt</em> so identical passwords produce different digests, and their cost parameters
-      are tuned to make guessing expensive. The{' '}
-      <a href="/tools/pbkdf2-key-derivation">PBKDF2 key derivation</a> tool applies that idea to derive
-      keys and verify passwords on-device.
+      are tuned to make guessing expensive.
     </p>
 
     <h2>When you need HMAC, not a hash</h2>
@@ -128,11 +126,10 @@ const guide = getGuide('/guides/which-hash');
     <h2>Using the tools</h2>
     <p>
       The <a href="/tools/hash">Text Hash Generator</a> computes MD5, SHA-1, SHA-256, SHA-384 and SHA-512
-      in hex, Base64 or base64url; <a href="/tools/file-hash">File Hash</a> does the same for an uploaded
-      file; and <a href="/tools/hash-identifier">Hash Identifier</a> guesses which algorithm an unknown
-      digest belongs to. For integrity on the web, the
-      <a href="/tools/sri-hash-generator">SRI hash generator</a> builds the integrity attributes you drop
-      on a <code>script</code> or <code>link</code> tag.
+      in hex, Base64 or base64url for text you paste in. For a file, use your operating system's own checksum
+      command — the catalogue has no file-hashing tool. For integrity on the web, the
+      <code>integrity</code> attribute takes a Base64 SHA-256, SHA-384 or SHA-512 digest of the exact
+      file you serve.
     </p>
 
     <h2>More guides</h2>

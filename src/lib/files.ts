@@ -40,18 +40,6 @@ function readWith<T>(
   });
 }
 
-export function readAsText(file: Blob, encoding = 'utf-8', signal?: AbortSignal): Promise<string> {
-  return readWith((reader) => reader.readAsText(file, encoding), String, signal);
-}
-
-export function readAsArrayBuffer(file: Blob, signal?: AbortSignal): Promise<ArrayBuffer> {
-  return readWith(
-    (reader) => reader.readAsArrayBuffer(file),
-    (result) => result as ArrayBuffer,
-    signal,
-  );
-}
-
 export function readAsDataURL(file: Blob, signal?: AbortSignal): Promise<string> {
   return readWith((reader) => reader.readAsDataURL(file), String, signal);
 }

@@ -210,10 +210,9 @@ const guide = getGuide('/guides/cron-cheat-sheet');
     <h2>Check an expression before you ship it</h2>
     <p>
       A scheduler that fires at the wrong instant is worse than one that never fires, because you
-      only find out from the damage. The <a href="/tools/cron-parser">cron expression parser</a> turns
-      an expression into plain English and lists its next run times in UTC, so a misread field shows up
-      as an obviously wrong timestamp. If you would rather build the expression from a form, the
-      <a href="/tools/crontab-generator">crontab generator</a> assembles it for you.
+      only find out from the damage. Before you ship an expression, read each of the five fields
+      back against the table above and work out the next run time by hand — a field in the wrong
+      position produces a valid schedule that does something else entirely.
     </p>
 
     <h2>Common mistakes</h2>

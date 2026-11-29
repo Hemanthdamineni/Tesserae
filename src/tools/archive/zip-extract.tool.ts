@@ -71,9 +71,9 @@ function parseCentralDirectory(bytes: Uint8Array): ZipCentralEntry[] {
     const nameBytes = bytes.subarray(offset + 46, offset + 46 + nameLen);
     let path: string;
     try {
-      path = new TextDecoder().decode(nameBytes);
+      path = new TextDecoder('utf-8', { fatal: true }).decode(nameBytes);
     } catch {
-      path = String.fromCharCode(...nameBytes);
+      path = new TextDecoder('latin1').decode(nameBytes);
     }
     entries.push({ path, encrypted: (flags & 0x0001) !== 0 });
     offset += 46 + nameLen + extraLen + commentLen;

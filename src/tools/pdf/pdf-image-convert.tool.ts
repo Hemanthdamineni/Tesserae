@@ -2,7 +2,8 @@ import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import { zipSync } from 'fflate';
 import * as pdfjsLib from 'pdfjs-dist';
-import { abort, configurePdfWorker, output, parsePageRange, resolve } from './shared';
+import { abort, output, parsePageRange, resolve } from './shared';
+import { configurePdfWorker } from './pdf-worker';
 import {
   convertImagesToPdf,
   getDpiScale,

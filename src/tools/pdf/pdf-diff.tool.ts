@@ -1,7 +1,8 @@
 import type { FileToolModule, FileRunInput, FileRunResult } from '@/lib/types';
 import { ToolError } from '@/lib/types';
 import * as Diff from 'diff';
-import { abort, assertPdfWithinLimit, configurePdfWorker, resolve } from './shared';
+import { abort, assertPdfWithinLimit, resolve } from './shared';
+import { configurePdfWorker } from './pdf-worker';
 import { meta } from './pdf-diff.meta';
 
 // pdfjs-dist ships both a modern ESM build and a legacy build. Bundlers (the

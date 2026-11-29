@@ -17,7 +17,8 @@ function walk(dir) {
   return out;
 }
 
-const value = (src, key) => new RegExp(`${key}:\\s*'((?:[^'\\\\]|\\\\.)*)'`).exec(src)?.[1];
+const value = (src, key) =>
+  new RegExp(`${key}:\\s*(['"])((?:\\\\.|(?!\\1)[^\\\\])*)\\1`).exec(src)?.[2];
 
 const tools = [];
 for (const path of walk(join(root, 'src', 'tools'))) {

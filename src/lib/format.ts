@@ -34,10 +34,6 @@ export function clamp(n: number, min: number, max: number): number {
   return Math.min(Math.max(n, min), max);
 }
 
-export function pluralize(n: number, singular: string, plural = `${singular}s`): string {
-  return `${formatNumber(n)} ${n === 1 ? singular : plural}`;
-}
-
 /** Slug used for filenames / anchors. */
 export function slugify(input: string): string {
   return input

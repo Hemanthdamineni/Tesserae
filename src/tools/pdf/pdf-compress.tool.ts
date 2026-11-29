@@ -4,15 +4,8 @@ import { formatBytes, formatPercent } from '@/lib/format';
 import { unzlibSync } from 'fflate';
 import { PDFDict, PDFName, PDFNumber, PDFRawStream, type PDFRef } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
-import {
-  abort,
-  configurePdfWorker,
-  firstFile,
-  loadPdfBytes,
-  output,
-  PDFDocument,
-  resolve,
-} from './shared';
+import { abort, firstFile, loadPdfBytes, output, PDFDocument, resolve } from './shared';
+import { configurePdfWorker } from './pdf-worker';
 import { meta } from './pdf-compress.meta';
 import {
   assertSizeWithinLimit,

@@ -92,7 +92,8 @@ add_header X-Content-Type-Options "nosniff" always;
 - HTTPS is required for the service worker and install prompt.
 - After changing `site.name` / `site.themeColor` in `src/lib/site.ts`, re-run
   `node scripts/gen-icons.mjs` if you also change the brand colour.
-- `og.png`, icons and favicons are committed; regenerate with the same script.
+- Icons and favicons are committed; regenerate them with that script. OG cards
+  are not committed: `npm run build` writes them from `src/lib/site.ts`.
 
 ## Rollback
 

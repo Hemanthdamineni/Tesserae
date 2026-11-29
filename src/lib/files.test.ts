@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_FILE_COUNT, readAsText, sanitizeZipEntryNames, validateFileSelection } from './files';
+import { MAX_FILE_COUNT, sanitizeZipEntryNames, validateFileSelection } from './files';
 
 describe('sanitizeZipEntryNames', () => {
   it('normalizes unsafe names and preserves duplicate entries', () => {
@@ -32,15 +32,5 @@ describe('validateFileSelection', () => {
 
   it('accepts a normal selection', () => {
     expect(validateFileSelection([new File(['ok'], 'ok.txt')])).toBeNull();
-  });
-});
-
-describe('abortable file readers', () => {
-  it('rejects immediately when the signal is already aborted', async () => {
-    const controller = new AbortController();
-    controller.abort();
-    await expect(readAsText(new Blob(['text']), 'utf-8', controller.signal)).rejects.toMatchObject({
-      name: 'AbortError',
-    });
   });
 });

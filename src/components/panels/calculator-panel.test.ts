@@ -47,6 +47,7 @@ function fixture(): HTMLElement {
     <select data-angle-mode><option value="radians" selected>Radians</option><option value="degrees">Degrees</option></select>
     <input type="number" data-precision value="10">
     <div data-error hidden></div>
+    <p data-result-status role="status" aria-live="polite"></p>
     <div data-result-wrap hidden><div data-output></div><ul data-notes></ul></div>
   `;
   return root;
@@ -185,6 +186,22 @@ describe('calculator panel mounting', () => {
     });
     expect(root.querySelector<HTMLElement>('[data-result-wrap]')!.hidden).toBe(false);
     expect(root.querySelector<HTMLInputElement>('[data-output] textarea')!.value).toBe('14');
+  });
+
+  it('announces the evaluated result in the polite status region', async () => {
+    runToolByIdMock.mockResolvedValue({ output: '14', render: 'text' });
+    const root = fixture();
+    document.body.append(root);
+    mountCalculatorPanel(root);
+
+    root.querySelector<HTMLInputElement>('[data-expression]')!.value = '2+3*4';
+    root.querySelector<HTMLButtonElement>('[data-eq]')!.click();
+    await settle();
+    const status = root.querySelector<HTMLElement>('[data-result-status]')!;
+    // Cleared immediately, written a frame later so a repeat is still a change.
+    expect(status.textContent).toBe('');
+    await vi.advanceTimersByTimeAsync(50);
+    expect(status.textContent).toBe('Result: 14');
   });
 
   it('appends a scientific key to the expression', () => {

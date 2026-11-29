@@ -3,15 +3,8 @@ import { clamp } from '@/lib/format';
 import { ToolError } from '@/lib/types';
 import { PDFDict, PDFName, PDFRef } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
-import {
-  PDFDocument,
-  abort,
-  configurePdfWorker,
-  firstFile,
-  loadPdfBytes,
-  output,
-  resolve,
-} from './shared';
+import { PDFDocument, abort, firstFile, loadPdfBytes, output, resolve } from './shared';
+import { configurePdfWorker } from './pdf-worker';
 import { meta } from './pdf-redact.meta';
 
 configurePdfWorker(pdfjsLib);

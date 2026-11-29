@@ -57,7 +57,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | --- | --- | --- | --- | --- |
 | `csv-diff` | CSV Diff | text | stable | Compare two CSV files keyed by a column: added, removed and changed cells. |
 | `csv-dedupe` | CSV Duplicate Remover | text | stable | Remove duplicate rows from a CSV on-device, respecting quotes and embedded delimiters. |
-| `csv-split` | CSV Splitter | file | beta |  |
+| `csv-split` | CSV Splitter | file | beta | Split a CSV or TSV into a ZIP of parts by row count or by a column's distinct values. |
 | `csv-to-json` | CSV to JSON | text | stable | Parse CSV (RFC 4180) into a JSON array, with delimiter sniffing and type inference. |
 | `spreadsheet-viewer` | Data Studio | file | stable | Open spreadsheets and Parquet on-device — browse rows, run SQL joins, chart results, convert to CSV, JSON or XLSX. |
 | `json-diff` | JSON Diff | text | stable | Structural diff of two JSON documents, showing added, removed and changed values by path. |

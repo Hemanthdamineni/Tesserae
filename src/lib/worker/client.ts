@@ -141,8 +141,3 @@ export async function runToolById<T>(
     onProgress: opts.onProgress,
   } as never)) as T;
 }
-
-export function disposeWorker(): void {
-  worker?.terminate();
-  worker = null;
-}

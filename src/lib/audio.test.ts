@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { encodeWavPCM16, wavBlob, wavDataUri } from './audio';
+import { encodeWavPCM16, wavBlob } from './audio';
 
 describe('encodeWavPCM16', () => {
   it('produces the canonical 44-byte header for a 1-sample mono file', () => {
@@ -58,19 +58,5 @@ describe('wavBlob', () => {
     const blob = wavBlob([ch], 44100);
     expect(blob.type).toBe('audio/wav');
     expect(blob.size).toBe(44 + ch.length * 2);
-  });
-});
-
-describe('wavDataUri', () => {
-  it('wraps bytes in a base64 audio data URI', () => {
-    const bytes = encodeWavPCM16([Float32Array.of(0.5)], 8000);
-    const uri = wavDataUri(bytes);
-    expect(uri.startsWith('data:audio/wav;base64,')).toBe(true);
-    const b64 = uri.slice('data:audio/wav;base64,'.length);
-    // btoa/atob round-trip preserves the exact bytes
-    const bin = atob(b64);
-    expect(bin.length).toBe(bytes.length);
-    expect(bin.charCodeAt(0)).toBe(0x52); // 'R'
-    expect(bin.charCodeAt(45)).toBe(0x40);
   });
 });

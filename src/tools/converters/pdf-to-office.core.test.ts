@@ -4,6 +4,7 @@ import { unzipSync } from 'fflate';
 import * as XLSX from 'xlsx';
 import {
   convertPdfToOffice,
+  extractPdfLayout,
   generateDocx,
   generateXlsx,
   generatePptx,
@@ -132,6 +133,18 @@ describe('pdf-to-office core engine', () => {
     expect(result.mimeType).toBe('text/plain');
     const txt = new TextDecoder().decode(result.bytes);
     expect(txt).toContain('--- Page 1 ---');
+  });
+
+  it('rejects instead of fabricating pages when text extraction fails', async () => {
+    await expect(extractPdfLayout(new Uint8Array([1, 2, 3, 4]))).rejects.toThrow(
+      'Could not extract text from this PDF.',
+    );
+  });
+
+  it('rejects a PDF with no text layer instead of writing an empty document', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage([600, 800]);
+    await expect(extractPdfLayout(await doc.save())).rejects.toThrow('This PDF has no text layer.');
   });
 
   it('generates generators directly with mock page blocks', () => {

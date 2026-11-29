@@ -72,9 +72,22 @@ export function clearError(box: HTMLElement): void {
   box.textContent = '';
 }
 
-/** Show a toast via the layout's `window.toast` helper (no-op without it). */
+/**
+ * Show a toast via the layout's `window.toast` helper. Without it (and in
+ * tests), log the message and surface it in the panel's `[data-error]` box so
+ * copy/export failures are never silent.
+ */
 export function notify(message: string): void {
-  (window as unknown as { toast?: (m: string) => void }).toast?.(message);
+  if (window.toast) {
+    window.toast(message);
+    return;
+  }
+  console.warn(message);
+  const box = document.querySelector<HTMLElement>('[data-error]');
+  if (box) {
+    box.textContent = message;
+    box.hidden = false;
+  }
 }
 
 /**
@@ -144,10 +157,28 @@ export function setOptions(root: ParentNode, values: Record<string, unknown>): v
 }
 
 /**
- * Reduced-motion-aware result reveal: fade + rise the freshly rendered block.
+ * Write a one-shot message into a panel's polite status region. Clearing first
+ * and writing a frame later makes a repeat message a real change, so a second
+ * identical result is still announced.
+ */
+export function announce(status: HTMLElement | null, message: string): void {
+  if (!status) return;
+  status.textContent = '';
+  requestAnimationFrame(() => {
+    status.textContent = message;
+  });
+}
+
+/**
+ * Reduced-motion-aware result reveal: fade + rise the freshly rendered block,
+ * and announce the new result through the workbench's polite status region.
  * Honours `prefers-reduced-motion` (the transition itself is skipped).
  */
-export function revealResult(host: HTMLElement): void {
+export function revealResult(host: HTMLElement, message = 'Result ready'): void {
+  const status = host
+    .closest('[data-result-wrap]')
+    ?.parentElement?.querySelector<HTMLElement>('[data-result-status]');
+  announce(status ?? null, message);
   const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
   if (reduce) return;
   host.classList.remove('tb-reveal');

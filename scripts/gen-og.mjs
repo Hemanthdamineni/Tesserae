@@ -2,7 +2,8 @@
  * Generate one 1200x630 Open Graph PNG per visible tool, plus a default card.
  * Run: `node scripts/gen-og.mjs`   (after `npm run build`, so dist/ exists)
  *
- * Writes dist/og/<id>.png and dist/og/default.png. Zero dependencies beyond
+ * Writes dist/og/<id>.png, dist/og/default.png and dist/og.png (the default
+ * card at the path BaseHead uses off tool pages). Zero dependencies beyond
  * node:zlib. Output is fully deterministic — no randomness, no timestamps.
  *
  * The tool list is derived by reading src/tools&#47;**&#47;*.meta.ts as plain text with
@@ -10,9 +11,9 @@
  * aliases are skipped, matching the registry's VISIBLE_TOOLS.
  */
 import { deflateSync } from 'node:zlib';
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'dist', 'og');
@@ -1081,13 +1082,30 @@ for (const tool of tools) {
   );
 }
 
-writeFileSync(
+const defaultCard = renderCard({
+  name: siteName,
+  category: `${tools.length} private browser tools`,
+});
+writeFileSync(join(OUT_DIR, 'default.png'), defaultCard);
+// BaseHead points non-tool pages at `${base}/og.png`; one generator owns both.
+writeFileSync(join(ROOT, 'dist', 'og.png'), defaultCard);
+
+// Guard: every visible tool must have a non-empty card, or the build fails.
+const expected = [
+  ...tools.map((tool) => join(OUT_DIR, `${tool.id}.png`)),
   join(OUT_DIR, 'default.png'),
-  renderCard({ name: siteName, category: `${tools.length} private browser tools` }),
-);
+  join(ROOT, 'dist', 'og.png'),
+];
+const missing = expected.filter((path) => !existsSync(path) || statSync(path).size === 0);
+if (missing.length > 0) {
+  console.error(
+    `gen-og: missing or empty card(s): ${missing.map((path) => relative(ROOT, path)).join(', ')}`,
+  );
+  process.exit(1);
+}
 
 console.log(
-  `gen-og: wrote ${tools.length + 1} cards (${tools.length} tools + default.png) to dist/og/`,
+  `gen-og: wrote ${tools.length + 2} cards (${tools.length} tools + default.png + og.png)`,
 );
 if (missingGlyphs.size > 0) {
   console.warn(`gen-og: no glyph for ${[...missingGlyphs].join(' ')} — drawn as a box`);

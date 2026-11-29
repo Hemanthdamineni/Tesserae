@@ -52,25 +52,28 @@ npm run verify        # the full gate CI runs, locally
 
 ## Gates
 
-`npm run verify` is the single source of truth. It runs, in order:
+`npm run verify` is the single source of truth: `npm run verify:fast && npm run test:audit`.
+`verify:fast` runs, in order:
 
 1. `npm run check` — `astro check` (0 errors; hints are deprecations)
 2. `npm run lint` — ESLint
 3. `npm run format:check` — Prettier
-4. `npm run test` — Vitest (unit, ~7,000 tests)
-5. `npm run build` — static build to `dist/`
-6. `npm run bundle:check` — entry-chunk and total-JS budgets
-7. `npm run test:e2e` — Playwright smoke + privacy (excludes deep audit)
+4. `npm run docs:check` — regenerates `docs/TOOLS.md` and fails if the result differs
+5. `npm run test` — Vitest (unit, ~7,000 tests)
+6. `npm run build` — static build to `dist/`
+7. `npm run bundle:check` — entry-chunk and total-JS budgets
+8. `npm run test:e2e` — Playwright smoke + privacy (excludes deep audit)
 
-Extras used by CI or before a release:
+`verify` then adds `npm run test:audit` — the deep audit, which runs every
+tool with a real fixture (4 shards in CI).
 
-| Command                   | What it does                                                     |
-| ------------------------- | ---------------------------------------------------------------- |
-| `npm run docs:check`      | Regenerates `docs/TOOLS.md` and fails if the result differs      |
-| `npm run test:audit`      | Deep audit: runs every tool with a real fixture (4 shards in CI) |
-| `npm run test:coverage`   | Unit tests with V8 coverage                                      |
-| `npm run test:e2e:webkit` | Safari smoke inside the Playwright Docker image                  |
-| `npm audit`               | Must stay at zero; the tree is pinned through `overrides`        |
+Extras used before a release:
+
+| Command                   | What it does                                              |
+| ------------------------- | --------------------------------------------------------- |
+| `npm run test:coverage`   | Unit tests with V8 coverage                               |
+| `npm run test:e2e:webkit` | Safari smoke inside the Playwright Docker image           |
+| `npm audit`               | Must stay at zero; the tree is pinned through `overrides` |
 
 When you change a tool's metadata, run `npm run docs:tools` and commit the
 regenerated `docs/TOOLS.md`/`.csv`. When you add a tool, also add its FAQ and

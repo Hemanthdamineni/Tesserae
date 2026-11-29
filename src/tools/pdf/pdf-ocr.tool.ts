@@ -4,7 +4,8 @@ import { resolveOptions } from '@/lib/options';
 import * as pdfjsLib from 'pdfjs-dist';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
-import { abort, configurePdfWorker, firstFile, output } from './shared';
+import { abort, firstFile, output } from './shared';
+import { configurePdfWorker } from './pdf-worker';
 import { meta } from './pdf-ocr.meta';
 import {
   buildOcrPlan,

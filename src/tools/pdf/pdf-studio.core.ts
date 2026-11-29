@@ -344,9 +344,6 @@ export async function nUpPdfPages(doc: PDFDocument, layout: 2 | 4): Promise<PDFD
  */
 export async function bookletPdfPages(doc: PDFDocument): Promise<PDFDocument> {
   const pages = doc.getPages();
-  for (const p of pages) {
-    p.drawLine({ start: { x: 0, y: 0 }, end: { x: 0, y: 0 }, opacity: 0 });
-  }
 
   const out = await PDFDocument.create();
   const embedded = await out.embedPages(pages);

@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { renderTextResult, applyShowWhen, setOptions, revealResult } from './shared';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { renderTextResult, applyShowWhen, setOptions, revealResult, notify } from './shared';
 
 function host(): HTMLElement {
   const el = document.createElement('div');
@@ -174,5 +174,48 @@ describe('revealResult', () => {
     expect(el.classList.contains('tb-reveal')).toBe(true);
     revealResult(el);
     expect(el.classList.contains('tb-reveal')).toBe(true);
+  });
+
+  it('announces the result in the workbench status region', async () => {
+    const section = document.createElement('section');
+    section.innerHTML = `<p role="status" data-result-status></p>
+      <div data-result-wrap><div data-output></div></div>`;
+    document.body.appendChild(section);
+    const status = section.querySelector<HTMLElement>('[data-result-status]')!;
+    revealResult(section.querySelector<HTMLElement>('[data-output]')!, 'Result ready: 2 files');
+    // The message is written a frame after the region is cleared.
+    expect(status.textContent).toBe('');
+    await new Promise<number>(requestAnimationFrame);
+    expect(status.textContent).toBe('Result ready: 2 files');
+  });
+});
+
+describe('notify', () => {
+  it('uses window.toast when the layout provides one', () => {
+    const seen: string[] = [];
+    window.toast = (m) => seen.push(m);
+    try {
+      notify('Copied');
+      expect(seen).toEqual(['Copied']);
+    } finally {
+      delete window.toast;
+    }
+  });
+
+  it('falls back to console.warn and the panel error box without a toast helper', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const box = document.createElement('div');
+    box.hidden = true;
+    box.setAttribute('data-error', '');
+    document.body.appendChild(box);
+    try {
+      notify('Copy failed');
+      expect(warn).toHaveBeenCalledWith('Copy failed');
+      expect(box.hidden).toBe(false);
+      expect(box.textContent).toBe('Copy failed');
+    } finally {
+      box.remove();
+      warn.mockRestore();
+    }
   });
 });

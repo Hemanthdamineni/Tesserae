@@ -41,6 +41,10 @@ describe('parsePageRange', () => {
   it('ignores out of bound pages gracefully', () => {
     expect(parsePageRange('0, 2, 99', 5)).toEqual([2]);
   });
+
+  it('rejects a backwards range', () => {
+    expect(() => parsePageRange('5-3', 10)).toThrow('Page range "5-3" runs backwards.');
+  });
 });
 
 describe('pdf-studio.core', () => {

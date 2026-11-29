@@ -422,7 +422,11 @@ function stripWebp(src: Uint8Array, opts: StripOptions): StripOutcome {
     out.set(part, p);
     p += part.length;
   }
-  return { bytes: out, removed, warnings };
+  return {
+    bytes: end < src.length ? concatBytes([out, src.subarray(end)]) : out,
+    removed,
+    warnings,
+  };
 }
 
 /* -------------------------------------------------------------------------- */

@@ -55,7 +55,7 @@ src/
   tools/<category>/<id>.{meta,tool,content,test}.ts
   components/primary/LandingPage.astro   One landing-page shell for every marketing page
 public/
-  sw.js  favicon.*  icons/*  _headers  og.png
+  sw.js  favicon.*  icons/*  _headers
   vendor/onnxruntime/  same-origin ONNX WASM assets for ML tools
 ```
 
@@ -120,6 +120,9 @@ fixed budget, and adding or removing a tool means updating
 - Worker + main thread each bundle a copy of a tool's module. Small today;
   revisit if the catalogue's worker tools get heavy.
 - True multi-GB streaming hashing/compression (needs an incremental-hash lib).
+- `src/tools/data` has three independent CSV parsers — `csv-dedupe.tool.ts:30`,
+  `csv-to-json.tool.ts:42`, `csv-diff.tool.ts:13` — a known duplication to
+  consolidate into one shared parser when next touched.
 
 ## Worker/main-thread chunk dedupe — won't do (documented) {#chunk-dedupe}
 
@@ -143,3 +146,8 @@ small copy). Revisit only if the _duplicated_ bytes grow an order of magnitude
 (e.g. after Batch C's canvas/pdf tools): trigger is total `_astro/` > 5 MB raw,
 at which point the right move is per-tool "prefer worker" routing instead of
 chunk surgery.
+
+## Decisions
+
+Product and architecture decisions are recorded in
+[`docs/DECISIONS.md`](DECISIONS.md).
