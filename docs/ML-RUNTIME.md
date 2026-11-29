@@ -8,7 +8,9 @@ never talk to the runtime or the Hub directly, they call `loadModel()`.
 Everything runs in the visitor's tab. The only external network traffic is model
 files fetched from the permitted host — the Hugging Face Hub by default. The ONNX
 WebAssembly runtime assets are served from this site's static `/vendor/onnxruntime/`
-directory. User inputs never leave the device.
+directory: the wasm ships gzip-compressed (`…asyncify.wasm.gz`, because hosts cap
+single files at 25 MiB) and the loader decompresses it once per page before
+handing onnxruntime the bytes. User inputs never leave the device.
 
 ## Quick start
 

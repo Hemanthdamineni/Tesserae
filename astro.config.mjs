@@ -1,4 +1,6 @@
 import { defineConfig } from 'astro/config';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -29,6 +31,17 @@ const base = normaliseBase(BASE_PATH);
 
 const srcAlias = { '@': fileURLToPath(new URL('./src', import.meta.url)) };
 
+/**
+ * onnxruntime-web's default `webgpu` entry embeds the wasm URL, so Vite copies
+ * the 26.9 MB asyncify wasm into `_astro` (over the host's 25 MiB file limit).
+ * The extern-wasm build loads the factory from `env.backends.onnx.wasm.wasmPaths`
+ * instead, which `src/lib/ml/loader.ts` points at the gzipped copy we ship.
+ */
+const ortWebGpuExternWasm = join(
+  dirname(createRequire(import.meta.url).resolve('onnxruntime-web')),
+  'ort.webgpu.min.mjs',
+);
+
 // https://astro.build
 export default defineConfig({
   site: SITE_URL,
@@ -46,7 +59,9 @@ export default defineConfig({
   integrations: [],
   vite: {
     plugins: [tailwindcss()],
-    resolve: { alias: srcAlias },
+    resolve: {
+      alias: { ...srcAlias, 'onnxruntime-web/webgpu': ortWebGpuExternWasm },
+    },
     server: {
       headers: {
         'Cross-Origin-Opener-Policy': 'same-origin',
@@ -69,9 +84,17 @@ export default defineConfig({
     },
     worker: {
       format: 'es',
+      // The worker sub-build names its output with Vite's default dash pattern,
+      // emitting a second copy of every asset the main build already wrote.
+      // Content-hashed names make identical files overwrite each other.
       rollupOptions: {
         // Worker sub-build needs the alias too.
         plugins: [],
+        output: {
+          entryFileNames: '_astro/[name].[hash].js',
+          chunkFileNames: '_astro/[name].[hash].js',
+          assetFileNames: '_astro/[name].[hash][extname]',
+        },
       },
     },
   },

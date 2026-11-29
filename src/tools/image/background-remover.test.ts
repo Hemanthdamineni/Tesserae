@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { gzipSync } from 'node:zlib';
 import { ToolError } from '@/lib/types';
 import { setMlRuntimeLoader, type MlRuntime, type MlRuntimeEnv } from '@/lib/ml';
 import tool, {
@@ -40,7 +41,25 @@ function opaqueSegment(width: number, height: number): SegmentationSegment {
 
 let mock: MockHandle | undefined;
 
+/** Minimal wasm header, gzipped the way `public/vendor/onnxruntime/` ships it. */
+const ONNX_WASM_GZIP = new Uint8Array(
+  gzipSync(new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00])),
+);
+const realFetch = globalThis.fetch;
+
+beforeEach(() => {
+  // `loadModel` decompresses the vendored ONNX runtime before building a
+  // pipeline, and jsdom's fetch cannot resolve the site-relative URL.
+  vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).endsWith('ort-wasm-simd-threaded.asyncify.wasm.gz')) {
+      return new Response(ONNX_WASM_GZIP);
+    }
+    return realFetch(input, init);
+  });
+});
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   mock?.restore();
   mock = undefined;
   setMlRuntimeLoader(null);

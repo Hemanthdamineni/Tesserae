@@ -42,7 +42,11 @@ export interface MlRuntimeEnv {
   useWasmCache?: boolean;
   backends?: {
     onnx?: {
-      wasm?: { wasmPaths?: { mjs: string; wasm: string }; proxy?: boolean };
+      wasm?: {
+        wasmPaths?: { mjs: string; wasm: string };
+        wasmBinary?: ArrayBuffer;
+        proxy?: boolean;
+      };
     };
   };
   remoteHost: string;
@@ -52,15 +56,44 @@ export interface MlRuntimeEnv {
 
 /** Same-origin ONNX WASM assets, resolved against the deployed site base path. */
 const LOCAL_ONNX_WASM_BASE = `${import.meta.env.BASE_URL}vendor/onnxruntime/`;
+const ONNX_WASM_URL = `${LOCAL_ONNX_WASM_BASE}ort-wasm-simd-threaded.asyncify.wasm`;
 
-function configureOnnxWasm(runtime: MlRuntime): void {
+/**
+ * The wasm ships gzip-compressed (the host rejects files over 25 MiB) and is
+ * decompressed once per page. onnxruntime then instantiates it from memory.
+ */
+let onnxWasmBinary: Promise<ArrayBuffer> | null = null;
+
+function loadOnnxWasmBinary(fetch: ModelFetch): Promise<ArrayBuffer> {
+  onnxWasmBinary ??= (async () => {
+    const response = await fetch(`${ONNX_WASM_URL}.gz`);
+    if (!response.ok) {
+      throw new ToolError(`Could not load the ONNX runtime (HTTP ${response.status}).`);
+    }
+    const body = await response.arrayBuffer();
+    const head = new Uint8Array(body.slice(0, 2));
+    // A host that serves .gz with `Content-Encoding: gzip` hands us raw wasm.
+    if (head[0] !== 0x1f || head[1] !== 0x8b) return body;
+    const stream = new Response(body).body!.pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).arrayBuffer();
+  })().catch((error: unknown) => {
+    onnxWasmBinary = null;
+    throw error;
+  });
+  return onnxWasmBinary;
+}
+
+async function configureOnnxWasm(runtime: MlRuntime, fetch: ModelFetch): Promise<void> {
   const onnx = runtime.env.backends?.onnx;
   if (!onnx?.wasm) return;
   onnx.wasm.wasmPaths = {
     mjs: `${LOCAL_ONNX_WASM_BASE}ort-wasm-simd-threaded.asyncify.mjs`,
-    wasm: `${LOCAL_ONNX_WASM_BASE}ort-wasm-simd-threaded.asyncify.wasm`,
+    wasm: ONNX_WASM_URL,
   };
-  runtime.env.useWasmCache = true;
+  // We fetch the binary ourselves, so transformers.js must not pre-load
+  // `wasmPaths.wasm` (that would fetch the uncompressed file that no longer ships).
+  runtime.env.useWasmCache = false;
+  onnx.wasm.wasmBinary = await loadOnnxWasmBinary(fetch);
 }
 
 /** The subset of the transformers.js module the loader uses. */
@@ -143,7 +176,11 @@ export interface LoadedModel<P = unknown> {
   dispose(): Promise<void>;
 }
 
-function configureEnv(runtime: MlRuntime, fetch: ModelFetch, remoteHost: string): void {
+async function configureEnv(
+  runtime: MlRuntime,
+  fetch: ModelFetch,
+  remoteHost: string,
+): Promise<void> {
   const env = runtime.env;
   env.allowLocalModels = false;
   // Always allow remote requests; our fetch is the model-network chokepoint.
@@ -155,7 +192,7 @@ function configureEnv(runtime: MlRuntime, fetch: ModelFetch, remoteHost: string)
   env.remoteHost = remoteHost;
   env.remotePathTemplate = HF_PATH_TEMPLATE;
   env.fetch = fetch;
-  configureOnnxWasm(runtime);
+  await configureOnnxWasm(runtime, fetch);
 }
 
 /** Turn an arbitrary runtime failure into a friendly, user-facing error. */
@@ -229,8 +266,8 @@ export async function loadModel<P = unknown>(options: LoadModelOptions): Promise
   let fellBack = decision.fellBack;
   let dtype = resolveDtype(options.dtype, backend);
 
-  const attempt = (target: MlBackend, targetDtype: Dtype): Promise<unknown> => {
-    configureEnv(runtime, modelFetch, remoteHost);
+  const attempt = async (target: MlBackend, targetDtype: Dtype): Promise<unknown> => {
+    await configureEnv(runtime, modelFetch, remoteHost);
     return runtime.pipeline(task, model, {
       device: target,
       dtype: targetDtype,

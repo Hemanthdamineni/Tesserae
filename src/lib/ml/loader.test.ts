@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { gzipSync } from 'node:zlib';
 import { ToolError } from '../types';
 import { ModelCache } from './cache';
 import type { ModelFetch } from './fetch';
@@ -50,12 +51,20 @@ function makeRuntime(options: { failWebgpu?: boolean } = {}): RuntimeHarness {
   return { runtime, calls, env, fetched };
 }
 
+/** Minimal wasm header, gzipped the way `public/vendor/onnxruntime/` ships it. */
+const WASM_BYTES = new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+const WASM_GZIP = new Uint8Array(gzipSync(WASM_BYTES));
+
 function harness(options: { failWebgpu?: boolean } = {}) {
   const storage = new FakeCacheStorage();
   const cache = new ModelCache({ cacheStorage: storage });
   const rt = makeRuntime(options);
   setMlRuntimeLoader(() => Promise.resolve(rt.runtime));
-  const fetchImpl = vi.fn(async () => bytesResponse(new TextEncoder().encode('{"ok":true}')));
+  const fetchImpl = vi.fn(async (input: RequestInfo | URL) =>
+    String(input).endsWith('.wasm.gz')
+      ? bytesResponse(WASM_GZIP)
+      : bytesResponse(new TextEncoder().encode('{"ok":true}')),
+  );
   return { storage, cache, rt, fetchImpl };
 }
 
@@ -108,9 +117,10 @@ describe('loadModel', () => {
     expect(rt.env.backends?.onnx?.wasm?.wasmPaths?.mjs).toMatch(
       /vendor\/onnxruntime\/ort-wasm-simd-threaded\.asyncify\.mjs$/,
     );
-    expect(rt.env.backends?.onnx?.wasm?.wasmPaths?.wasm).toMatch(
-      /vendor\/onnxruntime\/ort-wasm-simd-threaded\.asyncify\.wasm$/,
-    );
+    expect(rt.env.backends?.onnx?.wasm?.wasmBinary?.byteLength).toBe(WASM_BYTES.byteLength);
+    // The binary is decompressed by the loader, so transformers.js must not
+    // pre-load `wasmPaths.wasm` (that file is not shipped uncompressed).
+    expect(rt.env.useWasmCache).toBe(false);
   });
 
   it('prefers WebGPU when an adapter is available and uses fp16', async () => {

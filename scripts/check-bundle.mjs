@@ -8,7 +8,7 @@
 // (a non-PDF tool page pulling in a chunk that contains `PDFDocument`), and
 // PASS/FAILs against the budget below. Exits non-zero on failure. A missing
 // `dist/` prints a warning and exits 0 so this never breaks an unbuilt tree.
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -24,6 +24,9 @@ import { gzipSync } from 'node:zlib';
 const EAGER_TOOL_ENTRY_GZIP_KB = 120; // eager JS for a single tool page, gzip
 const ANY_SINGLE_CHUNK_GZIP_KB = 1200; // safety cap on any one emitted chunk
 const TOTAL_ASTRO_GZIP_KB_PER_TOOL = 24; // sum of all emitted JS, gzip, per tool page
+// Cloudflare Pages rejects any single uploaded file over 25 MiB, which fails the
+// whole deploy — no asset may cross it (this is why the ONNX wasm ships gzipped).
+const HOST_MAX_FILE_BYTES = 25 * 1024 * 1024;
 // A representative tool page whose <script type="module"> /
 // <link rel="modulepreload"> references define the eager set.
 const SAMPLE_TOOL_PAGE = 'tools/base64/index.html';
@@ -261,6 +264,23 @@ if (pdfEagerNonPdf.length) {
 }
 
 console.log('');
+// 5. Any dist file over the host's upload limit (HARD FAIL — one oversized
+//    asset fails the whole deploy, so this must never pass silently).
+const oversized = listFiles(dist, () => true)
+  .map((full) => ({
+    ref: relative(dist, full).split(/[\\/]/).join('/'),
+    bytes: statSync(full).size,
+  }))
+  .filter((f) => f.bytes > HOST_MAX_FILE_BYTES);
+if (oversized.length) {
+  failures.push(
+    `File(s) over the host's ${HOST_MAX_FILE_BYTES / 1024 / 1024} MiB upload limit: ` +
+      oversized
+        .map((f) => `${f.ref} (${(f.bytes / 1024 / 1024).toFixed(1)} MiB)`)
+        .join('; '),
+  );
+}
+
 if (warnings.length) {
   console.log('[check-bundle] Advisory (does not fail the build):');
   for (const w of warnings) console.log(`  ! ${w}`);
