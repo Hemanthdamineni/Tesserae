@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Layout from '@/components/Layout.astro';
 import ToolPage from '@/components/ToolPage.astro';
 import { ALL_TOOLS, redirectTarget, relatedTools } from '@/lib/registry';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, link } from '@/lib/site';
 import { getContent } from '@/lib/content';
 import {
   softwareAppJsonLd,
@@ -24,13 +24,13 @@ export const getStaticPaths = (() => {
 const { meta } = Astro.props;
 const content = getContent(meta.id);
 const related = relatedTools(meta);
-// Link paths must honour the deploy base (e.g. /Tesserae on GitHub Pages).
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Alias ids (merged/renamed tools) stay routable but redirect to their
 // replacement so old links and bookmarks keep working.
 const target = redirectTarget(meta);
-const targetPath = target ? `${base}/tools/${target.meta.id}` : '';
+// Route paths stay site-relative: BaseHead applies the deploy base itself.
+const targetPath = target ? `/tools/${target.meta.id}` : '';
+const targetHref = target ? link(targetPath) : '';
 const targetUrl = target ? absoluteUrl(targetPath) : '';
 ---
 
@@ -44,7 +44,7 @@ const targetUrl = target ? absoluteUrl(targetPath) : '';
     >
       <Fragment slot="head">
         {target && <link rel="canonical" href={targetUrl} />}
-        <meta http-equiv="refresh" content={`0;url=${targetPath}`} />
+        <meta http-equiv="refresh" content={`0;url=${targetHref}`} />
       </Fragment>
 
       <section
@@ -60,7 +60,7 @@ const targetUrl = target ? absoluteUrl(targetPath) : '';
         </p>
         {target && (
           <p class="mt-4">
-            <a class="btn btn-primary" href={targetPath}>
+            <a class="btn btn-primary" href={targetHref}>
               Continue to {target.meta.name}
             </a>
           </p>

@@ -23,7 +23,7 @@ import { site, link } from '@/lib/site';
       {
         GUIDES.map((guide) => (
           <a
-            href={guide.path}
+            href={link(guide.path)}
             class="group surface flex flex-col gap-2 rounded-lg p-5 transition-colors duration-200 hover:border-[rgb(var(--border-strong))] hover:bg-[rgb(var(--bg-subtle))]"
           >
             <h2 class="font-semibold leading-snug tracking-[-0.01em] text-[rgb(var(--text))] group-hover:text-[rgb(var(--accent))]">
