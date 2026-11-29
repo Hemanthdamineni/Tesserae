@@ -90,16 +90,8 @@ const ogHref = toolId ? `/og/${toolId}.png` : '/og.png';
   ))
 }
 
-{/* Resolve theme before first paint to avoid a flash. */}
-<script is:inline>
-  (function () {
-    try {
-      var stored = localStorage.getItem('tb-theme');
-      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var theme = stored === 'dark' || stored === 'light' ? stored : sys;
-      document.documentElement.setAttribute('data-theme', theme);
-    } catch (_e) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  })();
-</script>
+{
+  /* Resolve theme before first paint to avoid a flash. Classic (blocking) and
+    external so the CSP's `script-src 'self'` allows it. */
+}
+<script is:inline src={`${base}/theme-init.js`}></script>

@@ -35,6 +35,12 @@ export default [
     rules: { 'no-undef': 'off' },
   },
   {
+    // Plain browser scripts served verbatim from public/ (classic pre-paint
+    // bootstraps; public/sw.js is ignored above).
+    files: ['public/**/*.js'],
+    languageOptions: { globals: { ...globals.browser, ...globals.es2023 } },
+  },
+  {
     files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser,

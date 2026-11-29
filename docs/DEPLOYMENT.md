@@ -23,7 +23,12 @@ domain root.
 At the domain root, always set `BASE_PATH=/` — e.g.
 `SITE_URL=https://your-domain.example BASE_PATH=/ npm run build`.
 
-## GitHub Pages
+## GitHub Pages — fallback (no custom headers, no redirects)
+
+Still works and costs nothing, but the platform cannot send `_headers` or apply
+`_redirects`, so COOP/COEP isolation comes from the service worker shim rather
+than from the first byte, and the 437 legacy 301s are dead. Use it only if
+Cloudflare Pages is unavailable.
 
 `.github/workflows/deploy.yml` builds and publishes on every push to `master`
 (and on manual _Run workflow_). It sets `SITE_URL` and `BASE_PATH` from the
@@ -52,14 +57,112 @@ publishes both as plain text files — so on the GitHub Pages deploy the legacy
 301s and those security headers do not apply. Netlify and Cloudflare honour
 them; Vercel gets the equivalent redirect and header rules from `vercel.json`.
 
-## Netlify / Cloudflare Pages
+## Cloudflare Pages (recommended)
 
-Zero config. `netlify.toml` and `public/_headers` are already in the repo.
+Cloudflare Pages is the best fit: it honours both `public/_headers` and
+`public/_redirects`, gives real cross-origin isolation from the first byte, and
+has no bandwidth cap on static assets.
+
+### Git integration
+
+| Setting              | Value                                  |
+| -------------------- | -------------------------------------- |
+| Repository           | this repo                              |
+| Production branch    | `master`                               |
+| Framework preset     | None (or Astro)                        |
+| Build command        | `npm run build`                        |
+| Build output         | `dist`                                 |
+| Root directory       | `/`                                    |
+| Node version         | `22.23.4` (matches `.nvmrc`)           |
+| Environment variable | `NODE_VERSION=22.23.4`                 |
+| Environment variable | `BASE_PATH=/`                          |
+| Environment variable | `SITE_URL=https://<project>.pages.dev` |
+
+`BASE_PATH=/` because Pages serves the site from the domain root. The `/Tesserae`
+prefix logic in the build then never prepends anything, but the guards that
+normalise and validate `BASE_PATH` stay in force — a stray `/Tesserae` cannot
+leak into canonical URLs.
+
+Set `SITE_URL` to the final origin: `https://<project>.pages.dev` initially, then
+the custom domain once it is attached. It is baked into canonical URLs, the
+sitemap, `robots.txt`, JSON-LD and the OpenSearch descriptor, so change it and
+redeploy after attaching a domain.
+
+### What Cloudflare honours from the repo
+
+- `public/_headers` — COOP (`same-origin`), COEP (`require-corp`), CORP, CSP,
+  `Permissions-Policy`, and the cache rules for `/_astro/*`, `/sw.js` and
+  `/manifest.webmanifest`.
+- `public/_redirects` — the 437 legacy 301s.
+
+COOP/COEP arrive with the HTML response itself, so `crossOriginIsolated` is
+`true` on first load. The service worker's header injection and the reload-once
+shim in `public/sw.js` are redundant on Cloudflare — they stay in the code for
+header-less hosts (GitHub Pages, S3 without header config).
+
+### Local preview
+
+`wrangler.toml` names the project and points at `dist`, so after a build:
+
+```bash
+npm run build
+npx wrangler pages dev        # serves dist/ with _headers and _redirects applied
+```
+
+This is the only local way to exercise the real headers and 301s before pushing;
+`astro dev` does not apply either file.
+
+### Deploy previews and rollbacks
+
+- Every branch and pull request gets a preview deployment with its own URL.
+- Production is whatever is on `master`.
+- Rollback: **Deployments → the previous production deploy → _Rollback to this
+  deployment_**. No rebuild, instant.
+- Redeploy a branch: **Deployments → _Retry deployment_**.
+
+### Free-plan limits
+
+- 500 builds per month (a push to `master` or a PR counts as one).
+- Unlimited requests and bandwidth for static assets.
+- Unlimited sites; 20,000 files per deployment (this site is far below).
+
+### Custom domain + HTTPS
+
+**Custom domains → Set up a custom domain**, then add the `CNAME` at your
+registrar (or move the zone to Cloudflare for automatic DNS). The certificate is
+issued and renewed automatically. Afterwards set `SITE_URL=https://yourdomain`
+(no trailing slash) and redeploy.
+
+## Host comparison
+
+| Host                    | Custom headers      | Redirects | Bandwidth         | Limits                      | Verdict               |
+| ----------------------- | ------------------- | --------- | ----------------- | --------------------------- | --------------------- |
+| Cloudflare Pages (free) | Yes                 | Yes       | Unlimited         | 500 builds/month, 20k files | **Fit for this site** |
+| GitHub Pages            | No                  | No        | Soft 100 GB/month | 1 GB site                   | Fallback only         |
+| Netlify (free)          | Yes                 | Yes       | 100 GB/month      | 300 build-minutes/month     | Works, bandwidth cap  |
+| Vercel Hobby            | Yes (`vercel.json`) | Yes       | 100 GB/month      | Non-commercial ToS          | Works, ToS risk       |
+
+## Netlify
+
+Zero config; `netlify.toml` and `public/_headers` are already in the repo.
 
 - Build command: `npm run build`
 - Publish directory: `dist`
 - Environment: `SITE_URL=https://your-domain` and `BASE_PATH=/` (the site is
   served from the domain root)
+
+## Switching hosts
+
+1. Create the Pages project from the repo (settings above), set `BASE_PATH=/`
+   and `SITE_URL` to the `*.pages.dev` URL.
+2. Push to `master`; confirm the first production deploy succeeds.
+3. Open a tool page and check `crossOriginIsolated === true` in the console
+   (and that `SharedArrayBuffer` is defined).
+4. Request one legacy path from `public/_redirects` and confirm the 301 to the
+   new location.
+5. Attach the custom domain, update `SITE_URL`, redeploy, and re-check 3–4.
+6. Disable the GitHub Pages workflow (`.github/workflows/deploy.yml`) or drop
+   the `pages` job so the old host stops publishing.
 
 ## Vercel
 

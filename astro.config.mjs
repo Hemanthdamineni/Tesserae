@@ -62,6 +62,10 @@ export default defineConfig({
     build: {
       target: 'es2022',
       cssCodeSplit: true,
+      // Astro inlines a script chunk smaller than `assetsInlineLimit` straight
+      // into the HTML, which the CSP (`script-src 'self'`) then blocks. Keep
+      // scripts as files; leave CSS on the default inline rule (undefined).
+      assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined),
     },
     worker: {
       format: 'es',

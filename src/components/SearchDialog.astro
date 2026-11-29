@@ -60,9 +60,12 @@ import { SEARCH_INDEX } from '@/lib/registry';
   </div>
 </dialog>
 
-<script is:inline define:vars={{ index: SEARCH_INDEX }}>
-  window.__TB_SEARCH_INDEX__ = index;
-</script>
+<script
+  is:inline
+  type="application/json"
+  id="search-index"
+  set:html={JSON.stringify(SEARCH_INDEX).replace(/</g, '\\u003c')}
+/>
 
 <script>
   interface Entry {
@@ -78,8 +81,8 @@ import { SEARCH_INDEX } from '@/lib/registry';
   const input = document.getElementById('search-input') as HTMLInputElement | null;
   const list = document.getElementById('search-results') as HTMLUListElement | null;
   const empty = document.getElementById('search-empty');
-  const index: Entry[] =
-    (window as unknown as { __TB_SEARCH_INDEX__: Entry[] }).__TB_SEARCH_INDEX__ ?? [];
+  const indexEl = document.getElementById('search-index');
+  const index: Entry[] = indexEl?.textContent ? JSON.parse(indexEl.textContent) : [];
   if (!dialog || !input || !list) throw new Error('search dom missing');
 
   let active = -1;
