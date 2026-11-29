@@ -1,6 +1,7 @@
 ---
 import Layout from '@/components/Layout.astro';
 import { getGuide, guideJsonLd } from '@/lib/guides';
+import { link } from '@/lib/site';
 
 const guide = getGuide('/guides/cron-cheat-sheet');
 ---
@@ -241,13 +242,15 @@ const guide = getGuide('/guides/cron-cheat-sheet');
     <h2>More guides</h2>
     <ul>
       <li>
-        <a href="/guides/base64-explained">Base64 explained</a> — what Base64 is and where it belongs.
+        <a href={link('/guides/base64-explained')}>Base64 explained</a> — what Base64 is and where it
+        belongs.
       </li>
       <li>
-        <a href="/guides/which-hash">Which hash should I use?</a> — digests, passwords and HMAC.
+        <a href={link('/guides/which-hash')}>Which hash should I use?</a> — digests, passwords and HMAC.
       </li>
       <li>
-        <a href="/guides/color-contrast-wcag">Colour contrast and WCAG</a> — accessible colour choices.
+        <a href={link('/guides/color-contrast-wcag')}>Colour contrast and WCAG</a> — accessible colour
+        choices.
       </li>
     </ul>
   </article>

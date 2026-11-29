@@ -38,13 +38,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <h2>What stays on your device</h2>
     <p>
-      Everything below is opt-in and written only to this browser's <code>localStorage</code> or the URL
-      — never sent anywhere:
+      Everything below is written only to this browser's <code>localStorage</code> or the URL — never
+      sent anywhere. Only <strong>Remember input</strong> is opt-in:
     </p>
     <ul>
       <li>
         <strong>Remember input</strong>: a per-tool checkbox. When ticked, your last pasted text and
         option choices for that tool are saved on this device so they come back the next visit.
+      </li>
+      <li>
+        <strong>Recently used tools</strong>: an always-on, local list of tool pages you visit
+        (names and links only, never your input), so the home page can show shortcuts.
       </li>
       <li>
         <strong>Copy link</strong>: a button that puts your current text and options into the URL

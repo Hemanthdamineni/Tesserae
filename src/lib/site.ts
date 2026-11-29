@@ -13,7 +13,7 @@ const DEFAULT_URL = 'https://hemanthdamineni.github.io/Tesserae';
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Prefix a site-relative path with the deploy base. */
-const link = (path: string): string => `${BASE}${path}`;
+export const link = (path: string): string => `${BASE}${path}`;
 
 /**
  * Absolute URL for a site-relative path — base-path aware, so a project site

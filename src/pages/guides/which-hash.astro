@@ -1,6 +1,7 @@
 ---
 import Layout from '@/components/Layout.astro';
 import { getGuide, guideJsonLd } from '@/lib/guides';
+import { link } from '@/lib/site';
 
 const guide = getGuide('/guides/which-hash');
 ---
@@ -116,7 +117,7 @@ const guide = getGuide('/guides/which-hash');
       digest that an attacker cannot forge without the key. Reach for HMAC-SHA-256 whenever you share
       a secret and need to prove a message came from the other party: API authentication, webhook signatures,
       signed session tokens. The
-      <a href="/tools/hmac">HMAC generator</a> tool computes these directly.
+      <a href={link('/tools/hmac')}>HMAC generator</a> tool computes these directly.
     </p>
     <p>
       One clean way to think of it: a hash answers "did the bytes change?" and HMAC answers "did the
@@ -125,9 +126,9 @@ const guide = getGuide('/guides/which-hash');
 
     <h2>Using the tools</h2>
     <p>
-      The <a href="/tools/hash">Text Hash Generator</a> computes MD5, SHA-1, SHA-256, SHA-384 and SHA-512
-      in hex, Base64 or base64url for text you paste in. For a file, use your operating system's own checksum
-      command — the catalogue has no file-hashing tool. For integrity on the web, the
+      The <a href={link('/tools/hash')}>Text Hash Generator</a> computes MD5, SHA-1, SHA-256, SHA-384
+      and SHA-512 in hex, Base64 or base64url for text you paste in. For a file, use your operating system's
+      own checksum command — the catalogue has no file-hashing tool. For integrity on the web, the
       <code>integrity</code> attribute takes a Base64 SHA-256, SHA-384 or SHA-512 digest of the exact
       file you serve.
     </p>
@@ -135,14 +136,15 @@ const guide = getGuide('/guides/which-hash');
     <h2>More guides</h2>
     <ul>
       <li>
-        <a href="/guides/base64-explained">Base64 explained</a> — encoding, not hashing, and when to use
-        it.
+        <a href={link('/guides/base64-explained')}>Base64 explained</a> — encoding, not hashing, and when
+        to use it.
       </li>
       <li>
-        <a href="/guides/cron-cheat-sheet">Cron syntax cheat sheet</a> — scheduling with cron.
+        <a href={link('/guides/cron-cheat-sheet')}>Cron syntax cheat sheet</a> — scheduling with cron.
       </li>
       <li>
-        <a href="/guides/color-contrast-wcag">Colour contrast and WCAG</a> — accessible colour choices.
+        <a href={link('/guides/color-contrast-wcag')}>Colour contrast and WCAG</a> — accessible colour
+        choices.
       </li>
     </ul>
   </article>

@@ -1,6 +1,7 @@
 ---
 import Layout from '@/components/Layout.astro';
 import { getGuide, guideJsonLd } from '@/lib/guides';
+import { link } from '@/lib/site';
 
 const guide = getGuide('/guides/color-contrast-wcag');
 ---
@@ -88,10 +89,10 @@ const guide = getGuide('/guides/color-contrast-wcag');
 
     <h2>How to check a pair</h2>
     <p>
-      The <a href="/tools/color-contrast">Colour Contrast Checker</a> takes a foreground and a background
-      colour and returns the WCAG ratio with AA and AAA verdicts for normal text, large text and graphics,
-      plus an approximate APCA value as a second opinion. Nothing leaves the page, so you can iterate
-      on a palette without pasting brand colours into a stranger's server.
+      The <a href={link('/tools/color-contrast')}>Colour Contrast Checker</a> takes a foreground and a
+      background colour and returns the WCAG ratio with AA and AAA verdicts for normal text, large text
+      and graphics, plus an approximate APCA value as a second opinion. Nothing leaves the page, so you
+      can iterate on a palette without pasting brand colours into a stranger's server.
     </p>
     <ul>
       <li>
@@ -140,22 +141,24 @@ const guide = getGuide('/guides/color-contrast-wcag');
     <h2>Beyond contrast</h2>
     <p>
       WCAG contrast is the floor, not the ceiling.{' '}
-      <a href="/tools/color-convert">Converting colours</a> between hex, RGB and HSL helps when you need
-      to adjust luminance directly; check the pair again in the{' '}
-      <a href="/tools/color-contrast">contrast checker</a> after the change. Checks are cheap; put them
-      in the routine rather than in a pre-launch panic.
+      <a href={link('/tools/color-convert')}>Converting colours</a> between hex, RGB and HSL helps when
+      you need to adjust luminance directly; check the pair again in the{' '}
+      <a href={link('/tools/color-contrast')}>contrast checker</a> after the change. Checks are cheap;
+      put them in the routine rather than in a pre-launch panic.
     </p>
 
     <h2>More guides</h2>
     <ul>
       <li>
-        <a href="/guides/base64-explained">Base64 explained</a> — what Base64 is and where it belongs.
+        <a href={link('/guides/base64-explained')}>Base64 explained</a> — what Base64 is and where it
+        belongs.
       </li>
       <li>
-        <a href="/guides/which-hash">Which hash should I use?</a> — digests, passwords and HMAC.
+        <a href={link('/guides/which-hash')}>Which hash should I use?</a> — digests, passwords and HMAC.
       </li>
       <li>
-        <a href="/guides/cron-cheat-sheet">Cron syntax cheat sheet</a> — scheduling recurring jobs.
+        <a href={link('/guides/cron-cheat-sheet')}>Cron syntax cheat sheet</a> — scheduling recurring
+        jobs.
       </li>
     </ul>
   </article>

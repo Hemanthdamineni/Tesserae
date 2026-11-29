@@ -21,7 +21,10 @@ const {
   ogType = 'website',
 } = Astro.props;
 
-const canonical = absoluteUrl(path ?? Astro.url.pathname);
+// Built pages are directories served with a trailing slash; canonicalise the
+// final URL so it matches the sitemap. The home page stays slash-less.
+const canonicalPath = (path ?? Astro.url.pathname).replace(/\/+$/, '') || '/';
+const canonical = absoluteUrl(canonicalPath === '/' ? '/' : `${canonicalPath}/`);
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
 const schemas = jsonLd.filter(Boolean) as Record<string, unknown>[];
 
@@ -30,7 +33,7 @@ const schemas = jsonLd.filter(Boolean) as Record<string, unknown>[];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // On a tool page (path "/tools/<id>") prefer a per-tool OG card.
 const toolId = path?.match(/^\/tools\/([^/]+)$/)?.[1];
-const ogHref = toolId ? `${base}/og/${toolId}.png` : `${base}/og.png`;
+const ogHref = toolId ? `/og/${toolId}.png` : '/og.png';
 ---
 
 <meta charset="utf-8" />

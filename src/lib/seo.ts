@@ -44,7 +44,7 @@ export function organizationJsonLd() {
     '@type': 'Organization',
     name: site.name,
     url: site.url,
-    logo: { '@type': 'ImageObject', url: absoluteUrl('/icon-512.png') },
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') },
   };
 }
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '@/components/Layout.astro';
+import { link } from '@/lib/site';
 ---
 
 <Layout
@@ -22,7 +23,7 @@ import Layout from '@/components/Layout.astro';
     </div>
 
     <div class="mt-6 flex justify-center gap-3">
-      <a href="/" class="btn btn-primary">Go home</a>
+      <a href={link('/')} class="btn btn-primary">Go home</a>
       <button type="button" class="btn btn-ghost" data-retry>Retry</button>
     </div>
   </div>

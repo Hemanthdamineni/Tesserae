@@ -1,6 +1,7 @@
 ---
 import Layout from '@/components/Layout.astro';
 import { getGuide, guideJsonLd } from '@/lib/guides';
+import { link } from '@/lib/site';
 
 const guide = getGuide('/guides/base64-explained');
 ---
@@ -91,13 +92,12 @@ const guide = getGuide('/guides/base64-explained');
     <h2>Put it into practice</h2>
     <p>
       The{' '}
-      <a href="/tools/base64">Base64 Encode / Decode</a> tool encodes text or a whole file, supports the
-      URL-safe alphabet and 76-character MIME wrapping, and round-trips UTF-8 correctly. For the related
-      encodings, try <a href="/tools/hex">Hex</a> or the{' '}
-      <a href="/tools/url-encode">URL encoder</a>. And if you are hashing rather than encoding, the{
-        ' '
-      }
-      <a href="/guides/which-hash">Which hash should I use?</a> guide covers the difference.
+      <a href={link('/tools/base64')}>Base64 Encode / Decode</a> tool encodes text or a whole file, supports
+      the URL-safe alphabet and 76-character MIME wrapping, and round-trips UTF-8 correctly. For the related
+      encodings, try <a href={link('/tools/hex')}>Hex</a> or the{' '}
+      <a href={link('/tools/url-encode')}>URL encoder</a>. And if you are hashing rather than
+      encoding, the{' '}
+      <a href={link('/guides/which-hash')}>Which hash should I use?</a> guide covers the difference.
     </p>
 
     <h2>Rules of thumb</h2>
@@ -120,14 +120,16 @@ const guide = getGuide('/guides/base64-explained');
     <h2>More guides</h2>
     <ul>
       <li>
-        <a href="/guides/which-hash">Which hash should I use?</a> — digests, password storage and HMAC.
+        <a href={link('/guides/which-hash')}>Which hash should I use?</a> — digests, password storage
+        and HMAC.
       </li>
       <li>
-        <a href="/guides/cron-cheat-sheet">Cron syntax cheat sheet</a> — scheduling recurring jobs without
-        guessing.
+        <a href={link('/guides/cron-cheat-sheet')}>Cron syntax cheat sheet</a> — scheduling recurring
+        jobs without guessing.
       </li>
       <li>
-        <a href="/guides/color-contrast-wcag">Colour contrast and WCAG</a> — accessible colour choices.
+        <a href={link('/guides/color-contrast-wcag')}>Colour contrast and WCAG</a> — accessible colour
+        choices.
       </li>
     </ul>
   </article>

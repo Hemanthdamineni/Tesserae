@@ -44,6 +44,14 @@ The workflow holds `contents: read`, `pages: write` and `id-token: write`, is
 serialised by a `concurrency: pages` group, and is skipped when the repository
 is a fork.
 
+### `_redirects` and `_headers` do not apply on GitHub Pages
+
+`public/_redirects` (437 legacy 301s) and `public/_headers` (CSP, COOP/COEP and
+cache rules) are Netlify/Cloudflare conventions. GitHub Pages ignores them — it
+publishes both as plain text files — so on the GitHub Pages deploy the legacy
+301s and those security headers do not apply. Netlify and Cloudflare honour
+them; Vercel gets the equivalent redirect and header rules from `vercel.json`.
+
 ## Netlify / Cloudflare Pages
 
 Zero config. `netlify.toml` and `public/_headers` are already in the repo.

@@ -4,6 +4,7 @@ import PrimaryShell from '@/components/primary/PrimaryShell.astro';
 import ToolCard from '@/components/ToolCard.astro';
 import Icon from '@/components/Icon.astro';
 import { getTool } from '@/lib/registry';
+import { link } from '@/lib/site';
 
 export interface Props {
   title: string;
@@ -44,6 +45,8 @@ const {
   relatedHeading = 'Related PDF tools',
 } = Astro.props;
 
+const cta = ctaHref ? link(ctaHref) : undefined;
+
 const relatedTools = relatedToolIds
   .map((id) => getTool(id))
   .filter((t): t is NonNullable<typeof t> => Boolean(t))
@@ -71,12 +74,12 @@ const relatedTools = relatedToolIds
   </div>
 
   {
-    ctaHref ? (
+    cta ? (
       <div class="rounded-lg border border-[rgb(var(--border))] p-6 text-center">
         <p class="mx-auto max-w-xl text-sm text-[rgb(var(--text-muted))]">
           This tool opens in its own workbench rather than the file queue.
         </p>
-        <a class="btn btn-primary mt-4" href={ctaHref}>
+        <a class="btn btn-primary mt-4" href={cta}>
           {ctaLabel}
           <Icon name="arrow-right" size={16} />
         </a>

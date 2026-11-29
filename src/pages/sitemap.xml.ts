@@ -12,25 +12,10 @@ export const GET: APIRoute = () => {
   const guidePaths = GUIDES.map((g) => g.path);
 
   const landingPageModules = import.meta.glob('/src/pages/*.astro');
-  // Pages gated behind a noindex "not available yet" notice must not be
-  // advertised as working features in the sitemap either.
-  const GATED_LANDING_PATHS = new Set([
-    '/extract-rar',
-    '/open-7z',
-    '/read-pdf-aloud',
-    '/circle-crop',
-    '/remove-object-from-photo',
-    '/scan-to-pdf',
-    '/document-scanner',
-    '/gst-invoice-generator',
-    '/password-protect-zip',
-    '/translate-document',
-    '/translate-pdf',
-  ]);
   const landingPaths = Object.keys(landingPageModules)
     .map((p) => p.replace(/^\/src\/pages/, '').replace(/\.astro$/, ''))
-    .filter((p) => !['/index', '/404', '/privacy', '/about'].includes(p))
-    .filter((p) => !GATED_LANDING_PATHS.has(p));
+    // `/offline` sets `noindex`; advertising it would be flagged as "Submitted URL marked noindex".
+    .filter((p) => !['/index', '/404', '/privacy', '/about', '/offline'].includes(p));
 
   const entries: { path: string; priority?: string; lastmod?: string }[] = [
     ...[...staticPaths, ...categoryPaths, ...guidePaths].map((path) => ({ path })),

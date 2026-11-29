@@ -1,7 +1,7 @@
 ---
 import Layout from '@/components/Layout.astro';
 import { GUIDES } from '@/lib/guides';
-import { site } from '@/lib/site';
+import { site, link } from '@/lib/site';
 ---
 
 <Layout
@@ -37,7 +37,9 @@ import { site } from '@/lib/site';
 
     <p class="mt-10 text-sm text-[rgb(var(--text-muted))]">
       Looking for a tool instead? Browse the full{' '}
-      <a class="text-[rgb(var(--accent))] underline underline-offset-4" href="/tools">tool list</a>.
+      <a class="text-[rgb(var(--accent))] underline underline-offset-4" href={link('/tools')}
+        >tool list</a
+      >.
     </p>
   </section>
 </Layout>
