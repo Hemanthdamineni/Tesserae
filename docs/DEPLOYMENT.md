@@ -132,8 +132,7 @@ it and redeploy. On Cloudflare it is optional — see Build-critical details.
   `Permissions-Policy`, and the cache rules for `/_astro/*`, `/sw.js` and
   `/manifest.webmanifest`.
 - `public/_redirects` — the 437 legacy 301s.
-- Limits: 25 MiB per file (why the ONNX wasm ships gzipped) and 20,000 files per
-  deployment. `scripts/check-bundle.mjs` fails on any oversized file.
+- Limits: 20,000 files per deployment; the per-file cap is covered above.
 
 COOP/COEP arrive with the HTML response itself, so `crossOriginIsolated` is
 `true` on first load. The service worker's header injection and the reload-once
