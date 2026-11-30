@@ -104,6 +104,10 @@ self.addEventListener('message', (event) => {
 });
 
 // Helper to inject Cross-Origin Isolation headers on same-origin responses.
+// Re-wraps a response so the isolation headers reach the document. Headers are
+// copied verbatim, including Content-Encoding and Content-Length when the host
+// compresses (Cloudflare Pages does). Re-run the compressed-path check in every
+// target browser before changing this.
 function withCoiHeaders(response) {
   if (!response || response.status === 0 || response.type === 'opaque') return response;
   const headers = new Headers(response.headers);
