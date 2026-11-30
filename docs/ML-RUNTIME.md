@@ -203,3 +203,6 @@ with an injected runtime.
   it report `size: null` and the UI falls back to live byte progress.
 - WebGPU dtype defaults (`fp16`) assume the model ships an fp16 variant; pass an
   explicit `dtype` for models that don't.
+- The gzipped ONNX wasm needs `DecompressionStream`, so the ML tools require
+  Chrome/Edge 80+, Firefox 113+ or Safari 16.4+. Older browsers fail at model
+  load, not at page load.
