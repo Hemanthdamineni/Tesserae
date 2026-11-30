@@ -26,11 +26,11 @@ All four steps together take roughly 20 minutes. Do them in this order.
    - **HTML tag**: Google gives a `<meta name="google-site-verification" content="…">` tag. Add
      it to `src/components/BaseHead.astro` next to the other meta tags, commit, deploy, Verify.
 4. Once verified: **Sitemaps** → enter `sitemap.xml` → Submit. Google should report
-   "Discovered URLs: 423" within a day or two.
+   "Discovered URLs: 312" within a day or two.
 5. **URL inspection** (the search bar at the top): paste
    `https://tesserae-tools.pages.dev/tools/base64/` → Request indexing.
    Do the same for `/`, `/guides/`, and 5–10 of the most-searched tools
-   (json-format, qr-code, password, uuid, image-compress, pdf-merge). Requesting ~15 URLs gets
+   (json-format, qr-code, password, uuid, image-studio-batch, pdf-studio). Requesting ~15 URLs gets
    the rest of the site crawled much faster; Google follows internal links from there.
 
 ### What to expect
