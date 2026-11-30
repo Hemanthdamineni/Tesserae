@@ -32,7 +32,7 @@ npm run verify        # the full gate CI runs, locally
 | Variable    | Default                                      | Purpose                          |
 | ----------- | -------------------------------------------- | -------------------------------- |
 | `SITE_URL`  | `https://hemanthdamineni.github.io/Tesserae` | Canonical origin, sitemap, OG    |
-| `BASE_PATH` | `/Tesserae`                                  | Sub-path the site is served from |
+| `BASE_PATH` | `/`                                          | Sub-path the site is served from |
 
 ## Repository map
 

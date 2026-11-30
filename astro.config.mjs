@@ -13,8 +13,9 @@ const SITE_URL = process.env.SITE_URL || 'https://hemanthdamineni.github.io/Tess
 /**
  * Path the site is served from. Override at build time with BASE_PATH for a
  * subpath deployment (a GitHub Pages project site), e.g. `BASE_PATH=/my-repo`.
+ * Defaults to the domain root, which is what Cloudflare serves.
  */
-const BASE_PATH = process.env.BASE_PATH || '/Tesserae';
+const BASE_PATH = process.env.BASE_PATH || '/';
 
 /**
  * Normalise a base path to a leading slash and no trailing slash, so Astro's

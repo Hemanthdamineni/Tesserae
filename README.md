@@ -83,7 +83,7 @@ build-time environment variables below, then run `npm run build`.
 | Variable    | What it does                                                                                                        |
 | ----------- | ------------------------------------------------------------------------------------------------------------------- |
 | `SITE_URL`  | Canonical origin, baked into canonical URLs and the sitemap (default `https://hemanthdamineni.github.io/Tesserae`). |
-| `BASE_PATH` | Path the site is served from (default `/Tesserae`); set `BASE_PATH=/` for a custom domain at the domain root.       |
+| `BASE_PATH` | Path the site is served from (default `/`); the GitHub Pages workflow sets `BASE_PATH=/<repo>`.                     |
 
 ```bash
 SITE_URL=https://your-domain.example BASE_PATH=/ npm run build

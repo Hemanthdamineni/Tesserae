@@ -11,7 +11,10 @@ Two environment variables drive the build:
 | Variable    | Default                                      | Meaning                                            |
 | ----------- | -------------------------------------------- | -------------------------------------------------- |
 | `SITE_URL`  | `https://hemanthdamineni.github.io/Tesserae` | Canonical origin. Sets Astro's `site`.             |
-| `BASE_PATH` | `/Tesserae`                                  | Path the site is served from. Sets Astro's `base`. |
+| `BASE_PATH` | `/`                                          | Path the site is served from. Sets Astro's `base`. |
+
+The defaults target the domain root (Cloudflare Pages). The GitHub Pages
+workflow sets `BASE_PATH=/<repo>` explicitly, so that deploy is unaffected.
 
 `SITE_URL` must be the final public origin — it is baked into canonical URLs,
 the sitemap, `robots.txt`, JSON-LD and the OpenSearch descriptor. `BASE_PATH` is
@@ -57,7 +60,7 @@ publishes both as plain text files — so on the GitHub Pages deploy the legacy
 301s and those security headers do not apply. Netlify and Cloudflare honour
 them; Vercel gets the equivalent redirect and header rules from `vercel.json`.
 
-## Cloudflare Pages (recommended)
+## Cloudflare Pages — primary
 
 Cloudflare Pages is the best fit: it honours both `public/_headers` and
 `public/_redirects`, gives real cross-origin isolation from the first byte, and
@@ -65,28 +68,35 @@ has no bandwidth cap on static assets.
 
 ### Git integration
 
-| Setting              | Value                                  |
-| -------------------- | -------------------------------------- |
-| Repository           | this repo                              |
-| Production branch    | `master`                               |
-| Framework preset     | None (or Astro)                        |
-| Build command        | `npm run build`                        |
-| Build output         | `dist`                                 |
-| Root directory       | `/`                                    |
-| Node version         | `22.23.4` (matches `.nvmrc`)           |
-| Environment variable | `NODE_VERSION=22.23.4`                 |
-| Environment variable | `BASE_PATH=/`                          |
-| Environment variable | `SITE_URL=https://<project>.pages.dev` |
+| Setting           | Value                      |
+| ----------------- | -------------------------- |
+| Repository        | `Hemanthdamineni/Tesserae` |
+| Project name      | `tesserae-tools`           |
+| Production branch | `master`                   |
+| Framework preset  | None (or Astro)            |
+| Build command     | `npm run build`            |
+| Build output      | `dist`                     |
+| Root directory    | `/`                        |
+| Deploy command    | (leave blank)              |
+| Preview command   | (leave blank)              |
 
-`BASE_PATH=/` because Pages serves the site from the domain root. The `/Tesserae`
-prefix logic in the build then never prepends anything, but the guards that
-normalise and validate `BASE_PATH` stay in force — a stray `/Tesserae` cannot
-leak into canonical URLs.
+Pages builds and deploys on its own, so both commands stay empty.
 
-Set `SITE_URL` to the final origin: `https://<project>.pages.dev` initially, then
-the custom domain once it is attached. It is baked into canonical URLs, the
-sitemap, `robots.txt`, JSON-LD and the OpenSearch descriptor, so change it and
-redeploy after attaching a domain.
+Variables (**Settings → Environment variables**):
+
+| Variable       | Value                              |
+| -------------- | ---------------------------------- |
+| `BASE_PATH`    | `/`                                |
+| `SITE_URL`     | `https://tesserae-tools.pages.dev` |
+| `NODE_VERSION` | `22.23.4` (matches `.nvmrc`)       |
+
+`BASE_PATH=/` because Pages serves from the domain root, and the build defaults
+to `/` too, so a missed variable cannot prefix links with `/Tesserae`.
+
+`SITE_URL` must be the final origin: `https://tesserae-tools.pages.dev`
+initially, then the custom domain once attached. It is baked into canonical
+URLs, the sitemap, `robots.txt`, JSON-LD and the OpenSearch descriptor, so change
+it and redeploy.
 
 ### What Cloudflare honours from the repo
 
@@ -94,6 +104,8 @@ redeploy after attaching a domain.
   `Permissions-Policy`, and the cache rules for `/_astro/*`, `/sw.js` and
   `/manifest.webmanifest`.
 - `public/_redirects` — the 437 legacy 301s.
+- Limits: 25 MiB per file (why the ONNX wasm ships gzipped) and 20,000 files per
+  deployment. `scripts/check-bundle.mjs` fails on any oversized file.
 
 COOP/COEP arrive with the HTML response itself, so `crossOriginIsolated` is
 `true` on first load. The service worker's header injection and the reload-once
@@ -133,14 +145,18 @@ registrar (or move the zone to Cloudflare for automatic DNS). The certificate is
 issued and renewed automatically. Afterwards set `SITE_URL=https://yourdomain`
 (no trailing slash) and redeploy.
 
+A static-asset Worker is also possible, but it needs
+`assets = { directory = "./dist" }` in `wrangler.toml` instead of
+`pages_build_output_dir`, and `npx wrangler deploy` as the deploy command.
+
 ## Host comparison
 
-| Host                    | Custom headers      | Redirects | Bandwidth         | Limits                      | Verdict               |
-| ----------------------- | ------------------- | --------- | ----------------- | --------------------------- | --------------------- |
-| Cloudflare Pages (free) | Yes                 | Yes       | Unlimited         | 500 builds/month, 20k files | **Fit for this site** |
-| GitHub Pages            | No                  | No        | Soft 100 GB/month | 1 GB site                   | Fallback only         |
-| Netlify (free)          | Yes                 | Yes       | 100 GB/month      | 300 build-minutes/month     | Works, bandwidth cap  |
-| Vercel Hobby            | Yes (`vercel.json`) | Yes       | 100 GB/month      | Non-commercial ToS          | Works, ToS risk       |
+| Host                    | Custom headers      | Redirects | Bandwidth         | Limits                      | Verdict              |
+| ----------------------- | ------------------- | --------- | ----------------- | --------------------------- | -------------------- |
+| Cloudflare Pages (free) | Yes                 | Yes       | Unlimited         | 500 builds/month, 20k files | **Primary**          |
+| GitHub Pages            | No                  | No        | Soft 100 GB/month | 1 GB site                   | Fallback only        |
+| Netlify (free)          | Yes                 | Yes       | 100 GB/month      | 300 build-minutes/month     | Works, bandwidth cap |
+| Vercel Hobby            | Yes (`vercel.json`) | Yes       | 100 GB/month      | Non-commercial ToS          | Works, ToS risk      |
 
 ## Netlify
 
@@ -153,8 +169,8 @@ Zero config; `netlify.toml` and `public/_headers` are already in the repo.
 
 ## Switching hosts
 
-1. Create the Pages project from the repo (settings above), set `BASE_PATH=/`
-   and `SITE_URL` to the `*.pages.dev` URL.
+1. Create the Pages project `tesserae-tools` from the repo (settings above), set
+   `BASE_PATH=/` and `SITE_URL` to `https://tesserae-tools.pages.dev`.
 2. Push to `master`; confirm the first production deploy succeeds.
 3. Open a tool page and check `crossOriginIsolated === true` in the console
    (and that `SharedArrayBuffer` is defined).
