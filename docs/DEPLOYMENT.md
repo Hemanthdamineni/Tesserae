@@ -8,10 +8,10 @@ SITE_URL=https://your-domain.example BASE_PATH=/ npm run build   # writes dist/
 
 Two environment variables drive the build:
 
-| Variable    | Default                                      | Meaning                                            |
-| ----------- | -------------------------------------------- | -------------------------------------------------- |
-| `SITE_URL`  | `https://hemanthdamineni.github.io/Tesserae` | Canonical origin. Sets Astro's `site`.             |
-| `BASE_PATH` | `/`                                          | Path the site is served from. Sets Astro's `base`. |
+| Variable    | Default                                      | Meaning                                                                                              |
+| ----------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `SITE_URL`  | `https://hemanthdamineni.github.io/Tesserae` | Canonical origin. Sets Astro's `site`. Optional on Cloudflare: unset falls back to the Pages origin. |
+| `BASE_PATH` | `/`                                          | Path the site is served from. Sets Astro's `base`.                                                   |
 
 The defaults target the domain root (Cloudflare Pages). The GitHub Pages
 workflow sets `BASE_PATH=/<repo>` explicitly, so that deploy is unaffected.
@@ -97,6 +97,29 @@ to `/` too, so a missed variable cannot prefix links with `/Tesserae`.
 initially, then the custom domain once attached. It is baked into canonical
 URLs, the sitemap, `robots.txt`, JSON-LD and the OpenSearch descriptor, so change
 it and redeploy.
+
+### Build-critical details
+
+- `npm ci` needs the repo checkout, not just `package.json`: the lockfile pins
+  `xlsx` to the vendored tarball `vendor/tarballs/xlsx-0.20.3.tgz`. `.npmrc`
+  sets `onnxruntime-node-install-cuda=skip`; without it the install script
+  fetches a CUDA build and fails with
+  `Error: Failed to download the binaries: 404 Not Found`. `kokoro-js` pulls in
+  `onnxruntime-node`, but the site only runs `onnxruntime-web` in the browser,
+  so the Node CUDA runtime is never needed.
+- `SITE_URL` is optional on Cloudflare. When it is unset and `CF_PAGES` is set,
+  `astro.config.mjs` logs
+  `[build] SITE_URL unset; using https://tesserae-tools.pages.dev for this Cloudflare build.`
+  and builds with that origin — the dashboard variable does not reliably reach
+  the build, and the GitHub Pages default would ship dead canonical/OG/sitemap
+  URLs.
+- Cloudflare rejects any single deployed file over 25 MiB. The ONNX asyncify
+  wasm ships gzipped as
+  `public/vendor/onnxruntime/ort-wasm-simd-threaded.asyncify.wasm.gz`
+  (6,625,019 bytes) and `src/lib/ml/loader.ts` decompresses it in the browser.
+  `scripts/check-bundle.mjs` sets `HOST_MAX_FILE_BYTES = 25 * 1024 * 1024`, and
+  `npm run bundle:check` (part of `verify:fast`) hard-fails when any `dist/`
+  file exceeds it.
 
 ### What Cloudflare honours from the repo
 
