@@ -93,10 +93,10 @@ Variables (**Settings → Environment variables**):
 `BASE_PATH=/` because Pages serves from the domain root, and the build defaults
 to `/` too, so a missed variable cannot prefix links with `/Tesserae`.
 
-`SITE_URL` must be the final origin: `https://tesserae-tools.pages.dev`
+`SITE_URL` should be the final origin: `https://tesserae-tools.pages.dev`
 initially, then the custom domain once attached. It is baked into canonical
 URLs, the sitemap, `robots.txt`, JSON-LD and the OpenSearch descriptor, so change
-it and redeploy.
+it and redeploy. On Cloudflare it is optional — see Build-critical details.
 
 ### Build-critical details
 
@@ -106,7 +106,12 @@ it and redeploy.
   fetches a CUDA build and fails with
   `Error: Failed to download the binaries: 404 Not Found`. `kokoro-js` pulls in
   `onnxruntime-node`, but the site only runs `onnxruntime-web` in the browser,
-  so the Node CUDA runtime is never needed.
+  so the Node CUDA runtime is never needed. npm warns
+  `Unknown project config "onnxruntime-node-install-cuda". This will stop working in the next major version of npm.`
+  but still forwards it to lifecycle scripts as
+  `npm_config_onnxruntime_node_install_cuda`; if a future npm stops forwarding
+  unknown keys, set `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` in the Pages
+  environment instead.
 - `SITE_URL` is optional on Cloudflare. When it is unset and `CF_PAGES` is set,
   `astro.config.mjs` logs
   `[build] SITE_URL unset; using https://tesserae-tools.pages.dev for this Cloudflare build.`
