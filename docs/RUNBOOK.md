@@ -18,19 +18,22 @@ A red run blocks a release. Nothing else in this document overrides that.
 
 ## 1. Deploy
 
-Deploys are automated: push to `master` and `.github/workflows/deploy.yml` builds and publishes to GitHub Pages.
+Deploys are automated: pushes to `master` deploy via Cloudflare Pages to `https://tesserae-tools.pages.dev`. The
+GitHub Pages workflow (`.github/workflows/deploy.yml`) stays as a fallback and is not the live path.
 
-| Variable    | Value for GitHub Pages             | Meaning                                                     |
-| ----------- | ---------------------------------- | ----------------------------------------------------------- |
-| `SITE_URL`  | `https://<owner>.github.io/<repo>` | Canonical origin, including the base path                   |
-| `BASE_PATH` | `/<repo>`                          | The path the site is served from (`/` with a custom domain) |
+| Variable    | Value for Cloudflare Pages         | Meaning                                                                         |
+| ----------- | ---------------------------------- | ------------------------------------------------------------------------------- |
+| `SITE_URL`  | `https://tesserae-tools.pages.dev` | Canonical origin (optional on Cloudflare; unset falls back to the Pages origin) |
+| `BASE_PATH` | `/`                                | The path the site is served from (`/` with a custom domain)                     |
 
-Before the first deploy: **Settings → Pages → Source: GitHub Actions**.
+Before the first deploy: create the Cloudflare Pages project `tesserae-tools` with build command
+`npm run build`, output directory `dist` and root `/`. The GitHub Pages equivalent
+(**Settings → Pages → Source: GitHub Actions**) is only needed for the fallback.
 
 Manual deploy from a workstation:
 
 ```bash
-SITE_URL=https://<owner>.github.io/<repo> BASE_PATH=/<repo> npm run build
+SITE_URL=https://tesserae-tools.pages.dev BASE_PATH=/ npm run build
 # then publish ./dist with any static host
 ```
 
