@@ -12,7 +12,7 @@ Everything in the "Already in the repository" section ships with the code — no
 | Sitemap           | `/sitemap.xml`      | Every visible tool, category, guide, and the static pages. Emits `<lastmod>` only when a tool carries a real `updated` date. Hidden aliases are excluded.                                                                                    |
 | Crawler policy    | `/robots.txt`       | Allows everything, names the AI crawlers explicitly (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `Google-Extended`, `CCBot`, `Bytespider`), and points at the sitemap.        |
 | LLM catalogue     | `/llms.txt`         | [llmstxt.org](https://llmstxt.org)-shaped index: site summary, categories, and one line per tool with its absolute URL.                                                                                                                      |
-| LLM full text     | `/llms-full.txt`    | Same catalogue plus each tool's description, options, examples, and FAQ answers, so an assistant can answer questions without crawling 400 pages.                                                                                            |
+| LLM full text     | `/llms-full.txt`    | Same catalogue plus each tool's description, options, examples, and FAQ answers, so an assistant can answer questions without crawling 122 tool pages.                                                                                       |
 | Machine catalogue | `/tools-index.json` | Per-tool JSON: id, name, category, input/render kinds, options, examples, FAQ, privacy, absolute URL.                                                                                                                                        |
 | Structured data   | every page          | `WebSite` + `SearchAction` and `Organization` on the home page, `ItemList` on the tools and category listings, `SoftwareApplication` + `FAQPage` + `BreadcrumbList` per tool page, `HowTo` where a tool carries article steps.               |
 | Social cards      | `/og/<id>.png`      | One 1200×630 card per visible tool, plus the default card at `/og.png` and `/og/default.png`. `scripts/gen-og.mjs` writes all three, and `npm run build` runs it after `astro build`; it exits non-zero if a visible tool's card is missing. |
@@ -22,7 +22,12 @@ Each tool page also carries unique editorial content (`article`, ≥3 examples, 
 catalogue reading as thin, duplicate utility pages. Two tests enforce it:
 `src/lib/contract.test.ts` and `src/lib/related-tools.test.ts`.
 
-## Deploying (GitHub Pages)
+## Deploying
+
+The live site is Cloudflare Pages at `https://tesserae-tools.pages.dev` (see
+`docs/DEPLOYMENT.md`); GitHub Pages remains a supported fallback.
+
+### GitHub Pages fallback
 
 The workflow `.github/workflows/deploy.yml` builds and publishes on every push to `master`, and on manual
 dispatch. Two variables define the canonical origin:
@@ -44,8 +49,8 @@ One-time setup, by the repository owner:
 
 Nothing in the code changes. The domain attaches to the Pages site, then:
 
-1. Set `SITE_URL=https://yourdomain` and `BASE_PATH=/` (edit the env block in the workflow, or the Pages
-   settings), and re-run the deploy.
+1. Set `SITE_URL=https://yourdomain` and `BASE_PATH=/` (edit the env block in the workflow, the Pages
+   settings, or the Cloudflare Pages environment variables), and re-run the deploy.
 2. Update `src/lib/site.ts` (`name`, `shortName`, `repository`, `social`) if the product name changes.
 3. Re-submit the sitemap (below). Canonical URLs change with the domain, so expect a short re-index window.
 
