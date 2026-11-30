@@ -7,16 +7,21 @@ import tailwindcss from '@tailwindcss/vite';
 /**
  * Public site URL. Override at build time with SITE_URL for your deployment,
  * e.g. `SITE_URL=https://your-domain npm run build`.
+ *
+ * A Cloudflare build without SITE_URL falls back to the Pages origin: the
+ * dashboard variable does not always reach the build, and the GitHub Pages
+ * default would ship a dead origin in canonicals, OG images and the sitemap.
+ * Written back to process.env so `import.meta.env.SITE_URL` (src/lib/site.ts)
+ * reads the same resolved origin.
  */
-const SITE_URL = process.env.SITE_URL || 'https://hemanthdamineni.github.io/Tesserae';
-
-// Cloudflare Pages builds must set SITE_URL; the fallback would ship a dead
-// GitHub Pages origin in canonicals, OG images and the sitemap.
-if (process.env.CF_PAGES && process.env.CF_PAGES_BRANCH === 'master' && !process.env.SITE_URL) {
-  throw new Error(
-    'SITE_URL is not set. In Cloudflare Pages, open Settings -> Environment variables -> Production and add SITE_URL=https://tesserae-tools.pages.dev, then redeploy.',
+if (!process.env.SITE_URL && process.env.CF_PAGES) {
+  console.warn(
+    '[build] SITE_URL unset; using https://tesserae-tools.pages.dev for this Cloudflare build.',
   );
+  process.env.SITE_URL = 'https://tesserae-tools.pages.dev';
 }
+
+const SITE_URL = process.env.SITE_URL || 'https://hemanthdamineni.github.io/Tesserae';
 
 /**
  * Path the site is served from. Override at build time with BASE_PATH for a
