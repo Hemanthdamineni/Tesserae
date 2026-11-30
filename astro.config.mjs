@@ -10,6 +10,14 @@ import tailwindcss from '@tailwindcss/vite';
  */
 const SITE_URL = process.env.SITE_URL || 'https://hemanthdamineni.github.io/Tesserae';
 
+// Cloudflare Pages builds must set SITE_URL; the fallback would ship a dead
+// GitHub Pages origin in canonicals, OG images and the sitemap.
+if (process.env.CF_PAGES && process.env.CF_PAGES_BRANCH === 'master' && !process.env.SITE_URL) {
+  throw new Error(
+    'SITE_URL is not set. In Cloudflare Pages, open Settings -> Environment variables -> Production and add SITE_URL=https://tesserae-tools.pages.dev, then redeploy.',
+  );
+}
+
 /**
  * Path the site is served from. Override at build time with BASE_PATH for a
  * subpath deployment (a GitHub Pages project site), e.g. `BASE_PATH=/my-repo`.
