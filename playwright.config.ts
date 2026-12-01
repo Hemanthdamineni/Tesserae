@@ -14,6 +14,12 @@ import { join } from 'node:path';
  * as Arch does not provide. Probing the binary with `ldd` turns that into a
  * clear skip instead of a wall of launch errors. Use the Playwright container
  * (`npm run test:e2e:webkit`) when the host cannot run the bundled build.
+ *
+ * `ldd` alone is not enough: the bundle's `MiniBrowser` entry point is a shell
+ * script, and `ldd` on a script exits non-zero without reporting anything, so the
+ * real ELF in `bin/` must be probed with the bundle's own library dirs on the
+ * search path. WebKit also `dlopen()`s libGLESv2/libx264 at runtime, which no
+ * `ldd` output mentions; `ldconfig` covers those.
  */
 function webkitState(): 'ok' | 'missing' | 'unusable' {
   const roots = [
@@ -39,10 +45,27 @@ function webkitState(): 'ok' | 'missing' | 'unusable' {
       join(root, dir, 'pw_run.sh'),
     ].find((candidate) => existsSync(candidate));
     if (!exe) return 'unusable';
-    const probe = spawnSync('ldd', [exe], { encoding: 'utf8' });
+    const bundle = join(root, dir);
+    const variants = ['minibrowser-gtk', 'minibrowser-wpe'];
+    const elf =
+      variants
+        .map((variant) => join(bundle, variant, 'bin', 'MiniBrowser'))
+        .find((candidate) => existsSync(candidate)) ?? exe;
+    const libPath = variants
+      .flatMap((variant) => [join(bundle, variant, 'lib'), join(bundle, variant, 'sys', 'lib')])
+      .join(':');
+    const probe = spawnSync('ldd', [elf], {
+      encoding: 'utf8',
+      env: { ...process.env, LD_LIBRARY_PATH: [process.env.LD_LIBRARY_PATH, libPath].filter(Boolean).join(':') },
+    });
     // If ldd is unavailable the check is inconclusive; let Playwright decide.
     if (probe.error || probe.status !== 0) return 'ok';
-    return probe.stdout.includes('not found') ? 'unusable' : 'ok';
+    if (probe.stdout.includes('not found')) return 'unusable';
+    const dlopen = spawnSync('ldconfig', ['-p'], { encoding: 'utf8' });
+    if (dlopen.status === 0 && ['libGLESv2.so.2', 'libx264.so'].some((lib) => !dlopen.stdout.includes(lib))) {
+      return 'unusable';
+    }
+    return 'ok';
   }
   return 'missing';
 }
