@@ -137,7 +137,11 @@ it and redeploy. On Cloudflare it is optional — see Build-critical details.
 COOP/COEP arrive with the HTML response itself, so `crossOriginIsolated` is
 `true` on first load. The service worker's header injection and the reload-once
 shim in `public/sw.js` are redundant on Cloudflare — they stay in the code for
-header-less hosts (GitHub Pages, S3 without header config).
+header-less hosts (GitHub Pages, S3 without header config). The service worker
+re-wraps responses to add the isolation headers on header-less hosts; it copies
+`Content-Encoding` and `Content-Length` verbatim, which was verified with brotli
+and gzip on Chromium, Firefox and WebKit (WebKit inside the Playwright
+container, since the bundled build needs Ubuntu libraries this host lacks).
 
 ### Local preview
 
