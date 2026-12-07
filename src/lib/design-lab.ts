@@ -39,8 +39,8 @@ export const ACCENT_CANDIDATES: AccentCandidate[] = [
   { hex: '#63452c', name: 'Umber' },
 ];
 
-/** Stock theme accent (umber) — what "Reset" puts back. */
-export const STOCK_ACCENT = '#63452c';
+/** Stock theme accent (moss olive) — what "Reset" puts back. */
+export const STOCK_ACCENT = '#586b24';
 
 export interface LabChoice {
   accent?: string;
@@ -158,8 +158,8 @@ export function deriveAccent(hex: string, bg: [number, number, number]): Derived
  * theme keeps the picked hex as-is.
  */
 export function deriveForThemes(hex: string): { light: DerivedAccent; dark: DerivedAccent } {
-  const light = deriveAccent(hex, [248, 244, 235]);
-  const darkBg: [number, number, number] = [21, 21, 19];
+  const light = deriveAccent(hex, [248, 241, 223]);
+  const darkBg: [number, number, number] = [19, 18, 14];
   let darkRgb = hexToRgb(hex);
   for (let i = 0; i < 4 && contrast(darkRgb, darkBg) < 3; i += 1) {
     darkRgb = mix(darkRgb, [255, 255, 255], 0.16);

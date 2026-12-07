@@ -75,6 +75,9 @@ with the licence texts next to it):
 
 Nothing in the OCR tool is ever fetched from a third party.
 
+- Newsreader (self-hosted WOFF2 display serif) — OFL-1.1 — https://github.com/productiontype/Newsreader
+- Geist & Geist Mono (self-hosted WOFF2) — OFL-1.1 — https://vercel.com/font
+
 Build-time only (not shipped to visitors): astro, tailwindcss, typescript,
 vitest, playwright, eslint.
 

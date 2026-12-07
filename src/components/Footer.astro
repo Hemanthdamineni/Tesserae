@@ -9,33 +9,55 @@ const groups = Object.entries(site.footer);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<footer class="mt-20 border-t surface-subtle">
+<footer class="mt-20 border-t surface-subtle pb-20 sm:pb-0">
   <div class="mx-auto max-w-content px-4 py-12 sm:px-6">
     <div class="grid gap-10 sm:grid-cols-[1.4fr_1fr_1fr] sm:gap-8">
       <div>
         <a
           href={`${base}/`}
-          class="inline-flex items-center gap-2.5 font-semibold tracking-tight"
+          class="inline-flex items-center gap-2.5 font-semibold tracking-tight text-[rgb(var(--text))]"
           aria-label={`${site.shortName} home`}
         >
-          <span
-            class="grid h-7 w-7 place-items-center rounded-md"
-            style="background-color: rgb(var(--text)); color: rgb(var(--bg))"
-            aria-hidden="true"
-          >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              ><path
-                d="M14.7 6.3a5 5 0 0 0-6.4 6.4L4 17v3h3l4.3-4.3a5 5 0 0 0 6.4-6.4L14 8.6l-1.6 1.6-1.6-1.6 3.9-3.9z"
-              ></path></svg
-            >
+          <span class="grid h-6 w-6 place-items-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="1" y="1" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent))"></rect>
+              <rect
+                x="8.9"
+                y="1"
+                width="6.2"
+                height="6.2"
+                rx="1.2"
+                fill="rgb(var(--accent-display))"></rect>
+              <rect
+                x="16.8"
+                y="1"
+                width="6.2"
+                height="6.2"
+                rx="1.2"
+                fill="rgb(var(--accent-strong))"></rect>
+              <rect
+                x="1"
+                y="8.9"
+                width="6.2"
+                height="6.2"
+                rx="1.2"
+                fill="rgb(var(--accent-display))"></rect>
+              <rect x="8.9" y="8.9" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--text))"
+              ></rect>
+              <rect x="16.8" y="8.9" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent))"
+              ></rect>
+              <rect
+                x="1"
+                y="16.8"
+                width="6.2"
+                height="6.2"
+                rx="1.2"
+                fill="rgb(var(--accent-strong))"></rect>
+              <rect x="8.9" y="16.8" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent))"
+              ></rect>
+              <rect x="16.8" y="16.8" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--gold))"
+              ></rect>
+            </svg>
           </span>
           {site.shortName}
         </a>

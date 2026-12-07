@@ -56,8 +56,8 @@
     st.setProperty('--lab-accent-soft' + suf, v.o);
     st.setProperty('--lab-accent-fg' + suf, v.f);
   }
-  write(derive(rgb, [248, 244, 235]), '');
+  write(derive(rgb, [248, 241, 223]), '');
   var dark = rgb;
-  for (var i = 0; i < 4 && ct(dark, [21, 21, 19]) < 3; i++) dark = mx(dark, [255, 255, 255], 0.16);
-  write(derive(dark, [21, 21, 19]), '-dark');
+  for (var i = 0; i < 4 && ct(dark, [19, 18, 14]) < 3; i++) dark = mx(dark, [255, 255, 255], 0.16);
+  write(derive(dark, [19, 18, 14]), '-dark');
 })();

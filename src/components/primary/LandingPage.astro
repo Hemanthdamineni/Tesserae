@@ -57,14 +57,16 @@ const relatedTools = relatedToolIds
   <div class="mb-6 space-y-3 border-b border-[rgb(var(--border))] pb-6">
     <div class="flex items-center gap-2">
       <span
-        class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--accent-text)/0.25)] bg-[rgb(var(--accent-soft))] px-3 py-1 text-xs font-medium text-[rgb(var(--accent-text))]"
       >
         <Icon name="shield-check" size={13} />
         {badge}
       </span>
     </div>
 
-    <h1 class="text-3xl font-bold tracking-tight text-[rgb(var(--text))] sm:text-4xl">
+    <h1
+      class="font-serif text-3xl font-semibold tracking-tight text-[rgb(var(--text))] sm:text-4xl"
+    >
       {heading}
     </h1>
 

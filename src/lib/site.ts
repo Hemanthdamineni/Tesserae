@@ -37,8 +37,8 @@ export const site = {
   /** Canonical origin. Override at build with SITE_URL. */
   url: import.meta.env.SITE_URL ?? DEFAULT_URL,
   locale: 'en',
-  themeColor: '#1e1e1c',
-  backgroundColor: '#f8f4eb',
+  themeColor: '#13120e',
+  backgroundColor: '#f8f1df',
   repository: REPOSITORY,
   /** Optional: leave empty to hide social links. */
   social: {
@@ -48,7 +48,6 @@ export const site = {
     { label: 'All tools', href: link('/tools') },
     { label: 'Categories', href: link('/categories') },
     { label: 'Guides', href: link('/guides') },
-    { label: 'Privacy', href: link('/privacy') },
     { label: 'About', href: link('/about') },
   ],
   footer: {

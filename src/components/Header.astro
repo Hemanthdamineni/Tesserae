@@ -18,32 +18,30 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="mx-auto flex h-14 max-w-content items-center gap-3 px-4 sm:px-6">
     <a
       href={`${base}/`}
-      class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight"
+      class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight text-[rgb(var(--text))]"
       aria-label={`${site.shortName} home`}
     >
-      <span
-        class="tab-logo grid h-7 w-7 place-items-center rounded-md"
-        style="background: rgb(var(--text)); color: rgb(var(--bg))"
-        aria-hidden="true"
-      >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          ><path
-            d="M14.7 6.3a5 5 0 0 0-6.4 6.4L4 17v3h3l4.3-4.3a5 5 0 0 0 6.4-6.4L14 8.6l-1.6 1.6-1.6-1.6 3.9-3.9z"
-          ></path></svg
-        >
+      <span class="grid h-7 w-7 place-items-center" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="1" y="1" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent))"></rect>
+          <rect x="8.9" y="1" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent-display))"
+          ></rect>
+          <rect x="16.8" y="1" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent-strong))"
+          ></rect>
+          <rect x="1" y="8.9" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent-display))"
+          ></rect>
+          <rect x="8.9" y="8.9" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--text))"></rect>
+          <rect x="16.8" y="8.9" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent))"></rect>
+          <rect x="1" y="16.8" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent-strong))"
+          ></rect>
+          <rect x="8.9" y="16.8" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--accent))"></rect>
+          <rect x="16.8" y="16.8" width="6.2" height="6.2" rx="1.2" fill="rgb(var(--gold))"></rect>
+        </svg>
       </span>
       <span class="tracking-tight">{site.shortName}</span>
     </a>
 
-    <nav class="ml-2 hidden items-center gap-1 md:flex" aria-label="Primary">
+    <nav class="ml-3 hidden items-center gap-1 md:flex" aria-label="Primary">
       {
         site.nav.map((item) => (
           <a
@@ -51,7 +49,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             class:list={[
               'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
               isActive(item.href)
-                ? 'text-[rgb(var(--accent))]'
+                ? 'text-[rgb(var(--accent-text))]'
                 : 'text-[rgb(var(--text-muted))] hover:text-[rgb(var(--text))] hover:bg-[rgb(var(--bg-inset))]',
             ]}
             aria-current={isActive(item.href) ? 'page' : undefined}
@@ -68,18 +66,27 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         id="search-open"
         class="btn btn-subtle btn-sm gap-2 !px-2.5 text-[rgb(var(--text-muted))] sm:!px-3"
         aria-label="Search tools"
-        aria-keyshortcuts="/"
+        aria-keyshortcuts="Meta+k Control+k /"
       >
-        <Icon name="search" size={16} />
+        <Icon name="search" size={15} />
         <span class="hidden text-[13px] font-medium sm:inline">Search</span>
-        <kbd class="kbd hidden sm:inline-flex">/</kbd>
+        <kbd class="kbd hidden sm:inline-flex">⌘K</kbd>
       </button>
       <InstallButton />
+      <button
+        type="button"
+        id="prefs-open"
+        class="btn btn-subtle btn-sm !px-2"
+        aria-label="Preferences and browser capabilities"
+        title="Preferences & capabilities"
+      >
+        <Icon name="settings" size={16} />
+      </button>
       <ThemeToggle />
       <button
         type="button"
         id="shortcuts-open"
-        class="btn btn-subtle btn-sm !px-2"
+        class="btn btn-subtle btn-sm hidden !px-2 sm:inline-flex"
         aria-label="Keyboard shortcuts"
         aria-keyshortcuts="?"
         title="Keyboard shortcuts (?)"
@@ -107,7 +114,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           class:list={[
             'block rounded-md px-3 py-2.5 text-[15px] font-medium',
             isActive(item.href)
-              ? 'text-[rgb(var(--accent))]'
+              ? 'text-[rgb(var(--accent-text))]'
               : 'text-[rgb(var(--text))] hover:bg-[rgb(var(--bg-inset))]',
           ]}
           aria-current={isActive(item.href) ? 'page' : undefined}
@@ -163,9 +170,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     window.dispatchEvent(new CustomEvent('tesserae:search'));
   });
 
+  document.getElementById('prefs-open')?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('tesserae:preferences'));
+  });
+
   // Page-wide chords. Character chords are ignored while typing; modifier
   // chords never produce characters, so they are honoured everywhere.
   window.addEventListener('keydown', (e) => {
+    // Cmd/Ctrl+K opens search anywhere (matches ⌘K UI badge).
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('tesserae:search'));
+      return;
+    }
     // '?' opens the shortcuts help dialog.
     if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTypingTarget(e.target)) {
       e.preventDefault();

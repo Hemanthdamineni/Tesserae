@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Tesserae">
-  <rect width="32" height="32" rx="6" fill="#1e1e1c"/>
-  <rect x="2.24" y="2.24" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
-  <rect x="12.16" y="2.24" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
-  <rect x="22.08" y="2.24" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
-  <rect x="2.24" y="12.16" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
-  <rect x="12.16" y="12.16" width="7.68" height="7.68" rx="1.69" fill="#7c634e"/>
-  <rect x="22.08" y="12.16" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
-  <rect x="2.24" y="22.08" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
-  <rect x="12.16" y="22.08" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
-  <rect x="22.08" y="22.08" width="7.68" height="7.68" rx="1.69" fill="#f8f4eb"/>
+  <rect width="32" height="32" rx="7" fill="#13120e"/>
+  <rect x="3" y="3" width="7.5" height="7.5" rx="1.6" fill="#6f8430"/>
+  <rect x="12.25" y="3" width="7.5" height="7.5" rx="1.6" fill="#94af44"/>
+  <rect x="21.5" y="3" width="7.5" height="7.5" rx="1.6" fill="#505f22"/>
+  <rect x="3" y="12.25" width="7.5" height="7.5" rx="1.6" fill="#94af44"/>
+  <rect x="12.25" y="12.25" width="7.5" height="7.5" rx="1.6" fill="#efeae0"/>
+  <rect x="21.5" y="12.25" width="7.5" height="7.5" rx="1.6" fill="#6f8430"/>
+  <rect x="3" y="21.5" width="7.5" height="7.5" rx="1.6" fill="#505f22"/>
+  <rect x="12.25" y="21.5" width="7.5" height="7.5" rx="1.6" fill="#6f8430"/>
+  <rect x="21.5" y="21.5" width="7.5" height="7.5" rx="1.6" fill="#e5aa40"/>
 </svg>

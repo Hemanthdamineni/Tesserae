@@ -1,0 +1,321 @@
+---
+/**
+ * Geometric Landscape — bespoke tessellated mosaic illustration (sun, clouds,
+ * layered mountains and olive foothills) adapted to light parchment and dark
+ * obsidian themes via CSS custom properties. Zero network assets.
+ */
+---
+
+<div class="hero-landscape pointer-events-none select-none" aria-hidden="true">
+  <svg
+    viewBox="0 0 780 400"
+    preserveAspectRatio="xMaxYMax slice"
+    class="h-full w-full"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g class="hl-mortar" stroke-width="1.5" stroke-linejoin="round">
+      <!-- Segmented Golden Mosaic Sun (upper right) -->
+      <g transform="translate(642 94)">
+        <!-- Outer sun ring (12 wedges) -->
+        <path class="hl-sun-1" d="M0,-58 A58,58 0 0,1 29,-50.2 L17,-29.4 A34,34 0 0,0 0,-34 Z"
+        ></path>
+        <path class="hl-sun-2" d="M29,-50.2 A58,58 0 0,1 50.2,-29 L29.4,-17 A34,34 0 0,0 17,-29.4 Z"
+        ></path>
+        <path class="hl-sun-3" d="M50.2,-29 A58,58 0 0,1 58,0 L34,0 A34,34 0 0,0 29.4,-17 Z"></path>
+        <path class="hl-sun-1" d="M58,0 A58,58 0 0,1 50.2,29 L29.4,17 A34,34 0 0,0 34,0 Z"></path>
+        <path class="hl-sun-2" d="M50.2,29 A58,58 0 0,1 29,50.2 L17,29.4 A34,34 0 0,0 29.4,17 Z"
+        ></path>
+        <path class="hl-sun-3" d="M29,50.2 A58,58 0 0,1 0,58 L0,34 A34,34 0 0,0 17,29.4 Z"></path>
+        <path class="hl-sun-1" d="M0,58 A58,58 0 0,1 -29,50.2 L-17,29.4 A34,34 0 0,0 0,34 Z"></path>
+        <path class="hl-sun-2" d="M-29,50.2 A58,58 0 0,1 -50.2,29 L-29.4,17 A34,34 0 0,0 -17,29.4 Z"
+        ></path>
+        <path class="hl-sun-3" d="M-50.2,29 A58,58 0 0,1 -58,0 L-34,0 A34,34 0 0,0 -29.4,17 Z"
+        ></path>
+        <path class="hl-sun-1" d="M-58,0 A58,58 0 0,1 -50.2,-29 L-29.4,-17 A34,34 0 0,0 -34,0 Z"
+        ></path>
+        <path
+          class="hl-sun-2"
+          d="M-50.2,-29 A58,58 0 0,1 -29,-50.2 L-17,-29.4 A34,34 0 0,0 -29.4,-17 Z"></path>
+        <path class="hl-sun-3" d="M-29,-50.2 A58,58 0 0,1 0,-58 L0,-34 A34,34 0 0,0 -17,-29.4 Z"
+        ></path>
+
+        <!-- Middle segmented ring (8 wedges) -->
+        <path
+          class="hl-sun-core"
+          d="M0,-33 A33,33 0 0,1 23.3,-23.3 L11.3,-11.3 A16,16 0 0,0 0,-16 Z"></path>
+        <path class="hl-sun-3" d="M23.3,-23.3 A33,33 0 0,1 33,0 L16,0 A16,16 0 0,0 11.3,-11.3 Z"
+        ></path>
+        <path class="hl-sun-core" d="M33,0 A33,33 0 0,1 23.3,23.3 L11.3,11.3 A16,16 0 0,0 16,0 Z"
+        ></path>
+        <path class="hl-sun-2" d="M23.3,23.3 A33,33 0 0,1 0,33 L0,16 A16,16 0 0,0 11.3,11.3 Z"
+        ></path>
+        <path class="hl-sun-core" d="M0,33 A33,33 0 0,1 -23.3,23.3 L-11.3,11.3 A16,16 0 0,0 0,16 Z"
+        ></path>
+        <path class="hl-sun-3" d="M-23.3,23.3 A33,33 0 0,1 -33,0 L-16,0 A16,16 0 0,0 -11.3,11.3 Z"
+        ></path>
+        <path
+          class="hl-sun-core"
+          d="M-33,0 A33,33 0 0,1 -23.3,-23.3 L-11.3,-11.3 A16,16 0 0,0 -16,0 Z"></path>
+        <path class="hl-sun-2" d="M-23.3,-23.3 A33,33 0 0,1 0,-33 L0,-16 A16,16 0 0,0 -11.3,-11.3 Z"
+        ></path>
+
+        <!-- Inner core -->
+        <circle class="hl-sun-inner" cx="0" cy="0" r="15"></circle>
+      </g>
+
+      <!-- Two-Lobed Tessellated Cloud (upper-center sky) -->
+      <g transform="translate(366 96)">
+        <path class="hl-cloud-2" d="M0,48 L18,48 L18,32 L4,32 Q0,40 0,48 Z"></path>
+        <path class="hl-cloud-1" d="M18,48 L36,48 L36,24 L20,24 Q18,28 18,32 Z"></path>
+        <path class="hl-cloud-3" d="M36,48 L56,48 L56,28 L36,28 Z"></path>
+        <path class="hl-cloud-2" d="M36,28 L56,28 L56,14 L38,16 Z"></path>
+        <path class="hl-cloud-1" d="M56,48 L78,48 L78,24 L56,28 Z"></path>
+        <path class="hl-cloud-3" d="M56,28 L78,24 L78,2 L58,6 Z"></path>
+        <path class="hl-cloud-2" d="M78,48 L102,48 L102,24 L78,24 Z"></path>
+        <path class="hl-cloud-1" d="M78,24 L102,24 L102,3 L78,2 Z"></path>
+        <path class="hl-cloud-3" d="M102,48 L124,48 L124,26 L102,24 Z"></path>
+        <path class="hl-cloud-2" d="M102,24 L124,26 L124,10 L102,5 Z"></path>
+        <path class="hl-cloud-1" d="M124,48 L144,48 L144,28 L124,26 Z"></path>
+        <path class="hl-cloud-3" d="M124,26 L144,28 L144,18 L124,14 Z"></path>
+        <path class="hl-cloud-2" d="M144,48 L164,48 L164,30 L144,28 Z"></path>
+        <path class="hl-cloud-1" d="M164,48 L184,48 Q182,34 164,30 Z"></path>
+      </g>
+
+      <!-- Far Distant Mountain Peaks -->
+      <g>
+        <!-- Leftmost peak -->
+        <polygon class="hl-slate-3" points="212,314 252,268 268,282 234,322"></polygon>
+        <polygon class="hl-slate-2" points="252,268 286,232 298,252 268,282"></polygon>
+        <polygon class="hl-slate-1" points="286,232 320,210 326,236 298,252"></polygon>
+        <polygon class="hl-sand-2" points="320,210 348,236 334,256 326,236"></polygon>
+        <polygon class="hl-sand-1" points="348,236 378,266 358,282 334,256"></polygon>
+        <polygon class="hl-slate-2" points="234,322 268,282 298,252 310,288 272,324"></polygon>
+        <polygon class="hl-slate-3" points="298,252 326,236 334,256 310,288"></polygon>
+        <polygon class="hl-slate-1" points="334,256 358,282 342,308 310,288"></polygon>
+
+        <!-- Right background saddle peak -->
+        <polygon class="hl-sand-3" points="544,236 588,186 598,210 564,252"></polygon>
+        <polygon class="hl-sand-1" points="588,186 626,216 612,240 598,210"></polygon>
+        <polygon class="hl-slate-1" points="564,252 598,210 618,242 588,272"></polygon>
+      </g>
+
+      <!-- Main Hero Mountain Peak (denser tesserae mosaic) -->
+      <g>
+        <!-- Shaded left slope -->
+        <polygon class="hl-slate-3" points="268,358 302,318 320,334 290,368"></polygon>
+        <polygon class="hl-slate-2" points="302,318 336,278 354,296 320,334"></polygon>
+        <polygon class="hl-slate-1" points="336,278 370,240 386,258 354,296"></polygon>
+        <polygon class="hl-slate-2" points="370,240 404,202 418,222 386,258"></polygon>
+        <polygon class="hl-slate-1" points="404,202 444,160 450,188 418,222"></polygon>
+
+        <polygon class="hl-slate-2" points="320,334 354,296 376,312 344,352"></polygon>
+        <polygon class="hl-slate-3" points="354,296 386,258 408,278 376,312"></polygon>
+        <polygon class="hl-slate-1" points="386,258 418,222 438,244 408,278"></polygon>
+        <polygon class="hl-slate-2" points="418,222 450,188 462,216 438,244"></polygon>
+
+        <polygon class="hl-slate-3" points="344,352 376,312 402,332 372,368"></polygon>
+        <polygon class="hl-slate-1" points="376,312 408,278 432,298 402,332"></polygon>
+        <polygon class="hl-slate-2" points="408,278 438,244 460,266 432,298"></polygon>
+
+        <!-- Sunlit right slope (multi-row warm sandstone mosaic) -->
+        <polygon class="hl-sand-1" points="444,160 472,186 462,216 450,188"></polygon>
+        <polygon class="hl-sand-2" points="472,186 502,214 486,240 462,216"></polygon>
+        <polygon class="hl-sand-1" points="502,214 532,242 514,268 486,240"></polygon>
+        <polygon class="hl-sand-3" points="532,242 564,272 544,296 514,268"></polygon>
+        <polygon class="hl-sand-2" points="564,272 598,304 574,324 544,296"></polygon>
+
+        <polygon class="hl-sand-3" points="462,216 486,240 460,266 438,244"></polygon>
+        <polygon class="hl-sand-1" points="486,240 514,268 488,292 460,266"></polygon>
+        <polygon class="hl-sand-2" points="514,268 544,296 516,318 488,292"></polygon>
+        <polygon class="hl-sand-3" points="544,296 574,324 546,342 516,318"></polygon>
+
+        <polygon class="hl-sand-2" points="460,266 488,292 462,318 432,298"></polygon>
+        <polygon class="hl-sand-3" points="488,292 516,318 488,340 462,318"></polygon>
+      </g>
+
+      <!-- Far Right Sunlit Peak + Olive Slope -->
+      <g>
+        <polygon class="hl-sand-2" points="586,258 624,222 636,242 602,276"></polygon>
+        <polygon class="hl-sand-1" points="624,222 662,190 672,212 636,242"></polygon>
+        <polygon class="hl-sand-3" points="662,190 704,164 712,188 672,212"></polygon>
+        <polygon class="hl-sand-1" points="704,164 748,150 750,176 712,188"></polygon>
+        <polygon class="hl-sand-2" points="748,150 784,160 784,188 750,176"></polygon>
+
+        <polygon class="hl-moss-2" points="602,276 636,242 660,262 626,296"></polygon>
+        <polygon class="hl-moss-1" points="636,242 672,212 694,234 660,262"></polygon>
+        <polygon class="hl-moss-3" points="672,212 712,188 732,212 694,234"></polygon>
+        <polygon class="hl-moss-1" points="712,188 750,176 768,200 732,212"></polygon>
+        <polygon class="hl-moss-2" points="750,176 784,188 784,218 768,200"></polygon>
+      </g>
+
+      <!-- Foreground Left-to-Center Olive & Chartreuse Hills -->
+      <g>
+        <!-- Left sunlit chartreuse crest extending cleanly toward CTAs -->
+        <polygon class="hl-moss-3" points="92,404 148,372 174,390 128,404"></polygon>
+        <polygon class="hl-moss-4" points="148,372 198,344 222,364 174,390"></polygon>
+        <polygon class="hl-moss-1" points="198,344 248,320 270,342 222,364"></polygon>
+        <polygon class="hl-moss-4" points="248,320 296,302 316,326 270,342"></polygon>
+        <polygon class="hl-moss-2" points="296,302 346,308 360,334 316,326"></polygon>
+
+        <polygon class="hl-moss-2" points="174,390 222,364 256,384 214,404"></polygon>
+        <polygon class="hl-moss-3" points="222,364 270,342 302,364 256,384"></polygon>
+        <polygon class="hl-moss-1" points="270,342 316,326 344,350 302,364"></polygon>
+        <polygon class="hl-moss-3" points="316,326 360,334 384,360 344,350"></polygon>
+
+        <polygon class="hl-moss-1" points="256,384 302,364 338,388 302,404"></polygon>
+        <polygon class="hl-moss-2" points="302,364 344,350 378,374 338,388"></polygon>
+        <polygon class="hl-moss-4" points="344,350 384,360 412,386 378,374"></polygon>
+      </g>
+
+      <!-- Foreground Right-Center Sandstone Ridge -->
+      <g>
+        <polygon class="hl-sand-2" points="390,390 426,356 448,376 416,404"></polygon>
+        <polygon class="hl-sand-1" points="426,356 466,322 486,342 448,376"></polygon>
+        <polygon class="hl-sand-2" points="466,322 508,290 526,312 486,342"></polygon>
+        <polygon class="hl-sand-1" points="508,290 550,260 566,284 526,312"></polygon>
+        <polygon class="hl-sand-3" points="550,260 594,238 608,262 566,284"></polygon>
+        <polygon class="hl-sand-1" points="594,238 634,226 644,252 608,262"></polygon>
+
+        <polygon class="hl-sand-3" points="416,404 448,376 478,392 456,404"></polygon>
+        <polygon class="hl-sand-2" points="448,376 486,342 514,364 478,392"></polygon>
+        <polygon class="hl-sand-3" points="486,342 526,312 552,334 514,364"></polygon>
+        <polygon class="hl-sand-2" points="526,312 566,284 590,308 552,334"></polygon>
+        <polygon class="hl-sand-1" points="566,284 608,262 630,286 590,308"></polygon>
+      </g>
+
+      <!-- Foreground Lush Olive & Chartreuse Foothills (lower right) -->
+      <g>
+        <polygon class="hl-moss-4" points="496,396 534,366 560,384 526,404"></polygon>
+        <polygon class="hl-moss-1" points="534,366 574,334 598,354 560,384"></polygon>
+        <polygon class="hl-moss-4" points="574,334 614,306 638,328 598,354"></polygon>
+        <polygon class="hl-moss-2" points="614,306 656,280 678,302 638,328"></polygon>
+        <polygon class="hl-moss-1" points="656,280 700,256 720,280 678,302"></polygon>
+        <polygon class="hl-moss-4" points="700,256 744,236 762,262 720,280"></polygon>
+        <polygon class="hl-moss-2" points="744,236 784,224 784,254 762,262"></polygon>
+
+        <polygon class="hl-moss-2" points="560,384 598,354 628,374 592,404"></polygon>
+        <polygon class="hl-moss-3" points="598,354 638,328 666,348 628,374"></polygon>
+        <polygon class="hl-moss-1" points="638,328 678,302 706,324 666,348"></polygon>
+        <polygon class="hl-moss-2" points="678,302 720,280 746,304 706,324"></polygon>
+        <polygon class="hl-moss-3" points="720,280 762,262 784,288 746,304"></polygon>
+        <polygon class="hl-moss-1" points="762,262 784,254 784,288"></polygon>
+
+        <polygon class="hl-moss-1" points="592,404 628,374 664,394 646,404"></polygon>
+        <polygon class="hl-moss-4" points="628,374 666,348 700,370 664,394"></polygon>
+        <polygon class="hl-moss-2" points="666,348 706,324 738,348 700,370"></polygon>
+        <polygon class="hl-moss-1" points="706,324 746,304 776,328 738,348"></polygon>
+        <polygon class="hl-moss-3" points="746,304 784,288 784,328 776,328"></polygon>
+
+        <polygon class="hl-moss-3" points="664,394 700,370 738,396 720,404"></polygon>
+        <polygon class="hl-moss-2" points="700,370 738,348 774,374 738,396"></polygon>
+        <polygon class="hl-moss-4" points="738,348 776,328 784,358 774,374"></polygon>
+        <polygon class="hl-moss-1" points="738,396 774,374 784,404 738,404"></polygon>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hero-landscape {
+    --hl-mortar: rgb(248 241 223);
+    --hl-sun-1: #e4a63c;
+    --hl-sun-2: #d69328;
+    --hl-sun-3: #ecb852;
+    --hl-sun-core: #e9b146;
+    --hl-sun-inner: #f2c567;
+    --hl-cloud-1: #cab997;
+    --hl-cloud-2: #b9a682;
+    --hl-cloud-3: #d8cab0;
+    --hl-sand-1: #e3d1ac;
+    --hl-sand-2: #ceb88c;
+    --hl-sand-3: #b79e6e;
+    --hl-slate-1: #7b7d64;
+    --hl-slate-2: #656751;
+    --hl-slate-3: #505240;
+    --hl-moss-1: #7a8e34;
+    --hl-moss-2: #627526;
+    --hl-moss-3: #4c5d1d;
+    --hl-moss-4: #8fa63c;
+  }
+
+  :global(:root[data-theme='dark']) .hero-landscape {
+    --hl-mortar: rgb(19 18 14);
+    --hl-sun-1: #dfa138;
+    --hl-sun-2: #c98a28;
+    --hl-sun-3: #ebb44e;
+    --hl-sun-core: #e7ab42;
+    --hl-sun-inner: #f1be5e;
+    --hl-cloud-1: #938a74;
+    --hl-cloud-2: #79715d;
+    --hl-cloud-3: #aba18b;
+    --hl-sand-1: #e2d3b4;
+    --hl-sand-2: #c9b790;
+    --hl-sand-3: #a89670;
+    --hl-slate-1: #4b4f3c;
+    --hl-slate-2: #383b2c;
+    --hl-slate-3: #282a1f;
+    --hl-moss-1: #7f9634;
+    --hl-moss-2: #637626;
+    --hl-moss-3: #49591c;
+    --hl-moss-4: #99b242;
+  }
+
+  .hl-mortar {
+    stroke: var(--hl-mortar);
+  }
+  .hl-sun-1 {
+    fill: var(--hl-sun-1);
+  }
+  .hl-sun-2 {
+    fill: var(--hl-sun-2);
+  }
+  .hl-sun-3 {
+    fill: var(--hl-sun-3);
+  }
+  .hl-sun-core {
+    fill: var(--hl-sun-core);
+  }
+  .hl-sun-inner {
+    fill: var(--hl-sun-inner);
+  }
+  .hl-cloud-1 {
+    fill: var(--hl-cloud-1);
+  }
+  .hl-cloud-2 {
+    fill: var(--hl-cloud-2);
+  }
+  .hl-cloud-3 {
+    fill: var(--hl-cloud-3);
+  }
+  .hl-sand-1 {
+    fill: var(--hl-sand-1);
+  }
+  .hl-sand-2 {
+    fill: var(--hl-sand-2);
+  }
+  .hl-sand-3 {
+    fill: var(--hl-sand-3);
+  }
+  .hl-slate-1 {
+    fill: var(--hl-slate-1);
+  }
+  .hl-slate-2 {
+    fill: var(--hl-slate-2);
+  }
+  .hl-slate-3 {
+    fill: var(--hl-slate-3);
+  }
+  .hl-moss-1 {
+    fill: var(--hl-moss-1);
+  }
+  .hl-moss-2 {
+    fill: var(--hl-moss-2);
+  }
+  .hl-moss-3 {
+    fill: var(--hl-moss-3);
+  }
+  .hl-moss-4 {
+    fill: var(--hl-moss-4);
+  }
+</style>

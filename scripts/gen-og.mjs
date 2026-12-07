@@ -30,14 +30,14 @@ function hexToRgb(hex) {
 const siteText = readFileSync(join(ROOT, 'src', 'lib', 'site.ts'), 'utf8');
 // Brand background comes from site.ts themeColor ('#1d1d1b'); the literal below
 // is only a fallback so the script still runs if the site module is reshaped.
-const themeHex = /themeColor:\s*'([^']+)'/.exec(siteText)?.[1] ?? '#1d1d1b';
-const bgHex = /backgroundColor:\s*'([^']+)'/.exec(siteText)?.[1] ?? '#faf9f7';
+const themeHex = /themeColor:\s*'([^']+)'/.exec(siteText)?.[1] ?? '#13120e';
+const bgHex = /backgroundColor:\s*'([^']+)'/.exec(siteText)?.[1] ?? '#f8f1df';
 const siteName = /^\s{2}name:\s*'([^']+)'/m.exec(siteText)?.[1] ?? 'Tesserae';
 
-const BG = hexToRgb(themeHex) ?? [29, 29, 27];
-const FG = hexToRgb(bgHex) ?? [250, 249, 247];
-const MUTED = [180, 177, 169];
-const ACCENT = [124, 99, 78]; // --accent from the dark theme in src/styles/global.css
+const BG = hexToRgb(themeHex) ?? [19, 18, 14];
+const FG = hexToRgb(bgHex) ?? [248, 241, 223];
+const MUTED = [174, 168, 152];
+const ACCENT = [148, 175, 68]; // --accent-display from the dark theme in src/styles/global.css
 
 // --- PNG encoding (node:zlib only) -----------------------------------------
 const CRC_TABLE = (() => {

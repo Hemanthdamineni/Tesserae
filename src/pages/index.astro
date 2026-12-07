@@ -1,5 +1,6 @@
 ---
 import Layout from '@/components/Layout.astro';
+import HeroLandscape from '@/components/HeroLandscape.astro';
 import ToolCard from '@/components/ToolCard.astro';
 import CategoryCard from '@/components/CategoryCard.astro';
 import Icon from '@/components/Icon.astro';
@@ -36,34 +37,69 @@ const pillars = [
   path="/"
   jsonLd={[websiteJsonLd(), organizationJsonLd()]}
 >
-  <section class="hero relative border-b pb-14 pt-14 sm:pb-16 sm:pt-20">
-    <p
-      class="hero-eyebrow font-mono text-[11px] uppercase tracking-[0.18em] text-[rgb(var(--accent))]"
+  <section
+    class="hero-showcase relative overflow-hidden rounded-2xl border bg-[rgb(var(--bg))] px-6 py-10 shadow-[var(--shadow-sm)] sm:px-10 sm:py-14 lg:px-12 lg:py-16"
+    aria-labelledby="hero-heading"
+  >
+    <div
+      class="pointer-events-none absolute bottom-0 right-0 h-52 w-full opacity-20 sm:inset-y-0 sm:h-full sm:w-[78%] sm:opacity-80 lg:w-[72%] lg:opacity-100"
     >
-      Private by default
-    </p>
-    <h1
-      class="hero-title mt-5 max-w-2xl text-[2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-[rgb(var(--text))] sm:text-[3.25rem]"
-    >
-      {site.tagline}
-    </h1>
-    <p class="hero-sub mt-5 max-w-lg leading-relaxed text-[rgb(var(--text-muted))]">
-      {TOOL_COUNT} file and text utilities across {CATEGORY_COUNT} categories. Free, no sign-up, works
-      offline.
-    </p>
-    <div class="hero-actions mt-8 flex flex-wrap items-center gap-3">
-      <a href={`${base}/tools`} class="btn btn-primary">
-        Browse all tools <Icon name="arrow-right" size={16} />
-      </a>
-      <button type="button" class="btn btn-ghost" data-open-search>
-        <Icon name="search" size={16} /> Search
-      </button>
+      <HeroLandscape />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-[rgb(var(--bg))] via-[rgb(var(--bg)/0.55)] via-35% to-transparent lg:via-[rgb(var(--bg)/0.25)]"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-xl">
+      <p
+        class="hero-eyebrow inline-flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--accent-text))]"
+      >
+        <span>Private by default</span>
+        <span class="inline-block h-px w-10 bg-[rgb(var(--accent-text)/0.55)]" aria-hidden="true"
+        ></span>
+      </p>
+
+      <h1
+        id="hero-heading"
+        class="hero-title mt-5 font-serif text-[2.35rem] font-semibold leading-[1.03] tracking-[-0.025em] text-[rgb(var(--text))] sm:text-[3.4rem] lg:text-[3.75rem]"
+      >
+        An opus tessellatum
+        <br />
+        of <em class="font-medium italic text-[rgb(var(--accent-display))]">private tools</em>
+      </h1>
+
+      <p
+        class="hero-sub mt-5 max-w-md text-[15px] leading-relaxed text-[rgb(var(--text-muted))] sm:text-base"
+      >
+        {TOOL_COUNT} file and text utilities across {CATEGORY_COUNT} categories. Free, no sign-up, works
+        offline.
+      </p>
+
+      <div class="hero-actions mt-8 flex flex-wrap items-center gap-3">
+        <a href={`${base}/tools`} class="btn btn-primary px-5 py-2.5">
+          Browse all tools <Icon name="arrow-right" size={16} />
+        </a>
+        <button
+          type="button"
+          class="btn btn-ghost bg-[rgb(var(--surface))] px-4 py-2.5"
+          data-open-search
+        >
+          <Icon name="search" size={16} />
+          <span>Search</span>
+          <kbd class="kbd ml-1">⌘K</kbd>
+        </button>
+      </div>
     </div>
   </section>
 
+  <!-- Smart Drop / Workspace mount slot (extended by UX layer) -->
+  <div id="smart-drop-slot" class="mt-8"></div>
+
   <section
     id="recent-tools"
-    class="border-b pb-8 pt-6"
+    class="mt-8 border-b pb-8 pt-2"
     aria-labelledby="recent-tools-heading"
     data-recent-base={base}
     hidden
@@ -77,12 +113,15 @@ const pillars = [
     <ul data-recent-list class="mt-4 flex flex-wrap gap-2"></ul>
   </section>
 
-  <section class="grid gap-px overflow-hidden border-b sm:grid-cols-3" aria-label="Why Tesserae">
+  <section
+    class="mt-8 grid gap-px overflow-hidden rounded-xl border bg-[rgb(var(--border))] sm:grid-cols-3"
+    aria-label="Why Tesserae"
+  >
     {
       pillars.map((p) => (
-        <div class="py-6 sm:pr-8">
+        <div class="bg-[rgb(var(--surface))] p-6">
           <div class="flex items-center gap-2">
-            <span class="text-[rgb(var(--text-faint))]" aria-hidden="true">
+            <span class="text-[rgb(var(--accent-text))]" aria-hidden="true">
               <Icon name={p.icon} size={15} />
             </span>
             <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-[rgb(var(--text-muted))]">
@@ -113,7 +152,7 @@ const pillars = [
             </p>
           </div>
           <a
-            class="shrink-0 text-sm text-[rgb(var(--text-muted))] underline-offset-4 hover:text-[rgb(var(--accent))] hover:underline"
+            class="shrink-0 text-sm text-[rgb(var(--text-muted))] underline-offset-4 hover:text-[rgb(var(--accent-text))] hover:underline"
             href={`${base}/featured`}
           >
             All featured tools
@@ -134,7 +173,7 @@ const pillars = [
         Browse by category
       </h2>
       <a
-        class="shrink-0 text-sm text-[rgb(var(--text-muted))] underline-offset-4 hover:text-[rgb(var(--accent))] hover:underline"
+        class="shrink-0 text-sm text-[rgb(var(--text-muted))] underline-offset-4 hover:text-[rgb(var(--accent-text))] hover:underline"
         href={`${base}/categories`}
       >
         All categories
@@ -146,7 +185,7 @@ const pillars = [
   </section>
 
   <section
-    class="mt-16 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between"
+    class="mt-16 flex flex-col gap-4 rounded-xl border bg-[rgb(var(--surface))] p-6 sm:flex-row sm:items-center sm:justify-between"
   >
     <div>
       <h2 class="font-semibold tracking-[-0.01em] text-[rgb(var(--text))]">Install it as an app</h2>
@@ -175,7 +214,7 @@ const pillars = [
       // it when the site has since moved to a different base path.
       link.href = tool.href.startsWith(`${base}/tools/`) ? tool.href : `${base}/tools/${tool.id}`;
       link.className =
-        'inline-flex rounded-full border px-3 py-1.5 text-sm text-[rgb(var(--text-muted))] transition-colors hover:border-[rgb(var(--accent))] hover:text-[rgb(var(--accent))]';
+        'inline-flex rounded-full border px-3 py-1.5 text-sm text-[rgb(var(--text-muted))] transition-colors hover:border-[rgb(var(--accent-text))] hover:text-[rgb(var(--accent-text))]';
       link.textContent = tool.name;
       li.append(link);
       list.append(li);

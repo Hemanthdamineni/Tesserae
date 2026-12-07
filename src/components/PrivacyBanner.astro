@@ -15,12 +15,12 @@ const localOnly = privacy.network === 'none';
 ---
 
 <div
-  class="flex items-start gap-3 rounded-lg border px-4 py-3"
-  style="background-color: rgb(var(--accent-soft)); border-color: rgb(var(--accent) / 0.35)"
+  class="flex items-start gap-3 rounded-xl border px-4 py-3"
+  style="background-color: rgb(var(--accent-soft)); border-color: rgb(var(--accent-text) / 0.35)"
   role="note"
   data-privacy-banner
 >
-  <Icon name="lock" size={18} class="mt-0.5 shrink-0 text-[rgb(var(--accent-strong))]" />
+  <Icon name="lock" size={18} class="mt-0.5 shrink-0 text-[rgb(var(--accent-text))]" />
   <p class="min-w-0 text-sm font-medium leading-snug text-[rgb(var(--text))]">
     {
       localOnly ? (

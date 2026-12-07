@@ -3,6 +3,7 @@
 @theme {
   --font-sans: 'Geist', 'ui-sans-serif', 'system-ui', 'sans-serif';
   --font-mono: 'Geist Mono', 'ui-monospace', 'monospace';
+  --font-serif: 'Newsreader', 'Georgia', 'ui-serif', 'serif';
   --max-width-content: 76rem;
   --max-width-prose: 68ch;
   --animate-fade-in: fade-in 0.2s ease-out;
@@ -42,69 +43,103 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-500-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-500-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-600-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-600-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
 
-/* Tesserae uses charcoal ink and sand paper, plus one warm signal color
-   (umber — chosen from the Design Lab matrix). No gradients, glow, or glass.
-   The --lab-* fallbacks let the dev Design Lab (accent picker only) override
-   the accent family without touching these stock values. */
+/* Tesserae Geometric Landscape palette: sunlit parchment & obsidian charcoal,
+   anchored by olive moss and warm ochre tesserae. The --lab-* fallbacks let
+   the dev Design Lab override the accent family without touching stock values. */
 :root {
   color-scheme: light;
-  --bg: 248 244 235;
-  --bg-subtle: 243 238 227;
-  --bg-inset: 234 228 214;
-  --surface: 253 251 246;
-  --surface-raised: 255 254 250;
-  --border: 226 219 203;
-  --border-strong: 194 185 166;
-  --text: 30 30 28;
-  --text-muted: 93 88 76;
+  --bg: 248 241 223;
+  --bg-subtle: 241 232 210;
+  --bg-inset: 230 219 194;
+  --surface: 253 249 240;
+  --surface-raised: 255 253 247;
+  --border: 219 208 182;
+  --border-strong: 182 170 142;
+  --text: 28 27 24;
+  --text-muted: 88 82 69;
   --text-faint: 108 101 86;
-  --accent: var(--lab-accent, 99 69 44);
-  --accent-strong: var(--lab-accent-strong, 77 54 34);
-  --accent-soft: var(--lab-accent-soft, 227 220 208);
+  --accent: var(--lab-accent, 88 107 36);
+  --accent-strong: var(--lab-accent-strong, 68 84 25);
+  --accent-soft: var(--lab-accent-soft, 231 236 213);
   --accent-fg: var(--lab-accent-fg, 253 251 246);
+  --accent-text: var(--lab-accent, 88 107 36);
+  --accent-display: var(--lab-accent, 92 114 36);
+  --gold: 217 156 48;
   --ring: var(--accent);
   --danger: 177 42 42;
   --danger-soft: 251 232 230;
   --warning: 157 86 18;
   --warning-soft: 250 239 216;
   --success: 35 101 65;
-  --shadow-sm: 0 1px 2px rgb(30 30 28 / 0.05);
-  --shadow-md: 0 5px 18px rgb(30 30 28 / 0.09);
-  --shadow-lg: 0 16px 42px rgb(30 30 28 / 0.13);
+  --shadow-sm: 0 1px 2px rgb(28 27 24 / 0.05);
+  --shadow-md: 0 6px 20px rgb(28 27 24 / 0.08);
+  --shadow-lg: 0 18px 44px rgb(28 27 24 / 0.13);
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: 'Newsreader', 'Georgia', ui-serif, serif;
   --font-body: var(--font-display);
   --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: 21 21 19;
-  --bg-subtle: 27 27 24;
-  --bg-inset: 40 39 35;
-  --surface: 31 31 28;
-  --surface-raised: 38 37 33;
-  --border: 58 56 50;
-  --border-strong: 96 92 82;
-  --text: 237 232 221;
-  --text-muted: 172 166 152;
-  --text-faint: 137 131 118;
-  --accent: var(--lab-accent-dark, 124 99 78);
-  --accent-strong: var(--lab-accent-strong-dark, 97 77 61);
-  --accent-soft: var(--lab-accent-soft-dark, 35 32 27);
+  --bg: 19 18 14;
+  --bg-subtle: 26 25 20;
+  --bg-inset: 38 36 29;
+  --surface: 28 27 21;
+  --surface-raised: 36 34 27;
+  --border: 56 53 43;
+  --border-strong: 92 87 72;
+  --text: 239 235 224;
+  --text-muted: 174 168 152;
+  --text-faint: 146 140 125;
+  --accent: var(--lab-accent-dark, 93 113 38);
+  --accent-strong: var(--lab-accent-strong-dark, 75 93 29);
+  --accent-soft: var(--lab-accent-soft-dark, 35 39 24);
   --accent-fg: var(--lab-accent-fg-dark, 253 251 246);
-  --ring: var(--accent);
+  --accent-text: var(--lab-accent-dark, 148 175 68);
+  --accent-display: var(--lab-accent-dark, 148 175 68);
+  --gold: 229 170 64;
+  --ring: var(--accent-text);
   --danger: 246 130 118;
   --danger-soft: 69 34 31;
   --warning: 239 183 91;
   --warning-soft: 65 49 27;
   --success: 111 205 143;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
-  --shadow-md: 0 5px 18px rgb(0 0 0 / 0.42);
-  --shadow-lg: 0 16px 42px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 18px 44px rgb(0 0 0 / 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -258,15 +293,15 @@
     color: rgb(var(--bg));
   }
   .link {
-    color: rgb(var(--accent));
+    color: rgb(var(--accent-text));
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .link:hover {
-    color: rgb(var(--accent-strong));
+    color: rgb(var(--accent-display));
   }
   .drop-zone.is-dragging {
-    border-color: rgb(var(--accent));
+    border-color: rgb(var(--accent-text));
     background: rgb(var(--accent-soft));
   }
   .kbd {
@@ -321,7 +356,7 @@
   border-radius: 0.25rem;
 }
 .prose-tool a {
-  color: rgb(var(--accent));
+  color: rgb(var(--accent-text));
   text-decoration: underline;
   text-underline-offset: 3px;
 }

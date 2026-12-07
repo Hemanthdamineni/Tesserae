@@ -14,6 +14,7 @@ export interface Shortcut {
 
 /** Chords documented in the help dialog and wired by the page. */
 export const SHORTCUTS: Shortcut[] = [
+  { tokens: ['Ctrl/⌘', 'K'], label: 'Open command palette' },
   { tokens: ['/'], label: 'Focus search' },
   { tokens: ['?'], label: 'This help dialog' },
   { tokens: ['Ctrl/⌘', 'Enter'], label: 'Run the current tool' },

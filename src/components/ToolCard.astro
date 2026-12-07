@@ -15,25 +15,36 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <a
   href={`${base}/tools/${meta.id}`}
-  class="tool-card group surface flex min-h-[9.5rem] flex-col gap-3 rounded-lg p-4 transition-colors duration-200 hover:border-[rgb(var(--border-strong))] hover:bg-[rgb(var(--bg-subtle))]"
+  class="tool-card group surface flex min-h-[9.5rem] flex-col gap-3 rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[rgb(var(--border-strong))] hover:bg-[rgb(var(--surface-raised))] hover:shadow-[var(--shadow-sm)]"
 >
   <div class="flex items-start justify-between gap-2">
     <span
-      class="text-[rgb(var(--text-muted))] transition-colors group-hover:text-[rgb(var(--accent))]"
+      class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[rgb(var(--bg-subtle))] text-[rgb(var(--text-muted))] transition-colors group-hover:bg-[rgb(var(--accent-soft))] group-hover:text-[rgb(var(--accent-text))]"
       aria-hidden="true"
     >
-      <Icon name={category.icon} size={20} />
+      <Icon name={category.icon} size={18} />
     </span>
-    {
-      meta.status === 'beta' && (
-        <span class="rounded border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[rgb(var(--text-faint))]">
-          Beta
-        </span>
-      )
-    }
+    <div class="flex items-center gap-1.5">
+      {
+        meta.primary && (
+          <span class="rounded-full bg-[rgb(var(--accent-soft))] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-[rgb(var(--accent-text))]">
+            Studio
+          </span>
+        )
+      }
+      {
+        meta.status === 'beta' && (
+          <span class="rounded border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[rgb(var(--text-faint))]">
+            Beta
+          </span>
+        )
+      }
+    </div>
   </div>
   <div class="min-w-0">
-    <h3 class="font-semibold leading-snug tracking-[-0.01em] text-[rgb(var(--text))]">
+    <h3
+      class="font-semibold leading-snug tracking-[-0.01em] text-[rgb(var(--text))] transition-colors group-hover:text-[rgb(var(--accent-text))]"
+    >
       {meta.name}
     </h3>
     <p class="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[rgb(var(--text-muted))]">
