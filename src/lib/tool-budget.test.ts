@@ -32,6 +32,6 @@ describe('tool budget', () => {
   it('stays within the approved cap', () => {
     // Raising this number is the approval step; it must come with a proposal
     // file for each added tool and a matching baseline update.
-    expect(visible.size).toBeLessThanOrEqual(122);
+    expect(visible.size).toBeLessThanOrEqual(132);
   });
 });

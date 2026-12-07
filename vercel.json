@@ -357,11 +357,6 @@
       "permanent": true
     },
     {
-      "source": "/tools/color-palette",
-      "destination": "/tools/color-convert",
-      "permanent": true
-    },
-    {
       "source": "/tools/color-random",
       "destination": "/tools/color-convert",
       "permanent": true
@@ -449,11 +444,6 @@
     {
       "source": "/tools/critical-ch",
       "destination": "/tools/http-header-analyzer",
-      "permanent": true
-    },
-    {
-      "source": "/tools/cron-parser",
-      "destination": "/tools",
       "permanent": true
     },
     {
@@ -694,11 +684,6 @@
     {
       "source": "/tools/fancy-text",
       "destination": "/tools/case-convert",
-      "permanent": true
-    },
-    {
-      "source": "/tools/favicon-generator",
-      "destination": "/tools/image-convert",
       "permanent": true
     },
     {
@@ -1132,11 +1117,6 @@
       "permanent": true
     },
     {
-      "source": "/tools/keypair-generator",
-      "destination": "/tools",
-      "permanent": true
-    },
-    {
       "source": "/tools/kml-inspector",
       "destination": "/tools/xml-format",
       "permanent": true
@@ -1179,11 +1159,6 @@
     {
       "source": "/tools/loan-calculator",
       "destination": "/tools/calculator",
-      "permanent": true
-    },
-    {
-      "source": "/tools/lorem-ipsum",
-      "destination": "/tools",
       "permanent": true
     },
     {
@@ -2203,11 +2178,6 @@
     },
     {
       "source": "/tools/number-to-words",
-      "destination": "/tools",
-      "permanent": true
-    },
-    {
-      "source": "/tools/cidr-calculator",
       "destination": "/tools",
       "permanent": true
     },

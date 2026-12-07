@@ -5,7 +5,7 @@ An opus tessellatum of private tools. Each one a tessera; together, the work.
 ![CI](https://github.com/Hemanthdamineni/Tesserae/actions/workflows/ci.yml/badge.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Hemanthdamineni/Tesserae/blob/main/LICENSE)
 
-Tesserae is a collection of 122 file and text utilities that run **entirely in your
+Tesserae is a collection of 132 file and text utilities that run **entirely in your
 browser**. No uploads, no accounts, no tracking. Works offline once loaded and
 installs as an app on every major OS.
 

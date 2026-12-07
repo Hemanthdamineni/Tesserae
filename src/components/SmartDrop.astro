@@ -1,0 +1,155 @@
+---
+/**
+ * Universal Smart Drop: drop files or paste text anywhere on this box and it
+ * names the kind, then offers the tools that open it — one click carries the
+ * payload into the chosen tool through `handoff.ts`.
+ *
+ * Self-contained: the classifier is `@/lib/smart-drop` (pure, unit-tested) and
+ * nothing ships to the network.
+ */
+import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const CHIPS = ['PDF', 'Image', 'Video', 'Audio', 'CSV', 'JSON'];
+---
+
+<section
+  class="surface rounded-lg p-4 sm:p-6"
+  data-smart-drop
+  data-base={base}
+  aria-label="Open any file or text with the right tool"
+>
+  <h2 class="text-base font-semibold text-[rgb(var(--text))]">Drop anything, open it right</h2>
+  <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-[rgb(var(--text-muted))]">
+    Choose a file or paste text below. Tesserae works out what it is and hands it straight to the
+    right tool — all on your device.
+  </p>
+  <div class="mt-3 flex flex-wrap items-center gap-2">
+    <button type="button" class="btn btn-subtle btn-sm" data-sd-choose>
+      <Icon name="download" size={14} /> Choose file
+    </button>
+    <button type="button" class="btn btn-subtle btn-sm" data-sd-paste>
+      <Icon name="copy" size={14} /> Paste
+    </button>
+    <input type="file" class="sr-only" data-sd-input multiple tabindex="-1" aria-hidden="true" />
+    {
+      CHIPS.map((chip) => (
+        <span class="chip text-xs" data-sd-chip aria-hidden="true">
+          {chip}
+        </span>
+      ))
+    }
+  </div>
+  <div
+    class="drop-zone mt-3 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors"
+    data-sd-drop
+    role="button"
+    tabindex="0"
+    aria-label="Drop a file here, or press Enter to choose one"
+  >
+    <Icon name="sparkles" size={26} class="opacity-60" />
+    <p class="text-sm font-medium">Drop a file here, paste text, or paste a screenshot</p>
+    <p class="text-xs text-[rgb(var(--text-muted))]">
+      Nothing leaves this device. No uploads, no accounts.
+    </p>
+  </div>
+  <textarea
+    class="field mt-3"
+    rows="3"
+    data-sd-text
+    spellcheck="false"
+    placeholder="…or type / paste text here (JSON, CSV, a JWT, a URL, a cron expression…)"
+    aria-label="Text to classify"></textarea>
+  <div class="mt-3" hidden data-sd-result aria-live="polite">
+    <p class="text-sm">
+      <span class="text-[rgb(var(--text-muted))]">Detected:</span>
+      <span class="font-semibold" data-sd-kind></span>
+    </p>
+    <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-sd-suggestions></ul>
+  </div>
+</section>
+<script>
+  import { classifyFiles, classifyText, type DropSuggestion } from '@/lib/smart-drop';
+  import { saveFileHandoff, saveTextHandoff } from '@/lib/handoff';
+  import { createDropZone } from '@/lib/files';
+  import { notify } from '@/components/workbench/shared';
+  document.querySelectorAll<HTMLElement>('[data-smart-drop]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-sd-input]')!;
+    const drop = root.querySelector<HTMLElement>('[data-sd-drop]')!;
+    const text = root.querySelector<HTMLTextAreaElement>('[data-sd-text]')!;
+    const result = root.querySelector<HTMLElement>('[data-sd-result]')!;
+    const kindEl = root.querySelector<HTMLElement>('[data-sd-kind]')!;
+    const list = root.querySelector<HTMLUListElement>('[data-sd-suggestions]')!;
+    const base = root.dataset.base ?? '';
+    const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    function paint(kindLabel: string, suggestions: DropSuggestion[]) {
+      if (!suggestions.length) {
+        result.hidden = true;
+        return;
+      }
+      kindEl.textContent = kindLabel;
+      list.innerHTML = suggestions
+        .map(
+          (
+            s,
+          ) => `<li><button type="button" class="w-full rounded-lg border px-3 py-2 text-left transition-colors hover:bg-[rgb(var(--bg-inset))]" data-sd-open="${escape(s.id)}">
+            <span class="block text-sm font-semibold">${escape(s.name)}</span>
+            <span class="mt-0.5 block text-xs text-[rgb(var(--text-muted))]">${escape(s.reason)}</span>
+          </button></li>`,
+        )
+        .join('');
+      result.hidden = false;
+    }
+    function classifyFilesHere(files: File[]) {
+      if (!files.length) return;
+      const result = classifyFiles(files);
+      pendingFiles = files;
+      pendingText = '';
+      paint(result.kindLabel, result.suggestions);
+    }
+    let pendingFiles: File[] = [];
+    let pendingText = '';
+    const dz = createDropZone(drop, {
+      multiple: true,
+      onFiles: classifyFilesHere,
+    });
+    root.querySelector('[data-sd-choose]')?.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => classifyFilesHere(Array.from(input.files ?? [])));
+    root.querySelector('[data-sd-paste]')?.addEventListener('click', async () => {
+      try {
+        pendingText = await navigator.clipboard.readText();
+        text.value = pendingText;
+        classifyTextHere(pendingText);
+      } catch {
+        notify('Clipboard access was blocked — paste into the box instead.');
+        text.focus();
+      }
+    });
+    function classifyTextHere(value: string) {
+      pendingFiles = [];
+      pendingText = value;
+      const found = classifyText(value);
+      paint(found.kindLabel, found.suggestions);
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    text.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => classifyTextHere(text.value), 300);
+    });
+    list.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sd-open]');
+      if (!btn) return;
+      const id = btn.dataset.sdOpen!;
+      if (pendingFiles.length) await saveFileHandoff(pendingFiles, 'smart-drop');
+      else if (pendingText) saveTextHandoff({ text: pendingText, sourceTool: 'smart-drop' });
+      location.href = `${base}/tools/${id}?handoff=1`;
+    });
+    window.addEventListener(
+      'pagehide',
+      () => {
+        dz.destroy();
+        clearTimeout(timer);
+      },
+      { once: true },
+    );
+  });
+</script>

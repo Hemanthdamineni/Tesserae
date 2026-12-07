@@ -3,6 +3,7 @@ import Layout from '@/components/Layout.astro';
 import ToolCard from '@/components/ToolCard.astro';
 import CategoryCard from '@/components/CategoryCard.astro';
 import Icon from '@/components/Icon.astro';
+import SmartDrop from '@/components/SmartDrop.astro';
 import { site } from '@/lib/site';
 import { categoriesWithCounts, TOOL_COUNT, CATEGORY_COUNT, getFeaturedTools } from '@/lib/registry';
 import { websiteJsonLd, organizationJsonLd } from '@/lib/seo';
@@ -59,6 +60,11 @@ const pillars = [
         <Icon name="search" size={16} /> Search
       </button>
     </div>
+  </section>
+
+  <section class="border-b py-8" aria-labelledby="smart-drop-heading">
+    <h2 id="smart-drop-heading" class="sr-only">Open any file with the right tool</h2>
+    <div data-base={base}><SmartDrop /></div>
   </section>
 
   <section

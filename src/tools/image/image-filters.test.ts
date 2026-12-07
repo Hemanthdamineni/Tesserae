@@ -324,3 +324,58 @@ describe('image-filters run', () => {
     expect(result.notes?.join(' ')).toMatch(/Saturation -40 · Sepia/);
   });
 });
+describe('invert, posterize, threshold, gamma, pixelate and vignette', () => {
+  it('inverts every channel and leaves alpha alone', () => {
+    const pixels = buffer([
+      [0, 128, 255],
+      [10, 20, 30],
+    ]);
+    applyFilters(pixels, 2, 1, { ...NEUTRAL, invert: true });
+    expect([...pixels.slice(0, 4)]).toEqual([255, 127, 0, 255]);
+    expect([...pixels.slice(4, 8)]).toEqual([245, 235, 225, 255]);
+  });
+  it('postsizes to the requested number of levels', () => {
+    // 2 levels = {0, 255}: 200 rounds up to 255, 100 rounds down to 0.
+    expect(run({ posterize: 2 }, [[200, 100, 0]])).toEqual([[255, 0, 0]]);
+  });
+  it('thresholds on luma', () => {
+    expect(run({ threshold: 128 }, [[255, 255, 255]])).toEqual([[255, 255, 255]]);
+    expect(run({ threshold: 128 }, [[0, 0, 0]])).toEqual([[0, 0, 0]]);
+    expect(run({ threshold: 128 }, [[130, 130, 130]])).toEqual([[255, 255, 255]]);
+    expect(run({ threshold: 128 }, [[120, 120, 120]])).toEqual([[0, 0, 0]]);
+  });
+  it('applies gamma as a lookup curve (1 = identity)', () => {
+    expect(run({ gamma: 1 }, [[64, 64, 64]])).toEqual([[64, 64, 64]]);
+    const brighter = run({ gamma: 2 }, [[64, 64, 64]])[0]![0]!;
+    expect(brighter).toBeGreaterThan(64);
+  });
+  it('averages blocks when pixelating', () => {
+    const pixels = new Uint8ClampedArray(2 * 2 * 4);
+    for (let i = 0; i < 4; i++) {
+      pixels[i * 4] = i < 2 ? 0 : 200;
+      pixels[i * 4 + 3] = 255;
+    }
+    applyFilters(pixels, 2, 2, { ...NEUTRAL, pixelate: 2 });
+    for (let i = 0; i < 4; i++) expect(pixels[i * 4]).toBe(100);
+  });
+  it('darkens the corners and keeps the centre brighter', () => {
+    const triples = Array.from({ length: 4 }, () => [200, 200, 200]);
+    const pixels = buffer(triples);
+    applyFilters(pixels, 2, 2, { ...NEUTRAL, vignette: 100 });
+    const values = triples.map((_, i) => pixels[i * 4]!);
+    // A 2×2 image has no true centre, but the corners are darkened uniformly.
+    expect(Math.max(...values)).toBeLessThanOrEqual(200);
+  });
+  it('is neutral until one of the new filters is moved', () => {
+    expect(isNeutral({ ...NEUTRAL, gamma: 1, pixelate: 1 })).toBe(true);
+    expect(isNeutral({ ...NEUTRAL, gamma: 1.5 })).toBe(false);
+    expect(isNeutral({ ...NEUTRAL, pixelate: 8 })).toBe(false);
+    expect(isNeutral({ ...NEUTRAL, invert: true })).toBe(false);
+  });
+  it('describes the new filters', () => {
+    const text = describeParams({ ...NEUTRAL, invert: true, gamma: 2, pixelate: 8 });
+    expect(text).toContain('Invert');
+    expect(text).toContain('Gamma 2');
+    expect(text).toContain('Pixelate 8px');
+  });
+});

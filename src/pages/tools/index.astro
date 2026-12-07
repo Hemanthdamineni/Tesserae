@@ -39,6 +39,27 @@ const listed = tools.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPa
         autocomplete="off"
       />
     </label>
+    <label class="flex items-center gap-1.5 text-sm">
+      <span class="text-[rgb(var(--text-muted))]">Sort</span>
+      <select id="sort" class="field !py-1.5 !pl-2 !pr-7 text-sm" aria-label="Sort tools">
+        <option value="az">A–Z</option>
+        <option value="flagship">Flagship first</option>
+        <option value="category">By category</option>
+      </select>
+    </label>
+    <div
+      class="flex flex-wrap gap-1.5"
+      id="type-filters"
+      role="group"
+      aria-label="Filter by input type"
+    >
+      <button class="chip is-active" data-type="all" aria-pressed="true" type="button"
+        >Any input</button
+      >
+      <button class="chip" data-type="text" aria-pressed="false" type="button">Text</button>
+      <button class="chip" data-type="file" aria-pressed="false" type="button">Files</button>
+      <button class="chip" data-type="pinned" aria-pressed="false" type="button">Pinned</button>
+    </div>
     <div
       class="flex flex-wrap gap-1.5"
       id="cat-filters"
@@ -63,9 +84,14 @@ const listed = tools.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPa
       tools.map((t) => (
         <div
           data-tool
+          data-id={t.meta.id}
           data-name={t.meta.name.toLowerCase()}
           data-cat={t.meta.category}
           data-kw={t.meta.keywords.join(' ').toLowerCase()}
+          data-input={t.meta.input}
+          data-name-sort={t.meta.name}
+          data-flagship={t.meta.primary ? '1' : '0'}
+          data-order={t.meta.category}
         >
           <ToolCard meta={t.meta} showCategory />
         </div>
@@ -86,9 +112,14 @@ const listed = tools.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPa
   .chip + .chip {
     margin: 0;
   }
+  .chip.is-active {
+    background-color: rgb(var(--accent));
+    color: rgb(var(--accent-fg));
+  }
 </style>
 
 <script>
+  import { readPinnedTools } from '@/lib/pinned-tools';
   const filter = document.getElementById('filter') as HTMLInputElement;
   const grid = document.getElementById('grid')!;
   const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-tool]'));
@@ -97,19 +128,43 @@ const listed = tools.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPa
   const catButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>('#cat-filters [data-cat]'),
   );
+  const sortSelect = document.getElementById('sort') as HTMLSelectElement;
+  const typeButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('#type-filters [data-type]'),
+  );
+  const pinned = new Set(readPinnedTools(globalThis.localStorage).map((t) => t.id));
   let activeCat = 'all';
+  let activeType = 'all';
+  function sortItems(mode: string) {
+    const sorted = [...items].sort((a, b) => {
+      if (mode === 'flagship') {
+        const d = Number(b.dataset.flagship) - Number(a.dataset.flagship);
+        if (d) return d;
+      } else if (mode === 'category') {
+        const d = a.dataset.order!.localeCompare(b.dataset.order!);
+        if (d) return d;
+      }
+      if (mode === 'az' || mode === 'category')
+        return a.dataset.nameSort!.localeCompare(b.dataset.nameSort!);
+      return a.dataset.nameSort!.localeCompare(b.dataset.nameSort!);
+    });
+    for (const el of sorted) grid.appendChild(el);
+  }
 
   function apply(syncUrl = true) {
     const q = filter.value.trim().toLowerCase();
     let shown = 0;
     for (const el of items) {
       const matchCat = activeCat === 'all' || el.dataset.cat === activeCat;
+      const matchType =
+        activeType === 'all' ||
+        (activeType === 'pinned' ? pinned.has(el.dataset.id!) : el.dataset.input === activeType);
       const matchText =
         !q ||
         el.dataset.name!.includes(q) ||
         el.dataset.kw!.includes(q) ||
         el.dataset.cat!.includes(q);
-      const show = matchCat && matchText;
+      const show = matchCat && matchType && matchText;
       el.hidden = !show;
       if (show) shown++;
     }
@@ -120,6 +175,8 @@ const listed = tools.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPa
       const params = new URLSearchParams();
       if (q) params.set('q', q);
       if (activeCat !== 'all') params.set('category', activeCat);
+      if (activeType !== 'all') params.set('type', activeType);
+      if (sortSelect.value !== 'az') params.set('sort', sortSelect.value);
       const next = params.toString();
       const url = next ? `?${next}` : location.pathname;
       history.replaceState(null, '', url);
@@ -127,6 +184,21 @@ const listed = tools.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPa
   }
 
   filter.addEventListener('input', () => apply());
+  sortSelect.addEventListener('change', () => {
+    sortItems(sortSelect.value);
+    apply();
+  });
+  typeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeType = btn.dataset.type!;
+      typeButtons.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      apply();
+    });
+  });
   catButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCat = btn.dataset.cat!;
@@ -144,6 +216,13 @@ const listed = tools.map((t) => ({ id: t.meta.id, name: t.meta.name, url: toolPa
   const params = new URLSearchParams(location.search);
   const cat = params.get('category');
   const q = params.get('q');
+  const type = params.get('type');
+  const sort = params.get('sort');
+  if (sort && ['az', 'flagship', 'category'].includes(sort)) sortSelect.value = sort;
+  sortItems(sortSelect.value);
+  if (type && typeButtons.some((b) => b.dataset.type === type)) {
+    typeButtons.find((b) => b.dataset.type === type)!.click();
+  }
   if (q) {
     filter.value = q;
   }

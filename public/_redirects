@@ -60,7 +60,6 @@
 /tools/color-blend /tools/color-convert 301
 /tools/color-blindness /tools/color-convert 301
 /tools/color-name /tools/color-convert 301
-/tools/color-palette /tools/color-convert 301
 /tools/color-random /tools/color-convert 301
 /tools/compound-interest-calculator /tools/calculator 301
 /tools/compressed-file-inspector /tools/zip-extract 301
@@ -79,7 +78,6 @@
 /tools/crc-calculator /tools/crc32 301
 /tools/credit-card-validator /tools/checksum-validator 301
 /tools/critical-ch /tools/http-header-analyzer 301
-/tools/cron-parser /tools 301
 /tools/crontab-generator /tools 301
 /tools/cross-origin-embedder-policy /tools/http-header-analyzer 301
 /tools/cross-origin-opener-policy /tools/http-header-analyzer 301
@@ -128,7 +126,6 @@
 /tools/expires-header /tools/http-header-analyzer 301
 /tools/exr-inspector /tools/image-convert 301
 /tools/fancy-text /tools/case-convert 301
-/tools/favicon-generator /tools/image-convert 301
 /tools/feed-inspector /tools 301
 /tools/file-hash /tools/hash 301
 /tools/file-join /tools 301
@@ -215,7 +212,6 @@
 /tools/jsonpath /tools 301
 /tools/jwk-inspector /tools 301
 /tools/keyboard-tester /tools 301
-/tools/keypair-generator /tools 301
 /tools/kml-inspector /tools/xml-format 301
 /tools/known-hosts-inspector /tools 301
 /tools/last-modified /tools/http-header-analyzer 301
@@ -225,7 +221,6 @@
 /tools/line-numbers /tools/case-convert 301
 /tools/link-header /tools/http-header-analyzer 301
 /tools/loan-calculator /tools/calculator 301
-/tools/lorem-ipsum /tools 301
 /tools/loudness-meter /tools/audio-convert 301
 /tools/luhn-validator /tools/checksum-validator 301
 /tools/m3u-playlist-inspector /tools/audio-convert 301
@@ -430,7 +425,6 @@
 /tools/csv-to-sql /tools/csv-to-json 301
 /tools/percentage-calculator /tools/calculator 301
 /tools/number-to-words /tools 301
-/tools/cidr-calculator /tools 301
 /tools/user-agent /tools/http-header-analyzer 301
 /tools/audio-normalize /tools/audio-convert 301
 /tools/tar-create /tools/zip-create 301

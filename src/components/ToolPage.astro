@@ -54,9 +54,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </span>
       {meta.status === 'beta' && <span class="chip">Beta</span>}
     </div>
-    <h1 class="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[rgb(var(--text))] sm:text-3xl">
-      {meta.name}
-    </h1>
+    <div class="mt-3 flex flex-wrap items-start justify-between gap-2">
+      <h1 class="text-2xl font-semibold tracking-[-0.02em] text-[rgb(var(--text))] sm:text-3xl">
+        {meta.name}
+      </h1>
+      <div class="flex gap-1.5">
+        <button
+          type="button"
+          class="btn btn-subtle btn-sm gap-1.5"
+          data-pin-tool
+          data-tool-id={meta.id}
+          aria-pressed="false"
+        >
+          <Icon name="sparkles" size={14} />
+          <span data-pin-label>Pin tool</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-subtle btn-sm gap-1.5"
+          data-copy-link
+          aria-label="Copy a link to this tool"
+        >
+          <Icon name="copy" size={14} />
+          <span data-copy-label>Copy link</span>
+        </button>
+      </div>
+    </div>
     <p class="mt-2 max-w-prose leading-relaxed text-[rgb(var(--text-muted))]">{meta.description}</p>
     <div class="mt-4"><PrivacyBadge privacy={meta.privacy} /></div>
   </header>
@@ -223,6 +246,36 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <script>
   import { recordRecentTool } from '@/lib/recent-tools';
 
+  import { isToolPinned, togglePinnedTool } from '@/lib/pinned-tools';
+  import { notify } from '@/components/workbench/shared';
+  const page = document.querySelector<HTMLElement>('article[data-tool-id]')!;
+  const pinBtn = page.querySelector<HTMLButtonElement>('[data-pin-tool]');
+  const pinLabel = page.querySelector<HTMLElement>('[data-pin-label]');
+  const name = page.dataset.toolName!;
+  const id = page.dataset.toolId!;
+  const paintPin = () => {
+    const on = isToolPinned(globalThis.localStorage, id);
+    pinBtn?.setAttribute('aria-pressed', String(on));
+    if (pinLabel) pinLabel.textContent = on ? 'Pinned' : 'Pin tool';
+  };
+  paintPin();
+  pinBtn?.addEventListener('click', () => {
+    const entry = { id, name, href: page.dataset.toolHref!, at: Date.now() };
+    togglePinnedTool(globalThis.localStorage, entry);
+    paintPin();
+    notify(isToolPinned(globalThis.localStorage, id) ? 'Pinned to your tools.' : 'Unpinned.');
+  });
+  const copyBtn = page.querySelector<HTMLButtonElement>('[data-copy-link]');
+  const copyLabel = page.querySelector<HTMLElement>('[data-copy-label]');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(`${location.origin}${location.pathname}`);
+      if (copyLabel) copyLabel.textContent = 'Copied';
+      setTimeout(() => copyLabel && (copyLabel.textContent = 'Copy link'), 1500);
+    } catch {
+      notify('Could not copy — the browser blocked clipboard access.');
+    }
+  });
   const article = document.querySelector<HTMLElement>('article[data-tool-id]');
   const { toolId, toolName, toolHref } = article?.dataset ?? {};
   if (toolId && toolName && toolHref) {

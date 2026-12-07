@@ -30,7 +30,7 @@ export const content = {
   faq: [
     {
       q: 'Which label formats are available?',
-      a: 'Plain numbers (1, 2, 3), the count form (3 of 12), a prefixed form (Page 3) and the full prefixed count (Page 3 of 12). The total always refers to the whole document, not to the remaining pages after the start offset.',
+      a: 'Plain numbers (1, 2, 3), the count form (3 of 12), a prefixed form (Page 3), the full prefixed count (Page 3 of 12) and Bates numbering (zero-padded six digits, e.g. CASE-000042). The optional prefix and suffix text are stamped around every label. The total always refers to the whole document, not to the remaining pages after the start offset.',
     },
     {
       q: 'What does "Skip the first page" do to the numbering?',

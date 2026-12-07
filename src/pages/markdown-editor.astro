@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Paste Markdown, HTML or both — pick the direction or leave it on auto-detect.',
+  'Scripts, iframes and inline handlers are stripped before you see the HTML.',
+  'Switch to the table-of-contents mode to get GitHub-style anchor slugs for every heading.',
+];
+const faqs = [
+  {
+    q: 'Is the generated HTML safe to embed?',
+    a: 'The converter removes <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code> and <code>&lt;embed&gt;</code> elements, every <code>on*</code> attribute and any <code>javascript:</code> URL before you copy the result.',
+  },
+  {
+    q: 'How are the anchors generated?',
+    a: 'Headings become GitHub-style slugs: lowercased, punctuation removed, spaces replaced with hyphens, with <code>-1</code>, <code>-2</code> appended when two headings collide.',
+  },
+  {
+    q: 'Does it support tables and task lists?',
+    a: 'Yes — the common GitHub-flavoured Markdown extensions are supported, including tables, fenced code, strikethrough and task lists.',
+  },
+];
+---
+
+<LandingPage
+  title="Markdown to HTML Online — Safe, with a Table of Contents"
+  heading="Markdown, HTML and a table of contents"
+  description="Convert Markdown to HTML with scripts and event handlers stripped, turn HTML back into Markdown, and extract a linked table of contents from any document."
+  path="/markdown-editor"
+  ctaHref="/tools/markdown-studio"
+  ctaLabel="Open Markdown Studio"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['markdown-studio', 'docx-to-markdown', 'markdown-to-pdf', 'html-entities']}
+  relatedHeading="Related writing tools"
+/>

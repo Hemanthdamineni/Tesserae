@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Paste YAML (or JSON) into the converter — the direction is detected for you.',
+  'Pick the indentation for the output and whether keys should be sorted.',
+  'Download or copy the result, with syntax highlighting and line numbers.',
+];
+const faqs = [
+  {
+    q: 'Does it keep YAML comments in the JSON output?',
+    a: 'No. JSON has no comment syntax, so comments cannot survive the trip to JSON. Anchors and aliases are resolved into plain values.',
+  },
+  {
+    q: 'Can it handle large config files?',
+    a: 'Yes, up to a few megabytes comfortably. Very large documents are converted in a worker so the page stays responsive.',
+  },
+  {
+    q: 'What happens if my YAML is invalid?',
+    a: 'You get a readable error with the line that failed instead of a silent empty result.',
+  },
+];
+---
+
+<LandingPage
+  title="YAML to JSON Converter — Free, On-Device"
+  heading="Convert YAML and JSON both ways"
+  description="Convert configuration between YAML and JSON with indent control and key sorting. Comments are dropped in the YAML to JSON direction, as the format requires."
+  path="/yaml-to-json"
+  ctaHref="/tools/yaml-json"
+  ctaLabel="Open the YAML ⇄ JSON converter"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['yaml-json', 'json-format', 'json-to-csv', 'json-diff']}
+  relatedHeading="Related data tools"
+/>

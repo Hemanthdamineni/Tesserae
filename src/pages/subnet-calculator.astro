@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Enter an IPv4 address with or without a prefix, such as <code>192.168.1.0/24</code>.',
+  'Read the network, broadcast, host range, mask and wildcard mask.',
+  'Optionally pick a longer prefix to see the block split into subnets.',
+];
+const faqs = [
+  {
+    q: 'How many usable hosts does a /31 or /32 have?',
+    a: 'A /32 is a single address with no host range. A /31 has two addresses; the tool reports both as usable, which is the point-to-point convention (RFC 3021) rather than the old "minus two" rule.',
+  },
+  {
+    q: 'Does it handle IPv6?',
+    a: 'No. IPv6 subnets are 128 bits wide and need a different calculator; this tool is strictly IPv4.',
+  },
+  {
+    q: 'Which private ranges are flagged?',
+    a: 'The RFC 1918 ranges (10/8, 172.16/12, 192.168/16) plus loopback, link-local, multicast and reserved space, so a public block is obvious at a glance.',
+  },
+];
+---
+
+<LandingPage
+  title="CIDR and Subnet Calculator — IPv4, On-Device"
+  heading="Work out any IPv4 subnet"
+  description="Turn a CIDR block into its network and broadcast address, usable host range, subnet mask, wildcard mask and class — and split it into smaller subnets."
+  path="/subnet-calculator"
+  ctaHref="/tools/cidr-calculator"
+  ctaLabel="Open the subnet calculator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['cidr-calculator', 'url-parse', 'http-header-analyzer', 'hash']}
+  relatedHeading="Related network and developer tools"
+/>

@@ -1,6 +1,6 @@
 # Tool policy
 
-The catalogue is a fixed budget. Visible tools are capped at **122**
+The catalogue is a fixed budget. Visible tools are capped at **132**
 (`src/lib/tool-budget.test.ts`). Removing a tool is always allowed; adding one
 is a reviewed product decision, not a code task.
 

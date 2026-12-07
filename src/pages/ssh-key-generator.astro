@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Choose an algorithm — ECDSA P-256 is a good default for SSH and TLS work.',
+  'Generate the pair; the private key is exported from the browser’s own crypto engine.',
+  'Copy the PEM or JWK blocks somewhere safe — they are never stored or transmitted.',
+];
+const faqs = [
+  {
+    q: 'Where are the keys generated?',
+    a: 'In your browser, through the Web Crypto API. No key material is sent anywhere, and nothing is written to storage — if you close the tab without copying the key, it is gone.',
+  },
+  {
+    q: 'Is this the same as <code>ssh-keygen</code>?',
+    a: 'The keys are valid and the PEM/PKCS#8 output can be converted to OpenSSH format with <code>ssh-keygen</code>. Note that PEM is the general-purpose container; OpenSSH’s own <code>id_ed25519</code> format is different.',
+  },
+  {
+    q: 'Why is Ed25519 sometimes unavailable?',
+    a: 'Ed25519 support in Web Crypto is recent. When the browser refuses, the tool says so and suggests ECDSA P-256 instead of silently producing something else.',
+  },
+];
+---
+
+<LandingPage
+  title="SSH and API Key Pair Generator — In Your Browser"
+  heading="Generate a cryptographic key pair on-device"
+  description="Create ECDSA P-256, P-384, RSA or Ed25519 key pairs with the browser’s Web Crypto API and export them as PEM or JWK."
+  path="/ssh-key-generator"
+  ctaHref="/tools/keypair-generator"
+  ctaLabel="Open the key pair generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['keypair-generator', 'hash', 'jwt-decode', 'file-encrypt']}
+  relatedHeading="Related security tools"
+/>
