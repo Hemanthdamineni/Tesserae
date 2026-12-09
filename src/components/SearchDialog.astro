@@ -34,6 +34,16 @@ import { SEARCH_INDEX } from '@/lib/registry';
     aria-label="Results"
   >
   </ul>
+  <div
+    class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-3 py-2 text-[11px] text-[rgb(var(--text-faint))]"
+  >
+    <span><span class="kbd">↑</span> <span class="kbd">↓</span> move</span>
+    <span><span class="kbd">↵</span> open</span>
+    <span><span class="kbd">Esc</span> close</span>
+    <button type="button" class="ml-auto underline hover:text-[rgb(var(--text))]" data-search-prefs>
+      Preferences
+    </button>
+  </div>
   <div id="search-empty" hidden class="px-4 py-8 text-center text-sm text-[rgb(var(--text-muted))]">
     <p>No tools match that. Try a category or a shorter term.</p>
     <div class="mt-4 pt-4 border-t border-[rgb(var(--border))]">
@@ -68,6 +78,9 @@ import { SEARCH_INDEX } from '@/lib/registry';
 />
 
 <script>
+  import { readPinnedTools } from '@/lib/pinned-tools';
+  import { readRecentTools, RECENT_TOOLS_KEY } from '@/lib/recent-tools';
+  import { notify } from '@/components/workbench/shared';
   interface Entry {
     id: string;
     name: string;
@@ -76,6 +89,28 @@ import { SEARCH_INDEX } from '@/lib/registry';
     keywords: string[];
     href: string;
   }
+  const ACTIONS = [
+    {
+      id: '__prefs',
+      name: 'Preferences & capabilities',
+      summary: 'Theme, local data and what this browser supports',
+      action: () => window.dispatchEvent(new CustomEvent('tesserae:preferences')),
+    },
+    {
+      id: '__clear',
+      name: 'Clear recent tools',
+      summary: 'Forget the tools you opened on this device',
+      action: () => {
+        try {
+          localStorage.removeItem(RECENT_TOOLS_KEY);
+        } catch {
+          /* blocked store */
+        }
+        render();
+        notify('Recent tools cleared.');
+      },
+    },
+  ];
 
   const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
   const input = document.getElementById('search-input') as HTMLInputElement | null;
@@ -86,12 +121,31 @@ import { SEARCH_INDEX } from '@/lib/registry';
   if (!dialog || !input || !list) throw new Error('search dom missing');
 
   let active = -1;
+  interface Row {
+    entry?: Entry;
+    action?: (typeof ACTIONS)[number];
+    label?: string;
+  }
   let results: Entry[] = [];
+  let rows: Row[] = [];
+
+  /** Every query character must appear in order — `jfm` finds "JSON formatter". */
+  function subsequence(hay: string, q: string): number {
+    let i = 0;
+    let gaps = 0;
+    for (const ch of q) {
+      const at = hay.indexOf(ch, i);
+      if (at < 0) return 0;
+      gaps += at - i;
+      i = at + 1;
+    }
+    return Math.max(1, 30 - gaps);
+  }
 
   function score(e: Entry, q: string): number {
     const n = e.name.toLowerCase();
     const hay = `${n} ${e.summary} ${e.categoryName} ${e.keywords.join(' ')}`.toLowerCase();
-    if (!hay.includes(q)) return 0;
+    if (!hay.includes(q)) return subsequence(n, q);
     let s = 1;
     if (n === q) s += 100;
     else if (n.startsWith(q)) s += 40;
@@ -100,30 +154,81 @@ import { SEARCH_INDEX } from '@/lib/registry';
     return s;
   }
 
+  function groups(): Row[] {
+    const pinned = readPinnedTools(globalThis.localStorage);
+    const pinnedIds = new Set(pinned.map((p) => p.id));
+    const recent = readRecentTools(globalThis.localStorage).filter((r) => !pinnedIds.has(r.id));
+    const byId = new Map(index.map((e) => [e.id, e]));
+    const out: Row[] = [];
+    if (pinned.length) {
+      out.push({ label: 'Pinned' });
+      for (const p of pinned) {
+        const entry = byId.get(p.id);
+        if (entry) out.push({ entry });
+      }
+    }
+    if (recent.length) {
+      out.push({ label: 'Recent' });
+      for (const r of recent.slice(0, 4)) {
+        const entry = byId.get(r.id);
+        if (entry) out.push({ entry });
+      }
+    }
+    return out;
+  }
+
   function render() {
     const q = input!.value.trim().toLowerCase();
-    results = q
-      ? index
-          .map((e) => ({ e, s: score(e, q) }))
-          .filter((r) => r.s > 0)
-          .sort((a, b) => b.s - a.s)
-          .slice(0, 12)
-          .map((r) => r.e)
-      : index.slice(0, 8);
+    rows = [];
+    if (q) {
+      results = index
+        .map((e) => ({ e, s: score(e, q) }))
+        .filter((r) => r.s > 0)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 12)
+        .map((r) => r.e);
+      rows = results.map((entry) => ({ entry }));
+      for (const action of ACTIONS) {
+        if (
+          `${action.name} ${action.summary}`.toLowerCase().includes(q) ||
+          subsequence(action.name.toLowerCase(), q)
+        )
+          rows.push({ action });
+      }
+    } else {
+      results = groups()
+        .filter((r) => r.entry)
+        .map((r) => r.entry!);
+      rows = groups();
+    }
     active = results.length ? 0 : -1;
-    list!.innerHTML = results
-      .map(
-        (e, i) => `
+    let html = '';
+    for (const row of rows) {
+      if (row.label) {
+        html += `<li class="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[rgb(var(--text-faint))]" role="presentation">${row.label}</li>`;
+        continue;
+      }
+      if (row.action) {
+        const a = row.action;
+        html += `<li role="option" aria-selected="false"><button type="button" data-action="${escape(a.id)}"
+          class="flex w-full flex-col gap-0.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-[rgb(var(--bg-inset))]">
+          <span class="text-sm font-semibold text-[rgb(var(--text))]">${escape(a.name)}</span>
+          <span class="text-xs text-[rgb(var(--text-muted))]">${escape(a.summary)}</span></button></li>`;
+        continue;
+      }
+      const e = row.entry!;
+      const i = results.indexOf(e);
+      html += `
         <li role="option" aria-selected="${i === active}">
           <a href="${e.href}" data-i="${i}"
              class="flex flex-col gap-0.5 rounded-lg px-3 py-2 transition-colors ${i === active ? 'bg-[rgb(var(--bg-inset))]' : ''}">
             <span class="text-sm font-semibold text-[rgb(var(--text))]">${escape(e.name)}</span>
             <span class="text-xs text-[rgb(var(--text-muted))]">${escape(e.summary)}</span>
           </a>
-        </li>`,
-      )
-      .join('');
-    const showEmpty = results.length === 0;
+        </li>`;
+    }
+    list!.innerHTML = html;
+    const showEmpty = rows.length === 0;
     empty?.toggleAttribute('hidden', !showEmpty);
     if (showEmpty && empty) {
       const query = input!.value.trim();
@@ -164,7 +269,6 @@ import { SEARCH_INDEX } from '@/lib/registry';
 
   function open() {
     if (dialog!.open) return;
-    // Remember the trigger so we can restore focus when the dialog closes.
     lastTrigger = document.activeElement;
     dialog!.showModal(); // native <dialog> traps Tab focus while open
     input!.value = '';
@@ -178,10 +282,16 @@ import { SEARCH_INDEX } from '@/lib/registry';
   });
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && dialog!.open) {
-      e.preventDefault(); // make Esc handling explicit + idempotent
+      e.preventDefault();
       dialog!.close();
     }
   });
+  dialog.querySelector('[data-search-prefs]')?.addEventListener('click', () => {
+    dialog!.close();
+    window.dispatchEvent(new CustomEvent('tesserae:preferences'));
+  });
+  // Pinning elsewhere changes the Pinned group; the dialog is closed then, and
+  // every open() re-renders from storage, so no listener is needed here.
 
   window.addEventListener('tesserae:search', open);
   input.addEventListener('input', render);
@@ -207,6 +317,14 @@ import { SEARCH_INDEX } from '@/lib/registry';
       active = Number(el.getAttribute('data-i'));
       render();
     }
+  });
+  list.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-action]');
+    if (!btn) return;
+    e.preventDefault();
+    const action = ACTIONS.find((a) => a.id === btn.dataset.action);
+    dialog!.close();
+    action?.action();
   });
 </script>
 

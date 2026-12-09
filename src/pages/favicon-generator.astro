@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Upload an image, or type a letter or emoji to use as a monogram.',
+  'Pick the background and glyph colours and the shape used for monograms.',
+  'Download the zip — it contains the PNG sizes, favicon.ico, favicon.svg and site.webmanifest.',
+];
+const faqs = [
+  {
+    q: 'Is the .ico file real or a renamed PNG?',
+    a: 'It is a genuine multi-image ICO containing 16, 32 and 48 pixel PNG images, which is what browsers and Windows shortcuts expect.',
+  },
+  {
+    q: 'Which sizes am I getting?',
+    a: '16, 32, 48, 180 (apple-touch-icon), 192 and 512 pixels, plus a manifest that names the 192 and 512 files. A monogram source also produces a scalable favicon.svg; an uploaded image leaves a placeholder comment instead, because a raster cannot be traced here.',
+  },
+  {
+    q: 'Are my images uploaded?',
+    a: 'No. The resizing and encoding happen in your browser and the zip is assembled on your device.',
+  },
+];
+---
+
+<LandingPage
+  title="Favicon Generator — ICO, PNG and Manifest in One Zip"
+  heading="A complete favicon set from one image or letter"
+  description="Generate 16, 32, 48, 180, 192 and 512 pixel icons, a real multi-resolution favicon.ico, an SVG icon and a web app manifest as one zip."
+  path="/favicon-generator"
+  ctaHref="/tools/favicon-generator"
+  ctaLabel="Open the favicon generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['favicon-generator', 'image-convert', 'svg-to-png', 'qr-code']}
+  relatedHeading="Related image tools"
+/>

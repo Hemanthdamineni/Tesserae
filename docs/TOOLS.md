@@ -1,6 +1,6 @@
 # Complete Tool List
 
-Total: **122** tools across **18** categories.
+Total: **132** tools across **19** categories.
 
 Generated from `src/tools/**/*.meta.ts` (source of truth).
 
@@ -24,11 +24,12 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `audio-trim` | Trim / Clip Audio | file | stable | Cut an audio file to a range and apply click-free fade in/out edges. |
 | `voice-recorder` | Voice Recorder | file | stable | Record your microphone as WAV or WebM with a live level meter, pause/resume and a take you can play back. |
 
-## color (2)
+## color (3)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
 | `color-contrast` | Color Contrast Checker | text | stable | Check WCAG 2.1 contrast ratios for foreground/background colour pairs. |
+| `color-palette` | Color Palette Generator | file | stable | Build harmonious palettes from a colour, or pull the dominant colours out of an image. |
 | `color-convert` | Colour Converter | text | stable | Convert a colour between HEX, RGB, HSL, HSV, CMYK and OKLCH. |
 
 ## converters (7)
@@ -51,7 +52,7 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `hmac` | HMAC Generator | text | stable | Compute an HMAC of text with a secret key using SHA-1, SHA-256, SHA-384 or SHA-512. |
 | `hash` | Text Hash Generator | text | stable | Hash text with MD5, SHA-1, SHA-256, SHA-384 or SHA-512 and output hex, Base64 or base64url. |
 
-## data (11)
+## data (12)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
@@ -66,11 +67,13 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `spreadsheet-diff` | Spreadsheet Diff | file | beta | Compare two workbooks cell by cell: changed, added and removed cells with old and new values. |
 | `xml-format` | XML Formatter | text | stable | Pretty-print or minify XML with a pure-JS tokenizer — comments, CDATA and PIs kept intact. |
 | `xml-to-csv` | XML to CSV | text | beta | Flatten a repeated XML element into CSV rows, with attributes as optional columns. |
+| `yaml-json` | YAML ⇄ JSON Converter | text | stable | Convert YAML to JSON or JSON to YAML, with 2/4-space indent, key sorting and line errors. |
 
-## datetime (3)
+## datetime (4)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
+| `cron-parser` | Cron Expression Parser | text | stable | Explain a 5-field cron expression and list its next run times in local time. |
 | `date-diff` | Date Difference Calculator | text | stable | Measure the exact gap between two dates in every unit, including business days. |
 | `timezone-convert` | Timezone Converter | text | stable | Convert a date and time across world timezones in one table. |
 | `timestamp` | Unix Timestamp Converter | text | stable | Convert Unix timestamps to dates and dates to every common timestamp format. |
@@ -97,17 +100,18 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `jwt-sign` | JWT Signer | text | stable | Create and sign JSON Web Tokens with HMAC, or verify an existing token’s signature. |
 | `url-encode` | URL Encode / Decode | text | stable | Percent-encode or decode text for use in URLs — component or whole-URL mode. |
 
-## generators (5)
+## generators (6)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
 | `barcode` | Barcode Generator | text | stable | Create Code 128, Code 39, EAN-13/8, UPC-A, ITF-14 and DataMatrix barcodes as crisp, scannable SVG. |
 | `invoice-generator` | Invoice Generator | text | stable | Build a printable PDF invoice with line items, tax, an optional GST split and a UPI payment QR. |
+| `lorem-ipsum` | Lorem Ipsum Generator | text | stable | Generate lorem ipsum placeholder text as paragraphs, sentences, words or bullets. |
 | `qr-scanner` | QR & Barcode Scanner | file | beta | Scan QR codes and barcodes from your camera or an image — decoded on-device with actions. |
 | `qr-code` | QR Code Generator | text | stable | Generate QR codes for text, URLs, Wi-Fi, email, SMS and locations as crisp SVG. |
 | `uuid` | UUID Generator | text | stable | Generate RFC 4122 UUIDs (v4 random or v7 time-ordered) in bulk. |
 
-## image (19)
+## image (21)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
@@ -117,15 +121,17 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `image-convert` | Convert Image Format | file | stable | Convert images between PNG, JPEG, WebP, AVIF and BMP in your browser. |
 | `image-crop` | Crop Image | file | stable | Crop an image to an aspect ratio or explicit pixel rectangle. |
 | `exam-photo-resizer` | Exam Photo & Signature Resizer | file | stable | Resize photos and signatures to exact government exam and passport specifications with guaranteed KB size limits. |
+| `favicon-generator` | Favicon Generator | file | stable | One image, emoji or monogram into PNG icons, a multi-size ICO, an SVG and a web manifest — zipped. |
 | `image-collage` | Image Collage Maker | file | stable | Arrange photos in a grid: layouts, spacing, background, corners, drag to reorder. |
 | `image-diff` | Image Difference | file | stable | Compare two images and visualize their pixel differences. |
-| `image-filters` | Image Filters | file | stable | Brightness, contrast, saturation, grayscale, sepia and sharpen with a live preview. |
+| `image-filters` | Image Filters | file | stable | Brightness, contrast, saturation, invert, posterize, pixelate, vignette and more, with a live preview. |
 | `image-ocr` | Image OCR | file | beta | Read text out of images with on-device OCR — nothing is uploaded, nothing leaves your browser. |
 | `image-studio-batch` | Image Studio | file | stable | Batch convert, compress, and resize images with exact target file sizes or quality levels. |
 | `object-removal` | Object Removal | file | beta | Fill a selected area from surrounding pixels — approximate classical inpainting, not AI. |
 | `background-remover` | Remove Background | file | beta | Cut a subject out of a photo with an on-device AI matting model (MODNet). |
 | `image-resize` | Resize Image | file | stable | Resize images by percentage or to exact dimensions, entirely in your browser. |
 | `image-rotate` | Rotate / Flip Image | file | stable | Rotate images by 90-degree steps or flip them horizontally and vertically. |
+| `screenshot-mockup` | Screenshot Mockup | file | stable | Frame a screenshot, text or code in a macOS or browser window on a gradient, as PNG or WebP. |
 | `image-splitter` | Split Image into a Grid | file | stable | Slice one image into a grid of square tiles for Instagram carousels and puzzles. |
 | `svg-to-png` | SVG to PNG | file | stable | Rasterize an SVG image to a downloadable PNG. |
 | `image-upscale` | Upscale Image | file | stable | Enlarge photos 2× or 4× with sharp Lanczos resampling and edge-preserving sharpening, on-device. |
@@ -138,6 +144,12 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `calculator` | Expression Calculator | text | stable | Evaluate a mathematical expression with a safe parser — no eval, ever. |
 | `programmer-calculator` | Programmer Calculator | text | stable | Calculate integer expressions with bitwise operators in multiple bases. |
 
+## network (1)
+
+| id | name | input | status | summary |
+| --- | --- | --- | --- | --- |
+| `cidr-calculator` | CIDR Calculator | text | stable | Network, broadcast, host range, mask and class for any IPv4 CIDR block, plus subnet splitting. |
+
 ## numbers (1)
 
 | id | name | input | status | summary |
@@ -148,9 +160,6 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
-| `pdf-protect` | @jspawn/qpdf-wasm | file | beta | Add a password to a PDF with AES-256 encryption and optional printing limits. |
-| `pdf-repair` | @jspawn/qpdf-wasm | file | beta | Fix corrupted, damaged, or unreadable PDF files using qpdf on-device. |
-| `pdf-unlock` | @jspawn/qpdf-wasm | file | beta | Remove a password you already know from a PDF, on your own device. |
 | `pdf-page-numbers` | Add Page Numbers | file | stable | Stamp page numbers onto a PDF in the position and format you choose. |
 | `pdf-compress` | Compress PDF | file | beta | Shrink a PDF by re-encoding its images and rebuilding the file, with before/after size. |
 | `pdf-extract-text` | Extract PDF Text | file | stable | Extract selectable text from every page of a PDF. |
@@ -159,35 +168,41 @@ Generated from `src/tools/**/*.meta.ts` (source of truth).
 | `pdf-image-convert` | PDF & Image Converter | file | stable | Convert Images (JPG, PNG, WebP, HEIC, SVG) to PDF, or export PDF pages to crisp images at chosen DPI. |
 | `pdf-diff` | PDF Diff | file | beta | Compare two PDFs page by page and see which text lines were added or removed. |
 | `pdf-editor` | PDF Editor & Annotator | file | beta | Add text boxes, white-out corrections, shapes, signatures, AcroForm fields, and annotations. |
+| `pdf-ocr` | PDF OCR | file | beta | Make a scanned PDF searchable — read the text on every page and hide a selectable text layer inside. |
 | `pdf-studio` | PDF Studio | file | stable | Organize, merge, split, rotate, crop, resize, impose booklets, edit bookmarks and extract embedded images on-device. |
+| `pdf-protect` | Protect PDF | file | beta | Add a password to a PDF with AES-256 encryption and optional printing limits. |
 | `pdf-redact` | Redact PDF | file | beta | Burn opaque black boxes over selected areas and export a PDF where the hidden content is truly gone. |
+| `pdf-repair` | Repair PDF | file | beta | Fix corrupted, damaged, or unreadable PDF files using qpdf on-device. |
 | `pdf-sign` | Sign PDF | file | beta | Draw, type or upload a signature, place it on a page and flatten it into the PDF. |
-| `pdf-ocr` | tesseract.js | file | beta | Make a scanned PDF searchable — read the text on every page and hide a selectable text layer inside. |
+| `pdf-unlock` | Unlock PDF | file | beta | Remove a password you already know from a PDF, on your own device. |
 | `pdf-metadata` | View / Edit PDF Metadata | file | stable | Inspect document properties or update PDF title, author, subject, keywords and more. |
 | `pdf-watermark` | Watermark PDF | file | stable | Overlay translucent text on selected PDF pages as a centered or tiled watermark. |
 
-## security (7)
+## security (8)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
 | `email-validator` | Email Validator | text | stable | Validate an email address: structure, local-part rules, domain labels, TLD and length limits. |
 | `file-encrypt` | File Encryption (AES-GCM) | file | stable | Encrypt or decrypt any file with a password using AES-256-GCM — chunked, with a versioned header. |
 | `checksum-validator` | Identifier Checksum Validator | text | stable | Check Luhn, IBAN MOD-97, ISBN-10, and ISBN-13 checksums locally. |
+| `keypair-generator` | Key Pair Generator | text | stable | Generate an ECDSA, RSA or Ed25519 key pair in the browser and export it as PEM or JWK. |
 | `metadata-scrubber` | Metadata Scrubber & Inspector | file | stable | Inspect and permanently scrub hidden EXIF, GPS, author, and revision metadata from photos, PDFs, and Office files. |
 | `password` | Password Generator | text | stable | Generate strong random passwords with your browser CSPRNG — no bias, nothing uploaded. |
 | `password-strength` | Password Strength Analyzer | text | stable | Estimate password entropy and score strength with feedback. |
 | `totp-authenticator` | TOTP Authenticator Code Generator | text | stable | Generate and verify RFC 6238 TOTP codes from a base32 secret. |
 
-## text (6)
+## text (8)
 
 | id | name | input | status | summary |
 | --- | --- | --- | --- | --- |
 | `case-convert` | Case Converter | text | stable | Convert between UPPER, lower, Title, Sentence, camelCase, snake_case, kebab-case and more. |
 | `find-replace` | Find and Replace | text | stable | Replace text by plain string, whole word, or regular expression, with optional case folding. |
 | `local-doc-ai` | Local Document AI | file | stable | Summarize, ask questions, and generate quizzes from PDF, Word, and text documents privately on-device. |
+| `markdown-studio` | Markdown Studio | text | stable | Convert Markdown to clean HTML, HTML back to Markdown, or extract a heading table of contents. |
 | `dedupe-lines` | Remove Duplicate Lines | text | stable | Delete repeated lines from a list, keeping the first or last occurrence. |
 | `slugify` | Slugify | text | stable | Turn a title into a clean URL slug — lowercase, hyphenated, accent-folded. |
 | `sort-lines` | Sort Lines | text | stable | Sort lines alphabetically, numerically, by length, naturally, or shuffle them. |
+| `word-counter` | Word Counter | text | stable | Count words, characters, sentences and paragraphs, with reading time and top words. |
 
 ## video (9)
 

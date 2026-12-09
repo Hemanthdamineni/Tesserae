@@ -2,11 +2,13 @@
 import type { ToolMeta } from '@/lib/types';
 import OptionsFields from './OptionsFields.astro';
 import Icon from '@/components/Icon.astro';
+import { relatedTools } from '@/lib/registry';
 
 interface Props {
   meta: ToolMeta;
 }
 const { meta } = Astro.props;
+const continueWith = relatedTools(meta).slice(0, 3);
 const hasInput = true;
 const options = meta.options ?? [];
 const examples = meta.examples ?? [];
@@ -157,6 +159,22 @@ const p = meta.id;
     >
     </div>
     <ul class="mt-2 space-y-1 text-xs" data-notes></ul>
+    {
+      continueWith.length > 0 && (
+        <div class="mt-3 border-t pt-3">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[rgb(var(--text-faint))]">
+            Continue with…
+          </p>
+          <div class="mt-1.5 flex flex-wrap gap-1.5">
+            {continueWith.map((t) => (
+              <button type="button" class="chip text-xs" data-continue={t.meta.id}>
+                {t.meta.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -183,6 +201,7 @@ const p = meta.id;
   import { saveDraft, type WorkbenchState } from './state';
   import { onRunShortcutClick, isCopyShortcut } from '../keyboard';
   import type { TextRunResult } from '@/lib/types';
+  import { consumeTextHandoff, saveTextHandoff } from '@/lib/handoff';
 
   const DEBOUNCE = 180;
   /** Above this size, typing no longer triggers the debounced auto-run. */
@@ -413,6 +432,15 @@ const p = meta.id;
       downloadText(last.output, last.filename ?? `${toolId}.txt`);
     });
 
+    // "Continue with…": carry this output into a related tool's input.
+    const handoffBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-continue]');
+      if (!btn || !last?.output) return;
+      saveTextHandoff({ text: last.output, sourceTool: toolId });
+      location.href = `${handoffBase}/tools/${btn.dataset.continue}?handoff=1`;
+    });
+
     root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((btn) => {
       btn.addEventListener('click', () => {
         try {
@@ -434,6 +462,18 @@ const p = meta.id;
     });
 
     updateInputStats();
+
+    // A handoff from another tool (?handoff=1) fills the input once, then runs.
+    if (new URLSearchParams(location.search).has('handoff')) {
+      const shared = consumeTextHandoff();
+      if (shared && input) {
+        input.value = shared.text;
+        history.replaceState(null, '', location.pathname);
+        updateInputStats();
+        run();
+        return;
+      }
+    }
 
     // E7-T7 — restore a shared state from the URL hash when present, then
     // E7-T6 — fall back to the remembered draft when the visitor opted in.

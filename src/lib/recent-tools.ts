@@ -7,6 +7,7 @@
  */
 
 /** The `localStorage` key the recent-tool list is kept under. */
+export const RECENT_ENABLED_KEY = 'tb-recent-enabled';
 export const RECENT_TOOLS_KEY = 'tb-recent-tools';
 
 /** How many tools the row remembers (and renders). */
@@ -36,7 +37,7 @@ const isRecentTool = (value: unknown): value is RecentTool => {
  * Parse a stored list defensively: bad JSON, a non-array or malformed entries
  * yield an empty list (or drop just the bad entries), never a throw.
  */
-export function parseRecentTools(raw: string | null): RecentTool[] {
+export function parseRecentTools(raw: string | null, limit = RECENT_TOOLS_LIMIT): RecentTool[] {
   if (!raw) return [];
   let parsed: unknown;
   try {
@@ -51,7 +52,7 @@ export function parseRecentTools(raw: string | null): RecentTool[] {
     if (!isRecentTool(item) || seen.has(item.id)) continue;
     seen.add(item.id);
     out.push({ id: item.id, name: item.name, href: item.href });
-    if (out.length === RECENT_TOOLS_LIMIT) break;
+    if (out.length === limit) break;
   }
   return out;
 }
@@ -74,10 +75,20 @@ export function readRecentTools(storage: ReadableStorage | null | undefined): Re
 }
 
 /** Record a visit and persist the updated list; returns what is now stored. */
+/** Preferences toggle (`tb-recent-enabled`); absent means enabled. */
+export function recentToolsEnabled(storage: WritableStorage | null | undefined): boolean {
+  try {
+    return storage?.getItem(RECENT_ENABLED_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
 export function recordRecentTool(
   storage: WritableStorage | null | undefined,
   entry: RecentTool,
 ): RecentTool[] {
+  if (!recentToolsEnabled(storage)) return readRecentTools(storage);
   const next = rememberTool(readRecentTools(storage), entry);
   try {
     storage?.setItem(RECENT_TOOLS_KEY, JSON.stringify(next));

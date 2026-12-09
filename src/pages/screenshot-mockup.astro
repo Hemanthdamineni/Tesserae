@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Drop a screenshot, or paste text or code to frame instead.',
+  'Choose a frame, a background preset, padding, corner radius and shadow.',
+  'Export a PNG or WebP at auto, 16:9, 1200×630 or 1:1.',
+];
+const faqs = [
+  {
+    q: 'Which aspect ratios are available?',
+    a: 'Auto fits the screenshot, 16:9 suits slides and video, 1200×630 is the Open Graph card size, and 1:1 is for square posts.',
+  },
+  {
+    q: 'Is the background a real gradient?',
+    a: 'Each preset is a two-colour linear gradient painted into the export itself, plus a solid option, so the background survives as part of the image.',
+  },
+  {
+    q: 'Can I use a screenshot with sensitive data?',
+    a: 'You can, but blur or redact it first — the mockup keeps every pixel of your input, and the export is meant to be published.',
+  },
+];
+---
+
+<LandingPage
+  title="Screenshot Mockup Generator — Browser and Mac Frames"
+  heading="Frame a screenshot like a product shot"
+  description="Put a screenshot or code snippet in a macOS or browser window frame on a gradient background, with padding, rounded corners and a shadow, exported as PNG or WebP."
+  path="/screenshot-mockup"
+  ctaHref="/tools/screenshot-mockup"
+  ctaLabel="Open the mockup generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['screenshot-mockup', 'image-filters', 'color-palette', 'image-convert']}
+  relatedHeading="Related image tools"
+/>

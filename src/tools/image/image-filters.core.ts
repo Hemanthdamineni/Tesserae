@@ -41,6 +41,18 @@ export interface FilterParams {
   sepia: boolean;
   /** 0..100; 0 = no sharpening. Unsharp-mask strength. */
   sharpen: number;
+  /** Invert every channel (`255 − value`). */
+  invert: boolean;
+  /** 0..100; darken the corners. 0 = off. */
+  vignette: number;
+  /** 0..40; block size in pixels. 0 = off, 1 = off (supersampling would differ). */
+  pixelate: number;
+  /** 0..16; 0 = off, otherwise quantise each channel to this many levels. */
+  posterize: number;
+  /** 0..255; replace every channel with black or white. 0 = off. */
+  threshold: number;
+  /** 0.2..3.0; 1 = no change. Power curve on the 0..1 luminance. */
+  gamma: number;
 }
 
 const clamp = (n: number, min: number, max: number): number => (n < min ? min : n > max ? max : n);
@@ -67,6 +79,12 @@ export function parseParams(values: Record<string, unknown>): FilterParams {
     grayscale: values.grayscale === true || values.grayscale === 'true',
     sepia: values.sepia === true || values.sepia === 'true',
     sharpen: clamp(numberOption(values.sharpen, 0), 0, 100),
+    invert: values.invert === true || values.invert === 'true',
+    vignette: clamp(numberOption(values.vignette, 0), 0, 100),
+    pixelate: Math.round(clamp(numberOption(values.pixelate, 0), 0, 40)),
+    posterize: Math.round(clamp(numberOption(values.posterize, 0), 0, 16)),
+    threshold: Math.round(clamp(numberOption(values.threshold, 0), 0, 255)),
+    gamma: clamp(numberOption(values.gamma, 1), 0.2, 3),
   };
 }
 
@@ -78,7 +96,13 @@ export function isNeutral(params: FilterParams): boolean {
     params.saturation === 0 &&
     !params.grayscale &&
     !params.sepia &&
-    params.sharpen === 0
+    params.sharpen === 0 &&
+    !params.invert &&
+    params.vignette === 0 &&
+    params.pixelate <= 1 &&
+    params.posterize === 0 &&
+    params.threshold === 0 &&
+    params.gamma === 1
   );
 }
 
@@ -98,6 +122,12 @@ export function describeParams(params: FilterParams): string {
   if (params.grayscale) parts.push('Grayscale');
   if (params.sepia) parts.push('Sepia');
   if (params.sharpen > 0) parts.push(`Sharpen ${params.sharpen}`);
+  if (params.invert) parts.push('Invert');
+  if (params.vignette > 0) parts.push(`Vignette ${params.vignette}`);
+  if (params.pixelate > 1) parts.push(`Pixelate ${params.pixelate}px`);
+  if (params.posterize > 0) parts.push(`Posterize ${params.posterize}`);
+  if (params.threshold > 0) parts.push(`Threshold ${params.threshold}`);
+  if (params.gamma !== 1) parts.push(`Gamma ${params.gamma}`);
   return parts.length ? parts.join(' · ') : 'No adjustments';
 }
 
@@ -321,7 +351,102 @@ export function applyFilters(
     // Alpha is left untouched.
   }
 
+  applyPixelEffects(pixels, width, height, params);
   if (params.sharpen > 0) unsharpMask(pixels, width, height, params.sharpen);
+}
+/**
+ * The spatially-ordered effects, applied after the colour matrix: pixelation
+ * (block average), posterize, threshold, gamma, then the corner vignette and
+ * inversion. Only the active steps run, so a neutral image pays nothing.
+ */
+function applyPixelEffects(
+  pixels: Uint8ClampedArray,
+  width: number,
+  height: number,
+  params: FilterParams,
+): void {
+  if (params.pixelate > 1) pixelate(pixels, width, height, params.pixelate);
+  if (params.posterize > 0) {
+    const levels = Math.max(2, params.posterize);
+    const step = 255 / (levels - 1);
+    for (let j = 0; j < pixels.length; j += 4) {
+      for (let c = 0; c < 3; c++) pixels[j + c] = channel(Math.round(pixels[j + c]! / step) * step);
+    }
+  }
+  if (params.threshold > 0) {
+    const t = params.threshold;
+    for (let j = 0; j < pixels.length; j += 4) {
+      const luma = LR * pixels[j]! + LG * pixels[j + 1]! + LB * pixels[j + 2]!;
+      const value = luma >= t ? 255 : 0;
+      pixels[j] = value;
+      pixels[j + 1] = value;
+      pixels[j + 2] = value;
+    }
+  }
+  if (params.gamma !== 1) {
+    // A 256-entry table keeps the per-pixel cost to a lookup.
+    const lut = new Uint8ClampedArray(256);
+    for (let i = 0; i < 256; i++) lut[i] = channel(255 * (i / 255) ** (1 / params.gamma));
+    for (let j = 0; j < pixels.length; j += 4) {
+      pixels[j] = lut[pixels[j]!]!;
+      pixels[j + 1] = lut[pixels[j + 1]!]!;
+      pixels[j + 2] = lut[pixels[j + 2]!]!;
+    }
+  }
+  if (params.invert) {
+    for (let j = 0; j < pixels.length; j += 4) {
+      pixels[j] = 255 - pixels[j]!;
+      pixels[j + 1] = 255 - pixels[j + 1]!;
+      pixels[j + 2] = 255 - pixels[j + 2]!;
+    }
+  }
+  if (params.vignette > 0) {
+    const strength = params.vignette / 100;
+    const maxDist = Math.hypot(width / 2, height / 2) || 1;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const dist = Math.hypot(x - width / 2, y - height / 2) / maxDist;
+        // Full brightness in the centre, falls off toward the corners.
+        const factor = 1 - strength * dist ** 2;
+        const j = (y * width + x) * 4;
+        pixels[j] = channel(pixels[j]! * factor);
+        pixels[j + 1] = channel(pixels[j + 1]! * factor);
+        pixels[j + 2] = channel(pixels[j + 2]! * factor);
+      }
+    }
+  }
+}
+/** Average each `block`×`block` tile and paint the whole tile with it. */
+function pixelate(pixels: Uint8ClampedArray, width: number, height: number, block: number): void {
+  for (let y0 = 0; y0 < height; y0 += block) {
+    const yEnd = Math.min(height, y0 + block);
+    for (let x0 = 0; x0 < width; x0 += block) {
+      const xEnd = Math.min(width, x0 + block);
+      const count = (yEnd - y0) * (xEnd - x0);
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      for (let y = y0; y < yEnd; y++) {
+        for (let x = x0; x < xEnd; x++) {
+          const j = (y * width + x) * 4;
+          r += pixels[j]!;
+          g += pixels[j + 1]!;
+          b += pixels[j + 2]!;
+        }
+      }
+      r = channel(r / count);
+      g = channel(g / count);
+      b = channel(b / count);
+      for (let y = y0; y < yEnd; y++) {
+        for (let x = x0; x < xEnd; x++) {
+          const j = (y * width + x) * 4;
+          pixels[j] = r;
+          pixels[j + 1] = g;
+          pixels[j + 2] = b;
+        }
+      }
+    }
+  }
 }
 
 /**

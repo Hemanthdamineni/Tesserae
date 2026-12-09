@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Type a colour as hex or a CSS name — or upload an image.',
+  'Pick a harmony scheme, or the number of colours to sample from the image.',
+  'Download the palette as a CSS custom-property block or a JSON array.',
+];
+const faqs = [
+  {
+    q: 'How are image colours chosen?',
+    a: 'Opaque pixels are grouped into coarse colour buckets, counted, and the fullest buckets averaged back into hex — a fast dominant-colour extraction rather than a full median cut.',
+  },
+  {
+    q: 'What is the Tailwind scheme?',
+    a: 'It produces the eleven-step 50 to 950 scale around your base colour, using the naming Tailwind configs already use.',
+  },
+  {
+    q: 'Does a palette guarantee accessible contrast?',
+    a: 'No. A palette is a starting point; check each foreground/background pair against WCAG with the contrast checker before shipping.',
+  },
+];
+---
+
+<LandingPage
+  title="Color Palette Generator — Harmonies and Image Colours"
+  heading="Build a palette from a colour or a photo"
+  description="Generate complementary, analogous, triadic, tetradic and Tailwind-style palettes from one colour, or pull dominant colours out of an image, then export CSS or JSON."
+  path="/color-palette-generator"
+  ctaHref="/tools/color-palette"
+  ctaLabel="Open the palette generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['color-palette', 'color-convert', 'color-contrast', 'image-filters']}
+  relatedHeading="Related colour tools"
+/>

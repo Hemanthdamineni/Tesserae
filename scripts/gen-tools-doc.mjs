@@ -23,9 +23,14 @@ const value = (src, key) =>
 const tools = [];
 for (const path of walk(join(root, 'src', 'tools'))) {
   const id = basename(path).replace(/\.meta\.ts$/, '');
-  const src = readFileSync(path, 'utf8');
+  const raw = readFileSync(path, 'utf8');
   // Redirect aliases are not tools of their own; their URLs are 301s.
-  if (/redirectTo:/.test(src)) continue;
+  if (/redirectTo:/.test(raw)) continue;
+  // A credit (qpdf, tesseract) can be declared in the same module with its own
+  // `name:`; only the meta object's fields count.
+  const src = raw.includes('export const meta')
+    ? raw.slice(raw.indexOf('export const meta'))
+    : raw;
   const input = /input:\s*'(text|file)'/.exec(src)?.[1];
   tools.push({
     id,

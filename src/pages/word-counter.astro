@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Paste or type your text — the counts update as you go.',
+  'Read the word, character, sentence and paragraph totals plus reading time.',
+  'Check the frequent-words table to spot repetition before you publish.',
+];
+const faqs = [
+  {
+    q: 'How is reading time calculated?',
+    a: 'At about 225 words per minute for silent reading and 135 for speaking aloud. Both are averages — technical text reads more slowly, dialogue faster.',
+  },
+  {
+    q: 'Does it count words inside markup?',
+    a: 'It counts what you paste. If you paste HTML, tags and attribute values are counted as words, so paste the rendered text instead.',
+  },
+  {
+    q: 'Is there a character limit for social posts?',
+    a: 'The tool shows an exact character count including spaces, which is what X, LinkedIn and meta descriptions limit — it does not guess per network.',
+  },
+];
+---
+
+<LandingPage
+  title="Word Counter — Words, Characters, Reading Time"
+  heading="Count words and know how long it takes to read"
+  description="Count words, characters, sentences and paragraphs, see the reading and speaking time, and find the words you repeat most."
+  path="/word-counter"
+  ctaHref="/tools/word-counter"
+  ctaLabel="Open the word counter"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['word-counter', 'case-convert', 'find-replace', 'text-to-speech']}
+  relatedHeading="Related text tools"
+/>

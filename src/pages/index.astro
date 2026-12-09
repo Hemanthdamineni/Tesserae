@@ -4,6 +4,7 @@ import HeroLandscape from '@/components/HeroLandscape.astro';
 import ToolCard from '@/components/ToolCard.astro';
 import CategoryCard from '@/components/CategoryCard.astro';
 import Icon from '@/components/Icon.astro';
+import SmartDrop from '@/components/SmartDrop.astro';
 import { site } from '@/lib/site';
 import { categoriesWithCounts, TOOL_COUNT, CATEGORY_COUNT, getFeaturedTools } from '@/lib/registry';
 import { websiteJsonLd, organizationJsonLd } from '@/lib/seo';
@@ -94,8 +95,26 @@ const pillars = [
     </div>
   </section>
 
-  <!-- Smart Drop / Workspace mount slot (extended by UX layer) -->
-  <div id="smart-drop-slot" class="mt-8"></div>
+  <section class="mt-8" aria-labelledby="smart-drop-heading">
+    <h2 id="smart-drop-heading" class="sr-only">Open any file with the right tool</h2>
+    <SmartDrop />
+  </section>
+
+  <section
+    id="pinned-tools"
+    class="mt-8 border-b pb-6 pt-2"
+    aria-labelledby="pinned-tools-heading"
+    data-pinned-base={base}
+    hidden
+  >
+    <h2
+      id="pinned-tools-heading"
+      class="font-mono text-[11px] uppercase tracking-[0.14em] text-[rgb(var(--accent-text))]"
+    >
+      Pinned tools
+    </h2>
+    <ul data-pinned-list class="mt-3 flex flex-wrap gap-2"></ul>
+  </section>
 
   <section
     id="recent-tools"
@@ -200,13 +219,18 @@ const pillars = [
 
 <script>
   import { readRecentTools } from '@/lib/recent-tools';
+  import { readPinnedTools } from '@/lib/pinned-tools';
 
-  const section = document.querySelector<HTMLElement>('#recent-tools');
-  const list = section?.querySelector<HTMLElement>('[data-recent-list]');
-  const base = section?.dataset.recentBase ?? '';
-  const tools = readRecentTools(window.localStorage);
-
-  if (section && list && tools.length > 0) {
+  function renderToolPills(
+    sectionSelector: string,
+    listSelector: string,
+    baseAttr: 'recentBase' | 'pinnedBase',
+    tools: { id: string; name: string; href: string }[],
+  ) {
+    const section = document.querySelector<HTMLElement>(sectionSelector);
+    const list = section?.querySelector<HTMLElement>(listSelector);
+    const base = section?.dataset[baseAttr] ?? '';
+    if (!section || !list || tools.length === 0) return;
     for (const tool of tools) {
       const li = document.createElement('li');
       const link = document.createElement('a');
@@ -214,13 +238,26 @@ const pillars = [
       // it when the site has since moved to a different base path.
       link.href = tool.href.startsWith(`${base}/tools/`) ? tool.href : `${base}/tools/${tool.id}`;
       link.className =
-        'inline-flex rounded-full border px-3 py-1.5 text-sm text-[rgb(var(--text-muted))] transition-colors hover:border-[rgb(var(--accent-text))] hover:text-[rgb(var(--accent-text))]';
+        'inline-flex rounded-full border bg-[rgb(var(--surface))] px-3 py-1.5 text-sm text-[rgb(var(--text-muted))] transition-colors hover:border-[rgb(var(--accent-text))] hover:text-[rgb(var(--accent-text))]';
       link.textContent = tool.name;
       li.append(link);
       list.append(li);
     }
     section.hidden = false;
   }
+
+  renderToolPills(
+    '#pinned-tools',
+    '[data-pinned-list]',
+    'pinnedBase',
+    readPinnedTools(window.localStorage),
+  );
+  renderToolPills(
+    '#recent-tools',
+    '[data-recent-list]',
+    'recentBase',
+    readRecentTools(window.localStorage),
+  );
 
   document
     .querySelector('[data-open-search]')

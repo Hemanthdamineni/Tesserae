@@ -4,6 +4,8 @@ import BaseHead from './BaseHead.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import SearchDialog from './SearchDialog.astro';
+import PreferencesDialog from './PreferencesDialog.astro';
+import MobileNavBar from './MobileNavBar.astro';
 import DesignLab from './DesignLab.astro';
 import { site } from '@/lib/site';
 
@@ -49,6 +51,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <Footer />
     <SearchDialog />
+    <PreferencesDialog />
+    <MobileNavBar />
     {import.meta.env.DEV && <DesignLab />}
 
     <div

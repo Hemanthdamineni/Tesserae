@@ -1,0 +1,40 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Paste a cron expression such as <code>*/15 * * * *</code> into the parser.',
+  'Read the plain-English explanation and the resolved value for every field.',
+  'Optionally set a start date to preview a schedule from a fixed moment.',
+  'Copy the next run times — they are computed in your own timezone.',
+];
+const faqs = [
+  {
+    q: 'Which cron syntax is supported?',
+    a: 'The standard five fields (minute, hour, day of month, month, day of week) with wildcards, numbers, ranges, steps and comma lists. Month and weekday names such as <code>jan</code> or <code>mon-fri</code> work too, and Sunday can be 0 or 7.',
+  },
+  {
+    q: 'Is the six-field Quartz syntax supported?',
+    a: 'No. Seconds and years are not part of the five-field form, so a six- or seven-field expression is rejected with an error rather than guessed at.',
+  },
+  {
+    q: 'What timezone are the next run times shown in?',
+    a: 'Your browser’s local timezone. The expression itself carries no timezone — cron on a server interprets it in that machine’s zone, which is why the same crontab can run at a different hour on a server than you expect.',
+  },
+  {
+    q: 'Is my crontab sent anywhere?',
+    a: 'No. The parsing happens in your browser tab and the expression never leaves the device.',
+  },
+];
+---
+
+<LandingPage
+  title="Cron Expression Parser — Explain Any Crontab Online"
+  heading="Read cron schedules without leaving your browser"
+  description="Turn a five-field cron expression into plain English, see what each field resolved to, and list the next run times in your local timezone."
+  path="/cron-parser"
+  ctaHref="/tools/cron-parser"
+  ctaLabel="Open the cron parser"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['cron-parser', 'timestamp', 'date-diff', 'timezone-convert']}
+  relatedHeading="Related date and time tools"
+/>

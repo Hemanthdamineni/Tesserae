@@ -2,11 +2,14 @@
 import type { ToolMeta } from '@/lib/types';
 import OptionsFields from './OptionsFields.astro';
 import Icon from '@/components/Icon.astro';
+import { relatedTools } from '@/lib/registry';
 
 interface Props {
   meta: ToolMeta;
 }
 const { meta } = Astro.props;
+// Related tools carry this tool's files forward ("Continue with…").
+const continueWith = relatedTools(meta).slice(0, 3);
 const options = meta.options ?? [];
 const examples = meta.acceptsText ? (meta.examples ?? []) : [];
 const p = meta.id;
@@ -131,7 +134,7 @@ const p = meta.id;
       Drop {meta.multiple ? 'files' : 'a file'} above to begin
     </p>
     <p class="mt-1 text-xs text-[rgb(var(--text-muted))]">
-      Your {meta.multiple ? 'files' : 'file'} are processed on this device and never uploaded.
+      {meta.multiple ? 'Your files are' : 'Your file is'} processed on this device and never uploaded.
     </p>
   </div>
 
@@ -178,6 +181,22 @@ const p = meta.id;
     </div>
     <ul class="space-y-2" data-outputs></ul>
     <ul class="mt-2 space-y-1 text-xs" data-notes></ul>
+    {
+      continueWith.length > 0 && (
+        <div class="mt-3 border-t pt-3">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[rgb(var(--text-faint))]">
+            Continue with…
+          </p>
+          <div class="mt-1.5 flex flex-wrap gap-1.5">
+            {continueWith.map((t) => (
+              <button type="button" class="chip text-xs" data-continue={t.meta.id}>
+                {t.meta.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -205,6 +224,7 @@ const p = meta.id;
   import { onRunShortcutClick, isPasteShortcut } from '../keyboard';
   import { readClipboardFiles } from '@/lib/clipboard';
   import type { FileRunResult, OptionValues } from '@/lib/types';
+  import { consumeFileHandoff, saveFileHandoff } from '@/lib/handoff';
 
   document.querySelectorAll<HTMLElement>('[data-file-workbench]').forEach((root) => {
     // The dedicated signing panel reuses the `data-file-workbench` marker (the
@@ -319,6 +339,7 @@ const p = meta.id;
       emptyState?.toggleAttribute('hidden', ready);
     }
 
+    /** Files from a drop, a pick, or a `?handoff=1` from another tool. */
     function addFiles(incoming: File[]) {
       files = multiple ? [...files, ...incoming] : incoming.slice(0, 1);
       clearError(errorBox);
@@ -464,6 +485,26 @@ const p = meta.id;
 
     // Restore shared/remembered state on load (text + options only).
     persistence.restoreInitial();
+    // "Continue with…": hand the produced outputs (or chosen files) to a related tool.
+    root.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-continue]');
+      if (!btn) return;
+      const carry = outputs.length
+        ? outputs.map((o) => new File([o.blob], o.filename, { type: o.blob.type }))
+        : files;
+      if (!carry.length) return;
+      await saveFileHandoff(carry, toolId);
+      location.href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/tools/${btn.dataset.continue}?handoff=1`;
+    });
+    // A handoff from another tool (?handoff=1) fills the selection once.
+    if (new URLSearchParams(location.search).has('handoff')) {
+      consumeFileHandoff().then((shared) => {
+        if (!shared) return;
+        history.replaceState(null, '', location.pathname);
+        addFiles(shared.files);
+        syncRunState();
+      });
+    }
 
     // Example chips fill the textarea (and the options) and run straight away.
     root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((btn) => {

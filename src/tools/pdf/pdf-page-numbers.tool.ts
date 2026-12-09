@@ -3,6 +3,26 @@ import { rgb, StandardFonts } from 'pdf-lib';
 import { abort, firstFile, loadPdf, output, resolve } from './shared';
 import { meta } from './pdf-page-numbers.meta';
 
+/** The stamp for page `n`: the chosen format, zero-padded six digits for Bates. */
+export function pageLabel(
+  format: string,
+  n: number,
+  total: number,
+  prefix = '',
+  suffix = '',
+): string {
+  const body =
+    format === 'n'
+      ? String(n)
+      : format === 'n-of-total'
+        ? `${n} of ${total}`
+        : format === 'page-n'
+          ? `Page ${n}`
+          : format === 'bates'
+            ? String(n).padStart(6, '0')
+            : `Page ${n} of ${total}`;
+  return `${prefix}${body}${suffix}`;
+}
 async function run(input: FileRunInput): Promise<FileRunResult> {
   const o = resolve(input, meta);
   const file = firstFile(input);
@@ -17,6 +37,8 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
   const fontSize = Math.max(1, Number(o.fontSize) || 10);
   const margin = Math.max(0, Number(o.margin) || 24);
   const startAt = Math.max(1, Math.floor(Number(o.startAt) || 1));
+  const prefix = String(o.prefix ?? '');
+  const suffix = String(o.suffix ?? '');
 
   let numbered = 0;
   for (let i = 0; i < total; i++) {
@@ -24,14 +46,7 @@ async function run(input: FileRunInput): Promise<FileRunResult> {
     const page = doc.getPage(i);
     const { width, height } = page.getSize();
     const n = startAt + i - (o.skipFirst ? 1 : 0);
-    const label =
-      format === 'n'
-        ? String(n)
-        : format === 'n-of-total'
-          ? `${n} of ${total}`
-          : format === 'page-n'
-            ? `Page ${n}`
-            : `Page ${n} of ${total}`;
+    const label = pageLabel(format, n, total, prefix, suffix);
     const textWidth = font.widthOfTextAtSize(label, fontSize);
     const horizontal = position.endsWith('center')
       ? 'center'

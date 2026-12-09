@@ -1,0 +1,35 @@
+---
+import LandingPage from '@/components/primary/LandingPage.astro';
+const howToSteps = [
+  'Choose paragraphs, sentences, words or bullets and how many you need.',
+  'Pick the output format: plain text, HTML, Markdown or JSON.',
+  'Reuse a seed to regenerate the exact same text, or start from the classic opening sentence.',
+];
+const faqs = [
+  {
+    q: 'What does the seed do?',
+    a: 'The same seed and count always produce the same words, so a mock-up stays stable between reloads and across designers.',
+  },
+  {
+    q: 'Can I turn off the "Lorem ipsum dolor sit amet" opening?',
+    a: 'Yes — switch off the classic start and the text begins at a random point in the word list.',
+  },
+  {
+    q: 'Is the output real Latin?',
+    a: 'It uses the standard Lorem Ipsum word list, which is a scrambled excerpt of Cicero. It is deliberately meaningless, so nobody reviews the placeholder instead of the layout.',
+  },
+];
+---
+
+<LandingPage
+  title="Lorem Ipsum Generator — Paragraphs, Sentences, Words"
+  heading="Placeholder text that is the same every time"
+  description="Generate paragraphs, sentences, word lists or bullet points of Lorem Ipsum as plain text, HTML, Markdown or JSON, with a seed so the same seed gives the same text."
+  path="/lorem-ipsum-generator"
+  ctaHref="/tools/lorem-ipsum"
+  ctaLabel="Open the Lorem Ipsum generator"
+  howToSteps={howToSteps}
+  faqs={faqs}
+  relatedToolIds={['lorem-ipsum', 'word-counter', 'case-convert', 'markdown-studio']}
+  relatedHeading="Related text tools"
+/>
