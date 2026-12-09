@@ -144,10 +144,12 @@ import { SEARCH_INDEX } from '@/lib/registry';
 
   function score(e: Entry, q: string): number {
     const n = e.name.toLowerCase();
-    const hay = `${n} ${e.summary} ${e.categoryName} ${e.keywords.join(' ')}`.toLowerCase();
+    const idNorm = e.id.toLowerCase();
+    const hay =
+      `${idNorm} ${idNorm.replace(/-/g, ' ')} ${n} ${e.summary} ${e.categoryName} ${e.keywords.join(' ')}`.toLowerCase();
     if (!hay.includes(q)) return subsequence(n, q);
     let s = 1;
-    if (n === q) s += 100;
+    if (n === q || idNorm === q) s += 100;
     else if (n.startsWith(q)) s += 40;
     else if (n.includes(q)) s += 20;
     if (e.keywords.some((k) => k.toLowerCase() === q)) s += 15;

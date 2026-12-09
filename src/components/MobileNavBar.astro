@@ -65,6 +65,11 @@ const items = [
     backdrop-filter: blur(12px);
     padding-bottom: env(safe-area-inset-bottom);
   }
+  @media (min-width: 640px) {
+    .mobile-bar {
+      display: none;
+    }
+  }
   .mobile-bar-item {
     display: flex;
     flex-direction: column;
